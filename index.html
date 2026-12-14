@@ -293,6 +293,41 @@
   .cal span i { position:absolute; bottom:2px; width:5px; height:5px; border-radius:9px; background:var(--red); }
   .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin-top:8px; } .legend i { display:inline-block; width:9px; height:9px; border-radius:9px; margin-right:4px; vertical-align:-1px; }
   .la { background:var(--teal); } .lx { background:var(--line2); } .lp { background:var(--red); }
+  /* Cyklus */
+  .cal span i.p, .legend i.lpp { background:transparent; box-shadow:inset 0 0 0 1.5px var(--red); }
+  .sheet.cyc { max-height:92vh; max-height:92dvh; }
+  .cyhero { display:flex; gap:14px; align-items:center; background:var(--soft); border-radius:18px; padding:14px; margin-bottom:10px; }
+  .cyd { flex:none; width:76px; height:76px; border-radius:50%; background:var(--card); border:3px solid var(--line2); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .cyd small { font-size:11px; color:var(--muted); font-weight:600; line-height:1; } .cyd b { font-size:30px; font-weight:800; line-height:1.05; letter-spacing:-.02em; }
+  .cyd.per { border-color:var(--c-blood); } .cyd.fer { border-color:var(--c-food); }
+  .cyx { display:flex; flex-direction:column; gap:4px; min-width:0; font-size:14px; } .cyx > b { font-size:17px; display:flex; align-items:center; gap:6px; }
+  .cybadge { align-self:flex-start; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:var(--cy-f1); color:var(--c-food); } .cybadge.f2 { background:var(--cy-f2); }
+  .cybtns { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .cytiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; } .cytiles .tile { min-width:0; -webkit-hyphens:auto; hyphens:auto; } .cytiles .tile b { white-space:normal; font-size:14px; line-height:1.25; } .card > .cytiles { margin-bottom:0; }
+  .cyhd { display:flex; align-items:center; justify-content:space-between; margin:4px 0 6px; } .cyhd b { font-size:16px; text-transform:capitalize; }
+  .cycal { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px 2px; text-align:center; align-items:center; } .cycal > b { font-size:11px; color:var(--muted); font-weight:600; padding:2px 0; }
+  .cycal button { position:relative; width:100%; max-width:44px; aspect-ratio:1; justify-self:center; border:0; background:none; border-radius:50%; font:inherit; font-size:14px; color:var(--ink); font-variant-numeric:tabular-nums; padding:0; display:flex; align-items:center; justify-content:center; }
+  .cycal button.f1 { background:var(--cy-f1); } .cycal button.f2 { background:var(--cy-f2); } .cycal button.cpe { background:var(--cy-pe); }
+  .cycal button.cpl { background:var(--c-blood); color:#fff; font-weight:700; } .cycal button.cpp { border:1.5px dashed var(--c-blood); }
+  .cycal button.ov::after { content:''; position:absolute; inset:2px; border-radius:50%; border:2px solid var(--c-food); }
+  .cycal button.t { font-weight:800; text-decoration:underline; text-underline-offset:3px; } .cycal button.sel { outline:2px solid var(--ink); outline-offset:1px; } .cycal button.fu { opacity:.75; }
+  .cycal button i { position:absolute; bottom:3px; left:50%; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--muted); } .cycal button i.lh { background:var(--c-food); } .cycal button.cpl i { background:#fff; }
+  [data-theme=dark] .cycal button.cpl { color:#121413; } [data-theme=dark] .cycal button.cpl i { background:#121413; }
+  .cyleg { margin:8px 0 12px; } .cyleg i.lp { background:var(--c-blood); } .cyleg i.lpe { background:var(--cy-pe); } .cyleg i.lpp { box-shadow:none; border:1.5px dashed var(--c-blood); }
+  .cyleg i.lf { background:var(--cy-f1); } .cyleg i.lo { border:2px solid var(--c-food); } .cyleg i.lm { background:var(--muted); width:6px; height:6px; vertical-align:1px; }
+  .cyday { border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:12px; } .cyday h4 { margin:0; font-size:16px; } .cyday h4::first-letter { text-transform:uppercase; }
+  .cyday .chk { width:100%; margin-top:10px; } .cyday h5 { margin:12px 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+  .cychips { display:flex; flex-wrap:wrap; gap:6px; } .cychips button { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:7px 12px; font:inherit; font-size:14px; }
+  .cychips button.on { background:var(--teal); border-color:var(--teal); color:var(--on-teal); font-weight:600; }
+  .cyt { display:flex; align-items:center; gap:8px; font-size:15px; } .cyt input { width:110px; font:inherit; font-size:16px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
+  .cyal { display:flex; gap:10px; align-items:flex-start; background:var(--soft); border-radius:14px; padding:10px 12px; margin-bottom:8px; font:inherit; font-size:14px; width:100%; text-align:left; border:0; color:var(--ink); }
+  .cyal .ico { flex:none; font-size:18px; color:var(--teal); margin-top:1px; } .cyal.warn .ico { color:var(--warn); } .cyal.mini { margin:10px 0 0; align-items:center; }
+  .cyal div { display:flex; flex-direction:column; gap:3px; } .cyal div > span { color:var(--ink2); line-height:1.4; } .cyal .btn { align-self:flex-start; margin-top:4px; }
+  .cyh { padding:10px 14px; border-bottom:1px solid var(--hair); } .cyh:last-child { border-bottom:0; } .cyh.off { opacity:.5; }
+  .cyh .r { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:14px; min-height:20px; } .cyh .btn.small { padding:4px 10px; font-size:13px; }
+  .cyh .r + .r { margin-top:6px; } .cyh .r .cyb { flex:1; margin:0; } .cyh .sl { flex:none; width:76px; text-align:right; } .cyh > small { display:block; margin-top:4px; font-size:12px; }
+  .cyb { height:8px; margin:6px 0 4px; } .cyb > span { position:relative; display:block; height:100%; background:var(--line2); border-radius:6px; }
+  .cyb > span > span { display:block; height:100%; background:var(--c-blood); border-radius:6px 0 0 6px; } .cyb em { position:absolute; top:-3px; width:3px; height:14px; margin-left:-1.5px; background:var(--c-food); border-radius:2px; }
   /* Indstillinger */
   .gtitle { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:18px 6px 6px; font-weight:600; }
   .group { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
@@ -355,7 +390,7 @@
   .dg .type-b { font-size:14px; color:var(--muted); margin:0; }
 
   /* ===== Redesign 2026: farvevariabler (lys) ===== */
-  :root { --on-teal:#fff; --soft:#F2F1ED; --soft2:#E8E6E0; --hair:#EFEDE8; --line2:#D4CFC4; --ink2:#4F5856; --c-food:#2F5D50; --c-prot:#7D6B93; --c-move:#3F7A8C; --c-blood:#C8453B; }
+  :root { --on-teal:#fff; --soft:#F2F1ED; --soft2:#E8E6E0; --hair:#EFEDE8; --line2:#D4CFC4; --ink2:#4F5856; --c-food:#2F5D50; --c-prot:#7D6B93; --c-move:#3F7A8C; --c-blood:#C8453B; --cy-pe:#F3D6D2; --cy-f1:#DDEBE5; --cy-f2:#B9D7CA; }
 
   /* Opsummering efter træning (Hevy/Strava) */
   .sumhero { display:flex; align-items:center; gap:12px; background:var(--teal); color:var(--on-teal); border-radius:18px; padding:14px 16px; margin-bottom:10px; }
@@ -492,7 +527,7 @@
   .toast { width:max-content; max-width:calc(100vw - 32px); white-space:normal; border-radius:20px; line-height:1.35; }
   [data-theme=dark] { color-scheme:dark; --bg:#121413; --teal:#E8E6E1; --teal2:#E8E6E1; --spruce-t:#222624; --ink:#E8E6E1; --ink2:#C2C8C5; --muted:#9AA5A1; --line:#2A302E; --line2:#4A5351; --hair:#242928; --card:#1A1E1D; --soft:#232827; --soft2:#2C3230; --track:#2A302E; --on-teal:#0F1312;
     --birch-t:#2E2819; --fjord-t:#1C2A2E; --heather-t:#272330; --clay-t:#2E211C; --orange:#D4A45C; --red:#E08B6F; --warn:#F08A7E;
-    --c-food:#6FB59E; --c-prot:#B3A3CC; --c-move:#7DB7C9; --c-blood:#E07A70; }
+    --c-food:#6FB59E; --c-prot:#B3A3CC; --c-move:#7DB7C9; --c-blood:#E07A70; --cy-pe:#4A2A27; --cy-f1:#1F3A32; --cy-f2:#2D5A4C; }
   [data-theme=dark] header { background:var(--bg); color:var(--ink); }
   [data-theme=dark] .wtog button.on { background:var(--line2); box-shadow:none; }
   [data-theme=dark] header .date { color:var(--muted); opacity:1; }
@@ -1099,6 +1134,8 @@ state.weights = state.weights || [];
 state.measures = state.measures || [];
 state.periods = state.periods || (state.settings.cycleStart ? [state.settings.cycleStart] : []);
 state.periodEnds = state.periodEnds || {};
+state.cycleDays = state.cycleDays || {};
+state.cycleSkip = state.cycleSkip || [];
 const badgesNew = !state.badges; state.badges = state.badges || {};
 if (state.onboarded == null) state.onboarded = Object.keys(state.days).length > 0 || state.weights.length > 0;
 if (!state.settings.programStart) state.settings.programStart = iso(mondayOf(new Date()));
@@ -1139,37 +1176,213 @@ function daysSinceStart(){
   return Math.max(0, Math.round((vDate() - start) / 864e5) + 1);
 }
 function median(a){ const s = a.slice().sort((x,y) => x-y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; }
-function cycLen(){
-  const ps = state.periods.slice().sort(), ds = [];
-  for (let i = 1; i < ps.length; i++) { const d = Math.round((new Date(ps[i]+'T12:00:00') - new Date(ps[i-1]+'T12:00:00')) / 864e5); if (d >= 18 && d <= 45) ds.push(d); }
-  const r = ds.slice(-6);
-  return r.length ? { len: Math.round(median(r)), n: r.length } : { len: +state.settings.cycleLen || 28, n: 0 };
+/* ================= CYKLUS =================
+   Lærer af dine registreringer ligesom Apple Sundhed, Clue, Flo og Natural Cycles:
+   • Længde: vægtet snit af op til 6 seneste cyklusser (nyeste vægter mest), blandet med din angivne
+     længde, indtil der er data nok. Afvigende og udeladte cyklusser tæller ikke med.
+   • Ægløsning: lutealfasen (ægløsning → menstruation) er den stabile del, så ægløsningen regnes ca.
+     13 dage før næste menstruation. Positive ægløsningstests og temperaturstigning (3-over-6) bekræfter
+     ægløsningen og lærer din egen lutealfase; klart, elastisk udflåd flytter det frugtbare vindue.
+     Efter den 3. høje temperatur er vinduet lukket for den cyklus.
+   • Frugtbart vindue: sandsynligheden for, at ægløsningen falder 0–5 dage efter dagen (Wilcox 1995) –
+     bredere, jo mere usikker forudsigelsen er. Ikke prævention. */
+const CYC = { LUT:13, LUT_SD:1.5, SD0:3, PRIOR_N:6, HORIZON:220 };
+const cDate = k => new Date(k + 'T12:00:00');
+const cDiff = (a, b) => Math.round((cDate(b) - cDate(a)) / 864e5);
+const cAdd = (k, n) => { const d = cDate(k); d.setDate(d.getDate() + n); return iso(d); };
+const cClamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// xs: nyeste først. Forhåndsværdien vægtes ned, efterhånden som der kommer data.
+function wMean(xs, prior, full){
+  let s = 0, w = 0;
+  xs.forEach((x, i) => { const v = 0.8 ** i; s += x*v; w += v; });
+  if (xs.length < full) { const v = 0.8 ** xs.length; s += prior*v; w += v; }
+  return w ? s / w : prior;
 }
-function periodLen(){
-  const ds = state.periods.filter(s => state.periodEnds[s]).sort().map(s => Math.round((new Date(state.periodEnds[s]+'T12:00:00') - new Date(s+'T12:00:00')) / 864e5) + 1).filter(d => d >= 1 && d <= 10).slice(-6);
-  return ds.length ? { len: Math.round(median(ds)), n: ds.length } : { len: 5, n: 0 };
+function wSd(xs, prior){
+  const n = xs.length; if (n < 2) return prior;
+  const m = wMean(xs, 0, 0); let s = 0, w = 0;
+  xs.forEach((x, i) => { const v = 0.8 ** i; s += v*(x - m)**2; w += v; });
+  const k = Math.min(1, (n - 1) / 4);
+  return Math.max(1, k*Math.sqrt(s / w * n / (n - 1)) + (1 - k)*prior);
 }
+function nCdf(z){ const t = 1/(1 + 0.2316419*Math.abs(z)), p = 0.3989423*Math.exp(-z*z/2)*t*(0.3193815 + t*(-0.3565638 + t*(1.781478 + t*(-1.821256 + t*1.330274)))); return z > 0 ? 1 - p : p; }
+// Lægger skøn [dag, usikkerhed] sammen. Med dis=true giver uenige målinger større usikkerhed.
+function cycFuse(L, dis = true){
+  L = L.filter(Boolean); if (!L.length) return null;
+  let w = 0, s = 0; L.forEach(([m, sd]) => { w += 1/(sd*sd); s += m/(sd*sd); });
+  const m = s / w, d = dis && L.length > 1 ? Math.max(...L.map(x => Math.abs(x[0] - m))) : 0;
+  return [m, Math.max(Math.sqrt(1/w), d, 0.6)];
+}
+// En bekræftet ægløsning (LH eller temperatur) bruges direkte. Udflåd er et svagere tegn og vægtes med kalenderen.
+function cycOv(prior, g, s){
+  if (g.conf) return [cDiff(s, g.conf.k), g.conf.sd];
+  return g.cm ? cycFuse([prior, [cDiff(s, g.cm.k), g.cm.sd]], false) : prior;
+}
+// Tegn på ægløsning i cyklussen fra s til lim (ekskl.)
+function ovOf(s, lim){
+  const D = state.cycleDays, ks = Object.keys(D).filter(k => k >= s && k < lim).sort(), r = { lh:null, bbt:null, cm:null, conf:null };
+  if (!ks.length) return r;
+  // LH: ægløsning ca. dagen efter første positive test i den sidste sammenhængende serie
+  const pos = ks.filter(k => D[k].lh === 'pos' && cDiff(s, k) > 3);
+  if (pos.length) { let i = pos.length - 1; while (i > 0 && cDiff(pos[i-1], pos[i]) <= 2) i--; r.lh = { k: cAdd(pos[i], 1), sd: 0.7 }; }
+  // Temperatur: 3 målinger over de 6 foregående, den 3. mindst 0,2 °C over (3-over-6-reglen)
+  const T = ks.filter(k => D[k].t > 34 && D[k].t < 39).map(k => [k, +D[k].t]);
+  for (let i = 6; i + 2 < T.length && !r.bbt; i++) {
+    const lo = T.slice(i - 6, i), hi = T.slice(i, i + 3), base = Math.max(...lo.map(x => x[1]));
+    if (cDiff(lo[0][0], hi[0][0]) <= 12 && cDiff(hi[0][0], hi[2][0]) <= 4 && hi.every(x => x[1] > base) && hi[2][1] >= base + 0.2) r.bbt = { k: cAdd(hi[0][0], -1), sd: 1, c: hi[2][0] };
+  }
+  // Udflåd: sidste dag med klart, elastisk udflåd (påvirker kun det frugtbare vindue)
+  const eg = ks.filter(k => D[k].cm === 'egg' && cDiff(s, k) > 3);
+  if (eg.length) r.cm = { k: eg[eg.length - 1], sd: 1.5 };
+  if (r.lh && r.bbt) { const f = cycFuse([[cDiff(s, r.lh.k), r.lh.sd], [cDiff(s, r.bbt.k), r.bbt.sd]]); r.conf = { k: cAdd(s, Math.round(f[0])), sd: f[1], src: 'lh+bbt' }; }
+  else if (r.lh || r.bbt) { const x = r.lh || r.bbt; r.conf = { k: x.k, sd: x.sd, src: r.lh ? 'lh' : 'bbt' }; }
+  return r;
+}
+function cycleStats(){
+  if (!cycOn()) return null;
+  state.cycleDays = state.cycleDays || {}; state.cycleSkip = state.cycleSkip || [];
+  const g = state.settings, today = iso(new Date());
+  const key = [today, state.periods.join(), JSON.stringify(state.periodEnds), JSON.stringify(state.cycleDays), state.cycleSkip.join(), g.cycleLen, g.age, g.fert].join('|');
+  if (!cycleStats.m || cycleStats.m.key !== key) cycleStats.m = { key, C: cycCompute(today) };
+  return cycleStats.m.C;
+}
+function cycCompute(today){
+  const g = state.settings, ps = state.periods.filter(p => p <= today).sort();
+  if (!ps.length) return null;
+  const E = state.periodEnds, sk = new Set(state.cycleSkip), tom = cAdd(today, 1);
+  const H = ps.map((s, i) => {
+    const nx = ps[i + 1] || null, e = E[s] && E[s] >= s && (!nx || E[s] < nx) ? E[s] : null;
+    return { s, nx, e, len: nx ? cDiff(s, nx) : null, pLen: e ? cDiff(s, e) + 1 : null, skip: sk.has(s), sig: ovOf(s, nx || tom), out: false, miss: false };
+  });
+  const done = H.filter(h => h.nx), prior = cClamp(+g.cycleLen || 28, 20, 45);
+  // Afvigere ligger langt fra medianen af de seneste 6. Omtrent 2–3 × normal længde = sandsynligvis glemt registrering.
+  const base = done.filter(h => !h.skip && h.len >= 15 && h.len <= 90).slice(-6).map(h => h.len);
+  const med = base.length >= 3 ? median(base) : null, mad = med == null ? 0 : median(base.map(l => Math.abs(l - med)));
+  const ref = med == null ? prior : med, tol = Math.max(4, Math.round(0.15*ref));
+  done.forEach(h => {
+    h.out = h.len < 15 || h.len > 90 || (med != null ? Math.abs(h.len - med) > Math.max(7, 4.5*mad) : h.len < 18 || h.len > 50);
+    h.miss = h.out && h.len >= 40 && [2, 3].some(m => Math.abs(h.len - m*ref) <= tol);
+  });
+  const use = done.filter(h => !h.out && !h.skip).slice(-6).reverse().map(h => h.len), n = use.length;
+  const len = wMean(use, prior, CYC.PRIOR_N), sd = wSd(use, CYC.SD0), L = Math.max(15, Math.round(len));
+  const lutA = done.filter(h => !h.out && !h.skip && h.sig.conf).slice(-6).reverse().map(h => cDiff(h.sig.conf.k, h.nx)).filter(x => x >= 7 && x <= 20);
+  const lutL = wMean(lutA, CYC.LUT, 3), lut = cClamp(lutL, 10, 16), lsd = wSd(lutA, CYC.LUT_SD);
+  const pls = H.filter(h => h.pLen && !h.skip && h.pLen <= 10).slice(-6).map(h => h.pLen), P = pls.length ? Math.round(median(pls)) : 5;
+  const yr = cAdd(today, -365), RL = done.filter(h => !h.skip && !h.miss && h.len >= 15 && h.len <= 90 && h.nx > yr).slice(-6).map(h => h.len);
+  const vari = RL.length >= 3 ? Math.max(...RL) - Math.min(...RL) : null, age = +g.age || 31, vlim = age >= 26 && age <= 41 ? 7 : 9;
+  const conf = n === 0 ? 'start' : n < 3 ? 'learn' : sd <= 2.5 ? 'high' : sd <= 4 ? 'mid' : 'low';
+  // Nuværende cyklus: en bekræftet ægløsning + din lutealfase slår kalenderen
+  const cur = H[H.length - 1], s = cur.s, cs = cur.sig.conf;
+  const exp = cs ? cAdd(cs.k, Math.round(lut)) : cAdd(s, L), esd = cs ? Math.hypot(lsd, cs.sd) : sd;
+  const er = cClamp(Math.round(esd), 2, 7), dl = cDiff(exp, today);
+  const status = dl < -er ? 'soon' : dl <= er ? 'window' : 'late', p1 = exp > today ? exp : tom, hide = L < 20 || L > 60;
+  const segs = [];
+  done.forEach(h => { const o = cycOv([h.len - lut, lsd], h.sig, h.s);
+    segs.push({ kind:'past', h, s: h.s, nx: h.nx, len: h.len, e: h.e, pe: h.e || cAdd(h.s, Math.min(P, h.len) - 1), pt: h.e ? 'log' : 'est', ovX: o[0], ovSd: o[1], noFert: h.out || h.skip }); });
+  const clen = cDiff(s, p1), oc = cycOv([L - lut, Math.hypot(sd, lsd)], cur.sig, s);
+  segs.push({ kind:'cur', h: cur, s, nx: p1, len: clen, e: cur.e, pe: cur.e || cAdd(s, Math.min(P, clen) - 1), pt: cur.e ? 'log' : 'est', ovX: oc[0], ovSd: oc[1], noFert: hide && !cs });
+  for (let st = p1, m = 1, hz = cAdd(today, CYC.HORIZON); st <= hz; m++) {
+    const nx = cAdd(st, L);
+    segs.push({ kind:'fut', m, s: st, nx, len: L, e: null, pe: cAdd(st, Math.min(P, L) - 1), pt: 'pred', ovX: L - lut, ovSd: Math.min(6, Math.hypot(Math.sqrt(esd*esd + (m - 1)*sd*sd), sd)), noFert: hide || status === 'late' });
+    st = nx;
+  }
+  segs.forEach(S => { S.ovK = cAdd(S.s, Math.round(S.ovX)); });
+  // Opmærksomhedspunkter (som Apple Sundheds cyklusafvigelser og FIGO's normalområder)
+  const al = [], h6 = cAdd(today, -183), dd = k => dk(cDate(k), { day:'numeric', month:'short' }), rng = RL.length ? `${Math.min(...RL)}–${Math.max(...RL)} dage` : '';
+  if (cDiff(s, today) > 90) al.push(['warn', 'Ingen menstruation i over 90 dage', `Den seneste, du har registreret, startede ${dd(s)}. Har du glemt at registrere? Ellers kan det fx skyldes graviditet, amning, stress, vægttab, hård træning eller hormoner.`]);
+  else if (ps[0] <= h6 && ps.length >= 3 && ps.filter(p => p > h6).length <= 2) al.push(['warn', 'Sjældne menstruationer', 'Kun én eller to menstruationer det seneste halve år.']);
+  if (vari >= 17) al.push(['warn', 'Uregelmæssige menstruationer', `Dine seneste ${RL.length} cyklusser svinger ${vari} dage (${rng}). Fra 17 dages forskel kaldes det uregelmæssigt, og så er forudsigelserne usikre.`]);
+  else if (vari > vlim) al.push(['info', 'Cyklussen varierer en del', `Dine seneste ${RL.length} cyklusser svinger ${vari} dage (${rng}). Op til ${vlim} dages forskel regnes som regelmæssigt i din alder.`]);
+  if (RL.filter(x => x > 38).length >= 2) al.push(['info', 'Lange cyklusser', 'Flere af dine cyklusser er over 38 dage. 24–38 dage regnes som normalt.']);
+  if (RL.filter(x => x < 24).length >= 2) al.push(['info', 'Korte cyklusser', 'Flere af dine cyklusser er under 24 dage. 24–38 dage regnes som normalt.']);
+  const P6 = H.filter(h => h.s > h6 && h.pLen);
+  if (P6.filter(h => h.pLen >= 10).length >= 2) al.push(['warn', 'Langvarige menstruationer', 'Menstruation i 10 dage eller mere mindst to gange det seneste halve år.']);
+  else if (P6.filter(h => h.pLen > 8).length >= 2) al.push(['info', 'Lang menstruation', 'Menstruation i mere end 8 dage mindst to gange det seneste halve år. Op til 8 dage regnes som normalt.']);
+  const SP = Object.keys(state.cycleDays).filter(k => state.cycleDays[k].sp && k > h6);
+  const spC = H.filter(h => SP.some(k => k > (h.e || cAdd(h.s, P - 1)) && k < (h.nx || tom))).length;
+  if (spC >= 2) al.push(['info', 'Pletblødning', `Pletblødning uden for menstruationen i ${spC} cyklusser det seneste halve år.`]);
+  const lo = done.slice(-6).filter(h => h.out && !h.skip).pop();
+  if (lo) al.push(lo.miss
+    ? ['info', 'Mulig glemt registrering', `Cyklussen fra ${dd(lo.s)} varede ${lo.len} dage – omtrent ${Math.round(lo.len / ref)} gange din normale længde. Har du glemt at registrere en menstruation? Tryk på dagen i kalenderen – eller udelad cyklussen.`, lo.s]
+    : ['info', 'Afvigende cyklus', `Cyklussen fra ${dd(lo.s)} varede ${lo.len} dage og tæller ikke med i forudsigelsen. Gentager det sig, lærer appen den nye længde.`, lo.s]);
+  if (lutA.length >= 2 && median(lutA) <= 9) al.push(['info', 'Kort lutealfase', `Der går ca. ${Math.round(median(lutA))} dage fra ægløsning til menstruation. Under 10 dage kaldes en kort lutealfase og kan gøre det sværere at blive gravid.`]);
+  return { today, H, done, segs, len, sd, n, L, lut, lutL, lsd, lutN: lutA.length, lutA, P, pN: pls.length, conf, vari, vlim, RL, alerts: al, exp, esd, er, dl, status, lateDays: Math.max(0, dl), p1, prior, cur, hide, ref };
+}
+// Dagens plads i cyklussen. per: 'log' registreret, 'est' beregnet, 'pred' forventet. fl: 1 frugtbar, 2 høj chance.
+function cycInfo(k, C = cycleStats()){
+  if (!C) return null; const G = C.segs;
+  if (k < G[0].s || k >= G[G.length - 1].nx) return null;
+  let a = 0, b = G.length - 1;
+  while (a < b) { const m = (a + b + 1) >> 1; if (G[m].s <= k) a = m; else b = m - 1; }
+  const S = G[a], cd = cDiff(S.s, k) + 1, fo = !S.noFert && state.settings.fert !== false, logged = (S.e && k <= S.e) || k === S.s;
+  const per = k <= S.pe ? (S.pt === 'pred' || (k > C.today && !logged) ? 'pred' : logged ? 'log' : 'est') : null;
+  // Efter 3 høje temperaturer er ægløsningen overstået, og det frugtbare vindue lukker (som Natural Cycles)
+  let fl = 0;
+  const shut = S.h && S.h.sig.bbt && k >= S.h.sig.bbt.c;
+  if (!per && fo && !shut) {
+    const x = cd - 1 - S.ovX, g = S.ovSd, pW = nCdf((x + 5.5)/g) - nCdf((x - 1.5)/g), pC = nCdf((x + 2.5)/g) - nCdf((x - 0.5)/g);
+    fl = pC >= 0.4 ? 2 : pW >= 0.3 ? 1 : 0;
+  }
+  return { S, cd, per, fl, ov: fo && k === S.ovK, len: S.len, ovD: Math.round(S.ovX) + 1, pred: k > C.today, cur: S.kind === 'cur' };
+}
+function cyclePhase(k = iso(new Date()), C = cycleStats()){
+  const I = cycInfo(k, C); if (!I) return null;
+  const b = { d: I.cd, len: I.len, ovD: I.ovD, pred: I.pred, fl: I.fl, per: I.per, pLen: cDiff(I.S.s, I.S.pe) + 1, c: '#fff' }, dx = I.cd - I.ovD;
+  if (I.per) return { ...b, name:'Menstruation', e:'🩸', tip:'Let til moderat træning. Spis jernrigt (æg, bønner, linser, kød) med C-vitamin. Spring intervaller over, hvis du er træt.' };
+  if (dx < -1) return { ...b, name:'Follikelfase', e:'⚡', tip:'Fuld plan – bedste tid til intervaller og til at gøre øvelserne sværere.' };
+  if (dx <= 1) return { ...b, name:'Ægløsning', e:'🌟', tip:'Fuld plan. Varm godt op.' };
+  return { ...b, name:'Lutealfase', e:'🌙', tip:'Mere appetit er normalt – læg 100–150 kcal oveni, fx skyr. Lidt mindre kondition er ok.',
+    more:'Efter ægløsning stiger progesteron, og kroppen bruger lidt mere energi i hvile (typisk nogle hundrede kcal mere pr. dag). Derfor er appetitten ofte større, vandet kan sidde lidt i kroppen, og træning kan føles tungere.\n\nTips:\n• Spis lidt mere protein og komplekse kulhydrater, fx havregryn, kartofler og skyr.\n• Sulten om aftenen? Vælg skyr med bær eller en banan frem for at gå sulten i seng.\n• Træk lidt på intensiteten, og prioritér søvn. Styrke og let kondition er fint.\n• Bliver det bedre, når menstruationen starter? Så er det cyklussen, ikke dig.' };
+}
+function cycleBar(ph){
+  const len = ph.len, P = Math.min(ph.pLen, len), o = ph.ovD;
+  const segs = [['Menstruation','var(--c-blood)',P], ['Follikelfase','var(--line2)',Math.max(0, o - 2 - P)], ['Ægløsning','var(--c-food)',3], ['Lutealfase','var(--c-prot)',Math.max(0, len - o - 1)]].filter(s => s[2] > 0);
+  const pos = Math.min(len, ph.d);
+  return `<div class="cbar">${segs.map(([n,c,w]) => `<div style="flex:${w};background:${c}" title="${n}"></div>`).join('')}<i style="left:${((pos - 0.5)/len*100).toFixed(1)}%"></i></div>
+    <div class="clegend">${segs.map(([n,c,w]) => `<span><em style="background:${c}"></em>${n} · ${w}d</span>`).join('')}</div>`;
+}
+function cycLen(){ const C = cycleStats(); return C ? { len: C.L, n: C.n, sd: C.sd } : { len: +state.settings.cycleLen || 28, n: 0, sd: CYC.SD0 }; }
+function periodLen(){ const C = cycleStats(); return C ? { len: C.P, n: C.pN } : { len: 5, n: 0 }; }
 function lastPeriod(k = iso(new Date())){ const ps = state.periods.filter(p => p <= k).sort(); return ps[ps.length-1] || null; }
 function nextPeriod(){
-  const cs = cycOn() && lastPeriod(); if (!cs) return null;
-  const len = cycLen().len, t = new Date(iso(new Date())+'T12:00:00'); let n = new Date(cs+'T12:00:00');
-  while (n <= t) n.setDate(n.getDate() + len);
-  const days = Math.round((n - t) / 864e5), ov = new Date(n); ov.setDate(ov.getDate() - 14);
-  if (ov < t) ov.setDate(ov.getDate() + len);
-  return { date: n, days, ov, ovDays: Math.round((ov - t) / 864e5), late: Math.round((t - new Date(cs+'T12:00:00')) / 864e5) >= len };
+  const C = cycleStats(); if (!C) return null;
+  const t = C.today, fk = cAdd(C.exp, -C.er), tk = cAdd(C.exp, C.er);
+  const O = state.settings.fert !== false && C.segs.find(S => S.kind !== 'past' && !S.noFert && S.ovK >= t);
+  return { date: cDate(C.exp), days: cDiff(t, C.exp), from: cDate(fk), to: cDate(tk), fk, tk, dFrom: cDiff(t, fk), dTo: cDiff(t, tk),
+    status: C.status, late: C.status === 'late', lateDays: C.lateDays, ov: O ? cDate(O.ovK) : null, ovDays: O ? cDiff(t, O.ovK) : null, conf: C.conf };
 }
+// Det aktuelle eller næste frugtbare vindue (null hvis slået fra eller usikkert)
 function fertileWindow(){
-  const n = nextPeriod(); if (!n) return null;
-  const t = new Date(iso(new Date())+'T12:00:00'), L = cycLen().len;
-  const inWindow = ov => t >= addDays(ov, -5) && t <= addDays(ov, 1);
-  return { from: addDays(n.ov, -5), to: addDays(n.ov, 1), ov: n.ov, now: inWindow(n.ov) || inWindow(addDays(n.ov, -L)) };
+  const C = cycleStats(); if (!C || state.settings.fert === false) return null;
+  let r = null;
+  for (let i = -14; i <= 120; i++) {
+    const k = cAdd(C.today, i), I = cycInfo(k, C);
+    if (I && I.fl) { if (!r) r = { a: k, hi: [], ovK: null, S: I.S }; r.b = k; if (I.fl === 2) r.hi.push(k); if (I.ov) r.ovK = k; }
+    else if (r) { if (r.b >= C.today) break; r = null; }
+  }
+  if (!r || r.b < C.today) return null;
+  const T = cycInfo(C.today, C), g = r.S.h && r.S.h.sig;
+  return { from: cDate(r.a), to: cDate(r.b), f: r.a, t: r.b, ov: r.ovK ? cDate(r.ovK) : null, ovK: r.ovK, now: r.a <= C.today, lvl: T ? T.fl : 0,
+    hi: r.hi.length ? [r.hi[0], r.hi[r.hi.length - 1]] : null, src: g ? (g.conf ? g.conf.src : g.cm ? 'cm' : null) : null, days: cDiff(r.a, r.b) + 1, pred: r.S.kind === 'fut' };
 }
 function dk(d, o = { weekday:'short', day:'numeric', month:'short' }){ return d.toLocaleDateString('da-DK', o); }
+function dRange(a, b){
+  const o = { day:'numeric', month:'short' }; if (a === b) return dk(cDate(a), o);
+  const A = cDate(a), B = cDate(b);
+  return A.getMonth() === B.getMonth() ? `${A.getDate()}.–${dk(B, o)}` : `${dk(A, o)} – ${dk(B, o)}`;
+}
+function cycSnap(){ return JSON.stringify({ p: state.periods, e: state.periodEnds, d: state.cycleDays, s: state.cycleSkip, c: state.settings.cycleStart }); }
+function cycRestore(j){ const o = JSON.parse(j); state.periods = o.p; state.periodEnds = o.e; state.cycleDays = o.d; state.cycleSkip = o.s; state.settings.cycleStart = o.c; save(); }
+function cycTidy(){
+  const ps = state.periods = [...new Set(state.periods.filter(Boolean))].sort(), E = state.periodEnds;
+  Object.keys(E).forEach(s => { const i = ps.indexOf(s), nx = ps[i + 1]; if (i < 0 || !E[s] || E[s] < s || (nx && E[s] >= nx)) delete E[s]; });
+  state.cycleSkip = (state.cycleSkip || []).filter(s => ps.includes(s));
+  state.settings.cycleStart = ps[ps.length - 1] || '';
+  save();
+}
 function setPeriod(v){
-  if (!v) return; const t = new Date(v+'T12:00:00');
-  state.periods = state.periods.filter(p => Math.abs(new Date(p+'T12:00:00') - t) > 10*864e5); state.periods.push(v); state.periods.sort();
-  Object.keys(state.periodEnds).forEach(s => { if (!state.periods.includes(s)) delete state.periodEnds[s]; });
-  state.settings.cycleStart = state.periods[state.periods.length-1]; save();
+  if (!v) return;
+  state.periods = state.periods.filter(p => Math.abs(cDiff(p, v)) > 10); state.periods.push(v); cycTidy();
 }
 function editLastPeriod(v){
   if (!v) return;
@@ -1177,7 +1390,11 @@ function editLastPeriod(v){
   if (last) state.periods = state.periods.filter(p => p !== last);
   setPeriod(v);
 }
-function logPeriodToday(){ setPeriod(iso(new Date())); closeSheet(); const n = nextPeriod(); toast(`🩸 Registreret · næste ca. ${dk(n.date)}`); render(); }
+function logPeriodToday(){
+  const snap = cycSnap(); setPeriod(iso(new Date())); closeSheet(); render();
+  const n = nextPeriod();
+  toast(`🩸 Registreret${n ? ' · næste ca. ' + dRange(n.fk, n.tk) : ''}`, () => { cycRestore(snap); render(); });
+}
 function setPeriodEnd(v){
   const last = lastPeriod(); if (!last) return false;
   if (!v) { delete state.periodEnds[last]; save(); return true; }
@@ -1197,24 +1414,184 @@ function openPeriod(){
   return Math.round((new Date(iso(new Date())+'T12:00:00') - new Date(last+'T12:00:00')) / 864e5) <= 10 ? last : null;
 }
 function cycOn(){ return state.settings.sex !== 'm' && state.settings.cycle !== false; }
-function cyclePhase(k = iso(new Date())){
-  if (!cycOn()) return null; const cs = lastPeriod(k); if (!cs) return null;
-  const len = cycLen().len, end = state.periodEnds[cs];
-  const diff = Math.floor((new Date(k+'T12:00:00') - new Date(cs+'T12:00:00')) / 864e5);
-  if (diff < 0) return null;
-  const d = (diff % len) + 1, dOv = len - 13;
-  if (end ? k <= end : d <= periodLen().len) return { d, name:'Menstruation', e:'🩸', c:'#fff', tip:'Let til moderat træning. Spis jernrigt (æg, bønner, linser, kød) med C-vitamin. Spring intervaller over, hvis du er træt.' };
-  if (d <= dOv - 2) return { d, name:'Follikelfase', e:'⚡', c:'#fff', tip:'Fuld plan – bedste tid til intervaller og til at gøre øvelserne sværere.' };
-  if (d <= dOv + 1) return { d, name:'Ægløsning', e:'🌟', c:'#fff', tip:'Fuld plan. Varm godt op.' };
-  return { d, name:'Lutealfase', e:'🌙', c:'#fff', tip:'Mere appetit er normalt – læg 100–150 kcal oveni, fx skyr. Lidt mindre kondition er ok.',
-    more:'Efter ægløsning stiger progesteron, og kroppen bruger lidt mere energi i hvile (typisk nogle hundrede kcal mere pr. dag). Derfor er appetitten ofte større, vandet kan sidde lidt i kroppen, og træning kan føles tungere.\n\nTips:\n• Spis lidt mere protein og komplekse kulhydrater, fx havregryn, kartofler og skyr.\n• Sulten om aftenen? Vælg skyr med bær eller en banan frem for at gå sulten i seng.\n• Træk lidt på intensiteten, og prioritér søvn. Styrke og let kondition er fint.\n• Bliver det bedre, når menstruationen starter? Så er det cyklussen, ikke dig.' };
+// Tryk på en dag i cykluskalenderen: slå menstruation til/fra med fornuftige regler (som Apple Sundhed og Clue)
+function togglePeriodDay(k){
+  const today = iso(new Date()); if (k > today) return;
+  const snap = cycSnap(), E = state.periodEnds, ps = state.periods.slice().sort(), C = cycleStats(), P = C ? C.P : 5;
+  const run = ps.filter(p => p <= k).pop() || null, nxt = ps.find(p => p > k) || null, dd = x => dk(cDate(x), { day:'numeric', month:'short' });
+  const swap = (a, b) => { state.periods = state.periods.filter(p => p !== a).concat(b); state.cycleSkip = (state.cycleSkip || []).map(s => s === a ? b : s); };
+  let msg;
+  if (run && k <= (E[run] || run)) {
+    if (k !== run) { E[run] = cAdd(k, -1); msg = `Menstruationen slutter nu ${dd(E[run])}`; }
+    else if (!E[run] || E[run] === run) { state.periods = state.periods.filter(p => p !== run); delete E[run]; msg = 'Menstruation fjernet'; }
+    else { const n2 = cAdd(run, 1); E[n2] = E[run]; delete E[run]; swap(run, n2); msg = `Menstruationen starter nu ${dd(n2)}`; }
+  } else if (run && (cDiff(run, k) <= 9 || (E[run] && cDiff(E[run], k) <= 2 && cDiff(run, k) <= 14))) {
+    E[run] = k; msg = `Menstruation registreret til og med ${dd(k)}`;
+  } else if (nxt && cDiff(k, nxt) <= 7 && cDiff(k, E[nxt] || nxt) <= 9 && (!run || cDiff(run, k) >= 12)) {
+    if (E[nxt]) { E[k] = E[nxt]; delete E[nxt]; } else if (cDiff(k, nxt) >= P) E[k] = nxt;
+    swap(nxt, k); msg = `Menstruationen startede tidligere – ${dd(k)}`;
+  } else if ((run && cDiff(run, k) < 12) || (nxt && cDiff(k, nxt) < 12)) {
+    const d = state.cycleDays[k] = state.cycleDays[k] || {}; d.sp = 1;
+    msg = `Registreret som pletblødning – under 12 dage ${run && cDiff(run, k) < 12 ? 'siden sidste' : 'før næste'} menstruation`;
+  } else { state.periods.push(k); msg = `Ny menstruation ${dd(k)}`; }
+  cycTidy();
+  toast(msg, () => { cycRestore(snap); cycRender(); render(); });
+  cycRender(); render();
 }
-function cycleBar(ph){
-  const len = cycLen().len, P = Math.min(periodLen().len, len), dOv = len - 13;
-  const segs = [['Menstruation','#e11d48',P], ['Follikelfase','#a3a3a3',Math.max(0,dOv-2-P)], ['Ægløsning','#ff5a1f',3], ['Lutealfase','#6366f1',Math.max(0,len-(dOv+1))]].filter(s => s[2] > 0);
-  const pos = Math.min(len, ph.d);
-  return `<div class="cbar">${segs.map(([n,c,w]) => `<div style="flex:${w};background:${c}" title="${n}"></div>`).join('')}<i style="left:${((pos-0.5)/len*100).toFixed(1)}%"></i></div>
-    <div class="clegend">${segs.map(([n,c,w]) => `<span><em style="background:${c}"></em>${n} · ${w}d</span>`).join('')}</div>`;
+function setCycDay(k, f, v){
+  if (k > iso(new Date())) return;
+  const D = state.cycleDays;
+  if (f === 't') {
+    const t = parseFloat(String(v).replace(',', '.'));
+    if (String(v).trim() && !(t > 34 && t < 39)) { toast('Skriv temperaturen i °C, fx 36,45'); return; }
+    v = String(v).trim() ? Math.round(t*100)/100 : null;
+  }
+  const d = D[k] = D[k] || {};
+  if (v == null || (f !== 't' && d[f] === v)) delete d[f]; else d[f] = v;
+  if (!Object.keys(d).length) delete D[k];
+  save(); cycRender(); render();
+}
+function toggleSkip(s){
+  const sk = state.cycleSkip = state.cycleSkip || [], i = sk.indexOf(s);
+  if (i >= 0) sk.splice(i, 1); else sk.push(s);
+  save(); cycRender(); render(); toast(i >= 0 ? 'Cyklussen tæller med igen' : 'Cyklussen er udeladt af beregningerne');
+}
+/* ---------- Cyklusark: kalender, dagens registrering, tal og historik ---------- */
+let cycSel = null, cycMon = 0;
+const CYC_IC = { Menstruation:'drop', Follikelfase:'bolt', 'Ægløsning':'sparkle', Lutealfase:'moon' };
+function openCycle(k){
+  const t = iso(new Date()); cycSel = k || t;
+  const a = cDate(t), b = cDate(cycSel); cycMon = Math.min(6, (b.getFullYear() - a.getFullYear())*12 + b.getMonth() - a.getMonth());
+  cycRender(true);
+}
+function cycRender(first){
+  const ov = $('#overlay'), sh = $('.sheet.cyc', ov); if (!first && !sh) return;
+  const top = sh ? sh.scrollTop : 0;
+  ov.innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet cyc" role="dialog" aria-label="Cyklus">${cycBody()}</div>`;
+  if (top) $('.sheet.cyc', ov).scrollTop = top;
+}
+function cycPick(k){ cycSel = k; cycRender(); }
+function cycNav(d){ cycMon = Math.min(6, cycMon + d); cycRender(); }
+const cycSpan = (a, b) => a === b ? `${a}` : `${a}–${b}`;
+function cycBody(){
+  const C = cycleStats(), t = iso(new Date());
+  const head = `<div class="grab"></div><div class="shead"><h3>${icoS('drop')} Cyklus</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>`;
+  const foot = `<details class="more"><summary>Sådan lærer appen din cyklus</summary><div>
+      • <b>Længde:</b> vægtet snit af dine op til 6 seneste cyklusser – den nyeste tæller mest (som Apple Sundhed og Clue). Indtil du har 3, blandes de med den længde, du har angivet.<br>
+      • <b>Afvigere:</b> en cyklus langt fra din normale tæller ikke med, og du kan selv udelade en, fx efter sygdom eller p-piller (som Flo).<br>
+      • <b>Ægløsning:</b> regnes ca. 13 dage før næste menstruation. Positive ægløsningstests og temperaturstigning bekræfter den og lærer appen din egen lutealfase (som Natural Cycles). Efter 3 dage med høj temperatur lukker det frugtbare vindue.<br>
+      • <b>Frugtbart vindue:</b> de 5 dage før ægløsning, selve dagen og dagen efter – bredere, når forudsigelsen er usikker.<br>
+      • <b>Næste menstruation:</b> vises som et interval, der bliver smallere, jo mere regelmæssig din cyklus er.</div></details>
+    <div class="gnote">Appen er ikke prævention og kan ikke stille diagnoser. Brug den ikke til at undgå graviditet, og tal med din læge, hvis du er i tvivl.</div>`;
+  if (!C) return `${head}<div class="cyhero"><div class="cyx"><b>Registrér din seneste menstruation</b><span class="muted">Tryk på dagen, den startede, i kalenderen herunder. Så begynder appen at lære din cykluslængde, dine frugtbare dage og hvornår næste menstruation kommer.</span></div></div>${cycCal(null)}${cycDay(null)}${foot}`;
+  const I = cycInfo(t, C), ph = cyclePhase(t, C), n = nextPeriod(), open = openPeriod(), fert = state.settings.fert !== false;
+  const st = I.per && I.per !== 'pred' ? `Menstruation · dag ${I.cd}`
+    : n.late ? `Menstruationen er <b>${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket</b>${fert ? ' – overvej en graviditetstest' : ''}`
+    : n.status === 'window' ? `Menstruationen er forventet nu (${dRange(n.fk, n.tk)})`
+    : `Næste menstruation om ${cycSpan(n.dFrom, n.dTo)} dage · ${dRange(n.fk, n.tk)}`;
+  const btns = (open ? `<button class="btn small gray" onclick="if (setPeriodEnd('${t}')) { cycRender(); render(); }">Slut i dag?</button>` : '')
+    + (!I.per && (n.status !== 'soon' || n.dFrom <= 4) ? `<button class="btn small gray" onclick="togglePeriodDay('${t}')">Menstruation startede i dag</button>` : '');
+  return `${head}
+    <div class="cyhero"><div class="cyd ${I.per ? 'per' : I.fl ? 'fer' : ''}"><small>Cyklusdag</small><b>${I.cd}</b></div>
+      <div class="cyx"><b>${ph ? `${icoS(CYC_IC[ph.name])} ${ph.name}` : 'Cyklus'}</b>
+        ${I.fl ? `<span class="cybadge${I.fl === 2 ? ' f2' : ''}">${I.fl === 2 ? 'Høj chance for graviditet' : 'Frugtbar'}</span>` : ''}
+        <span class="muted">${st}</span>${btns ? `<div class="cybtns">${btns}</div>` : ''}</div></div>
+    <div class="cytiles">${cycTiles(C)}</div>
+    ${cycCal(C)}${cycDay(C)}${cycAlerts(C)}
+    <div class="gtitle">Din cyklus i tal</div><div class="group">${cycNums(C)}</div>
+    ${cycHist(C)}${foot}`;
+}
+function cycTiles(C){
+  const t = iso(new Date()), n = nextPeriod(), fw = fertileWindow(), fert = state.settings.fert !== false;
+  const tile = (l, v, s) => `<div class="tile"><span class="muted">${l}</span><b>${v}</b><span class="muted">${s}</span></div>`;
+  return tile('Næste menstruation', n.late ? `${n.lateDays} d. forsinket` : dRange(n.fk, n.tk), n.late ? 'forventet ' + dRange(n.fk, n.tk) : n.status === 'window' ? 'forventet nu' : `om ${cycSpan(n.dFrom, n.dTo)} d.`)
+    + (fert ? tile('Frugtbart vindue', fw ? dRange(fw.f, fw.t) : '–', fw ? (fw.now ? (fw.lvl === 2 ? 'nu · høj chance' : 'nu') : `om ${cDiff(t, fw.f)} d.`) : n.late ? 'når menstruationen kommer' : 'usikkert lige nu')
+      : tile('Menstruation', `${C.P} dage`, C.pN ? 'typisk længde' : 'standard'))
+    + tile('Cykluslængde', C.n >= 2 ? `${C.L} ± ${Math.round(C.sd)} d` : `${C.L} d`, C.n ? `lært af ${C.n} cyklus${C.n === 1 ? '' : 'ser'}` : 'din angivne');
+}
+function cycCal(C){
+  const now = new Date(), t = iso(now), first = new Date(now.getFullYear(), now.getMonth() + cycMon, 1, 12), fert = state.settings.fert !== false;
+  const dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), pad = (first.getDay() + 6) % 7, D = state.cycleDays || {};
+  let cells = '';
+  for (let i = 0; i < pad; i++) cells += '<span></span>';
+  for (let n = 1; n <= dim; n++) {
+    const k = iso(new Date(first.getFullYear(), first.getMonth(), n, 12)), I = C && cycInfo(k, C), cl = [];
+    if (I) { if (I.per) cl.push(I.per === 'log' ? 'cpl' : I.per === 'est' ? 'cpe' : 'cpp'); else if (I.fl) cl.push('f' + I.fl); if (I.ov && !I.per) cl.push('ov'); }
+    if (k === t) cl.push('t'); if (k === cycSel) cl.push('sel'); if (k > t) cl.push('fu');
+    cells += `<button class="${cl.join(' ')}" onclick="cycPick('${k}')" aria-label="${dk(cDate(k), { weekday:'long', day:'numeric', month:'long' })}">${n}${D[k] ? `<i${D[k].lh === 'pos' ? ' class="lh"' : ''}></i>` : ''}</button>`;
+  }
+  return `<div class="cyhd"><button class="btn small gray" aria-label="Forrige måned" onclick="cycNav(-1)">‹</button><b>${first.toLocaleDateString('da-DK', { month:'long', year:'numeric' })}</b><button class="btn small gray" aria-label="Næste måned" ${cycMon >= 6 ? 'disabled style="opacity:.3"' : ''} onclick="cycNav(1)">›</button></div>
+    <div class="cycal">${SHORT.map(x => `<b>${x[0]}</b>`).join('')}${cells}</div>
+    <div class="legend cyleg"><span><i class="lp"></i>Menstruation</span><span><i class="lpe"></i>Beregnet</span><span><i class="lpp"></i>Forventet</span>${fert ? '<span><i class="lf"></i>Frugtbar</span><span><i class="lo"></i>Ægløsning</span>' : ''}<span><i class="lm"></i>Noter</span></div>`;
+}
+function cycDay(C){
+  const k = cycSel || iso(new Date()), t = iso(new Date()), I = C && cycInfo(k, C), D = (state.cycleDays || {})[k] || {}, info = [];
+  if (I) {
+    info.push(`Cyklusdag ${I.cd}`);
+    if (I.per) info.push(I.per === 'log' ? 'menstruation' : I.per === 'est' ? 'menstruation (beregnet)' : 'forventet menstruation');
+    else if (I.fl) info.push(I.fl === 2 ? 'høj chance for graviditet' : 'frugtbar');
+    if (I.ov) info.push(I.S.h && I.S.h.sig.conf ? 'ægløsning (bekræftet)' : 'sandsynlig ægløsning');
+  }
+  const title = `<h4>${dk(cDate(k), { weekday:'long', day:'numeric', month:'long' })}</h4><div class="muted">${info.join(' · ') || 'Ingen cyklusdata for dagen'}</div>`;
+  if (k > t) return `<div class="cyday">${title}<div class="muted" style="margin-top:8px">Du kan registrere, når dagen er kommet.</div></div>`;
+  const on = I && I.per === 'log';
+  const chip = (f, v, lab) => `<button class="${D[f] === v ? 'on' : ''}" onclick="setCycDay('${k}','${f}',${typeof v === 'string' ? `'${v}'` : v})">${lab}</button>`;
+  return `<div class="cyday">${title}
+    <button class="chk${on ? ' on' : ''}" onclick="togglePeriodDay('${k}')"><span class="b">${on ? '✓' : ''}</span><span>Menstruation${I && I.per === 'est' ? ' <small class="muted">(beregnet – tryk for at bekræfte)</small>' : ''}</span></button>
+    <h5>Blødning uden for menstruation</h5><div class="cychips">${chip('sp', 1, 'Pletblødning')}</div>
+    <h5>Ægløsningstest</h5><div class="cychips">${chip('lh', 'neg', 'Negativ')}${chip('lh', 'pos', 'Positiv')}</div>
+    <h5>Udflåd</h5><div class="cychips">${chip('cm', 'dry', 'Tør')}${chip('cm', 'sticky', 'Klæbrig')}${chip('cm', 'creamy', 'Cremet')}${chip('cm', 'egg', 'Klar og elastisk')}</div>
+    <h5>Morgentemperatur</h5><div class="cyt"><input type="text" inputmode="decimal" placeholder="fx 36,45" aria-label="Morgentemperatur i grader" value="${D.t ? String(D.t).replace('.', ',') : ''}" onchange="setCycDay('${k}','t',this.value)"><span>°C</span></div></div>`;
+}
+function cycAlerts(C){
+  const A = C.alerts; if (!A.length) return '';
+  return `<div class="gtitle">Værd at vide</div>${A.map(([lv, ti, tx, s]) => `<div class="cyal ${lv}">${icoS(lv === 'warn' ? 'warning' : 'bulb')}<div><b>${ti}</b><span>${tx}</span>${s ? `<button class="btn small gray" onclick="toggleSkip('${s}')">Udelad cyklussen</button>` : ''}</div></div>`).join('')}
+    <div class="gnote" style="margin-bottom:6px">${A.some(a => a[0] === 'warn') ? 'Det kan have mange forklaringer, fx stress, sygdom, vægtændringer eller hormoner. Tal med din læge, hvis det fortsætter, eller hvis du er bekymret.' : 'Ofte helt normalt – hold øje med det.'}</div>`;
+}
+function cycNums(C){
+  const row = (l, v, s) => `<div class="srow"><span>${l}<small>${s}</small></span><span class="sv"><b>${v}</b></span></div>`, R = C.RL;
+  const reg = C.vari == null ? ['For få cyklusser', 'Kræver 3 afsluttede cyklusser']
+    : [C.vari >= 17 ? 'Uregelmæssig' : C.vari > C.vlim ? 'Varierer en del' : 'Regelmæssig', `${C.vari} dages forskel (${Math.min(...R)}–${Math.max(...R)} dage)`];
+  const conf = { start:'Ingen data endnu – bruger din angivne længde', learn:`Lærer stadig (${C.n} af 3 cyklusser)`, high:'Høj', mid:'Middel', low:'Lav – cyklussen svinger' }[C.conf];
+  return row('Gennemsnitlig længde', C.n >= 2 ? `${C.L} ± ${Math.round(C.sd)} dage` : `${C.L} dage`, C.n >= 6 ? 'Vægtet snit af 6 seneste – nyeste tæller mest' : C.n ? `Vægtet snit af ${C.n} – blandet med din angivne (${C.prior} dage)` : `Din angivne længde (${C.prior} dage)`)
+    + row('Menstruationens længde', `${C.P} dage`, C.pN ? `Median af ${C.pN} registrerede` : 'Standard – registrér, når den slutter')
+    + row('Lutealfase', `${Math.round(C.lut)} dage`, C.lutN ? `Fra ægløsning til menstruation · lært af ${C.lutN} bekræftede ægløsninger` : 'Standard (13 dage) – læres af positive ægløsningstests eller temperatur')
+    + row('Regelmæssighed', reg[0], reg[1])
+    + row('Sikkerhed', C.conf === 'start' || C.conf === 'learn' ? '–' : conf, C.conf === 'start' || C.conf === 'learn' ? conf : `Spredning ± ${Math.round(C.sd)} ${Math.round(C.sd) === 1 ? 'dag' : 'dage'}`);
+}
+function cycHist(C){
+  const H = C.H.slice(-12).reverse(), lenOf = h => h.nx ? h.len : cDiff(h.s, C.today) + 1, mx = Math.max(36, ...H.map(lenOf));
+  return `<div class="gtitle">Historik</div><div class="group">${H.map(h => {
+    const cur = !h.nx, len = lenOf(h), pl = Math.min(len, h.pLen || C.P), o = h.sig.conf;
+    const st = h.skip ? 'Udeladt' : h.miss ? 'Mulig glemt registrering' : h.out ? 'Afvigende – tæller ikke med' : o ? 'Ægløsning bekræftet' : '';
+    return `<div class="cyh${h.skip ? ' off' : ''}"><div class="r"><span>${dRange(h.s, cur ? C.today : cAdd(h.nx, -1))}</span><b>${cur ? `nu · dag ${len}` : `${len} dage`}</b></div>
+      <div class="r"><div class="cyb"><span style="width:${(len/mx*100).toFixed(1)}%"><span style="width:${(pl/len*100).toFixed(1)}%"></span>${o ? `<em style="left:${Math.min(99, (cDiff(h.s, o.k) + .5)/len*100).toFixed(1)}%"></em>` : ''}</span></div><span class="sl">${cur ? '' : `<button class="btn small gray" onclick="toggleSkip('${h.s}')">${h.skip ? 'Medtag' : 'Udelad'}</button>`}</span></div>
+      ${st ? `<small class="muted">${st}</small>` : ''}</div>`; }).join('')}</div>
+    <div class="gnote">Udelad en cyklus, der ikke er typisk for dig, fx efter sygdom, graviditet eller stop med p-piller.</div>`;
+}
+function cycleCard(){
+  if (!cycOn()) return '';
+  const C = cycleStats(), hd = `<div class="row between" style="margin-bottom:10px"><h2 style="margin:0">${icoS('drop')} Cyklus</h2><button class="btn small gray" onclick="openCycle()">Kalender ›</button></div>`;
+  if (!C) return `<div class="card">${hd}<div class="muted">Registrér din menstruation, så lærer appen din cyklus og viser næste menstruation og dine frugtbare dage.</div></div>`;
+  const A = C.alerts;
+  return `<div class="card">${hd}<div class="cytiles">${cycTiles(C)}</div>
+    ${A.length ? `<button class="cyal ${A[0][0]} mini" onclick="openCycle()">${icoS(A[0][0] === 'warn' ? 'warning' : 'bulb')}<b>${A[0][1]}${A.length > 1 ? ` <span class="muted">+${A.length - 1} mere</span>` : ''}</b></button>` : ''}</div>`;
+}
+function periodLine(compact){
+  const n = nextPeriod(); if (!n) return '';
+  const rg = dRange(n.fk, n.tk);
+  if (!compact) return n.late ? `${n.lateDays} d. forsinket` : n.status === 'window' ? `Forventet nu · ${rg}` : `${rg} · om ${cycSpan(n.dFrom, n.dTo)} d.`;
+  const C = cycleStats(), I = cycInfo(C.today, C), fw = fertileWindow();
+  const btn = (fn, lab) => ` <button class="btn small ghost" style="margin-left:4px;vertical-align:middle" onclick="${fn}()">${lab}</button>`;
+  const ic = (nm, c) => `<span style="color:${c}">${icoS(nm)}</span>`, drop = ic('drop', 'var(--c-blood)'), sp = ic('sprout', 'var(--c-food)');
+  const act = openPeriod() ? btn('endPeriodToday', 'Slut i dag?') : '', start = btn('logPeriodToday', 'Startet i dag?');
+  const l1 = I && I.per ? `${drop} Menstruation · dag ${I.cd}${act}`
+    : n.late ? `${drop} Menstruationen er <b>${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket</b>${state.settings.fert !== false ? ' – overvej en graviditetstest' : ''}${act || start}`
+    : n.status === 'window' ? `${drop} Menstruationen er forventet nu (<b>${rg}</b>)${act || start}`
+    : `${drop} Næste menstruation ca. <b>${rg}</b> (om ${cycSpan(n.dFrom, n.dTo)} dage)${act || (n.dFrom <= 5 ? start : '')}`;
+  const l2 = !fw ? '' : fw.now ? `${sp} <b>${fw.lvl === 2 ? 'Høj chance for graviditet i dag' : 'Frugtbar i dag'}</b> · vindue ${dRange(fw.f, fw.t)}`
+    : `${sp} Frugtbart vindue ${dRange(fw.f, fw.t)}${fw.ov ? ` · ægløsning ca. ${dk(fw.ov, { day:'numeric', month:'short' })}` : ''}`;
+  return `<div class="muted" style="margin-top:6px">${l1}</div>${l2 ? `<div class="muted" style="margin-top:2px">${l2}</div>` : ''}${C.conf === 'start' || C.conf === 'learn' ? `<div class="muted" style="margin-top:2px;font-size:12px">Appen lærer stadig din cyklus (${C.n} af 3 cyklusser) – forudsigelserne bliver mere præcise for hver registrering.</div>` : ''}`;
 }
 
 /* ================= UI HELPERS ================= */
@@ -1377,7 +1754,8 @@ function renderToday(){
       : `<div class="card"><h2>🏡 Hjemmedag</h2><div style="font-size:14px">Morgenmad i ro inden kl. 9 · træn gerne formiddag eller i frokostpausen · frokost lige efter træning${LIGHT.includes(sch.type) ? ' · ekstra: 20 min rask gang på gangbåndet i en pause' : ''}.</div></div>`}
     ${suggestCard(wd)}
     ${d.done ? afterCard(k, sch) : ''}
-    ${ph ? `<div class="card phase"><b>${ph.e} ${ph.name} · cyklusdag ${ph.d}</b>${cycleBar(ph)}<div style="margin-top:4px">${ph.tip}</div>${ph.more ? `<details class="more"><summary>Læs mere om ${ph.name.toLowerCase()}en</summary><div>${ph.more.split('\n').map(l => esc(l)).join('<br>')}</div></details>` : ''}${periodLine(true)}</div>` : ''}
+    ${ph ? `<div class="card phase"><div class="row between"><b>${ph.e} ${ph.name} · cyklusdag ${ph.d}</b><button class="btn small gray" onclick="openCycle('${k}')">Cyklus ›</button></div>${cycleBar(ph)}<div style="margin-top:4px">${ph.tip}</div>${ph.more ? `<details class="more"><summary>Læs mere om ${ph.name.toLowerCase().replace(/e?$/, 'en')}</summary><div>${ph.more.split('\n').map(l => esc(l)).join('<br>')}</div></details>` : ''}${k === iso(new Date()) ? periodLine(true) : ''}</div>`
+      : cycOn() && !state.periods.length && k === iso(new Date()) ? `<div class="card phase"><div class="row between"><b>${icoS('drop')} Følg din cyklus</b><button class="btn small gray" onclick="openCycle()">Start ›</button></div><div class="muted" style="margin-top:6px">Registrér din menstruation, så lærer appen din cykluslængde, dine frugtbare dage og hvornår næste menstruation kommer.</div></div>` : ''}
     ${checkCard(k)}
     ${backupNag()}
     ${healthBar(k)}
@@ -2564,6 +2942,7 @@ function renderWeek(){
       <div class="muted" style="margin-top:6px">Tryk 🏢/🏡 for at skifte mellem kontor og hjemme – forslag og mål opdateres.</div></div>
     ${badgesCard()}
     ${calendarCard()}
+    ${cycleCard()}
     ${feedCard()}
     ${moodWeekCard()}
     ${progressCard()}
@@ -2790,17 +3169,17 @@ function badgesCard(){ const n = BADGES.filter(b => state.badges[b.id]).length;
 let calOff = 0;
 function calendarCard(){
   const now = new Date(), first = new Date(now.getFullYear(), now.getMonth() + calOff, 1, 12), dim = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate(), pad = (first.getDay()+6)%7, today = iso(now);
-  let act = 0, min = 0, str = 0, cells = '';
+  let act = 0, min = 0, str = 0, cells = ''; const C = cycleStats();
   for (let i = 0; i < pad; i++) cells += '<span></span>';
   for (let n = 1; n <= dim; n++) {
-    const k = iso(new Date(first.getFullYear(), first.getMonth(), n, 12)), d = state.days[k], a = isActive(k), x = extrasOf(k).length, ph = cyclePhase(k);
+    const k = iso(new Date(first.getFullYear(), first.getMonth(), n, 12)), d = state.days[k], a = isActive(k), x = extrasOf(k).length, ph = cyclePhase(k, C);
     if (a) act++; min += activeMin(k); if (d && d.done && schForKey(k).type === 'str') str++;
-    cells += `<span class="${a ? 'a' : x ? 'x' : ''} ${k===today?'t':''} ${k===vIso()?'sel':''} ${k>today?'f':''}" ${k<=today ? `onclick="setView('${k}', true)"` : ''}>${n}${ph && ph.name === 'Menstruation' ? '<i></i>' : ''}${!a && feelOf(k) === 'sick' ? '<em>🤒</em>' : ''}</span>`;
+    cells += `<span class="${a ? 'a' : x ? 'x' : ''} ${k===today?'t':''} ${k===vIso()?'sel':''} ${k>today?'f':''}" ${k<=today ? `onclick="setView('${k}', true)"` : ''}>${n}${ph && ph.per ? (ph.per === 'log' ? '<i></i>' : '<i class="p"></i>') : ''}${!a && feelOf(k) === 'sick' ? '<em>🤒</em>' : ''}</span>`;
   }
   return `<div class="card"><div class="row between"><h2 style="margin:0">🗓️ ${first.toLocaleDateString('da-DK',{month:'long',year:'numeric'})}</h2>
       <span><button class="btn small gray" onclick="calOff--;render()">‹</button> <button class="btn small gray" ${calOff>=0?'disabled style="opacity:.3"':''} onclick="calOff++;render()">›</button></span></div>
     <div class="cal">${SHORT.map(x => `<b>${x[0]}</b>`).join('')}${cells}</div>
-    <div class="legend"><span><i class="la"></i>Aktiv dag</span><span><i class="lx"></i>Lidt ekstra</span>${cycOn() ? `<span><i class="lp"></i>Menstruation${calOff >= 0 ? ' (beregnet)' : ''}</span>` : ''}${extraLegend()}</div>
+    <div class="legend"><span><i class="la"></i>Aktiv dag</span><span><i class="lx"></i>Lidt ekstra</span>${cycOn() ? '<span><i class="lp"></i>Menstruation</span><span><i class="lpp"></i>Beregnet</span>' : ''}${extraLegend()}</div>
     <div class="nums3"><div><b>${act}</b><span>aktive dage</span></div><div><b>${hm(min)}</b><span>aktiv tid</span></div><div><b>${str}</b><span>styrkepas</span></div></div></div>`;
 }
 function extraLegend(){ return '<span>🤒 Syg</span>'; }
@@ -2819,7 +3198,7 @@ function feedCard(){
 
 /* ================= HURTIG LOG (+) ================= */
 function openQuick(){
-  const n = nextPeriod(), near = n && (n.days <= 4 || n.late);
+  const n = nextPeriod(), near = n && (n.status !== 'soon' || n.dFrom <= 4), open = openPeriod();
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div>
     <div class="sheet"><div class="grab"></div><div class="shead"><h3>Hvad vil du logge?</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
       <div class="actg quick">
@@ -2830,8 +3209,9 @@ function openQuick(){
         <button onclick="openWeight()"><span>⚖️</span>Vægt</button>
         <button onclick="closeSheet();tab='today';render();setTimeout(()=>$('#mood')&&$('#mood').scrollIntoView({behavior:'smooth'}),50)"><span>💛</span>Dagsform</button>
       </div>
-      ${cycOn() ? `<button class="opt ${near ? 'sel' : ''}" onclick="logPeriodToday()"><span class="e">🩸</span><span class="t"><b>Menstruation startede i dag</b><span>${n ? `Forventet ${dk(n.date)} · bruges til at beregne næste` : 'Så kan appen beregne din næste'}</span></span><span class="plus">＋</span></button>` : ''}
-      ${openPeriod() ? `<button class="opt sel" onclick="endPeriodToday()"><span class="e">✅</span><span class="t"><b>Menstruation sluttede i dag</b><span>Bruges til at beregne længden</span></span><span class="plus">＋</span></button>` : ''}
+      ${cycOn() && !open ? `<button class="opt ${near ? 'sel' : ''}" onclick="logPeriodToday()"><span class="e">🩸</span><span class="t"><b>Menstruation startede i dag</b><span>${n ? (n.late ? `${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket · forventet ${dRange(n.fk, n.tk)}` : `Forventet ${dRange(n.fk, n.tk)} · appen lærer af hver registrering`) : 'Så kan appen lære din cyklus'}</span></span><span class="plus">＋</span></button>` : ''}
+      ${open ? `<button class="opt sel" onclick="endPeriodToday()"><span class="e">✅</span><span class="t"><b>Menstruation sluttede i dag</b><span>Bruges til at lære længden af din menstruation</span></span><span class="plus">＋</span></button>` : ''}
+      ${cycOn() && state.settings.fert !== false ? `<button class="opt" onclick="openCycle()"><span class="e">${icoS('sprout')}</span><span class="t"><b>Ægløsningstest, udflåd og temperatur</b><span>Gør forudsigelsen af dine frugtbare dage mere præcis</span></span><span class="plus">›</span></button>` : ''}
     </div>`;
 }
 function openWeight(){
@@ -2844,14 +3224,6 @@ function openWeight(){
 }
 
 /* ================= INDSTILLINGER ================= */
-function periodLine(compact){
-  const n = nextPeriod(); if (!n) return '';
-  if (!compact) return `${dk(n.date, { weekday:'short', day:'numeric', month:'short' })} · ${n.late ? 'forventet nu' : `om ${n.days} d.`}`;
-  const open = openPeriod();
-  return `<div class="muted" style="margin-top:6px">${n.late ? '🩸 Menstruationen er forventet nu' : `🩸 Næste menstruation ca. <b>${dk(n.date)}</b> (om ${n.days} ${n.days === 1 ? 'dag' : 'dage'})`} · <button class="btn small ghost" style="margin-left:4px;vertical-align:middle" onclick="${open ? 'endPeriodToday' : 'logPeriodToday'}()">${open ? 'Slut i dag?' : 'Startet i dag?'}</button></div>
-    <div class="muted" style="margin-top:2px">🌟 Næste ægløsning ca. <b>${dk(n.ov)}</b> (${n.ovDays === 0 ? 'i dag' : `om ${n.ovDays} ${n.ovDays === 1 ? 'dag' : 'dage'}`})</div>
-    <div class="muted" style="margin-top:2px">🌱 Frugtbart vindue ${dk(fertileWindow().from)} – ${dk(fertileWindow().to)}${fertileWindow().now ? ' · <b>Du er frugtbar nu</b>' : ''}</div>`;
-}
 const DG_LOG = [
   'Nordisk design med varme farver, afrundede kort og rolig typografi',
   'Emojis erstattet af ikoner fra én fast sprite, også i humør-skalaerne',
@@ -2874,6 +3246,7 @@ const DG_LOG = [
   'Dagsform og »Hvordan har du det?« er samlet i ét check-in-kort med sygdom og kropssymptomer, mulige årsager ud fra dine egne data og konkrete forslag til i dag',
   'Fremgang › Trivsel viser dine personlige mønstre: hvad der hænger sammen med bedre energi, søvn og humør, når du har 7 dages check-in',
   'Nye ikoner: citrus, boble, bog, flere (⋯) og virus',
+  'Cyklus: lærer din længde og lutealfase, viser frugtbart vindue som sandsynlighed og næste menstruation som interval – kalender med ægløsningstest, udflåd og temperatur',
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: <svg class="ico"><use href="#i-navn"/></svg>. Ingen emojis i ny UI.',
@@ -2940,7 +3313,7 @@ function eqSettings(){
 }
 function srow(label, inner, sub){ return `<label class="srow"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><span class="sv">${inner}</span></label>`; }
 function renderSettings(){
-  const g = state.settings, G0 = goalFor(), c = cycLen(), pl = periodLen(), n = nextPeriod(), lb = state.lastBackup, ago = lb ? Math.round((new Date(iso(new Date())+'T12:00:00') - new Date(lb+'T12:00:00'))/864e5) : null;
+  const g = state.settings, G0 = goalFor(), c = cycLen(), pl = periodLen(), n = nextPeriod(), fw = fertileWindow(), lb = state.lastBackup, ago = lb ? Math.round((new Date(iso(new Date())+'T12:00:00') - new Date(lb+'T12:00:00'))/864e5) : null;
   const num = (k, v, u, dis, after='') => `<input type="number" inputmode="decimal" ${dis ? 'disabled' : ''} value="${v}" onchange="setS('${k}',+this.value);${after}"><em>${u}</em>`;
   $('#settingsBody').innerHTML = `
     <div class="gtitle">Daglige mål</div>
@@ -2965,18 +3338,19 @@ function renderSettings(){
     <div class="gnote">${(() => { const WG = wGoal(); if (WG && !WG.reached && WG.need > 0.5) return `<span style="color:var(--warn)">⚠️ Over 0,5 kg/uge er hårdt for stofskiftet. Kaloriemålet holdes skånsomt, så realistisk dato er ca. <b>${dk(WG.safeDate, { day:'numeric', month:'short', year:'numeric' })}</b>.</span>`;
       return 'Kaloriemålet tilpasses dit mål – højst 500 kcal under din forbrænding. 0,25–0,5 kg/uge er skånsomt for stofskiftet.'; })()}</div>
 
-    ${cycOn() ? `<div class="gtitle">Menstruation</div>
+    ${cycOn() ? `<div class="gtitle">Menstruation og cyklus</div>
     <div class="group">
+      <button class="srow act" onclick="openCycle()">${icoS('calendar')} Cyklus og historik<small>›</small></button>
       ${srow('Seneste startede', `<input type="date" value="${lastPeriod() || ''}" max="${iso(new Date())}" onchange="editLastPeriod(this.value);toast('Gemt · '+dk(new Date(this.value+'T12:00:00')));render()">`)}
-      ${srow('Cykluslængde', c.n ? `<b>${c.len}</b><em>dage</em>` : num('cycleLen', g.cycleLen, 'dage', false, 'render()'), c.n ? `Beregnet ud fra dine ${c.n + 1} seneste` : 'Bliver beregnet, når du har registreret 2+')}
       ${srow('Seneste sluttede', `<input type="date" value="${lastPeriod() ? state.periodEnds[lastPeriod()] || '' : ''}" min="${lastPeriod() || ''}" max="${periodEndMax()}" onchange="if (setPeriodEnd(this.value)) render()">`, 'Tom = endnu ikke slut')}
-      ${srow('Menstruationens længde', `<b>${pl.len}</b><em>dage</em>`, pl.n ? `Beregnet ud fra dine ${pl.n} seneste` : 'Standard – bliver beregnet, når du registrerer en slutdato')}
+      ${c.n >= 3 ? srow('Cykluslængde', `<b>${c.len} ± ${Math.round(c.sd)}</b><em>dage</em>`, `Lært af dine ${c.n} seneste cyklusser`)
+        : srow('Normal cykluslængde', num('cycleLen', g.cycleLen || 28, 'dage', false, 'render()'), c.n ? `Blandes med dine ${c.n} registrerede, til appen har lært din egen` : 'Bruges, til appen har lært din egen')}
+      ${srow('Menstruationens længde', `<b>${pl.len}</b><em>dage</em>`, pl.n ? `Median af dine ${pl.n} seneste` : 'Standard – bliver beregnet, når du registrerer en slutdato')}
       <div class="srow"><span>Næste menstruation</span><span class="sv"><b>${n ? periodLine(false) : '–'}</b></span></div>
-      ${n ? `<div class="srow"><span>Næste ægløsning</span><span class="sv"><b>${dk(n.ov)}</b> · ${n.ovDays === 0 ? 'i dag' : `om ${n.ovDays} d.`}</span></div>` : ''}
-      ${n ? `<div class="srow"><span>Frugtbart vindue<small>Bedste tid, hvis du vil blive gravid</small></span><span class="sv"><b>${dk(fertileWindow().from)} – ${dk(fertileWindow().to)}</b></span></div>` : ''}
-      ${openPeriod() ? `<button class="srow act" onclick="endPeriodToday()">🩸 Den sluttede i dag</button>` : ''}
-      <button class="srow act" onclick="logPeriodToday()">🩸 Den startede i dag</button></div>
-    <div class="gnote">Tip: tryk <b>+</b> → 🩸 når den starter, og igen når den slutter. Så bliver beregningen af cyklus og længde mere præcis over tid.</div>` : ''}
+      ${fw ? `<div class="srow"><span>Frugtbart vindue<small>${fw.ov ? `Ægløsning ca. ${dk(fw.ov, { weekday:'short', day:'numeric', month:'short' })}` : 'Bedste tid, hvis du vil blive gravid'}</small></span><span class="sv"><b>${dRange(fw.f, fw.t)}</b></span></div>` : ''}
+      ${srow('Vis frugtbare dage', `<input type="checkbox" ${g.fert !== false ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--teal)" onchange="setS('fert',this.checked);render()">`, 'Slå fra, hvis du bruger hormonel prævention')}
+      ${openPeriod() ? `<button class="srow act" onclick="endPeriodToday()">🩸 Den sluttede i dag</button>` : `<button class="srow act" onclick="logPeriodToday()">🩸 Den startede i dag</button>`}</div>
+    <div class="gnote">Tip: tryk på en dag i cykluskalenderen for at registrere menstruation, pletblødning, ægløsningstest, udflåd og temperatur. Jo mere du registrerer, jo bedre lærer appen din cyklus.</div>` : ''}
 
     <div class="gtitle">Træningsplan</div>
     <div class="group">${srow('Start på plan', `<input type="date" value="${g.programStart}" onchange="setS('programStart',this.value);render()">`, `${daysSinceStart()} ${daysSinceStart() === 1 ? 'dag' : 'dage'} i gang`)}</div>
@@ -3098,9 +3472,9 @@ function weightCard(){ const ws = wSorted(), WG = wGoal(), tr = trendOf(ws), las
     ${ws.length ? `<div style="margin-top:10px">${ws.slice(-5).reverse().map((w,i) => { const prev = ws[ws.length - 2 - i]; const d = prev ? Math.round((w.kg - prev.kg)*10)/10 : null;
       return `<div class="row between" style="padding:7px 0;border-top:1px solid var(--line);font-size:14px"><span>${dk(new Date(w.date+'T12:00:00'))}</span><span><b>${f1(w.kg)} kg</b> <span class="muted">${d == null ? '' : (d > 0 ? '+' : d < 0 ? '−' : '±') + f1(Math.abs(d))}</span> <button style="border:0;background:none;color:#a3a3a3;font-size:16px" onclick="delWeight('${w.date}')">✕</button></span></div>`; }).join('')}</div>` : ''}
   </div>`; }
-function cycleBands(t0, t1, X, top, h){ if (!cycOn() || !state.periods.length) return ''; let out = '', cur = null, s = null;
+function cycleBands(t0, t1, X, top, h){ if (!cycOn() || !state.periods.length) return ''; let out = '', cur = null, s = null; const C = cycleStats();
   const flush = e => { if (cur) out += `<rect x="${X(s)}" y="${top}" width="${Math.max(1, X(e) - X(s))}" height="${h}" fill="${cur === 'Menstruation' ? '#fde4e4' : '#efefef'}"/>`; };
-  for (let t = t0; t <= t1 + 864e5; t += 864e5) { const ph = cyclePhase(iso(new Date(t))), n = ph && ['Menstruation','Lutealfase'].includes(ph.name) ? ph.name : null;
+  for (let t = t0; t <= t1 + 864e5; t += 864e5) { const ph = cyclePhase(iso(new Date(t)), C), n = ph && ['Menstruation','Lutealfase'].includes(ph.name) ? ph.name : null;
     if (n !== cur) { flush(t); cur = n; s = t; } }
   flush(t1); return out; }
 function weightChart(tr, WG, FC){
@@ -3211,7 +3585,7 @@ const ICON_MAP = {
   '🤧':'germ','🥶':'snow','❄':'snow','💊':'pill','⌚':'watch','💛':'heart','❤':'heart',
   '📅':'calendar','🗓':'calendar','🎨':'bulb','📏':'ruler','📋':'folder','💾':'save','🔄':'sync',
   '🌊':'swim','🏊':'swim','🚣':'row','💃':'dance','🕺':'dance',
-  '📸':'camera','🗒':'folder','📝':'pencil','✨':'sparkle','💪':'dumbbell','🔥':'flame',
+  '📸':'camera','🗒':'folder','📝':'pencil','✨':'sparkle','🌟':'sparkle','💪':'dumbbell','🔥':'flame',
   '🏆':'trophy','⏱':'clock','⏰':'clock','👟':'steps','👋':'sparkle',
   '🍋':'citrus','🍊':'citrus','📖':'book','📓':'book','📚':'book','🎈':'bubble',
 };
