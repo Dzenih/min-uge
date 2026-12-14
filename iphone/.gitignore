@@ -1,0 +1,3 @@
+node_modules/
+# Kopieres fra ../index.html af "npm run copy"
+www/
