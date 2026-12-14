@@ -24,12 +24,16 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Kameraet bruges til at scanne stregkoder og tage billeder af din mad og dine fremskridt.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Min uge læser skridt, aktiv energi, træning, søvn, hvilepuls, vægt og cyklusdata fra Sundhed, så dine dage, din dagsform og din cykluskalender udfyldes af sig selv. Sundhedsdata bliver på din telefon.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Min uge skriver ikke noget i Sundhed – appen læser kun dine data.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Vælg billeder af din mad eller dine fremskridt.</string>
 	<key>UIApplicationSceneManifest</key>

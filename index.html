@@ -2045,9 +2045,9 @@ async function startScan(){
       v.srcObject = scanStream; await v.play();
       scanInt = setInterval(async () => { try { const r = await det.detect(v); if (r.length) gotCode(r[0].rawValue); } catch(e){} }, 250);
     } else {
-      const { BrowserMultiFormatReader } = await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/+esm');
+      const { BrowserMultiFormatOneDReader } = await import('./vendor/zxing.js');
       if (!$('#scanV')) return;
-      scanCtl = await new BrowserMultiFormatReader().decodeFromConstraints({ video: { facingMode: 'environment' } }, v, (res) => { if (res) gotCode(res.getText()); });
+      scanCtl = await new BrowserMultiFormatOneDReader().decodeFromConstraints({ video: { facingMode: 'environment' } }, v, (res) => { if (res) gotCode(res.getText()); });
       if (!$('#scanV')) return stopScan();
     }
     msg('Hold stregkoden vandret i midten – den læses automatisk.');
@@ -2143,9 +2143,14 @@ $('#cam').onchange = (e) => {
 // Nøglen ligger kun i localStorage – ikke i state, så den kommer ikke med i backup-filer
 const gKey = () => (localStorage.getItem('minuge-gkey') || '').replace(/[^A-Za-z0-9_.\-]/g, '');
 function setGKey(v){ v = String(v || '').replace(/[^A-Za-z0-9_.\-]/g, ''); v ? localStorage.setItem('minuge-gkey', v) : localStorage.removeItem('minuge-gkey'); toast(v ? '🔑 Nøgle gemt – tag et billede af din mad' : 'Nøgle fjernet'); render(); }
+// iPhone-appen spørger, før det første billede sendes til Google (Apple kræver samtykke før deling med andres AI)
+const gOk = () => !HKN || localStorage.getItem('minuge-gok') === '1';
+function gAllow(on){ on ? localStorage.setItem('minuge-gok', '1') : localStorage.removeItem('minuge-gok'); }
 let aiPhoto = null, aiRes = null, aiBusy = false, aiErr = '';
 async function aiGuess(){
-  if (!aiPhoto || !gKey()) return; aiBusy = true; aiErr = ''; aiRes = null; if (addTab === 'ai' && $('#overlay .sheet')) drawSheet(true);
+  if (!aiPhoto || !gKey()) return;
+  if (!gOk()) { if (addTab === 'ai' && $('#overlay .sheet')) drawSheet(true); return; }
+  aiBusy = true; aiErr = ''; aiRes = null; if (addTab === 'ai' && $('#overlay .sheet')) drawSheet(true);
   const prompt = 'Du er en dansk ernæringsekspert. Se på billedet af et måltid. Find hver madvare og drik, og vurdér mængden i gram ud fra tallerkenens, bestikkets og madens størrelse. '
     + 'Brug danske næringsværdier. Svar KUN med JSON: {"items":[{"name":"dansk navn","emoji":"🍳","g":120,"kcal":180,"p":12,"c":2,"fat":13,"fib":0}]} '
     + 'hvor kcal, p (protein g), c (kulhydrat g), fat (g) og fib (fibre g) gælder for hele den mængde. Er der ingen mad på billedet, så {"items":[]}.';
@@ -2171,6 +2176,11 @@ async function aiGuess(){
 }
 const aiK = x => x.g / x.g0;
 function aiBody(){
+  if (!gOk()) return `<div style="padding:4px 0 8px"><b>Må billedet sendes til Google?</b>
+    <div class="muted" style="margin:6px 0 12px">For at gætte maden sender Min uge billedet til Google Gemini med din egen nøgle. Google kan gemme billedet og bruge det til at forbedre deres AI. Intet andet sendes – heller ikke dine sundhedsdata.</div>
+    <button class="btn full" onclick="gAllow(true);aiGuess()">Ja, send billedet</button>
+    <button class="btn full gray" style="margin-top:8px" onclick="addTab='plan';drawSheet()">Nej tak</button>
+    <div class="muted" style="margin-top:8px;font-size:12px">Du bliver kun spurgt én gang. Du kan trække tilladelsen tilbage under Indstillinger → Gæt mad fra billede.</div></div>`;
   if (aiBusy) return '<div class="muted" style="text-align:center;padding:24px 0">🤖 Kigger på billedet …</div>';
   if (aiErr) return `<div class="muted" style="padding:10px 0;color:var(--warn)">⚠️ ${esc(aiErr)}</div><button class="btn full" onclick="aiGuess()">Prøv igen</button>`;
   if (!aiRes) return '';
@@ -3804,7 +3814,8 @@ function renderSettings(){
     ${eqSettings()}
     <div class="gtitle">📷 Gæt mad fra billede</div>
     <div class="group">${srow('Gemini-nøgle', `<input type="password" autocomplete="off" placeholder="sæt nøgle ind" value="${esc(gKey())}" onchange="setGKey(this.value)" style="width:150px">`, gKey() ? '✓ Aktiv – tag et billede af din mad' : 'Gratis fra Google')}
-      <button class="srow act" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 Hent gratis nøgle ›</button></div>
+      <button class="srow act" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 Hent gratis nøgle ›</button>
+      ${HKN && gOk() ? `<button class="srow act" onclick="gAllow(false);toast('Appen spørger igen, før næste billede sendes');render()">Træk tilladelsen til at sende billeder tilbage</button>` : ''}</div>
     <div class="gnote">1. Tryk "Hent gratis nøgle", log ind med din Google-konto og tryk <b>Create API key</b>.<br>2. Kopiér nøglen og sæt den ind ovenfor.<br>Nøglen gemmes kun på din telefon. Billederne sendes til Google, som må bruge dem til at forbedre deres AI.</div>
 
     <div class="gtitle">Apple Watch / Sundhed</div>
@@ -3839,6 +3850,7 @@ function renderSettings(){
       <div class="srow"><span>Seneste backup</span><span class="sv" style="color:${ago == null || ago > 14 ? '#e11d48' : '#737373'}">${ago == null ? 'Aldrig' : ago === 0 ? 'I dag' : `${ago} dage siden`}</span></div>
       <button class="srow act" onclick="exportData()">⬇️ Gem backup <small>Gem filen i Filer / iCloud</small></button>
       <button class="srow act" onclick="$('#restoreIn').click()">⬆️ Gendan fra backup</button>
+      ${HKN ? `<button class="srow act" onclick="window.open('https://dzenih.github.io/min-uge/privacy.html','_blank')">🔒 Privatlivspolitik ›</button>` : ''}
       <button class="srow act red" onclick="wipeAll()">Slet alle data</button></div>
     <div class="gnote">Alt du taster ind – mad, træning, aktiviteter og indstillinger – gemmes med det samme på telefonen og bliver der, når appen opdateres. Det forsvinder kun, hvis du ${HKN ? 'sletter appen' : 'sletter appen fra hjemmeskærmen eller rydder Safaris data'}. Tag derfor en backup en gang imellem.</div>
     <div class="gnote" style="margin-bottom:20px">Appen er generel vejledning og erstatter ikke lægens vurdering.</div>`;

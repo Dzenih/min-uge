@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Min uge som iPhone-app med adgang til Apple Sundhed",
   "scripts": {
-    "copy": "mkdir -p www && cp ../index.html ../icon.png www/",
+    "copy": "mkdir -p www && cp ../index.html ../icon.png www/ && cp -R ../vendor www/",
     "sync": "npm run copy && cap sync ios",
     "ios": "npm run sync && cap open ios"
   },

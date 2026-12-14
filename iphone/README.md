@@ -60,7 +60,7 @@ Vil du slippe for det, kræver det Apple Developer Program (99 USD om året). S�
 - installere fra Xcode som nu – så holder appen et år, eller
 - uploade til **TestFlight** og installere via TestFlight-appen uden kabel. Opret appen i App Store Connect med samme bundle id, og vælg i Xcode *Product → Archive → Distribute App → TestFlight Internal Only*. Hver version holder 90 dage.
 
-App Store er ikke nødvendigt for at bruge appen selv. Det kræver Apples gennemgang og fx en privatlivspolitik, fordi appen bruger Sundhed.
+App Store er ikke nødvendigt for at bruge appen selv. Vil du lægge den på App Store, så alle kan hente den, står hele vejen – tekster, privatlivsskema og upload – i [APPSTORE.md](APPSTORE.md).
 
 ## Når du ændrer i appen
 
@@ -68,7 +68,7 @@ Al logikken ligger stadig i `../index.html`. Efter en ændring:
 
 ```sh
 cd iphone
-npm run ios      # kopierer index.html + icon.png ind og åbner Xcode
+npm run ios      # kopierer index.html, icon.png og vendor/ ind og åbner Xcode
 ```
 
 Tryk derefter ▶ i Xcode. (`npm run sync` gør det samme uden at åbne Xcode.)
@@ -80,10 +80,13 @@ Web-versionen virker som før, og Genvejen (`Min uge sundhed.shortcut`) kan stad
 | Fil | Hvad |
 |---|---|
 | `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data og deler backupfiler |
-| `ios/App/App/Info.plist` | Teksten, Sundhed viser, når den spørger om adgang |
+| `ios/App/App/Info.plist` | Teksten, Sundhed viser, når den spørger om adgang, og at appen ikke bruger særlig kryptering |
 | `ios/App/App/App.entitlements` | Slår HealthKit til |
 | `capacitor.config.json` | App-navn og bundle id |
-| `www/`, `ios/App/App/public/` | Kopier af `index.html` – laves af `npm run sync`, ligger ikke i git |
+| `../vendor/zxing.js` | Stregkodelæseren – ligger i appen, så intet hentes fra nettet |
+| `../privacy.html` | Privatlivspolitikken, som App Store linker til |
+| `APPSTORE.md` | Tekster og svar til App Store Connect |
+| `www/`, `ios/App/App/public/` | Kopier af `index.html`, `icon.png` og `vendor/` – laves af `npm run sync`, ligger ikke i git |
 
 ## Hvis noget driller
 
