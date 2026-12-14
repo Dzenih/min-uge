@@ -589,6 +589,14 @@
   [data-theme=dark] .rest .rctl button { background:rgba(0,0,0,.08); }
   [data-theme=dark] .field, [data-theme=dark] textarea, [data-theme=dark] select { color:var(--ink); }
   [data-theme=dark] .card, [data-theme=dark] .ex, [data-theme=dark] .action { box-shadow:none; }
+  /* iPhone-appen: statuslinjen har lys tekst, så en fast stribe i overskriftens farve ligger bag den, når man scroller */
+  body.hkn::before { content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top); background:var(--teal); z-index:35; pointer-events:none; }
+  [data-theme=dark] body.hkn::before { background:var(--bg); }
+  .hkg { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:2px 0 14px; }
+  .hkg div { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; text-align:center; }
+  .hkg b { display:block; font-size:20px; } .hkg small { color:var(--muted); font-size:12px; }
+  .hkslp { display:block; width:100%; text-align:left; padding:0; margin-bottom:6px; }
+  .hkslp > .row { margin-bottom:6px; }
 </style>
 </head>
 <body>
@@ -1186,6 +1194,11 @@ const PROGRAMS = { A:['row','goblet','lunge','press','pushup','plank'], B:['row'
 
 /* ================= STATE ================= */
 const KEY = 'minuge.v1';
+/* iPhone-appen (Capacitor, mappen iphone/): Sundhed læses direkte, og state spejles til en fil i appen,
+   så data overlever, selv hvis WebView'ets lager bliver ryddet. Skal stå før første save() herunder. */
+const HKN = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform() === 'ios');
+const hkFresh = HKN && !localStorage.getItem(KEY);
+let hkReady = !hkFresh, hkT = 0;
 let state;
 try { state = JSON.parse(localStorage.getItem(KEY) || 'null') || {}; }
 catch (e) { localStorage.setItem(KEY + '.bad.' + Date.now(), localStorage.getItem(KEY)); state = {}; }
@@ -1215,7 +1228,7 @@ save();
 loadLearned();
 loadScanned();
 
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ toast('Hukommelsen er fuld – slet nogle billeder'); } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ toast('Hukommelsen er fuld – slet nogle billeder'); } if (HKN) hkMirror(); }
 function iso(d){ return d.toLocaleDateString('sv-SE'); }
 function mondayOf(d){ const x = new Date(d); const w = (x.getDay()+6)%7; x.setDate(x.getDate()-w); x.setHours(12,0,0,0); return x; }
 /* Valgt dag i I dag / Mad / Træning / Fremgang-uge. null = i dag (ikke gemt) */
@@ -1292,8 +1305,8 @@ function cycOv(prior, g, s){
 }
 // Tegn på ægløsning i cyklussen fra s til lim (ekskl.)
 function ovOf(s, lim){
-  const D = state.cycleDays, ks = Object.keys(D).filter(k => k >= s && k < lim).sort(), r = { lh:null, bbt:null, cm:null, conf:null };
-  if (!ks.length) return r;
+  const D = state.cycleDays, ks = Object.keys(D).filter(k => k >= s && k < lim).sort(), r = { lh:null, bbt:null, cm:null, wt:null, conf:null };
+  if (!ks.length && !state.wristT) return r;
   // LH: ægløsning ca. dagen efter første positive test i den sidste sammenhængende serie
   const pos = ks.filter(k => D[k].lh === 'pos' && cDiff(s, k) > 3);
   if (pos.length) { let i = pos.length - 1; while (i > 0 && cDiff(pos[i-1], pos[i]) <= 2) i--; r.lh = { k: cAdd(pos[i], 1), sd: 0.7 }; }
@@ -1306,15 +1319,27 @@ function ovOf(s, lim){
   // Udflåd: sidste dag med klart, elastisk udflåd (påvirker kun det frugtbare vindue)
   const eg = ks.filter(k => D[k].cm === 'egg' && cDiff(s, k) > 3);
   if (eg.length) r.cm = { k: eg[eg.length - 1], sd: 1.5 };
-  if (r.lh && r.bbt) { const f = cycFuse([[cDiff(s, r.lh.k), r.lh.sd], [cDiff(s, r.bbt.k), r.bbt.sd]]); r.conf = { k: cAdd(s, Math.round(f[0])), sd: f[1], src: 'lh+bbt' }; }
-  else if (r.lh || r.bbt) { const x = r.lh || r.bbt; r.conf = { k: x.k, sd: x.sd, src: r.lh ? 'lh' : 'bbt' }; }
+  // Håndledstemperatur fra Apple Watch bruges kun, når der ikke er morgentemperatur. Den lukker ikke det frugtbare vindue.
+  if (!r.bbt) r.wt = wristOv(s, lim);
+  const tp = r.bbt || r.wt, tn = r.bbt ? 'bbt' : 'wt';
+  if (r.lh && tp) { const f = cycFuse([[cDiff(s, r.lh.k), r.lh.sd], [cDiff(s, tp.k), tp.sd]]); r.conf = { k: cAdd(s, Math.round(f[0])), sd: f[1], src: 'lh+' + tn }; }
+  else if (r.lh || tp) { const x = r.lh || tp; r.conf = { k: x.k, sd: x.sd, src: r.lh ? 'lh' : tn }; }
   return r;
+}
+// Et vedvarende løft på ca. 0,2 °C i håndledstemperaturen efter cyklusdag 8 giver et bagudrettet skøn over ægløsningen (som Apple Sundhed)
+function wristOv(s, lim){
+  const W = state.wristT || {}, T = Object.keys(W).filter(k => k >= s && k < lim).sort().map(k => [k, W[k]]), mean = a => a.reduce((t, x) => t + x[1], 0) / a.length;
+  for (let i = 6; i + 2 < T.length; i++) {
+    const lo = T.slice(i - 6, i), hi = T.slice(i, i + 3), base = mean(lo);
+    if (cDiff(s, hi[0][0]) >= 7 && cDiff(lo[0][0], hi[0][0]) <= 12 && cDiff(hi[0][0], hi[2][0]) <= 4 && hi.every(x => x[1] >= base + 0.1) && mean(hi) >= base + 0.2) return { k: cAdd(hi[0][0], -1), sd: 1.5 };
+  }
+  return null;
 }
 function cycleStats(){
   if (!cycOn()) return null;
   state.cycleDays = state.cycleDays || {}; state.cycleSkip = state.cycleSkip || [];
   const g = state.settings, today = iso(new Date());
-  const key = [today, state.periods.join(), JSON.stringify(state.periodEnds), JSON.stringify(state.cycleDays), state.cycleSkip.join(), g.cycleLen, g.age, g.fert].join('|');
+  const key = [today, state.periods.join(), JSON.stringify(state.periodEnds), JSON.stringify(state.cycleDays), JSON.stringify(state.wristT || {}), state.cycleSkip.join(), g.cycleLen, g.age, g.fert].join('|');
   if (!cycleStats.m || cycleStats.m.key !== key) cycleStats.m = { key, C: cycCompute(today) };
   return cycleStats.m.C;
 }
@@ -1602,7 +1627,7 @@ function cycDay(C){
     info.push(`Cyklusdag ${I.cd}`);
     if (I.per) info.push(I.per === 'log' ? 'menstruation' : I.per === 'est' ? 'menstruation (beregnet)' : 'forventet menstruation');
     else if (I.fl) info.push(I.fl === 2 ? 'høj chance for graviditet' : 'frugtbar');
-    if (I.ov) info.push(I.S.h && I.S.h.sig.conf ? 'ægløsning (bekræftet)' : 'sandsynlig ægløsning');
+    if (I.ov) info.push(I.S.h && I.S.h.sig.conf ? (I.S.h.sig.conf.src === 'wt' ? 'ægløsning (skøn fra håndledstemperatur)' : 'ægløsning (bekræftet)') : 'sandsynlig ægløsning');
   }
   const title = `<h4>${dk(cDate(k), { weekday:'long', day:'numeric', month:'long' })}</h4><div class="muted">${info.join(' · ') || 'Ingen cyklusdata for dagen'}</div>`;
   if (k > t) return `<div class="cyday">${title}<div class="muted" style="margin-top:8px">Du kan registrere, når dagen er kommet.</div></div>`;
@@ -1635,7 +1660,7 @@ function cycHist(C){
   const H = C.H.slice(-12).reverse(), lenOf = h => h.nx ? h.len : cDiff(h.s, C.today) + 1, mx = Math.max(36, ...H.map(lenOf));
   return `<div class="gtitle">Historik</div><div class="group">${H.map(h => {
     const cur = !h.nx, len = lenOf(h), pl = Math.min(len, h.pLen || C.P), o = h.sig.conf;
-    const st = h.skip ? 'Udeladt' : h.miss ? 'Mulig glemt registrering' : h.out ? 'Afvigende – tæller ikke med' : o ? 'Ægløsning bekræftet' : '';
+    const st = h.skip ? 'Udeladt' : h.miss ? 'Mulig glemt registrering' : h.out ? 'Afvigende – tæller ikke med' : o ? (o.src === 'wt' ? 'Ægløsning anslået ud fra håndledstemperatur' : 'Ægløsning bekræftet') : '';
     return `<div class="cyh${h.skip ? ' off' : ''}"><div class="r"><span>${dRange(h.s, cur ? C.today : cAdd(h.nx, -1))}</span><b>${cur ? `nu · dag ${len}` : `${len} dage`}</b></div>
       <div class="r"><div class="cyb"><span style="width:${(len/mx*100).toFixed(1)}%"><span style="width:${(pl/len*100).toFixed(1)}%"></span>${o ? `<em style="left:${Math.min(99, (cDiff(h.s, o.k) + .5)/len*100).toFixed(1)}%"></em>` : ''}</span></div><span class="sl">${cur ? '' : `<button class="btn small gray" onclick="toggleSkip('${h.s}')">${h.skip ? 'Medtag' : 'Udelad'}</button>`}</span></div>
       ${st ? `<small class="muted">${st}</small>` : ''}</div>`; }).join('')}</div>
@@ -3044,8 +3069,8 @@ function renderWeek(){
 /* ================= FREMGANG (Strava-inspireret) ================= */
 const MET = { walk:3.8, str:5, row:6, run:6.5, rest:2.5 };
 function durOf(k){ const dd = state.days[k]; if (dd && dd.dur) return dd.dur; const sch = schForKey(k); return sch.type === 'str' ? (sch.prog === 'B' ? 65 : 35) : sch.type === 'rest' ? 10 : planMin(k) || 30; }
-function activeMin(k){ const d = state.days[k]; if (!d) return 0; return (d.done ? durOf(k) : 0) + extrasOf(k).reduce((a,x) => a + x.min, 0); }
-function isActive(k){ const d = state.days[k]; return !!d && (d.done || (d.health && d.health.steps >= (state.settings.steps || 8000)) || extrasOf(k).reduce((a,x) => a + x.min, 0) >= 20); }
+function activeMin(k){ const d = state.days[k]; if (!d) return 0; return Math.max((d.done ? durOf(k) : 0) + extrasOf(k).reduce((a,x) => a + x.min, 0), (d.health && d.health.ex) || 0); }
+function isActive(k){ const d = state.days[k]; return !!d && (d.done || (d.health && (d.health.steps >= (state.settings.steps || 8000) || d.health.ex >= 20)) || extrasOf(k).reduce((a,x) => a + x.min, 0) >= 20); }
 function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
 function weekActive(mon){ let n = 0, m = 0, s = 0; for (let i = 0; i < 7; i++) { const k = iso(addDays(mon, i)); if (isActive(k)) n++; else if (feelOf(k) === 'sick') s++; m += activeMin(k); } return { n, m, s }; }
 function weekOk(w){ return w.n >= Math.max(1, 3 - w.s); }
@@ -3104,7 +3129,7 @@ function healthDebug(txt){ const t = String(txt || ''), P = parseSleep(t);
     <button class="btn full" style="margin-top:8px" onclick="if(!importHealth($('#hDbg').value,true))toast('Stadig ingen data')">Prøv igen med teksten ovenfor</button>
     <div class="muted" style="margin-top:8px">Tag et skærmbillede af det her og send det, så retter vi genvejen.</div></div>`; }
 function manualHealth(){ const st = hNum($('#hS').value), ac = hNum($('#hA').value); if (!(st > 0 || ac > 0)) { toast('Skriv skridt eller aktiv energi'); return; } saveHealth([{ date: iso(new Date()), steps: Math.round(st), active: Math.round(ac) }], 'manual'); }
-function openHealth(){ const H = hOf(iso(new Date()));
+function openHealth(k){ if (HKN) return hkOpen(k); const H = hOf(iso(new Date()));
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
     <div class="shead"><h3>⌚ Bevægelse i dag</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
     <button class="btn full" onclick="runShortcut()">1 · Kør genvejen "${esc(state.settings.hsName || 'Min uge sundhed')}"</button>
@@ -3143,6 +3168,130 @@ function stepsWeekCard(){ const wds = [1,2,3,4,5,6,0], ks = wds.map(keyForWeekda
     <div style="display:flex;gap:6px">${st.map((v,i) => `<div style="flex:1;text-align:center;font-size:11px"><b>${SHORT[i]}</b><div class="muted">${v ? (v/1000).toFixed(1).replace('.',',') + 'k' : '–'}</div></div>`).join('')}</div>
     <div class="muted" style="margin-top:8px">Snit ${fmt(avg)} skridt · stiplet = mål (${fmt(goal)}) · blå = mål nået</div></div>`; }
 
+/* ================= APPLE SUNDHED I IPHONE-APPEN (HealthKit via iphone/ios/App/App/MinUgePlugin.swift) =================
+   Læser kun. Dagstal (skridt, aktiv energi, træningsminutter, søvn, puls) er målinger og overskrives fra Sundhed – undtagen søvn, du selv har skrevet ind.
+   Søvn går gennem sleepNights/storeSleep ligesom fra søvn-genvejen. Cyklus og vægt udfylder kun huller, og det, du selv sletter, hentes ikke igen (state.hSeen). */
+function hkCall(m, o = {}){ return window.Capacitor.nativePromise('MinUge', m, o); }
+function hkMirror(){ if (!hkReady) return; clearTimeout(hkT); hkT = setTimeout(hkFlush, 1500); }
+function hkFlush(){ if (!hkT || !hkReady) return; clearTimeout(hkT); hkT = 0; hkCall('saveState', { json: JSON.stringify(state) }).catch(() => {}); }
+let hkBusy = null, hkAt = 0, hkAsked = false, hkErr = '', hkK = null;
+const hkHM = ms => new Date(ms).toTimeString().slice(0, 5);
+function hkStart(){
+  document.body.classList.add('hkn');
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') hkSync(); else hkFlush(); });
+  addEventListener('pagehide', hkFlush);
+  if (!hkFresh) { hkSync(); return; }
+  // Tomt lager ved start: gendan fra spejlet, hvis der er et
+  const go = () => { hkReady = true; hkMirror(); if (!state.onboarded) openOnboarding(); else hkSync(); };
+  hkCall('loadState').then(r => { let o = null; try { o = r.json && JSON.parse(r.json); } catch (e) {}
+    if (o && o.days && o.settings) { localStorage.setItem(KEY, r.json); location.reload(); } else go(); }, go);
+}
+function hkSync(manual){
+  if (!HKN || !hkReady || (!manual && !state.onboarded)) return Promise.resolve();
+  if (hkBusy) return hkBusy;
+  if (!manual && Date.now() - hkAt < 5*60e3) return Promise.resolve();
+  const first = !state.hkSync;
+  if (manual && $('#hkSheet')) hkDraw(true);
+  hkBusy = hkFetch().then(R => {
+    hkAt = Date.now(); hkErr = '';
+    const changed = hkMerge(R); save();
+    if (changed) { hkRender(); checkBadges(first); }
+    if (manual) toast(changed ? '⌚ Hentet fra Sundhed' : '⌚ Alt er opdateret');
+  }, e => { hkErr = (e && e.message) || 'Ukendt fejl'; if (manual) toast('Kunne ikke hente fra Sundhed'); })
+    .finally(() => { hkBusy = null; if ($('#hkSheet')) hkDraw(); });
+  return hkBusy;
+}
+async function hkFetch(){
+  if (!hkAsked) { await hkCall('requestAuthorization'); hkAsked = true; }
+  const today = iso(new Date()), since = state.hkSync ? Math.ceil((Date.now() - state.hkSync) / 864e5) : null, cyc = cycOn();
+  const nD = since == null ? 60 : cClamp(since + 3, 7, 60), nC = since == null || !state.hkCyc ? 365 : cClamp(since + 10, 45, 365), nW = since == null ? 365 : nD;
+  const from = n => iso(addDays(new Date(), -n)), q = (m, o) => hkCall(m, Object.assign({ to: today }, o)).catch(() => ({}));
+  const sum = t => q('dailySums', { type: t, from: from(nD) }).then(r => r.days || []);
+  const smp = (t, n) => q('samples', { type: t, from: from(n) }).then(r => r.samples || []);
+  const [steps, active, ex, sleep, rhr, hrv, weight, wo, ...c] = await Promise.all([sum('steps'), sum('active'), sum('exercise'),
+    smp('sleep', nD), smp('rhr', nD), smp('hrv', nD), smp('weight', nW), q('workouts', { from: from(nD) }).then(r => r.workouts || []),
+    ...(cyc ? ['flow', 'spot', 'lh', 'cm', 'bbt', 'wrist'].map(t => smp(t, nC)) : [])]);
+  return { today, nD, cFrom: from(nC), steps, active, ex, sleep, rhr, hrv, weight, wo, cyc: cyc ? { flow: c[0], spot: c[1], lh: c[2], cm: c[3], bbt: c[4], wrist: c[5] } : null };
+}
+function hkAvg(list){ const by = {}; list.forEach(x => { const k = iso(new Date(x.s)); (by[k] = by[k] || []).push(x.v); });
+  return Object.entries(by).map(([k, a]) => [k, Math.round(a.reduce((s, v) => s + v, 0) / a.length)]); }
+function hkMerge(R){
+  const snap = () => JSON.stringify([state.days, state.periods, state.periodEnds, state.cycleDays, state.wristT, state.weights]), before = snap();
+  const hs = state.hSeen = state.hSeen || {}, seen = id => hs[id] ? true : (hs[id] = 1, false), kOf = ms => iso(new Date(ms)), H = {}, h = k => H[k] || (H[k] = {});
+  R.steps.forEach(x => h(x.date).steps = Math.round(x.value));
+  R.active.forEach(x => h(x.date).active = Math.round(x.value));
+  R.ex.forEach(x => h(x.date).ex = Math.round(x.value));
+  hkAvg(R.rhr).forEach(([k, v]) => h(k).rhr = v);
+  hkAvg(R.hrv).forEach(([k, v]) => h(k).hrv = v);
+  R.wo.forEach(w => { const o = { id: w.id, t: w.t, min: Math.round(w.min), at: hkHM(w.s) };
+    if (w.kcal) o.kcal = Math.round(w.kcal); if (w.km) o.km = Math.round(w.km * 10) / 10; if (w.hr) o.hr = Math.round(w.hr);
+    (h(kOf(w.s)).wo = h(kOf(w.s)).wo || []).push(o); });
+  const at = new Date().toTimeString().slice(0, 5);
+  Object.entries(H).forEach(([k, x]) => { if (k > R.today) return;
+    const d = day(k), o = d.health || {}, n = { steps: x.steps ?? o.steps ?? 0, active: x.active ?? o.active ?? 0, at, src: 'native' };
+    ['ex', 'rhr', 'hrv', 'wo'].forEach(f => { const v = x[f] ?? o[f]; if (v != null) n[f] = v; });
+    d.health = n;
+  });
+  const nights = sleepNights(R.sleep.map(x => ({ c: slpCode(x.v), s: x.s, e: x.e })).filter(x => x.c && x.e > x.s && x.e - x.s < 864e5), R.nD)
+    .filter(x => x.date <= R.today && (sleepOf(x.date) || {}).src !== 'manual');
+  if (nights.length) storeSleep(nights, 'native');
+  const wb = {}; R.weight.forEach(x => { if (x.v > 30 && x.v < 200) wb[kOf(x.s)] = Math.round(x.v * 10) / 10; });
+  Object.entries(wb).forEach(([k, kg]) => { if (k <= R.today && !seen('w:' + k) && !state.weights.some(w => w.date === k)) state.weights.push({ date: k, kg }); });
+  if (R.cyc) hkCycle(R, seen, kOf);
+  const cut = iso(addDays(new Date(), -400)); Object.keys(hs).forEach(id => { if (id.slice(-10) < cut) delete hs[id]; });
+  state.hkSync = Date.now(); state.lastHealth = new Date().toISOString();
+  return snap() !== before;
+}
+function hkCycle(R, seen, kOf){
+  const C = R.cyc, D = state.cycleDays, E = state.periodEnds, today = R.today;
+  const put = (k, f, v) => { if (k > today || seen(f + ':' + k)) return; const d = D[k] || {}; if (d[f] == null) { d[f] = v; D[k] = d; } };
+  // Menstruation: dage med blødning samles i forløb (nyt forløb ved mere end 2 dages pause eller Sundheds "cyklusstart")
+  const fd = {}; C.flow.forEach(x => { if (x.v >= 1 && x.v <= 4) { const k = kOf(x.s); if (k <= today) fd[k] = fd[k] || !!x.cs; } });
+  const eps = []; Object.keys(fd).sort().forEach(k => { const e = eps[eps.length - 1]; if (e && cDiff(e.b, k) <= 2 && !fd[k]) e.b = k; else eps.push({ a: k, b: k }); });
+  let ps = false;
+  eps.forEach(({ a, b }) => { if (a <= R.cFrom) return; // kan være startet før det hentede interval
+    const done = b < cAdd(today, -1) && cDiff(a, b) <= 14, near = state.periods.find(p => Math.abs(cDiff(p, a)) <= 10);
+    if (!near) { if (!seen('p:' + a)) { state.periods.push(a); if (done) E[a] = b; ps = true; } }
+    else if (done && !E[near] && b >= near && cDiff(near, b) <= 14 && !seen('pe:' + near)) { E[near] = b; ps = true; } });
+  C.spot.forEach(x => put(kOf(x.s), 'sp', 1));
+  const lh = {}; C.lh.forEach(x => { const k = kOf(x.s); if (x.v === 2) lh[k] = 'pos'; else if (x.v === 1 && !lh[k]) lh[k] = 'neg'; });
+  Object.entries(lh).forEach(([k, v]) => put(k, 'lh', v));
+  const CM = { 1:'dry', 2:'sticky', 3:'creamy', 5:'egg' }, cm = {}; C.cm.forEach(x => { const k = kOf(x.s); if (CM[x.v] && !(cm[k] > x.v)) cm[k] = x.v; });
+  Object.entries(cm).forEach(([k, v]) => put(k, 'cm', CM[v]));
+  const bt = {}; C.bbt.forEach(x => { if (x.v > 34 && x.v < 39) { const k = kOf(x.s); if (!(k in bt)) bt[k] = Math.round(x.v * 100) / 100; } });
+  Object.entries(bt).forEach(([k, v]) => put(k, 't', v));
+  const W = state.wristT = state.wristT || {}, cut = iso(addDays(new Date(), -400));
+  C.wrist.forEach(x => { if (x.v > 30 && x.v < 40) W[kOf(x.e)] = Math.round(x.v * 100) / 100; });
+  Object.keys(W).forEach(k => { if (k < cut) delete W[k]; });
+  state.hkCyc = 1;
+  if (ps) cycTidy();
+}
+function hkSleepNow(k){ const d = state.days[k], own = d && d.sleep && d.sleep.src === 'manual' ? d.sleep : null; if (own) delete d.sleep;
+  const p = hkSync(true); if ($('#slpSheet')) openSleep(k, true);
+  return p.then(() => { if (own && !sleepOf(k)) { day(k).sleep = own; save(); } render(); if ($('#slpSheet')) openSleep(k); }); }
+function hkRender(){ const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; render(); }
+function hkOpen(k){ hkK = k || iso(new Date()); hkDraw(); hkSync(); }
+function hkDraw(busy){ const k = hkK, H = hOf(k) || {}, today = k === iso(new Date()), S = sleepOf(k), wo = H.wo || [], ex = extrasOf(k);
+  const tile = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`, last = state.hkSync ? dk(new Date(state.hkSync), { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : 'aldrig';
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" id="hkSheet"><div class="grab"></div>
+    <div class="shead"><h3>⌚ Sundhed <span class="muted" style="font-weight:400;font-size:15px">${today ? 'i dag' : relDay(k).toLowerCase()}</span></h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div class="hkg">${tile(H.src ? fmt(H.steps || 0) : '–', 'skridt')}${tile(H.src ? fmt(H.active || 0) : '–', 'kcal aktiv')}${tile(H.ex != null ? H.ex : '–', 'min træning')}</div>
+    <h4 class="sh">🌙 Søvn ${today ? 'i nat' : 'natten før'}</h4>
+    ${S ? `<button class="hkslp" onclick="openSleep('${k}')"><span class="row between"><b>${hm(S.min)}</b><span class="muted">${clk(S.b)}–${clk(S.w)} ›</span></span>${hypno(S) || stageBar(S)}</button>`
+      : '<div class="muted">Ingen søvn registreret. Brug dit Apple Watch om natten, eller slå Søvn til i Sundhed.</div>'}
+    ${H.rhr || H.hrv ? `<div class="why">${H.rhr ? `<span>❤️ Hvilepuls ${H.rhr}</span>` : ''}${H.hrv ? `<span>Pulsvariation ${H.hrv} ms</span>` : ''}</div>` : ''}
+    <h4 class="sh">🏃‍♀️ Træning fra Apple Watch</h4>
+    ${wo.length ? wo.map(w => { const a = ACT[w.t] || ACT.other, added = ex.some(x => x.hk === w.id);
+      return `<div class="entry"><div class="thumb">${a.e}</div><div class="t"><b>${w.t === 'other' ? 'Træning' : a.n} · ${w.min} min</b><span class="muted">kl. ${w.at}${w.km ? ` · ${String(w.km).replace('.', ',')} km` : ''}${w.kcal ? ` · ${w.kcal} kcal` : ''}${w.hr ? ` · puls ${w.hr}` : ''}</span></div>
+        ${added ? '<span class="muted">✓ Tilføjet</span>' : `<button class="btn small ghost" onclick="hkAddWo('${k}','${w.id}')">＋ Aktivitet</button>`}</div>`; }).join('')
+      : '<div class="muted">Ingen træning registreret på dagen.</div>'}
+    <div class="sacts"><button class="btn gray" onclick="hkSync(true)"${busy || hkBusy ? ' disabled' : ''}>${busy || hkBusy ? 'Henter …' : '↻ Opdater nu'}</button></div>
+    ${hkErr ? `<div class="muted" style="margin-top:8px;color:var(--warn)">Sundhed svarede ikke: ${esc(hkErr)}</div>` : ''}
+    <div class="gnote" style="margin:10px 0 0">Senest hentet ${last}. Appen henter selv, når du åbner den, og læser kun – den skriver intet i Sundhed. Mangler der noget, så åbn Sundhed → dit profilbillede → Apps → Min uge, og slå typerne til.</div></div>`; }
+function hkAddWo(k, id){ const w = ((hOf(k) || {}).wo || []).find(x => x.id === id), d = day(k); if (!w) return; d.extra = d.extra || [];
+  if (d.extra.some(x => x.hk === id)) return; const t = ACT[w.t] ? w.t : 'other';
+  d.extra.push({ id: Date.now().toString(36), t, min: Math.max(1, w.min), i: 1, time: w.at, hk: id });
+  save(); vibrate(40); toast(`${ACT[t].e} ${w.min} min tilføjet som aktivitet`); render(); hkDraw(); checkBadges(); }
 /* ================= SØVN (Apple Watch via genvejen "Min uge søvn") =================
    Genvejen kopierer tre lister – type, start og slut – for alle søvnprøver fra de sidste 8 døgn.
    Appen samler prøverne til nætter, fjerner overlap mellem ur og iPhone minut for minut og gemmer natten på den dag, du vågner */
@@ -3180,7 +3329,7 @@ function parseSleep(txt){ const L = String(txt || '').split(/\r?\n|;;/), out = {
   out.n = smp.length; out.nights = sleepNights(smp); return out; }
 // Prioritet pr. minut, når ur og iPhone overlapper: en søvnfase slår "vågen", og "vågen" slår "i seng"
 const SLP_PR = { i:1, s:2, a:3, c:4, r:5, d:6 }, SLP_C = ['a','a','s','a','c','r','d'];
-function sleepNights(smp){ const today = iso(new Date()), oldest = dayBefore(today, 6), ses = [], by = {};
+function sleepNights(smp, nights = 7){ const today = iso(new Date()), oldest = dayBefore(today, nights - 1), ses = [], by = {};
   smp.sort((a, b) => a.s - b.s).forEach(x => { const z = ses[ses.length-1]; if (z && x.s <= z.e + 3*36e5) { z.l.push(x); z.e = Math.max(z.e, x.e); } else ses.push({ s:x.s, e:x.e, l:[x] }); });
   ses.forEach(z => { const t0 = Math.round(z.s/6e4), L = Math.round(z.e/6e4) - t0, tl = new Uint8Array(Math.max(0, L));
     z.l.forEach(x => { const p = SLP_PR[x.c], a = Math.max(0, Math.round(x.s/6e4) - t0), b = Math.min(L, Math.round(x.e/6e4) - t0); for (let i = a; i < b; i++) if (p > tl[i]) tl[i] = p; });
@@ -3220,8 +3369,8 @@ function stageBar(S){ const st = S.deep + S.core + S.rem; if (!st) return '';
   return `<span class="slpbar">${[['d', S.deep], ['c', S.core + Math.max(0, S.min - st)], ['r', S.rem], ['a', S.awake || 0]].filter(x => x[1] > 0).map(([c, v]) => `<i class="h-${c}" style="flex:${v}"></i>`).join('')}</span>`; }
 function sleepCard(k){ const todayK = iso(new Date()); if (k > todayK) return ''; const S = sleepOf(k), g = sleepGoal();
   if (!S) return k !== todayK ? '' : `<div class="card slpc"><div class="slph">${icoS('moon')}<b>Søvn i nat</b></div>
-    <div class="muted" style="margin:4px 0 10px">Hent nattens søvn fra Apple Watch – med søvnfaser og et forslag til sengetid.</div>
-    <div class="row" style="gap:8px"><button class="btn small" onclick="pasteHealth()">📋 Indsæt data</button><button class="btn small gray" onclick="runSleepShortcut()">Kør genvej</button><button class="btn small gray" onclick="openSleep('${k}')">Mere ›</button></div></div>`;
+    <div class="muted" style="margin:4px 0 10px">${HKN ? 'Ingen søvn fra Apple Watch for i nat endnu. Den hentes selv fra Sundhed – med søvnfaser og et forslag til sengetid.' : 'Hent nattens søvn fra Apple Watch – med søvnfaser og et forslag til sengetid.'}</div>
+    <div class="row" style="gap:8px">${HKN ? `<button class="btn small" onclick="hkSleepNow('${k}')">↻ Hent fra Sundhed</button>` : `<button class="btn small" onclick="pasteHealth()">📋 Indsæt data</button><button class="btn small gray" onclick="runSleepShortcut()">Kør genvej</button>`}<button class="btn small gray" onclick="openSleep('${k}')">Mere ›</button></div></div>`;
   const st = S.deep + S.core + S.rem, pc = v => Math.round(v / S.min * 100) + ' %';
   return `<button class="card slpc" onclick="openSleep('${k}')" aria-label="Søvn ${nightName(k)} – se detaljer">
     <span class="slph">${icoS('moon')}<b>Søvn ${k === todayK ? 'i nat' : 'natten før'}</b><span>${clk(S.b)}–${clk(S.w)}</span><i aria-hidden="true">›</i></span>
@@ -3243,13 +3392,13 @@ function sleepNotes(k){ const S = sleepOf(k), g = sleepGoal(), out = [], add = (
   if (S.awake > 45) add('moon', `Du var vågen ${hm(S.awake)} i løbet af natten. Koffein efter kl. 14, alkohol og et varmt soveværelse giver ofte uro.`, true);
   return out; }
 function openSleep(k, fetch){ const todayK = iso(new Date()); k = k || todayK; const S = sleepOf(k), g = sleepGoal(), nm = esc(state.settings.hsSleepName || 'Min uge søvn');
-  const btns = `<button class="btn full" onclick="runSleepShortcut()">1 · Kør genvejen "${nm}"</button>
+  const btns = HKN ? `<button class="btn full" onclick="hkSleepNow('${k}')"${hkBusy ? ' disabled' : ''}>${hkBusy ? 'Henter …' : '↻ Hent fra Sundhed'}</button>` : `<button class="btn full" onclick="runSleepShortcut()">1 · Kør genvejen "${nm}"</button>
     <button class="btn full ghost" style="margin-top:8px" onclick="pasteHealth()">2 · 📋 Indsæt data fra genvejen</button>
     <button class="btn full gray" style="margin-top:8px" onclick="openGuide('sleep')">📖 Har du ikke genvejen? Se hvordan</button>`;
   const man = `<div class="row" style="gap:6px;align-items:flex-end"><label class="slpt">Faldt i søvn<input class="field" id="slB" type="time" value="${S ? clk(S.b) : '23:00'}"></label>
     <label class="slpt">Vågnede<input class="field" id="slW" type="time" value="${S ? clk(S.w) : '07:00'}"></label><button class="btn" style="margin-bottom:10px" onclick="manualSleep('${k}')">Gem</button></div>`;
   let body;
-  if (!S) body = `<div class="muted" style="margin-bottom:12px">${k === todayK ? 'Hent nattens søvn fra Apple Watch – så får du søvnfaser, søvnunderskud og et forslag til sengetid.' : 'Der er ingen søvn for den nat.'} Genvejen henter de sidste 7 nætter på én gang.</div>
+  if (!S) body = `<div class="muted" style="margin-bottom:12px">${k === todayK ? 'Hent nattens søvn fra Apple Watch – så får du søvnfaser, søvnunderskud og et forslag til sengetid.' : 'Der er ingen søvn for den nat.'} ${HKN ? 'Appen henter selv søvnen fra Sundhed, når du åbner den. Mangler den, så tjek, at uret sporer søvn (Sundhed → Søvn), og at Min uge må læse Søvn (Sundhed → dit profilbillede → Apps → Min uge).' : 'Genvejen henter de sidste 7 nætter på én gang.'}</div>
     ${btns}<div class="muted" style="margin:16px 0 6px">Eller skriv tiderne ind selv:</div>${man}`;
   else { const st = S.deep + S.core + S.rem, un = Math.max(0, S.min - st), N = sleepNotes(k), plan = k === todayK ? sleepPlan(k) : null;
     const row = (c, l, v, typ) => `<div class="slps"><i class="h-${c}"></i><span>${l}${typ ? `<small>${typ}</small>` : ''}</span><b>${hm(v)}</b><em>${c === 'a' ? '' : Math.round(v / S.min * 100) + ' %'}</em></div>`;
@@ -3261,7 +3410,7 @@ function openSleep(k, fetch){ const todayK = iso(new Date()); k = k || todayK; c
       ${plan ? `<div class="mtodo"><b>${icoS('bulb')}I aften</b><div style="margin-top:4px">Gå i seng ca. kl. <strong>${plan.bed}</strong> for at nå ${hm(g)} søvn, hvis du står op ca. kl. ${plan.wake} som normalt.</div></div>` : ''}
       <div class="muted" style="font-size:11px;margin-top:10px">Apple Watch skønner søvnfaserne ud fra puls og bevægelse. Brug dem som pejlemærke – ikke som en diagnose.</div>
       <details class="more"${fetch ? ' open' : ''}><summary>Hent igen eller ret i hånden</summary><div>${btns}<div class="muted" style="margin:14px 0 6px">Ret tiderne:</div>${man}</div></details>`; }
-  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" id="slpSheet"><div class="grab"></div>
     <div class="shead"><h3>🌙 Søvn ${nightName(k)}</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>${body}</div>`; }
 function manualSleep(k){ const t = v => { const m = String(v || '').match(/(\d{1,2})[:.](\d{2})/); return m ? +m[1]*60 + +m[2] : null; };
   let b = t($('#slB').value); const w = t($('#slW').value); if (b == null || w == null) { toast('Skriv, hvornår du faldt i søvn og vågnede'); return; }
@@ -3348,6 +3497,9 @@ function energy(k){ const G = goalFor(k), w = curWeight(k), bmr = G.bmr, neat = 
 function fmt(n){ return Math.abs(r0(n)).toLocaleString('da-DK'); }
 function balText(b){ return b < 0 ? `${fmt(b)} kcal underskud` : b > 0 ? `${fmt(b)} kcal overskud` : 'i balance'; }
 function healthBar(k){ const H = hOf(k);
+  if (HKN) { if (k > iso(new Date())) return '';
+    return H && H.src ? `<div class="hbar ok"><span>⌚ <b>${fmt(H.steps || 0)}</b> skridt · <b>${fmt(H.active || 0)}</b> kcal aktiv</span><button onclick="openHealth('${k}')">Mere ›</button></div>`
+      : `<div class="hbar"><div><b>⌚ Bevægelse fra Sundhed</b><small>Hentes automatisk fra Apple Watch og iPhone</small></div><div class="hbtns"><button class="pri" onclick="hkSync(true)">↻ Hent nu</button></div></div>`; }
   if (H && H.src) return `<div class="hbar ok"><span>⌚ <b>${fmt(H.steps || 0)}</b> skridt · <b>${fmt(H.active || 0)}</b> kcal aktiv <small>kl. ${H.at}</small></span><button onclick="pasteHealth()">↻ Opdater</button></div>`;
   return `<div class="hbar"><div><b>⌚ Hent dagens bevægelse</b><small>Skridt og aktiv energi fra Apple Watch</small></div><div class="hbtns"><button class="pri" onclick="pasteHealth()">📋 Indsæt data</button><button onclick="runShortcut()">Kør genvej</button></div></div>`; }
 /* Energibalance i dagens overblik: forventet balance i dag (ved dit mål) eller resultatet for en afsluttet dag. Detaljer i et bundpanel */
@@ -3372,7 +3524,7 @@ function openEnergy(k){ const P = energyPlan(k), E = P.E, today = P.today, max =
       <div class="row between"><span>${today ? 'Status lige nu' : 'Resultat'}</span><b>${signed(E.bal)} kcal</b></div></div>
     <div class="muted">${balText(today && P.ahead ? P.G.kcal - E.burn : E.bal)}${today && P.ahead ? ' ved dit mål' : ''}${E.measured ? ` · målt af Apple Sundhed${today && E.at ? ' kl. ' + E.at : ''}` : today ? ' · forbrændingen er et skøn for hele dagen' : ''}</div>${warn}
     <div class="muted" style="margin-top:8px">Forbrænding = hvilestofskifte + hverdagsbevægelse + træning. Brug tallet som retning, ikke som facit. Ugens balance finder du under Fremgang.</div>
-    <div class="sacts"><button class="btn gray" onclick="openHealth()">${icoS('watch')}${E.measured || E.steps ? 'Opdater fra Apple Sundhed' : 'Hent fra Apple Watch'}</button></div></div>`; }
+    <div class="sacts"><button class="btn gray" onclick="openHealth('${k}')">${icoS('watch')}${E.measured || E.steps ? 'Opdater fra Apple Sundhed' : 'Hent fra Apple Watch'}</button></div></div>`; }
 function energyWeekCard(){ const wds = [1,2,3,4,5,6,0], todayK = iso(new Date());
   const ks = wds.map(keyForWeekday), Es = ks.map(k => k <= todayK && (state.days[k] || {}).food?.length ? energy(k) : null);
   const done = Es.filter((E,i) => E && ks[i] < todayK), sum = done.reduce((a,E) => a + E.bal, 0), mx = Math.max(300, ...done.map(E => Math.abs(E.bal)));
@@ -3656,7 +3808,12 @@ function renderSettings(){
     <div class="gnote">1. Tryk "Hent gratis nøgle", log ind med din Google-konto og tryk <b>Create API key</b>.<br>2. Kopiér nøglen og sæt den ind ovenfor.<br>Nøglen gemmes kun på din telefon. Billederne sendes til Google, som må bruge dem til at forbedre deres AI.</div>
 
     <div class="gtitle">Apple Watch / Sundhed</div>
-    <div class="group">
+    ${HKN ? `<div class="group">
+      <div class="srow"><span>Senest hentet</span><span class="sv">${state.hkSync ? dk(new Date(state.hkSync), { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : 'Aldrig'}</span></div>
+      <button class="srow act" onclick="hkSync(true)">↻ Hent fra Sundhed nu</button>
+      <button class="srow act" onclick="closeSettings();openHealth()">⌚ Se dagens tal fra Sundhed</button></div>
+    <div class="gnote">Appen henter selv skridt, aktiv energi, træning, søvn, puls${cycOn() ? ', cyklus, håndledstemperatur' : ''} og vægt fra Sundhed, når du åbner den. Den læser kun. Adgangen styres i Sundhed → dit profilbillede → Apps → Min uge.</div>`
+    : `<div class="group">
       ${srow('Genvejens navn', `<input type="text" value="${esc(g.hsName || 'Min uge sundhed')}" style="text-align:right;width:190px;max-width:55vw" onchange="setS('hsName',this.value.trim()||'Min uge sundhed')">`)}
       <div class="srow"><span>Senest hentet</span><span class="sv">${state.lastHealth ? dk(new Date(state.lastHealth), { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : 'Aldrig'}</span></div>
       <button class="srow act" onclick="openHealth()">⌚ Hent skridt og bevægelse nu</button></div>
@@ -3666,7 +3823,7 @@ function renderSettings(){
       <button class="srow act" onclick="openSleep()">🌙 Hent søvn nu</button></div>
     <div class="group" style="margin-top:8px"><button class="srow act" onclick="openGuide()">📖 Sådan laver du skridt-genvejen</button>
       <button class="srow act" onclick="openGuide('sleep')">📖 Sådan laver du søvn-genvejen</button></div>
-    <div class="gnote">Skridt-genvejen henter de sidste 7 dage og søvn-genvejen de sidste 7 nætter, så glemte dage bliver udfyldt næste gang. Begge bruger samme »Indsæt data«-knap.</div>
+    <div class="gnote">Skridt-genvejen henter de sidste 7 dage og søvn-genvejen de sidste 7 nætter, så glemte dage bliver udfyldt næste gang. Begge bruger samme »Indsæt data«-knap.</div>`}
 
     <div class="gtitle">Udseende</div>
     <div class="group"><div style="padding:10px 12px"><div class="wtog" style="margin-bottom:0">${[['auto','Automatisk'],['light','Lys'],['dark','Mørk']].map(([v, l]) => `<button class="${(g.theme || 'auto') === v ? 'on' : ''}" onclick="setTheme('${v}')">${l}</button>`).join('')}</div></div></div>
@@ -3682,8 +3839,8 @@ function renderSettings(){
       <div class="srow"><span>Seneste backup</span><span class="sv" style="color:${ago == null || ago > 14 ? '#e11d48' : '#737373'}">${ago == null ? 'Aldrig' : ago === 0 ? 'I dag' : `${ago} dage siden`}</span></div>
       <button class="srow act" onclick="exportData()">⬇️ Gem backup <small>Gem filen i Filer / iCloud</small></button>
       <button class="srow act" onclick="$('#restoreIn').click()">⬆️ Gendan fra backup</button>
-      <button class="srow act red" onclick="if(confirm('Slet ALT gemt data på denne telefon? Tag en backup først.')){localStorage.removeItem(KEY);location.reload()}">Slet alle data</button></div>
-    <div class="gnote">Alt du taster ind – mad, træning, aktiviteter og indstillinger – gemmes med det samme på telefonen og bliver der, når appen opdateres. Det forsvinder kun, hvis du sletter appen fra hjemmeskærmen eller rydder Safaris data. Tag derfor en backup en gang imellem.</div>
+      <button class="srow act red" onclick="wipeAll()">Slet alle data</button></div>
+    <div class="gnote">Alt du taster ind – mad, træning, aktiviteter og indstillinger – gemmes med det samme på telefonen og bliver der, når appen opdateres. Det forsvinder kun, hvis du ${HKN ? 'sletter appen' : 'sletter appen fra hjemmeskærmen eller rydder Safaris data'}. Tag derfor en backup en gang imellem.</div>
     <div class="gnote" style="margin-bottom:20px">Appen er generel vejledning og erstatter ikke lægens vurdering.</div>`;
 }
 function backupNag(){
@@ -3695,7 +3852,13 @@ function backupNag(){
 }
 async function exportData(){
   let photos = []; try { photos = await pAll(); } catch(e) {}
-  const name = 'min-uge-backup-' + iso(new Date()) + '.json', json = JSON.stringify(Object.assign({}, state, { photos })), file = new File([json], name, { type:'application/json' });
+  const name = 'min-uge-backup-' + iso(new Date()) + '.json', json = JSON.stringify(Object.assign({}, state, { photos }));
+  if (HKN) { // WebView'et kan ikke downloade filer, så iPhone-appen bruger delingsarket
+    let r; try { r = await hkCall('shareBackup', { name, json }); } catch (e) { toast('Kunne ikke gemme backup'); return; }
+    if (!r || !r.completed) return;
+    state.lastBackup = iso(new Date()); save(); toast('💾 Backup gemt'); render(); return;
+  }
+  const file = new File([json], name, { type:'application/json' });
   try {
     if (navigator.canShare && navigator.canShare({ files:[file] })) await navigator.share({ files:[file], title:'Min uge – backup' });
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); }
@@ -3713,6 +3876,11 @@ function importData(inp){
   });
 }
 function setSex(v){ state.settings.sex = v; save(); toast(v === 'm' ? '♂ Mand – kalorier er beregnet for mænd' : '♀ Kvinde'); render(); }
+async function wipeAll(){
+  if (!confirm('Slet ALT gemt data på denne telefon? Tag en backup først.')) return;
+  if (HKN) { hkReady = false; clearTimeout(hkT); hkT = 0; try { await hkCall('saveState', { json: '' }); } catch (e) {} }
+  localStorage.removeItem(KEY); location.reload();
+}
 function setS(k, v){ state.settings[k] = v; save(); toast('Gemt'); header(); }
 function goalsOn(g){ return (state.settings.goals || []).includes(g); }
 function toggleGoal(g, on){ const s = state.settings, cur = (s.goals || []).filter(x => x !== g); if (on) cur.push(g); s.goals = cur; save(); toast(on ? 'Mål tilføjet' : 'Mål fjernet'); render(); }
@@ -3834,7 +4002,7 @@ function obSave(){ const g = state.settings, n = id => { const el = $('#' + id);
   save(); }
 function obNext(){ obSave(); if (obStep < OB_STEPS - 1) { obStep++; drawOb(); } else obDone(); }
 function obBack(){ obSave(); obStep = Math.max(0, obStep - 1); drawOb(); }
-function obDone(){ obSave(); state.onboarded = true; save(); closeSheet(); render(); toast('Alt er klar – god uge!'); }
+function obDone(){ obSave(); state.onboarded = true; save(); closeSheet(); render(); toast('Alt er klar – god uge!'); if (HKN) setTimeout(() => hkSync(), 1200); }
 function drawOb(){
   const g = state.settings, ic = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   let body;
@@ -3931,7 +4099,8 @@ artify(document.body);
 artObserver.observe(document.body, ART_OBS_OPTS);
 render();
 checkBadges(badgesNew);
-if (!state.onboarded) openOnboarding();
+if (HKN) hkStart();
+if (!state.onboarded && !hkFresh) openOnboarding();
 </script>
 </body>
 </html>
