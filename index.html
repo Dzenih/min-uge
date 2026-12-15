@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,8 +14,8 @@
 <script>try { const t = localStorage.getItem('minuge-theme') || 'auto'; document.documentElement.dataset.theme = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; } catch (e) {}</script>
 <style>
   :root {
-    --teal: #1A1A1A; --teal2: #1A1A1A; --ink: #1E2B2A; --muted: #6E7A77; --line: #E4E0D6;
-    --bg: #F5F3EE; --card: #fff; --orange: #B0853F; --red: #B5654A; --blue: #3F7A8C; --violet: #7D6B93;
+    --teal: #1A1A1A; --teal2: #1A1A1A; --ink: #1E2B2A; --muted: #5B6663; --line: #E4E0D6;
+    --bg: #F5F3EE; --card: #fff; --orange: #B0853F; --red: #9F5941; --blue: #3A7081; --violet: #736287;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 16px; }
@@ -78,7 +78,7 @@
   .thumb { width: 48px; height: 48px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; }
   .entry .t { flex: 1; min-width: 0; }
-  .entry .t b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .entry .t b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; }
   .entry .k { text-align: right; font-size: 14px; font-weight: 600; }
   .entry .k span { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
   .scanbox { position: relative; border-radius: 16px; overflow: hidden; background: var(--ink); aspect-ratio: 4/3; margin-bottom: 10px; }
@@ -92,11 +92,14 @@
   .lg { display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--soft); border-radius:12px; padding:8px 10px; margin-top:8px; font-size:14px; }
   .lg .st { display:flex; align-items:center; gap:4px; } .lg .st button { width:32px; height:32px; border-radius:99px; background:var(--soft2); font-size:18px; } .lg .st b { min-width:34px; text-align:center; font-size:17px; }
   .lg .kg button { padding:4px 9px; border-radius:99px; background:var(--soft2); font-size:12px; margin-right:3px; } .lg .kg button.on { background:var(--ink); color:var(--on-teal); }
+  .wk { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+  .wk .d { background:var(--card); border-radius:12px; padding:7px 2px; text-align:center; font-size:12px; border:1px solid var(--line); }
+  .wk .d b { display:block; font-size:13px; } .wk .d .e { display:block; margin:3px 0; }
   .mw .d span { display:block; font-size:16px; line-height:1.3; }
   .scale { display:flex; gap:4px; margin:4px 0 10px; } .scale button { flex:1; font-size:22px; padding:6px 0; border-radius:12px; background:var(--soft); filter:grayscale(.7); opacity:.7; }
   .scale button.on { background:var(--soft); filter:none; opacity:1; outline:2px solid var(--ink); }
-  .del { color: #a3a3a3; font-size: 18px; padding: 4px; }
-  .star { font-size: 18px; padding: 4px; color: var(--line2); } .star.on { color: #f59e0b; }
+  .del { color: var(--muted); font-size: 18px; padding: 4px; }
+  .star { font-size: 18px; padding: 4px; color: var(--muted); } .star.on { color: #f59e0b; }
 
   /* Sheet */
   .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 40; }
@@ -122,6 +125,7 @@
   .wtog button.on { background:var(--card); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12); }
   .card.wloc { padding-top: 10px; padding-bottom: 10px; }
   .wloc .wtog { margin-bottom:4px; }
+  .wkseg { position:sticky; top:calc(8px + env(safe-area-inset-top)); z-index:5; box-shadow:0 0 0 8px var(--bg); }
   .wloc .wtog button { padding:10px 6px; font-size:15px; }
   .wloc-tip { font-size:14px; }
   .wltip { margin-top:4px; } .wltip summary { font-size:13px; color:var(--muted); font-weight:600; padding:2px 4px; }
@@ -184,7 +188,7 @@
   .ex .top .t { flex: 1; }
   .ex .top .t b { display: block; font-size: 16px; }
   .ex .top .t span { font-size: 13px; color: var(--muted); }
-  .ex .chev { color: #a3a3a3; transition: transform .2s; }
+  .ex .chev { color: var(--muted); transition: transform .2s; }
   .ex.open .chev { transform: rotate(90deg); }
   .ex .body { padding: 0 12px 12px; }
   .fig { background: var(--soft); border-radius: 14px; margin-bottom: 10px; }
@@ -223,14 +227,15 @@
   .settings label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 
   /* ===== Nordic design (se designguiden i appen) ===== */
-  :root { --teal:#1A1A1A; --teal2:#1A1A1A; --warn:#8E2A22; --ink:#1E2B2A; --muted:#6E7A77; --line:#E4E0D6; --bg:#F5F3EE; --orange:#B0853F; --red:#B5654A; --track:#EEEBE3; --spruce-t:#E9E9E9; --birch-t:#F4EBDA; --fjord-t:#E2EEF1; --heather-t:#ECE8F1; --clay-t:#F6E7E1; }
+  :root { --teal:#1A1A1A; --teal2:#1A1A1A; --warn:#8E2A22; --ink:#1E2B2A; --muted:#5B6663; --line:#E4E0D6; --bg:#F5F3EE; --orange:#B0853F; --red:#9F5941; --track:#EEEBE3; --spruce-t:#E9E9E9; --birch-t:#F4EBDA; --fjord-t:#E2EEF1; --heather-t:#ECE8F1; --clay-t:#F6E7E1; }
   html, body { font-family: -apple-system, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
   header { background: var(--teal); color: var(--on-teal); border-radius: 0; padding: calc(10px + env(safe-area-inset-top)) 18px 6px; }
   header .htop { display:flex; align-items:flex-start; justify-content:space-between; }
   header .date { color: var(--on-teal); opacity: .9; font-size: 13px; font-weight: 500; }
   header h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; margin-top: 0; }
-  header .sub { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; opacity:1; }
-  header .sub span { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:99px; padding:4px 10px; font-size:12px; font-weight:500; }
+  header .sub { display:flex; flex-wrap:wrap; gap:10px 6px; margin-top:8px; opacity:1; }
+  header .sub span { color:inherit; font-size:12px; font-weight:500; padding:2px 0; }
+  header .sub button { background:var(--card); color:var(--ink); border:8px solid transparent; border-inline:0; background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--line); border-radius:99px; padding:0 11px; margin-block:-8px; font-size:12.5px; font-weight:500; }
   .gear { width:40px; height:40px; border-radius:99px; background:var(--card); color:var(--teal); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; margin-top:4px; }
   .gear svg { width:20px; height:20px; }
   main { padding: 8px 14px 14px; }
@@ -242,7 +247,7 @@
   .action { box-shadow:none; border:1px solid var(--line); border-radius:20px; }
   .bar { height: 8px; background: var(--track); }
   nav { grid-template-columns: repeat(5, 1fr); background: rgba(255,255,255,.92); border-top: 1px solid var(--line); align-items: end; }
-  nav button { color: var(--muted); font-weight: 500; font-size: 10.5px; gap: 3px; }
+  nav button { color: var(--muted); font-weight: 500; font-size: 11px; gap: 3px; }
   nav button svg.i { width: 24px; height: 24px; }
   nav button.on { color: var(--teal); font-weight: 600; }
   nav .plusbtn { padding: 0; }
@@ -281,15 +286,15 @@
   .nums3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; border-top:1px solid var(--line); padding-top:12px; text-align:center; }
   .cal { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-top:12px; text-align:center; }
   .cal b { font-size:11px; color:var(--muted); font-weight:600; }
-  .cal span { position:relative; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:13px; border-radius:99px; font-variant-numeric:tabular-nums; }
-  .cal span.a { background:var(--teal); color:var(--on-teal); font-weight:700; } .cal span.x { background:var(--line2); }
-  .cal span.t { box-shadow: inset 0 0 0 2px var(--orange); } .cal span.f { color:#B9B4A8; }
-  .cal span.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
-  .cal span i { position:absolute; bottom:2px; width:5px; height:5px; border-radius:9px; background:var(--red); }
+  .cal :is(span,button) { position:relative; aspect-ratio:1; padding:0; display:flex; align-items:center; justify-content:center; font-size:13px; border-radius:99px; font-variant-numeric:tabular-nums; }
+  .cal :is(span,button).a { background:var(--teal); color:var(--on-teal); font-weight:700; } .cal :is(span,button).x { background:var(--line2); }
+  .cal :is(span,button).t { box-shadow: inset 0 0 0 2px var(--orange); } .cal :is(span,button).f { color:#B9B4A8; }
+  .cal :is(span,button).sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .cal :is(span,button) i { position:absolute; bottom:2px; width:5px; height:5px; border-radius:9px; background:var(--red); }
   .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin-top:8px; } .legend i { display:inline-block; width:9px; height:9px; border-radius:9px; margin-right:4px; vertical-align:-1px; }
   .la { background:var(--teal); } .lx { background:var(--line2); } .lp { background:var(--red); }
   /* Cyklus */
-  .cal span i.p, .legend i.lpp { background:transparent; box-shadow:inset 0 0 0 1.5px var(--red); }
+  .cal :is(span,button) i.p, .legend i.lpp { background:transparent; box-shadow:inset 0 0 0 1.5px var(--red); }
   .sheet.cyc { max-height:92vh; max-height:92dvh; }
   .cyhero { display:flex; gap:14px; align-items:center; background:var(--soft); border-radius:18px; padding:14px; margin-bottom:10px; }
   .cyd { flex:none; width:76px; height:76px; border-radius:50%; background:var(--card); border:3px solid var(--line2); display:flex; flex-direction:column; align-items:center; justify-content:center; }
@@ -354,7 +359,7 @@
 .gkey{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 6px;font-weight:600}
 .gex{margin-top:6px;background:var(--card);border-radius:10px;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
 .gex span{background:var(--soft2);border-radius:6px;padding:1px 6px;font-family:-apple-system,system-ui,sans-serif;font-weight:600}
-  .cal span em { position:absolute; font-style:normal; font-size:9px; right:1px; top:-2px; }
+  .cal :is(span,button) em { position:absolute; font-style:normal; font-size:9px; right:1px; top:-2px; }
   /* Designikoner (se designguiden i appen) */
   .ico { width:1.15em; height:1.15em; display:inline-block; vertical-align:-0.2em; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; color:inherit; }
   .scale .ico { width:24px; height:24px; color:var(--ink); }
@@ -380,8 +385,8 @@
   .dg .type-b { font-size:14px; color:var(--muted); margin:0; }
 
   /* ===== Redesign 2026: farvevariabler (lys) ===== */
-  :root { --on-teal:#fff; --soft:#F2F1ED; --soft2:#E8E6E0; --hair:#EFEDE8; --line2:#D4CFC4; --ink2:#4F5856; --c-food:#2F5D50; --c-prot:#7D6B93; --c-move:#3F7A8C; --c-blood:#C8453B; --cy-pe:#F3D6D2; --cy-f1:#DDEBE5; --cy-f2:#B9D7CA;
-    --c-sleep:#5A6B9A; --sl-deep:#34416B; --sl-core:#6B86B5; --sl-rem:#8FC1D6; --sl-awake:#D9A35E; }
+  :root { --on-teal:#fff; --soft:#F2F1ED; --soft2:#E8E6E0; --hair:#EFEDE8; --line2:#D4CFC4; --ink2:#4F5856; --c-food:#2F5D50; --c-prot:#736287; --c-move:#3A7081; --c-blood:#C8453B; --cy-pe:#F3D6D2; --cy-f1:#DDEBE5; --cy-f2:#B9D7CA;
+    --c-sleep:#576895; --sl-deep:#34416B; --sl-core:#6B86B5; --sl-rem:#8FC1D6; --sl-awake:#D9A35E; }
 
   /* Opsummering efter træning (Hevy/Strava) */
   .sumhero { display:flex; align-items:center; gap:12px; background:var(--teal); color:var(--on-teal); border-radius:18px; padding:14px 16px; margin-bottom:10px; }
@@ -489,8 +494,8 @@
   .slps { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
   .slps > span { flex:1; } .slps small { display:block; font-size:11.5px; color:var(--muted); }
   .slps em { width:42px; text-align:right; font-style:normal; font-size:13px; color:var(--muted); }
-  .slpt { flex:1; font-size:12px; color:var(--muted); } .slpt .field { margin-top:4px; }
-  .slphint { display:flex; align-items:center; gap:6px; width:calc(100% - 102px); margin:6px 0 0 102px; padding:6px 10px; border-radius:10px; background:var(--soft); font-size:12px; color:var(--ink2); text-align:left; }
+  .slpt { flex:1; font-size:12px; color:var(--muted); } .slpt .field { margin-top:4px; font-size:16px; color:var(--ink); }
+  .slphint { display:flex; align-items:center; gap:6px; width:calc(100% - 88px); margin:6px 0 0 88px; padding:6px 10px; border-radius:10px; background:var(--soft); font-size:12px; color:var(--ink2); text-align:left; }
   .slphint .ico { color:var(--c-sleep); font-size:15px; flex:none; } .slphint i { margin-left:auto; font-style:normal; color:var(--muted); }
   .slphint.slfull { width:100%; margin:10px 0 0; padding:9px 12px; font-size:13px; }
   .slpw { display:flex; gap:6px; margin:10px 0 4px; } .slpnw { white-space:nowrap; }
@@ -499,7 +504,7 @@
   .slpwb .bx::after { content:''; position:absolute; left:-3px; right:-3px; bottom:var(--g); border-top:1px dashed var(--line2); }
   .slpwb .st { display:flex; flex-direction:column-reverse; width:100%; border-radius:6px 6px 2px 2px; overflow:hidden; }
   .slpwb .st i { min-height:0; }
-  .slpwb small { color:var(--muted); } .slpwb small.ok { color:var(--c-food); font-weight:600; }
+  .slpwb small { font-size:11px; color:var(--muted); } .slpwb small.ok { color:var(--c-food); font-weight:600; }
 
   /* Mad: søgefelt, måltider og regnestykke (MyFitnessPal/MacroFactor) */
   .searchbar { display:flex; gap:6px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:6px 6px 6px 14px; margin-bottom:10px; }
@@ -591,7 +596,7 @@
   [data-theme=dark] nav { background:rgba(18,21,20,.92); }
   [data-theme=dark] .backdrop { background:rgba(0,0,0,.6); }
   [data-theme=dark] .scanbox { background:#000; }
-  [data-theme=dark] .cal span.f { color:#5A625F; }
+  [data-theme=dark] .cal :is(span,button).f { color:#5A625F; }
   [data-theme=dark] .toast button { color:#8A5A12; }
   [data-theme=dark] .rest .rctl button { background:rgba(0,0,0,.08); }
   [data-theme=dark] .field, [data-theme=dark] textarea, [data-theme=dark] select { color:var(--ink); }
@@ -624,9 +629,9 @@
   .slptags { display:flex; flex-wrap:wrap; gap:6px; }
   .slptags button { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:7px 12px 7px 10px; font-size:13.5px; }
   .slptags button .ico { font-size:16px; color:var(--c-sleep); }
-  .slptags button.on { background:var(--orange); border-color:var(--orange); color:var(--on-teal); font-weight:600; } .slptags button.on .ico { color:inherit; }
+  .slptags button.on { background:var(--orange); border-color:var(--orange); color:var(--ink); font-weight:600; } [data-theme=dark] .slptags button.on { color:var(--on-teal); } .slptags button.on .ico { color:inherit; }
   .slptags button.on.pos { background:var(--c-food); border-color:var(--c-food); }
-  .slptags small { font-size:10.5px; font-weight:500; opacity:.8; }
+  .slptags small { font-size:11px; font-weight:500; opacity:.8; }
   .slptr { display:flex; gap:6px; height:96px; margin:10px 0 2px; }
   .slptr button { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; padding:0; min-width:0; font-size:11px; color:var(--muted); }
   .slptr i { width:100%; max-width:34px; border-radius:7px 7px 3px 3px; min-height:3px; }
@@ -654,6 +659,19 @@
   .slpplay { display:flex; align-items:center; gap:8px; width:100%; margin:0 0 12px; padding:10px 12px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:13px; color:var(--ink); text-align:left; }
   .slpplay .ico { color:var(--c-sleep); font-size:18px; } .slpplay em { margin-left:auto; font-style:normal; font-weight:700; color:var(--c-sleep); }
   .actg.quick button:last-child:nth-child(3n+1) { grid-column:1 / -1; }
+  /* Trykflader: alt, man kan trykke på, er mindst 44×44 pt (Apple HIG). Små ikoner beholder deres udseende og får et usynligt trykområde (gennemsigtig kant). */
+  html { touch-action:manipulation; }
+  button, summary, .cyt input, .stepper input { min-height:44px; }
+  summary { padding-block:12px; } .wltip summary { padding:12px 4px; }
+  .btn.full { min-height:50px; }
+  .vnav button, .gear, .dclose, .searchbar .ib, .icpick button, .btn.small { min-width:44px; min-height:44px; }
+  .del, .star { min-width:44px; display:inline-grid; place-items:center; margin-block:-7px; }
+  .madd, .mmore { width:44px; height:44px; border:5px solid transparent; background-clip:padding-box; }
+  .added .chip button { width:44px; height:44px; border:11px solid transparent; background-clip:padding-box; margin:-11px -8px -11px -6px; }
+  .glink { margin-block:-12px; }
+  .mrow { gap:8px; } .mrow .ml { width:80px; }
+  .slptr, .slpw { gap:3px; } .cal { gap:2px; }
+  .ppb { display:block; width:100%; padding:0; line-height:0; }
 </style>
 </head>
 <body>
@@ -1793,16 +1811,17 @@ function header(){
   const w = weekInfo(), sch = schFor(now.getDay());
   const titles = { today:'I dag', food:'Mad', train:'Træning', week:'Fremgang', guide:'Designguide', sleep:'Søvn' };
   const overlay = settingsOpen || tab === 'guide' || tab === 'sleep';
-  $('#gear').innerHTML = overlay ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  const pageX = !settingsOpen && (tab === 'guide' || tab === 'sleep'); $('#gear').setAttribute('aria-label', pageX ? 'Luk' : 'Indstillinger');
+  $('#gear').innerHTML = pageX ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
   $('#hdrTitle').textContent = titles[tab];
   const work = workAt(now.getDay()) === 'office', st = viewK ? 0 : streak(), dn = daysSinceStart();
   const lead = st > 0 ? `🔥 ${st} ${st === 1 ? 'uge' : 'uger'} i træk` : dn <= 1 ? 'Dag 1 – velkommen' : `Dag ${dn}`;
-  $('#hdrSub').innerHTML = tab === 'sleep' && !settingsOpen ? sleepHdr() : overlay ? '<span>Gemmes automatisk på telefonen</span>' : `<span>${lead} · ${w.title}</span><span>${work ? '🏢 Kontor' : '🏡 Hjemme'}</span><span>${sch.e} ${sch.title}</span>`;
+  $('#hdrSub').innerHTML = tab === 'sleep' && !settingsOpen ? sleepHdr() : overlay ? '<span>Gemmes automatisk på telefonen</span>' : `<button onclick="goTab('week','uge')" aria-label="${lead.replace('🔥 ', '')} · ${w.title} – se din fremgang">${lead} · ${w.title}</button><button onclick="setWork(${now.getDay()},'${work ? 'home' : 'office'}')" aria-label="${work ? 'Kontordag' : 'Hjemmedag'} – tryk for at skifte til ${work ? 'hjemme' : 'kontor'}">${work ? '🏢 Kontor' : '🏡 Hjemme'}</button><button onclick="goTab('train')" aria-label="Dagens træning: ${sch.title} – se træning">${sch.e} ${sch.title}</button>`;
 }
 
 /* Hver fane har sin kategorifarve (fuld farve til overskrift/aktiv fane, lys tint til siden). Samme farver som logoets prikker. */
-const TAB_COLORS = { today:['#1A1A1A','#E9E9E9'], food:['#2F5D50','#E1ECE7'], train:['#3F7A8C','#E2EEF1'], week:['#7D6B93','#ECE8F1'], sleep:['#5A6B9A','#E6E9F2'] };
+const TAB_COLORS = { today:['#1A1A1A','#E9E9E9'], food:['#2F5D50','#E1ECE7'], train:['#3A7081','#E2EEF1'], week:['#736287','#ECE8F1'], sleep:['#576895','#E6E9F2'] };
 /* Mørk tilstand: [accent, baggrund, flade] pr. fane */
 const TAB_DARK = { today:['#E8E6E1','#121413','#222624'], food:['#6FB59E','#111614','#1C2723'], train:['#7DB7C9','#101517','#1B2528'], week:['#B3A3CC','#141318','#24212B'], sleep:['#9AA9D6','#121420','#1E2130'] };
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
@@ -1832,20 +1851,21 @@ let prevTab = 'today';
 function renderDrawer(){
   const d = $('#drawer');
   if (!settingsOpen) { d.innerHTML = ''; return; }
-  if (!d.firstElementChild) d.innerHTML = `
+  if (!d.firstElementChild) { if (HKN) aiStatus(); d.innerHTML = `
     <div class="backdrop drawer-bg" onclick="closeSettings()"></div>
     <div class="sheet settings-drawer" role="dialog" aria-label="Indstillinger">
       <div class="grab"></div>
       <div class="dhead"><h3>Indstillinger</h3><button class="dclose" onclick="closeSettings()" aria-label="Luk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div id="settingsBody"></div>
-    </div>`;
+    </div>`; }
   renderSettings();
 }
-function toggleSettings(){ if (tab === 'guide') backFromGuide(); else if (tab === 'sleep' && !settingsOpen) closeSleepPage(); else { settingsOpen = !settingsOpen; if (settingsOpen && HKN) aiStatus(); render(); } }
+function toggleSettings(){ if (tab === 'guide') backFromGuide(); else if (tab === 'sleep' && !settingsOpen) closeSleepPage(); else { settingsOpen = !settingsOpen; render(); } }
 function closeSettings(){ settingsOpen = false; render(); }
 function backFromGuide(){ tab = prevTab; settingsOpen = true; render(); }
 function openDesignGuide(){ if (tab !== 'guide') prevTab = tab; tab = 'guide'; settingsOpen = false; render(); scrollTo(0,0); }
-document.querySelectorAll('nav button[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; settingsOpen = false; render(); scrollTo(0,0); });
+function goTab(t, seg){ tab = t; if (seg) wkSeg = seg; settingsOpen = false; render(); scrollTo(0,0); }
+document.querySelectorAll('nav button[data-tab]').forEach(b => b.onclick = () => goTab(b.dataset.tab));
 
 /* Ugenavigation og dagsstrip vises på alle faner. Valgt dag = vIso() */
 function weekNav(){
@@ -1916,7 +1936,7 @@ function todaySummary(k){
     ${energyRow(k)}
     <div class="qts">${qt('drop', 'var(--c-move)', `${String(d.water*0.25).replace('.',',')} l`, 'af 2 l vand', 'addWater()', 'Tilføj et glas vand')}
       ${qt('scale', 'var(--ink)', hasW ? `${String(curWeight(k)).replace('.',',')} kg` : '–', hasW ? 'vægt' : 'log vægt', 'openWeight()', 'Vægt')}
-      ${qt('calendar', 'var(--c-food)', `${w.n} af ${wg}`, 'aktive dage', "tab='week';render();scrollTo(0,0)", 'Aktive dage denne uge')}</div>
+      ${qt('calendar', 'var(--c-food)', `${w.n} af ${wg}`, 'aktive dage', "goTab('week','uge')", 'Aktive dage denne uge')}</div>
     <div class="sumbtns"><button class="btn" onclick="openAdd()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Tilføj mad</button><button class="btn gray" onclick="snap()" aria-label="Tag billede af maden"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></button></div>
   </div>`;
 }
@@ -2016,7 +2036,7 @@ function openChecks(keep){
     ${CHECK_LIB.map(([g, xs]) => `<h4 class="sh">${g}</h4><div class="checks">${xs.map(x => chip(x, on.has(x.id), 'toggleCheckItem')).join('')}</div>`).join('')}
     <h4 class="sh">Dine egne</h4>
     ${own.length ? `<div class="checks" style="margin-bottom:10px">${own.map(x => chip(x, true, 'removeCheckItem')).join('')}</div><div class="muted" style="margin:-4px 0 10px">Tryk på et af dine egne punkter for at fjerne det.</div>` : ''}
-    <div class="ckadd"><input class="field" id="ckName" placeholder="Fx Allergipille eller Gå med hunden" maxlength="40" enterkeyhint="done" onkeydown="if(event.key==='Enter')addCustomCheck()"><button class="btn small" onclick="addCustomCheck()">Tilføj</button></div>
+    <div class="ckadd"><input class="field" id="ckName" aria-label="Nyt punkt på tjeklisten" placeholder="Fx Allergipille eller Gå med hunden" maxlength="40" enterkeyhint="done" onkeydown="if(event.key==='Enter')addCustomCheck()"><button class="btn small" onclick="addCustomCheck()">Tilføj</button></div>
     <div class="icpick" role="radiogroup" aria-label="Ikon">${CHECK_ICONS.map(n => `<button class="${n === newCheckIc ? 'on' : ''}" role="radio" aria-checked="${n === newCheckIc}" aria-label="Ikon ${n}" onclick="pickCheckIc('${n}')">${icoS(n)}</button>`).join('')}</div></div>`;
   if (top) $('#overlay .sheet').scrollTop = top;
 }
@@ -2052,7 +2072,7 @@ function foodEntry(f){ return `
           <div class="thumb">${f.photo ? `<img src="${f.photo}">` : esc(f.e || '🍽️')}</div>
           <div class="t"><b>${esc(f.name)}</b><span class="muted">${esc(f.time)}${f.g ? ' · ' + f.g + ' g' : ''}</span></div>
           <div class="k">${r0(f.kcal)} kcal<span>${r0(f.p)} g protein</span></div>
-          <button class="star ${isFav(f.name)?'on':''}" onclick="event.stopPropagation();toggleFav('${f.id}')" aria-label="Favorit">★</button>
+          <button class="star ${isFav(f.name)?'on':''}" onclick="event.stopPropagation();toggleFav('${f.id}')" aria-label="Favorit" aria-pressed="${isFav(f.name)}">★</button>
           <button class="del" onclick="event.stopPropagation();delFood('${f.id}')" aria-label="Slet">✕</button>
         </div>`; }
 function renderFood(){
@@ -2231,7 +2251,7 @@ function favBody(){
   let h = y.length ? `<button class="btn full gray" style="margin-bottom:8px" onclick="copyYesterday()">📋 Kopiér gårsdagens mad · ${y.length} ting · ${r0(y.reduce((a,f)=>a+f.kcal,0))} kcal</button>` : '';
   if (state.meals.length) h += `<h4 class="sh">💾 Gemte måltider</h4>` + state.meals.map((m,i) => { const k = m.items.reduce((a,f)=>a+f.kcal,0), p = m.items.reduce((a,f)=>a+(f.p||0),0);
     return `<div class="row" style="gap:6px"><button class="opt" style="flex:1" onclick="addMeal(${i})"><span class="e">${esc(m.e)}</span><span class="t"><b>${esc(m.name)}</b><span>${m.items.length} ting · ${r0(k)} kcal · ${r0(p)} g protein</span></span><span class="plus">＋</span></button><button class="del" onclick="delMeal(${i})">✕</button></div>`; }).join('');
-  if (state.favs.length) h += `<h4 class="sh">⭐ Favoritter</h4>` + state.favs.map((f,i) => `<div class="row" style="gap:6px"><div style="flex:1">${favOpt(f, `addFood(clean(state.favs[${i}]))`)}</div><button class="del" onclick="unFav(${i})">✕</button></div>`).join('');
+  if (state.favs.length) h += `<h4 class="sh">⭐ Favoritter</h4>` + state.favs.map((f,i) => `<div class="row" style="gap:6px"><div style="flex:1">${favOpt(f, `addFood(clean(state.favs[${i}]))`)}</div><button class="del" onclick="unFav(${i})" aria-label="Fjern favorit">✕</button></div>`).join('');
   if (rec.length) h += `<h4 class="sh">🕒 Spiser du tit</h4>` + rec.map((f,i) => favOpt(f, `addFood(clean(recentFoods()[${i}]))`)).join('');
   return h || '<div class="muted">Her kommer dine favoritter, gemte måltider og det du spiser tit. Tryk ★ ved en ret under Mad, eller "💾 Gem som måltid" når du har tilføjet flere ting.</div>';
 }
@@ -2943,7 +2963,7 @@ function checkinCard(k, sheet){
   const isOn = ([id,,, t]) => t === 'feel' ? f === id : !!m[id];
   const tap = ([id,,, t]) => t === 'feel' ? `setFeel('${k}','${id}')` : `setMood('${id}',${m[id] ? 0 : 1},'${k}')`;
   const bico = ([id, ic]) => `<svg class="ico" aria-hidden="true"${id === 'cramps' ? ' style="color:var(--c-blood)"' : ''}><use href="#i-${ic}"/></svg>`;
-  const SL = sleepOf(k), SC = SL && sleepScore(k), hint = full => SL ? `<button class="slphint${full ? ' slfull' : ''}" onclick="closeSheet();openSleepPage('${k}')">${icoS('watch')}${full ? 'Søvn i nat er målt' : 'Målt'}: <b>${hm(SL.min)}</b> · søvnscore <b>${SC.total}</b><i aria-hidden="true">›</i></button>` : '';
+  const SL = sleepOf(k), SC = SL && sleepScore(k), hint = full => SL ? `<button class="slphint${full ? ' slfull' : ''}" onclick="closeSheet();openSleepPage('${k}')">${icoS('watch')}<span>${full ? 'Søvn i nat er målt' : 'Målt'}: <b>${hm(SL.min)}</b> · søvnscore <b>${SC.total}</b></span><i aria-hidden="true">›</i></button>` : '';
   const scales = MOOD.map(([x, ic, l]) => x === 'sleep' && SL && !m.sleep ? hint(true) : `<div class="mrow"><span class="ml">${icoS(ic)}${l}</span><div class="scale" role="group" aria-label="${l}">${[1,2,3,4,5].map(i =>
     `<button class="${m[x] === i ? 'on' : ''}" aria-label="${l}: ${i} af 5" aria-pressed="${m[x] === i}" onclick="setMood('${x}',${i},'${k}')">${levelIcon(i)}</button>`).join('')}</div></div>${x === 'sleep' ? hint(false) : ''}`).join('');
   const why = logged || f || body.some(isOn) ? moodWhy(k) : '';
@@ -3137,7 +3157,7 @@ function measureCard(){
   return `<div class="card"><div class="row between"><h2 style="margin:0">📏 Talje og hofte</h2><button class="btn small" onclick="openMeasure()">＋ Mål</button></div>
     ${b ? '' : '<div class="muted" style="margin-top:6px">Mål om morgenen hver 2.–4. uge. Talje: i højde med navlen, afslappet mave.</div>'}
     ${b ? `<div style="margin-top:10px;font-size:14px">Seneste (${new Date(b.date+'T12:00:00').toLocaleDateString('da-DK',{day:'numeric',month:'short'})}): talje <b>${f(b.waist)} cm</b>${b.hip ? ` · hofte <b>${f(b.hip)} cm</b>` : ''}
-      ${ms.length > 1 ? `<br>Siden start: talje <b style="color:${b.waist<=a.waist?'var(--ink)':'#e11d48'}">${b.waist-a.waist>0?'+':''}${f(b.waist-a.waist)} cm</b>${a.hip && b.hip ? ` · hofte ${b.hip-a.hip>0?'+':''}${f(b.hip-a.hip)} cm` : ''}` : ''}
+      ${ms.length > 1 ? `<br>Siden start: talje <b style="color:${b.waist<=a.waist?'var(--ink)':'var(--red)'}">${b.waist-a.waist>0?'+':''}${f(b.waist-a.waist)} cm</b>${a.hip && b.hip ? ` · hofte ${b.hip-a.hip>0?'+':''}${f(b.hip-a.hip)} cm` : ''}` : ''}
       <br><span class="muted">Talje/højde: ${(b.waist/hgt).toFixed(2).replace('.',',')} ${b.waist/hgt < .5 ? '✓ under 0,5 (sundt)' : '– sundt er under 0,5'}</span></div>
       ${ms.length > 1 ? measureChart(ms) : ''}
       ${ms.length > 1 ? `<div class="muted" style="font-size:12px;margin-top:4px">Falder taljen, mens vægten står stille, bygger du muskler – det er godt for stofskiftet 💪</div>` : ''}` : ''}
@@ -3217,24 +3237,16 @@ async function shareSummary(k){
 }
 
 /* ================= UGE ================= */
+let wkSeg = 'uge';
+const WK_SEGS = [['uge', 'Uge'], ['krop', 'Krop'], ['hist', 'Historik']];
+function setWkSeg(s){ wkSeg = s; render(); scrollTo(0, 0); }
 function renderWeek(){
-  /* Fremgang fortæller ugens historie: overblik → resultater → kroppen → data over tid → logbog */
-  $('#view').innerHTML = `
-    ${statsCard()}
-    ${recapCard()}
-    ${badgesCard()}
-    ${weightCard()}
-    ${energyWeekCard()}
-    ${stepsWeekCard()}
-    ${sleepWeekCard()}
-    ${moodWeekCard()}
-    ${calendarCard()}
-    ${cycleCard()}
-    ${progressCard()}
-    ${measureCard()}
-    ${photosCard()}
-    ${feedCard()}
-  `;
+  /* Fremgang i tre faner, så man ikke skal scrolle forbi 14 kort: ugen nu → kroppen → data over tid */
+  const seg = wkSeg === 'krop' ? [weightCard, measureCard, photosCard, cycleCard]
+    : wkSeg === 'hist' ? [calendarCard, progressCard, feedCard]
+    : [statsCard, recapCard, energyWeekCard, stepsWeekCard, sleepWeekCard, moodWeekCard, badgesCard];
+  $('#view').innerHTML = `<div class="wtog wkseg" role="tablist" aria-label="Fremgang">${WK_SEGS.map(([k, t]) => `<button role="tab" aria-selected="${wkSeg === k}" class="${wkSeg === k ? 'on' : ''}" onclick="setWkSeg('${k}')">${t}</button>`).join('')}</div>
+    ${seg.map(f => f()).join('')}`;
 }
 /* ================= FREMGANG (Strava-inspireret) ================= */
 const MET = { walk:3.8, str:5, row:6, run:6.5, rest:2.5 };
@@ -3273,7 +3285,7 @@ function saveHealth(list, src, nights = []){ list.forEach(x => { const d = day(x
   state.lastHealth = new Date().toISOString(); delete state.hPending; delete state.hKind; save(); closeSheet(); render(); checkBadges();
   const t = list[list.length-1]; if (list.length > 1 || nights.length) { healthReview(list, nights); return; }
   toast(`⌚ ${t.steps ? fmt(t.steps) + ' skridt' : ''}${t.steps && t.active ? ' · ' : ''}${t.active ? fmt(t.active) + ' kcal aktiv' : ''} gemt`); }
-function healthReview(list, nights = []){ const n = list.length, s = nights.length, rw = (a, b, on) => `<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"${on ? ` onclick="${on}"` : ''}><span>${a}</span><span>${b}</span></div>`;
+function healthReview(list, nights = []){ const n = list.length, s = nights.length, rw = (a, b, on) => `<${on ? 'button' : 'div'} class="row between" style="width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--line)"${on ? ` onclick="${on}"` : ''}><span>${a}</span><span>${b}</span></${on ? 'button' : 'div'}>`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
     <div class="shead"><h3>${n && s ? `⌚ ${n} dage og ${s} nætter hentet` : s ? `🌙 ${s} ${s === 1 ? 'nat' : 'nætter'} hentet` : `⌚ ${n} dage hentet`}</h3><button class="btn small gray" onclick="closeSheet()">OK</button></div>
     ${n ? `<div class="muted" style="margin-bottom:8px">${s ? '<b>Bevægelse</b> · ' : ''}Sammenlign gerne med Sundhed-appen → Skridt → D (dag).</div>
@@ -3306,7 +3318,7 @@ function openHealth(k){ if (HKN) return hkOpen(k); const H = hOf(iso(new Date())
     <button class="btn full ghost" style="margin-top:8px" onclick="pasteHealth()">2 · 📋 Indsæt data fra genvejen</button>
     <button class="btn full gray" style="margin:8px 0 14px" onclick="openGuide()">📖 Har du ikke lavet genvejen? Se hvordan</button>
     <div class="muted" style="margin-bottom:6px">Eller skriv tallene fra Fitness-appen:</div>
-    <div class="row" style="gap:6px"><input class="field" id="hS" type="number" inputmode="numeric" placeholder="Skridt" value="${H && H.steps || ''}" style="margin:0"><input class="field" id="hA" type="number" inputmode="numeric" placeholder="Aktiv kcal" value="${H && H.active || ''}" style="margin:0"><button class="btn" onclick="manualHealth()">Gem</button></div>
+    <div class="row" style="gap:6px"><input class="field" id="hS" aria-label="Skridt" type="number" inputmode="numeric" placeholder="Skridt" value="${H && H.steps || ''}" style="margin:0"><input class="field" id="hA" aria-label="Aktive kalorier" type="number" inputmode="numeric" placeholder="Aktiv kcal" value="${H && H.active || ''}" style="margin:0"><button class="btn gray" onclick="manualHealth()">Gem</button></div>
     <div class="muted" style="margin-top:6px">Aktiv kcal = den røde "Bevægelse"-ring i Fitness. Når den er målt, erstatter den appens skøn for hverdag og træning.</div>
     <button class="btn full gray" style="margin-top:14px" onclick="openSleep()">🌙 Søvn fra Apple Watch</button></div>`; }
 function openGuide(kind){ if (kind === 'sleep') return openSleepGuide(); const nm = esc(state.settings.hsName || 'Min uge sundhed');
@@ -3649,7 +3661,8 @@ function openSleepPage(k, more){ closeSheet(); settingsOpen = false; if (tab !==
   if (k !== vIso()) setView(k); else { render(); scrollTo(0, 0); } }
 function closeSleepPage(){ tab = prevTab && prevTab !== 'sleep' ? prevTab : 'today'; render(); scrollTo(0, 0); }
 function openSleep(k, fetch){ openSleepPage(k, fetch); }
-function sleepHdr(){ return `<span>🌙 Søvnmål ${hm(sleepGoal())}</span><span>🛏️ Sengetid i aften ca. kl. ${clk(bedPlan(iso(new Date())).bed)}</span>`; }
+function sleepHdr(){ return `<button onclick="settingsOpen=true;render()" aria-label="Søvnmål ${hm(sleepGoal())} – ret i indstillinger">🌙 Søvnmål ${hm(sleepGoal())}</button><button onclick="goTonight()" aria-label="Sengetid i aften ca. kl. ${clk(bedPlan(iso(new Date())).bed)} – se aftenplanen">🛏️ Sengetid i aften ca. kl. ${clk(bedPlan(iso(new Date())).bed)}</button>`; }
+function goTonight(){ const t = iso(new Date()); if (vIso() !== t) openSleepPage(t); const el = $('#slpTonight'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
 function slpFetch(k, pri){ const nm = esc(state.settings.hsSleepName || 'Min uge søvn'), c = pri ? 'btn full' : 'btn full gray';
   return HKN ? `<button class="${c}" onclick="hkSleepNow('${k}')"${hkBusy ? ' disabled' : ''}>${hkBusy ? 'Henter …' : '↻ Hent fra Sundhed'}</button>`
     : `<button class="${c}" onclick="runSleepShortcut()">1 · Kør genvejen "${nm}"</button>
@@ -3697,7 +3710,7 @@ function slpTonight(k, S){ const bp = bedPlan(k), g = sleepGoal(), n = new Date(
     ['wind', 'Afslapning', bp.bed - 30, 'Et par minutters rolig vejrtrækning, en bog eller en lyd at falde i søvn til.'],
     ['bed', 'Sengetid', bp.bed, `Så får du ${hm(g)} søvn, hvis du står op kl. ${clk(bp.wake)}${bp.est ? '' : ' som normalt'}.`]];
   const nx = steps.findIndex(s => s[2] > nm);
-  return `<div class="card"><h2>🛏️ I aften</h2><div class="muted" style="margin:-4px 0 14px">${bp.est ? `Ud fra dit søvnmål på ${hm(g)}. Når appen kender din rytme (3 nætter), bliver planen personlig.` : `Ud fra din rytme de sidste nætter og dit søvnmål på ${hm(g)}.`}</div>
+  return `<div class="card" id="slpTonight"><h2>🛏️ I aften</h2><div class="muted" style="margin:-4px 0 14px">${bp.est ? `Ud fra dit søvnmål på ${hm(g)}. Når appen kender din rytme (3 nætter), bliver planen personlig.` : `Ud fra din rytme de sidste nætter og dit søvnmål på ${hm(g)}.`}</div>
     <div class="slptl">${steps.map((s, i) => `<div class="${s[4] ? 'warn' : nx < 0 || i < nx ? 'done' : i === nx ? 'next' : ''}"><span class="ic">${icoS(s[0])}</span><span class="tx"><b>${s[1]}</b>${s[3]}</span><span class="tm">${clk(s[2])}</span></div>`).join('')}</div>
     ${n.getHours() >= 18 ? `<h4 class="sh">Hvordan er din aften?</h4>${slpChips(k)}` : ''}
     <button class="btn full${S ? '' : ' gray'}" style="margin-top:14px" onclick="openWindDown()">${icoS('wind')}Start afslapning</button></div>`; }
@@ -4012,7 +4025,8 @@ function calendarCard(){
   for (let n = 1; n <= dim; n++) {
     const k = iso(new Date(first.getFullYear(), first.getMonth(), n, 12)), d = state.days[k], a = isActive(k), x = extrasOf(k).length, ph = cyclePhase(k, C);
     if (a) act++; min += activeMin(k); if (d && d.done && schForKey(k).type === 'str') str++;
-    cells += `<span class="${a ? 'a' : x ? 'x' : ''} ${k===today?'t':''} ${k===vIso()?'sel':''} ${k>today?'f':''}" ${k<=today ? `onclick="setView('${k}', true)"` : ''}>${n}${ph && ph.per ? (ph.per === 'log' ? '<i></i>' : '<i class="p"></i>') : ''}${!a && feelOf(k) === 'sick' ? '<em>🤒</em>' : ''}</span>`;
+    const cls = `${a ? 'a' : x ? 'x' : ''} ${k===today?'t':''} ${k===vIso()?'sel':''} ${k>today?'f':''}`, sick = !a && feelOf(k) === 'sick', inner = `${n}${ph && ph.per ? (ph.per === 'log' ? '<i></i>' : '<i class="p"></i>') : ''}${sick ? '<em>🤒</em>' : ''}`;
+    cells += k <= today ? `<button class="${cls}" onclick="setView('${k}', true)" aria-label="${dk(new Date(k+'T12:00:00'), { day:'numeric', month:'long' })}${a ? ', aktiv dag' : x ? ', lidt ekstra' : ''}${sick ? ', syg' : ''}"${k===today ? ' aria-current="date"' : ''}>${inner}</button>` : `<span class="${cls}">${inner}</span>`;
   }
   return `<div class="card"><div class="row between"><h2 style="margin:0">🗓️ ${first.toLocaleDateString('da-DK',{month:'long',year:'numeric'})}</h2>
       <span><button class="btn small gray" onclick="calOff--;render()">‹</button> <button class="btn small gray" ${calOff>=0?'disabled style="opacity:.3"':''} onclick="calOff++;render()">›</button></span></div>
@@ -4060,7 +4074,7 @@ function openQuick(){
 function openWeight(){
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div>
     <div class="sheet"><div class="grab"></div><div class="shead"><h3>⚖️ Dagens vægt</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
-      <input class="field" id="wIn" type="number" inputmode="decimal" step="0.1" placeholder="fx 64,5" style="font-size:22px;text-align:center">
+      <input class="field" id="wIn" aria-label="Vægt i kg" type="number" inputmode="decimal" step="0.1" placeholder="fx 64,5" style="font-size:22px;text-align:center">
       <button class="btn full" onclick="if(addWeight())closeSheet()">Gem</button>
       <div class="muted" style="margin-top:8px;text-align:center">Seneste: ${String(curWeight()).replace('.',',')} kg · vej dig samme dag og tid hver uge.</div></div>`;
   setTimeout(() => $('#wIn') && $('#wIn').focus(), 100);
@@ -4069,7 +4083,7 @@ function openMeasure(){
   const b = state.measures[state.measures.length-1], f = v => String(Math.round(v*10)/10).replace('.',',');
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div>
     <div class="sheet"><div class="grab"></div><div class="shead"><h3>📏 Talje og hofte</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
-      <div class="row" style="gap:8px"><input class="field" id="mW" type="number" inputmode="decimal" placeholder="Talje cm" style="font-size:20px;text-align:center"><input class="field" id="mH" type="number" inputmode="decimal" placeholder="Hofte cm" style="font-size:20px;text-align:center"></div>
+      <div class="row" style="gap:8px"><input class="field" id="mW" aria-label="Talje i cm" type="number" inputmode="decimal" placeholder="Talje cm" style="font-size:20px;text-align:center"><input class="field" id="mH" aria-label="Hofte i cm" type="number" inputmode="decimal" placeholder="Hofte cm" style="font-size:20px;text-align:center"></div>
       <button class="btn full" onclick="if(addMeasure())closeSheet()">Gem</button>
       <div class="muted" style="margin-top:8px;text-align:center">${b ? `Seneste: talje ${f(b.waist)} cm${b.hip ? ` · hofte ${f(b.hip)} cm` : ''}.<br>` : ''}Mål om morgenen hver 2.–4. uge. Talje: i højde med navlen, afslappet mave.</div></div>`;
   setTimeout(() => $('#mW') && $('#mW').focus(), 100);
@@ -4111,6 +4125,13 @@ const DG_LOG = [
   'Fremgang starter med ugen, opsummering og mærker. Vægt og mål logges i et panel med »＋ Log vægt« og »＋ Mål«',
   'Introduktionens sidste trin er »Gør appen til din«: forbind Apple Watch, vælg cyklus og kontordage, og gå direkte til første check-in. Kontordage kan også ændres under Indstillinger › Om dig',
   'Beskeder vises i bunden og flytter til toppen, når et panel er åbent. Højde og alder er tomme, indtil du udfylder dem',
+  'Alt, der kan trykkes på, har en trykflade på mindst 44×44 pt – også ✕, stjerner, +, kalenderdage og knapperne i panelerne',
+  'Bedre kontrast: dæmpet tekst, blå, lilla, søvn og rød er gjort mørkere i lyst tema, så de kan læses i sollys. Graferne har større tal',
+  'Ingen tekst under 11 pt, og tal- og tidsfelter er 16 px, så iPhone ikke zoomer ind. Du kan nu knibe for at zoome',
+  'VoiceOver: kalenderdage, billeder, rækker og felter har beskrivelser, og det, der kan trykkes på, er rigtige knapper',
+  'Ét ✕ i Indstillinger, »Gem« i Bevægelse er en sekundær knap, og lange madnavne vises på to linjer',
+  'Overskriftens chips kan trykkes på: stimen åbner Fremgang, Kontor/Hjemme skifter dagens sted, og træningen åbner Træning. På Søvn åbner søvnmålet Indstillinger, og sengetiden viser planen for i aften',
+  'Fremgang har tre faner – Uge, Krop og Historik – der bliver hængende øverst, når du scroller. Trivsel viser igen ugens dage på én række',
   'I iPhone-appen gætter Apple Intelligence maden på billedet direkte på telefonen – uden Gemini-nøgle. »Gæt mad« vises kun på iPhones med Apple Intelligence',
 ];
 const DG_RULES = [
@@ -4119,6 +4140,7 @@ const DG_RULES = [
   'Én primær knap pr. skærm (.btn.full). Sekundære knapper bruger .gray.',
   'Nye emojis skal have et ikon i ICON_MAP, ellers vises en standardprik.',
   'Hver ny funktion eller ændring tilføjes til DG_LOG i samme ændring.',
+  'Alt trykbart er mindst 44×44 pt, og teksten er mindst 11 pt med kontrast på mindst 4,5:1.',
 ];
 function renderDesignGuide(){
   const tok = [['--teal','Teal'],['--ink','Blæk'],['--muted','Dæmpet'],['--line','Linje'],['--bg','Baggrund'],['--red','Rød'],['--orange','Orange'],
@@ -4194,7 +4216,7 @@ function renderSettings(){
     <div class="group"><div style="padding:10px 12px 0"><div class="wtog" style="margin-bottom:10px"><button class="${g.sex !== 'm' ? 'on' : ''}" onclick="setSex('f')">♀ Kvinde</button><button class="${g.sex === 'm' ? 'on' : ''}" onclick="setSex('m')">♂ Mand</button></div></div>
       ${g.sex !== 'm' ? srow('Følg menstruation', `<input type="checkbox" ${g.cycle !== false ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--teal)" onchange="setS('cycle',this.checked);render()">`, 'Cyklus, faser og smerter i appen') : ''}
       ${srow('Højde', num('height', g.height || '', 'cm', false, 'render()'))}${srow('Alder', num('age', g.age || '', 'år', false, 'render()'))}
-      <div class="srow" onclick="openWeight()"><span>Vægt</span><span class="sv"><b>${String(curWeight()).replace('.',',')}</b><em>kg ›</em></span></div>
+      <button class="srow" onclick="openWeight()"><span>Vægt</span><span class="sv"><b>${String(curWeight()).replace('.',',')}</b><em>kg ›</em></span></button>
       <div style="padding:12px 16px"><div style="font-size:15px;margin-bottom:8px">Kontordage</div><div class="days obdays" style="margin:0">${[1,2,3,4,5].map(wd => `<button class="${offDays().includes(wd) ? 'on' : ''}" aria-pressed="${offDays().includes(wd)}" onclick="toggleOffDay(${wd});render()">${SHORT[wd-1]}</button>`).join('')}</div></div></div>
     <div class="gnote">Kontordage styrer madråd og forslag. Du kan stadig skifte en enkelt dag på I dag.</div>
 
@@ -4203,7 +4225,7 @@ function renderSettings(){
       ${srow('Ønsket vægt', `<input type="number" inputmode="decimal" step="0.5" placeholder="fx 60" value="${g.goalW || ''}" onchange="setGoal('goalW',+String(this.value).replace(',','.'))"><em>kg</em>`)}
       ${srow('Nå målet inden', `<input type="date" value="${g.goalDate || ''}" min="${iso(addDays(new Date(), 7))}" onchange="setGoal('goalDate',this.value)">`)}
       ${(() => { const WG = wGoal(); if (!WG) return ''; return `<div class="srow"><span>Tempo<small>${WG.reached ? 'Du har nået dit mål 🎉' : `${String(WG.left).replace('.',',')} kg på ${Math.round(WG.wLeft)} uger`}</small></span><span class="sv"><b>${WG.reached ? '–' : WG.need.toFixed(2).replace('.',',')}</b><em>kg/uge</em></span></div>`; })()}
-      ${g.goalW ? `<button class="srow act" style="color:#e11d48" onclick="delete state.settings.goalW;delete state.settings.goalDate;delete state.settings.goalStart;save();render()">Fjern vægtmål</button>` : ''}</div>
+      ${g.goalW ? `<button class="srow act" style="color:var(--red)" onclick="delete state.settings.goalW;delete state.settings.goalDate;delete state.settings.goalStart;save();render()">Fjern vægtmål</button>` : ''}</div>
     <div class="gnote">${(() => { const WG = wGoal(); if (WG && !WG.reached && WG.need > 0.5) return `<span style="color:var(--warn)">⚠️ Over 0,5 kg/uge er hårdt for stofskiftet. Kaloriemålet holdes skånsomt, så realistisk dato er ca. <b>${dk(WG.safeDate, { day:'numeric', month:'short', year:'numeric' })}</b>.</span>`;
       return 'Kaloriemålet tilpasses dit mål – højst 500 kcal under din forbrænding. 0,25–0,5 kg/uge er skånsomt for stofskiftet.'; })()}</div>
 
@@ -4263,7 +4285,7 @@ function renderSettings(){
 
     <div class="gtitle">Dine data</div>
     <div class="group">
-      <div class="srow"><span>Seneste backup</span><span class="sv" style="color:${ago == null || ago > 14 ? '#e11d48' : '#737373'}">${ago == null ? 'Aldrig' : ago === 0 ? 'I dag' : `${ago} dage siden`}</span></div>
+      <div class="srow"><span>Seneste backup</span><span class="sv" style="color:${ago == null || ago > 14 ? 'var(--red)' : 'var(--muted)'}">${ago == null ? 'Aldrig' : ago === 0 ? 'I dag' : `${ago} dage siden`}</span></div>
       <button class="srow act" onclick="exportData()">⬇️ Gem backup <small>Gem filen i Filer / iCloud</small></button>
       <button class="srow act" onclick="$('#restoreIn').click()">⬆️ Gendan fra backup</button>
       ${HKN ? `<button class="srow act" onclick="window.open('https://dzenih.github.io/min-uge/privacy.html','_blank')">🔒 Privatlivspolitik ›</button>` : ''}
@@ -4275,7 +4297,7 @@ function backupNag(){
   const n = Object.keys(state.days).length, lb = state.lastBackup, nag = state.backupNag;
   const old = k => !k || (new Date() - new Date(k+'T12:00:00')) / 864e5 > 14;
   if (n < 7 || !old(lb) || (nag && (new Date() - new Date(nag+'T12:00:00')) / 864e5 < 7)) return '';
-  return `<div class="card"><div class="row between"><b>💾 Tid til en backup?</b><button class="del" onclick="state.backupNag=iso(new Date());save();render()">✕</button></div>
+  return `<div class="card"><div class="row between"><b>💾 Tid til en backup?</b><button class="del" onclick="state.backupNag=iso(new Date());save();render()" aria-label="Skjul">✕</button></div>
     <div class="muted" style="margin:4px 0 8px">Gem en kopi i Filer/iCloud, så du aldrig mister dine data.</div><button class="btn small" onclick="exportData()">⬇️ Gem backup</button></div>`;
 }
 async function exportData(){
@@ -4359,7 +4381,7 @@ function weightCard(){ const ws = wSorted(), WG = wGoal(), tr = trendOf(ws), las
       ${shown.length ? weightChart(shown, WG, FC) : '<div class="muted" style="margin-top:8px">Ingen vejninger i perioden.</div>'}` : ''}
     ${miles}
     ${ws.length ? `<div style="margin-top:10px">${ws.slice(-5).reverse().map((w,i) => { const prev = ws[ws.length - 2 - i]; const d = prev ? Math.round((w.kg - prev.kg)*10)/10 : null;
-      return `<div class="row between" style="padding:7px 0;border-top:1px solid var(--line);font-size:14px"><span>${dk(new Date(w.date+'T12:00:00'))}</span><span><b>${f1(w.kg)} kg</b> <span class="muted">${d == null ? '' : (d > 0 ? '+' : d < 0 ? '−' : '±') + f1(Math.abs(d))}</span> <button style="border:0;background:none;color:#a3a3a3;font-size:16px" onclick="delWeight('${w.date}')">✕</button></span></div>`; }).join('')}</div>` : ''}
+      return `<div class="row between" style="padding:7px 0;border-top:1px solid var(--line);font-size:14px"><span>${dk(new Date(w.date+'T12:00:00'))}</span><span><b>${f1(w.kg)} kg</b> <span class="muted">${d == null ? '' : (d > 0 ? '+' : d < 0 ? '−' : '±') + f1(Math.abs(d))}</span> <button class="del" onclick="delWeight('${w.date}')" aria-label="Slet vejning">✕</button></span></div>`; }).join('')}</div>` : ''}
   </div>`; }
 function cycleBands(t0, t1, X, top, h){ if (!cycOn() || !state.periods.length) return ''; let out = '', cur = null, s = null; const C = cycleStats();
   const flush = e => { if (cur) out += `<rect x="${X(s)}" y="${top}" width="${Math.max(1, X(e) - X(s))}" height="${h}" fill="${cur === 'Menstruation' ? '#fde4e4' : '#efefef'}"/>`; };
@@ -4375,19 +4397,19 @@ function weightChart(tr, WG, FC){
   const ticks = [0, .5, 1].map(r => t0 + (t1 - t0)*r), few = tr.length <= 8;
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;margin-top:10px">
     ${cycleBands(t0, t1, X, top, bot - top)}
-    ${[mn + .4, (mn+mx)/2, mx - .4].map(v => `<text x="2" y="${y(v)+3}" font-size="8" fill="#a3a3a3">${f1(v)}</text>`).join('')}
-    ${WG ? `<line x1="${pad}" x2="${W-pad}" y1="${y(WG.goal)}" y2="${y(WG.goal)}" stroke="#a3a3a3" stroke-dasharray="4 4"/><text x="${W-pad}" y="${y(WG.goal)-4}" font-size="9" text-anchor="end" fill="#a3a3a3">Mål ${f1(WG.goal)}</text>` : ''}${plan}
-    ${tr.map(p => `<circle cx="${X(T(p.date))}" cy="${y(p.kg)}" r="3" fill="#c4c4c4"/>${few ? `<text x="${X(T(p.date))}" y="${y(p.kg)-6}" font-size="8" text-anchor="middle" fill="#8a8a8a">${f1(p.kg)}</text>` : ''}`).join('')}
+    ${[mn + .4, (mn+mx)/2, mx - .4].map(v => `<text x="2" y="${y(v)+3}" font-size="11" style="fill:var(--muted)">${f1(v)}</text>`).join('')}
+    ${WG ? `<line x1="${pad}" x2="${W-pad}" y1="${y(WG.goal)}" y2="${y(WG.goal)}" stroke="#8a8a8a" stroke-dasharray="4 4"/><text x="${W-pad}" y="${y(WG.goal)-4}" font-size="11" text-anchor="end" style="fill:var(--muted)">Mål ${f1(WG.goal)}</text>` : ''}${plan}
+    ${tr.map(p => `<circle cx="${X(T(p.date))}" cy="${y(p.kg)}" r="3" fill="#8a8a8a"/>${few ? `<text x="${X(T(p.date))}" y="${y(p.kg)-6}" font-size="11" text-anchor="middle" style="fill:var(--muted)">${f1(p.kg)}</text>` : ''}`).join('')}
     <polyline points="${tr.map(p => `${X(T(p.date))},${y(p.t)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    ${ticks.map((t,i) => `<text x="${X(t)}" y="${H-4}" font-size="8" text-anchor="${['start','middle','end'][i]}" fill="#a3a3a3">${dk(new Date(t), { day:'numeric', month:'short' })}</text>`).join('')}
-  </svg><div class="muted" style="font-size:11px;display:flex;flex-wrap:wrap;gap:4px 10px"><span>━ trend</span><span style="color:#a3a3a3">● vejning</span>${WG ? '<span style="color:#ff5a1f">┅ plan</span>' : ''}${state.periods.length ? '<span><i style="display:inline-block;width:9px;height:9px;background:#efefef;border:1px solid #ddd"></i> lutealfase</span><span><i style="display:inline-block;width:9px;height:9px;background:#fde4e4"></i> menstruation</span>' : ''}</div>`;
+    ${ticks.map((t,i) => `<text x="${X(t)}" y="${H-4}" font-size="11" text-anchor="${['start','middle','end'][i]}" style="fill:var(--muted)">${dk(new Date(t), { day:'numeric', month:'short' })}</text>`).join('')}
+  </svg><div class="muted" style="font-size:11px;display:flex;flex-wrap:wrap;gap:4px 10px"><span>━ trend</span><span><i style="color:#8a8a8a;font-style:normal">●</i> vejning</span>${WG ? '<span style="color:#ff5a1f">┅ plan</span>' : ''}${state.periods.length ? '<span><i style="display:inline-block;width:9px;height:9px;background:#efefef;border:1px solid #ddd"></i> lutealfase</span><span><i style="display:inline-block;width:9px;height:9px;background:#fde4e4"></i> menstruation</span>' : ''}</div>`;
 }
 function measureChart(ms){ const W = 320, H = 110, pad = 26, vals = ms.flatMap(m => [m.waist, m.hip].filter(Boolean)), mn = Math.min(...vals) - 1, mx = Math.max(...vals) + 1;
   const t0 = T(ms[0].date), t1 = Math.max(T(ms[ms.length-1].date), t0 + 864e5), X = t => pad + (t - t0)/(t1 - t0)*(W-2*pad), y = v => 8 + (mx - v)/(mx - mn)*(H - 30);
-  const line = (k, c) => { const p = ms.filter(m => m[k]); return p.length ? `<polyline points="${p.map(m => `${X(T(m.date))},${y(m[k])}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${p.map(m => `<circle cx="${X(T(m.date))}" cy="${y(m[k])}" r="3" fill="${c}"/><text x="${X(T(m.date))}" y="${y(m[k])-6}" font-size="8" text-anchor="middle" fill="#8a8a8a">${f1(m[k])}</text>`).join('')}` : ''; };
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;margin-top:10px">${line('hip','#a3a3a3')}${line('waist','currentColor')}
-    <text x="${pad}" y="${H-4}" font-size="8" fill="#a3a3a3">${dk(new Date(t0), { day:'numeric', month:'short' })}</text><text x="${W-pad}" y="${H-4}" font-size="8" text-anchor="end" fill="#a3a3a3">${dk(new Date(t1), { day:'numeric', month:'short' })}</text></svg>
-    <div class="muted" style="font-size:11px">━ talje · <span style="color:#a3a3a3">━ hofte</span></div>`; }
+  const line = (k, c) => { const p = ms.filter(m => m[k]); return p.length ? `<polyline points="${p.map(m => `${X(T(m.date))},${y(m[k])}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${p.map(m => `<circle cx="${X(T(m.date))}" cy="${y(m[k])}" r="3" fill="${c}"/><text x="${X(T(m.date))}" y="${y(m[k])-6}" font-size="11" text-anchor="middle" style="fill:var(--muted)">${f1(m[k])}</text>`).join('')}` : ''; };
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;margin-top:10px">${line('hip','#8a8a8a')}${line('waist','currentColor')}
+    <text x="${pad}" y="${H-4}" font-size="11" style="fill:var(--muted)">${dk(new Date(t0), { day:'numeric', month:'short' })}</text><text x="${W-pad}" y="${H-4}" font-size="11" text-anchor="end" style="fill:var(--muted)">${dk(new Date(t1), { day:'numeric', month:'short' })}</text></svg>
+    <div class="muted" style="font-size:11px">━ talje · <span><i style="color:#8a8a8a;font-style:normal">━</i> hofte</span></div>`; }
 
 /* ================= PROGRESS-BILLEDER (gemmes kun på telefonen, i IndexedDB) ================= */
 function pdb(){ return new Promise((res, rej) => { const r = indexedDB.open('minuge-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath:'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
@@ -4405,13 +4427,13 @@ function photosCard(){ setTimeout(fillPhotos, 0);
 async function fillPhotos(){ const el = $('#photos'); if (!el) return; let ps = []; try { ps = await pAll(); } catch(e) {}
   if (!ps.length) { el.innerHTML = '<div class="muted">Ingen billeder endnu. Vægten fortæller ikke alt – billeder viser forandringen.</div>'; return; }
   const a = ps[0], b = ps[ps.length-1], cap = p => `${dk(new Date(p.date+'T12:00:00'), { day:'numeric', month:'short', year:'2-digit' })}${p.kg ? ' · ' + f1(p.kg) + ' kg' : ''}`;
-  el.innerHTML = `${ps.length > 1 ? `<div class="row" style="gap:6px;margin-bottom:10px">${[['Først', a], ['Nu', b]].map(([l, p]) => `<div style="flex:1;text-align:center"><img src="${p.data}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px" onclick="viewPhoto('${p.id}')"><div style="font-size:12px;margin-top:4px"><b>${l}</b> <span class="muted">${cap(p)}</span></div></div>`).join('')}</div>` : ''}
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${ps.slice().reverse().map(p => `<img src="${p.data}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px" onclick="viewPhoto('${p.id}')">`).join('')}</div>`; }
+  el.innerHTML = `${ps.length > 1 ? `<div class="row" style="gap:6px;margin-bottom:10px">${[['Først', a], ['Nu', b]].map(([l, p]) => `<div style="flex:1;text-align:center"><button class="ppb" onclick="viewPhoto('${p.id}')" aria-label="Se billedet fra ${cap(p)}"><img src="${p.data}" alt="" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px"></button><div style="font-size:12px;margin-top:4px"><b>${l}</b> <span class="muted">${cap(p)}</span></div></div>`).join('')}</div>` : ''}
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${ps.slice().reverse().map(p => `<button class="ppb" onclick="viewPhoto('${p.id}')" aria-label="Se billedet fra ${cap(p)}"><img src="${p.data}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px"></button>`).join('')}</div>`; }
 async function viewPhoto(id){ const p = (await pAll()).find(x => x.id === id); if (!p) return;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
     <div class="shead"><h3>${dk(new Date(p.date+'T12:00:00'), { day:'numeric', month:'long', year:'numeric' })}${p.kg ? ' · ' + f1(p.kg) + ' kg' : ''}</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
     <img src="${p.data}" style="width:100%;border-radius:14px;max-height:60vh;object-fit:contain;background:var(--soft)">
-    <button class="btn full ghost" style="margin-top:10px;color:#e11d48" onclick="if(confirm('Slet billedet?')){pDel('${p.id}').then(()=>{closeSheet();render();toast('Billede slettet')})}">Slet billede</button></div>`; }
+    <button class="btn full ghost" style="margin-top:10px;color:var(--red)" onclick="if(confirm('Slet billedet?')){pDel('${p.id}').then(()=>{closeSheet();render();toast('Billede slettet')})}">Slet billede</button></div>`; }
 /* ================= INTRODUKTION (vises første gang) ================= */
 let obStep = 0;
 const OB_STEPS = 4;
