@@ -123,6 +123,9 @@
   .wtog { display:flex; gap:6px; background:var(--soft); border-radius:99px; padding:4px; margin-bottom:12px; }
   .wtog button { flex:1; border:0; border-radius:99px; padding:9px 6px; font-weight:700; font-size:14px; background:transparent; color:var(--ink2); }
   .wtog button.on { background:var(--card); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12); }
+  .wloc .wtog { margin-bottom:10px; }
+  .wloc .wtog button { padding:12px 6px; font-size:15px; }
+  .wloc-tip { font-size:14px; }
   .vnav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
   .vnav button { border:0; background:var(--soft); color:var(--ink); border-radius:99px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; padding:0; }
   .vnav button svg { width:18px; height:18px; }
@@ -1893,6 +1896,8 @@ function renderToday(){
   const k = vIso(), d = day(k), wd = vDate().getDay(), sch = schFor(wd);
   const ph = cyclePhase(k);
   $('#view').innerHTML = `
+    ${workCard(wd)}
+    ${suggestCard(wd)}
     ${todaySummary(k)}
     <button class="hero t-${sch.type}" style="width:100%;text-align:left" onclick="tab='train';trainDay=${wd};render()">
       <div class="row between"><span class="big">${sch.e}</span>${d.done ? '<span class="btn small">✓ Gennemført</span>' : '<span class="btn small gray">Start ›</span>'}</div>
@@ -1903,10 +1908,6 @@ function renderToday(){
     ${sleepCard(k)}${noisePill()}
     ${checkinCard(k)}
     ${goalCard(k)}
-    ${workToggle(wd)}
-    ${workAt(wd)==='office' ? `<div class="card"><h2>🚗 Kontordag</h2><div style="font-size:14px">Kefir-skålen før afgang · shaken på formiddagen · frokost senest kl. 11–12 · skyr eller æg inden for 1 time efter hjemkomst.</div></div>`
-      : `<div class="card"><h2>🏡 Hjemmedag</h2><div style="font-size:14px">Morgenmad i ro inden kl. 9 · træn gerne formiddag eller i frokostpausen · frokost lige efter træning${LIGHT.includes(sch.type) ? ' · ekstra: 20 min rask gang på gangbåndet i en pause' : ''}.</div></div>`}
-    ${suggestCard(wd)}
     ${d.done ? afterCard(k, sch) : ''}
     ${ph ? `<div class="card phase"><div class="row between"><b>${ph.e} ${ph.name} · cyklusdag ${ph.d}</b><button class="btn small gray" onclick="openCycle('${k}')">Cyklus ›</button></div>${cycleBar(ph)}<div style="margin-top:4px">${ph.tip}</div>${ph.more ? `<details class="more"><summary>Læs mere om ${ph.name.toLowerCase().replace(/e?$/, 'en')}</summary><div>${ph.more.split('\n').map(l => esc(l)).join('<br>')}</div></details>` : ''}${k === iso(new Date()) ? periodLine(true) : ''}</div>`
       : cycOn() && !state.periods.length && k === iso(new Date()) ? `<div class="card phase"><div class="row between"><b>${icoS('drop')} Følg din cyklus</b><button class="btn small gray" onclick="openCycle()">Start ›</button></div><div class="muted" style="margin-top:6px">Registrér din menstruation, så lærer appen din cykluslængde, dine frugtbare dage og hvornår næste menstruation kommer.</div></div>` : ''}
@@ -2534,7 +2535,11 @@ const LIGHT = ['walk','rest'], HEAVY = ['str','row','run'];
 function workAt(wd){ const v = state.work[keyForWeekday(wd)]; return v || ([1,2,3].includes(wd) ? 'office' : 'home'); }
 function setWork(wd, v){ const k = keyForWeekday(wd); if (v === ([1,2,3].includes(wd) ? 'office' : 'home')) delete state.work[k]; else state.work[k] = v; save(); toast(v === 'home' ? '🏡 Hjemme – planen er opdateret' : '🏢 Kontor – planen er opdateret'); render(); }
 function workToggle(wd){ const v = workAt(wd);
-  return `<div class="wtog"><button class="${v==='office'?'on':''}" onclick="setWork(${wd},'office')">🏢 Kontor</button><button class="${v==='home'?'on':''}" onclick="setWork(${wd},'home')">🏡 Hjemme</button></div>`; }
+  return `<div class="wtog"><button class="${v==='office'?'on':''}" onclick="setWork(${wd},'office')" aria-pressed="${v==='office'}">🏢 Kontor</button><button class="${v==='home'?'on':''}" onclick="setWork(${wd},'home')" aria-pressed="${v==='home'}">🏡 Hjemme</button></div>`; }
+/* Øverst på I dag: vælg kontor eller hjemme – dagens råd står lige under */
+function workCard(wd){ const off = workAt(wd) === 'office';
+  return `<div class="card wloc">${workToggle(wd)}<div class="wloc-tip"><b>${off ? 'Kontordag' : 'Hjemmedag'}:</b> ${off ? 'Kefir-skålen før afgang · shaken på formiddagen · frokost senest kl. 11–12 · skyr eller æg inden for 1 time efter hjemkomst.'
+    : `Morgenmad i ro inden kl. 9 · træn gerne formiddag eller i frokostpausen · frokost lige efter træning${LIGHT.includes(schFor(wd).type) ? ' · ekstra: 20 min rask gang på gangbåndet i en pause' : ''}.`}</div></div>`; }
 // Foreslår at flytte hård træning til hjemmedage og let træning til kontordage (kun dage fra i dag og frem)
 function workSuggest(wd){
   const todayK = iso(new Date()), k = keyForWeekday(wd), idx = w => ORDER.indexOf(w);
