@@ -2281,20 +2281,27 @@ $('#cam').onchange = (e) => {
 // Nøglen ligger kun i localStorage – ikke i state, så den kommer ikke med i backup-filer
 const gKey = () => (localStorage.getItem('minuge-gkey') || '').replace(/[^A-Za-z0-9_.\-]/g, '');
 function setGKey(v){ v = String(v || '').replace(/[^A-Za-z0-9_.\-]/g, ''); v ? localStorage.setItem('minuge-gkey', v) : localStorage.removeItem('minuge-gkey'); toast(v ? '🔑 Nøgle gemt – tag et billede af din mad' : 'Nøgle fjernet'); render(); }
-let appleAi = null;   // { available, model: 'device'|'cloud', reason } fra foodAiStatus
+let appleAi = null, aiPoll = 0;   // { available, model: 'device'|'cloud', reason } fra foodAiStatus
 const aiOn = () => HKN ? !!(appleAi && appleAi.available) : !!gKey();
 // Kan slås til: i appen kun når telefonen har Apple Intelligence, men den er slået fra eller ikke klar endnu
 const aiCanOn = () => HKN ? !!(appleAi && /^(appleIntelligenceNotEnabled|modelNotReady)$/.test(appleAi.reason)) : !gKey();
 // Appens indstillinger: intet på iPhones uden Apple Intelligence
 function aiAppSettings(){
   if (!aiOn() && !aiCanOn()) return '';
-  const ok = aiOn(), sub = ok ? (appleAi.model === 'cloud' ? '✓ Klar – gætter hos Apple' : '✓ Klar – gætter på din iPhone')
-    : appleAi.reason === 'modelNotReady' ? 'Henter stadig – prøv igen om lidt' : 'Slået fra på din iPhone';
+  const ok = aiOn(), wait = !ok && appleAi.reason === 'modelNotReady';
+  const sub = ok ? (appleAi.model === 'cloud' ? '✓ Klar – gætter hos Apple' : '✓ Klar – gætter på din iPhone')
+    : wait ? 'iPhonen henter stadig Apple Intelligence' : 'Slået fra på din iPhone';
+  const note = ok ? 'Tag et billede af din mad, så foreslår appen, hvad der er på tallerkenen.'
+    : wait ? 'Det gør iOS selv – helst på wi-fi, mens telefonen lader, og når der er ledig plads. Det kan tage et stykke tid. Du kan følge med i iPhonens Indstillinger → Apple Intelligence og Siri. Her skifter det af sig selv, når den er klar.'
+    : 'Slå Apple Intelligence til i iPhonens Indstillinger → Apple Intelligence og Siri.';
   return `<div class="gtitle">📷 Gæt mad fra billede</div>
     <div class="group">${srow('Apple Intelligence', ok ? '✓' : '–', sub)}</div>
-    <div class="gnote">${ok ? 'Tag et billede af din mad, så foreslår appen, hvad der er på tallerkenen.' : 'Slå Apple Intelligence til i iPhonens Indstillinger → Apple Intelligence og Siri.'} ${ok && appleAi.model === 'cloud' ? 'Billedet behandles af Apple og gemmes ikke.' : 'Billedet bliver på din telefon og sendes ikke til andre.'}</div>`;
+    <div class="gnote">${note} ${ok && appleAi.model === 'cloud' ? 'Billedet behandles af Apple og gemmes ikke.' : 'Billedet bliver på din telefon og sendes ikke til andre.'}</div>`;
 }
-function aiStatus(){ return hkCall('foodAiStatus').then(r => { const was = JSON.stringify(appleAi); appleAi = r || null; if (JSON.stringify(appleAi) === was) return;
+// Mens iOS henter modellen, spørger appen igen hvert 10. sekund, så længe Indstillinger eller et madbillede er åbent
+function aiStatus(){ return hkCall('foodAiStatus').then(r => { const was = JSON.stringify(appleAi); appleAi = r || null;
+  clearTimeout(aiPoll); if (appleAi && appleAi.reason === 'modelNotReady') aiPoll = setTimeout(() => (settingsOpen || $('#overlay .photo-prev')) && aiStatus(), 10000);
+  if (JSON.stringify(appleAi) === was) return;
   if (settingsOpen) renderDrawer(); if ($('#overlay .photo-prev') && !picked && addTab !== 'search' && addTab !== 'custom') drawSheet(true); }, () => {}); }
 // Kendte madvarer får appens egne næringstal i stedet for modellens skøn
 function aiMatch(name){
@@ -4133,6 +4140,7 @@ const DG_LOG = [
   'Overskriftens chips kan trykkes på: stimen åbner Fremgang, Kontor/Hjemme skifter dagens sted, og træningen åbner Træning. På Søvn åbner søvnmålet Indstillinger, og sengetiden viser planen for i aften',
   'Fremgang har tre faner – Uge, Krop og Historik – der bliver hængende øverst, når du scroller. Trivsel viser igen ugens dage på én række',
   'I iPhone-appen gætter Apple Intelligence maden på billedet direkte på telefonen – uden Gemini-nøgle. »Gæt mad« vises kun på iPhones med Apple Intelligence',
+  'Mens iPhonen henter Apple Intelligence, forklarer Indstillinger, hvad der sker, og »Gæt mad« dukker selv op, når den er klar',
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: <svg class="ico"><use href="#i-navn"/></svg>. Ingen emojis i ny UI.',
