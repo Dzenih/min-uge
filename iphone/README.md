@@ -79,7 +79,7 @@ Web-versionen virker som før, og Genvejen (`Min uge sundhed.shortcut`) kan stad
 
 Appen bruger Apple Intelligence direkte på telefonen (Apples *Foundation Models*) til at gætte maden på et billede. Det er gratis, kræver ingen nøgle, og billedet forlader ikke telefonen. Madvarer, som appen kender, får appens egne næringstal – resten er modellens skøn.
 
-Funktionen vises kun, når telefonen har iOS 27 og Apple Intelligence. Er Apple Intelligence slået fra, forklarer *Indstillinger → Gæt mad fra billede*, hvordan man slår det til. På ældre iPhones er funktionen helt væk, og alt andet virker som før. Web-versionen bruger stadig Google Gemini med egen nøgle.
+Funktionen vises kun, når telefonen har iOS 27 og Apple Intelligence. Er Apple Intelligence slået fra, forklarer *Indstillinger → Gæt mad fra billede*, hvordan man slår det til. Lige efter Apple Intelligence er slået til (og efter nogle iOS-opdateringer), henter iOS selv modellen – helst på wi-fi, mens telefonen lader, og når der er ledig plads. Indtil da står der »iPhonen henter stadig Apple Intelligence«. Appen kan ikke sætte det i gang, men skifter selv, når modellen er klar. På ældre iPhones er funktionen helt væk, og alt andet virker som før. Web-versionen bruger stadig Google Gemini med egen nøgle.
 
 Test på en rigtig iPhone – simulatoren og Mac'er uden Apple Intelligence har ikke modellen.
 
