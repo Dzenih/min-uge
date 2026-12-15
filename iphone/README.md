@@ -2,11 +2,17 @@
 
 Den samme app som på GitHub Pages (`../index.html`), men pakket som en rigtig iPhone-app, så den kan læse fra **Sundhed** – og dermed fra dit Apple Watch:
 
-- skridt, aktiv energi, træningsminutter og træninger (med distance)
+- skridt, aktiv energi, hvileenergi, træningsminutter, etager, dagslys og aktivitetsringene
+- træninger med distance, puls, maks-puls, stigning, anstrengelse (din egen eller urets skøn), pulsfald efter 1 min og minutter i pulszoner – samlet til **Træningsbelastning** under Fremgang → Uge
 - søvn (med faser, hvis uret har målt dem) – vises på søvnkortet på I dag, på søvnsiden (søvnscore, aftenen før og afslapning) og i ugeoversigten, ligesom fra søvn-genvejen, men uden genvej. Søvn, du selv skriver ind, overskrives ikke
-- hvilepuls og pulsvariabilitet
-- vægt
-- cyklus: menstruation, pletblødning, ægløsningstests, udflåd, morgentemperatur og håndledstemperatur (kun når cyklus er slået til i appen)
+- nattens målinger: puls i søvn, pulsvariabilitet, vejrtrækning, iltmætning, håndledstemperatur og vejrtrækningsforstyrrelser – sammenlignet med dine egne sidste 4 uger på søvnsiden
+- hvilepuls, kondital (VO₂ maks), gangpuls og pulsfald efter træning – kortet **Kondition og puls** under Fremgang → Krop
+- vægt, fedtprocent og fedtfri masse (kræver en smartvægt eller en anden app, der gemmer i Sundhed) – kortet **Kropssammensætning**
+- mindfulness og sindstilstand (iOS 18) – bruges i »Aftenen før« og som humør i ugeoversigten, når du ikke har lavet check-in
+- symptomer logget i Sundhed – vises på cyklusdagen og under dagsform
+- cyklus: menstruation, pletblødning, ægløsningstests, udflåd og morgentemperatur (kun når cyklus er slået til i appen). Håndledstemperaturen bruges også til ægløsning, når cyklus er slået til
+
+Rå puls gemmes ikke – appen spørger kun om opsummeringer: nattens gennemsnit og laveste puls samt minutter i pulszoner for hver træning.
 
 Appen **læser kun** – den skriver ikke noget til Sundhed, og intet sendes nogen steder hen. Den henter automatisk, når du åbner den (højst hvert 5. minut), og du kan altid trykke **↻ Hent nu**.
 
