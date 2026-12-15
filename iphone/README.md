@@ -3,7 +3,7 @@
 Den samme app som på GitHub Pages (`../index.html`), men pakket som en rigtig iPhone-app, så den kan læse fra **Sundhed** – og dermed fra dit Apple Watch:
 
 - skridt, aktiv energi, træningsminutter og træninger (med distance)
-- søvn (med faser, hvis uret har målt dem) – vises på søvnkortet på I dag og i ugeoversigten, ligesom fra søvn-genvejen, men uden genvej. Søvn, du selv skriver ind, overskrives ikke
+- søvn (med faser, hvis uret har målt dem) – vises på søvnkortet på I dag, på søvnsiden (søvnscore, aftenen før og afslapning) og i ugeoversigten, ligesom fra søvn-genvejen, men uden genvej. Søvn, du selv skriver ind, overskrives ikke
 - hvilepuls og pulsvariabilitet
 - vægt
 - cyklus: menstruation, pletblødning, ægløsningstests, udflåd, morgentemperatur og håndledstemperatur (kun når cyklus er slået til i appen)

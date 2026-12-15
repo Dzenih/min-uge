@@ -597,6 +597,55 @@
   .hkg b { display:block; font-size:20px; } .hkg small { color:var(--muted); font-size:12px; }
   .hkslp { display:block; width:100%; text-align:left; padding:0; margin-bottom:6px; }
   .hkslp > .row { margin-bottom:6px; }
+  /* Søvnsiden (Apple Søvnscore, Oura, Sleep Cycle, Calm): score, aftenen før, sammenhænge, aftenplan og afslapning */
+  .slpsc { position:relative; display:block; flex:none; width:var(--sz,116px); height:var(--sz,116px); } .slpsc svg { display:block; transform:rotate(-90deg); }
+  .slpsc .c { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .slpsc .c b { font-size:32px; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums; } .slpsc .c span { font-size:11px; color:var(--muted); margin-top:3px; }
+  .slpsc.sm .c b { font-size:20px; }
+  .slphero { display:flex; gap:14px; align-items:center; margin-top:12px; }
+  .slphero .lv { font-size:20px; font-weight:700; letter-spacing:-.02em; }
+  .slphero p { margin:3px 0 0; font-size:13px; color:var(--ink2); line-height:1.4; }
+  .slpbd { display:flex; flex-direction:column; gap:9px; margin:14px 0 4px; }
+  .slpbd > div { display:grid; grid-template-columns:1fr auto; gap:4px 8px; font-size:13px; }
+  .slpbd small { color:var(--muted); font-size:12px; } .slpbd em { font-style:normal; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  .slpbd i { grid-column:1 / -1; height:6px; border-radius:99px; background:var(--track); overflow:hidden; }
+  .slpbd i span { display:block; height:100%; border-radius:99px; background:var(--c-sleep); }
+  .slpct { display:flex; align-items:center; gap:12px; margin:8px 0 10px; } .slpct .slpn { margin:0; flex-direction:column; align-items:flex-start; gap:2px; }
+  .slpnote, .slpnext { display:flex; align-items:center; gap:6px; margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--soft); font-size:12.5px; color:var(--ink2); text-align:left; width:100%; }
+  .slpnote .ico, .slpnext .ico { color:var(--c-sleep); font-size:15px; flex:none; } .slpnext i { margin-left:auto; font-style:normal; color:var(--muted); }
+  .slptags { display:flex; flex-wrap:wrap; gap:6px; }
+  .slptags button { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:7px 12px 7px 10px; font-size:13.5px; }
+  .slptags button .ico { font-size:16px; color:var(--c-sleep); }
+  .slptags button.on { background:var(--orange); border-color:var(--orange); color:var(--on-teal); font-weight:600; } .slptags button.on .ico { color:inherit; }
+  .slptags button.on.pos { background:var(--c-food); border-color:var(--c-food); }
+  .slptags small { font-size:10.5px; font-weight:500; opacity:.8; }
+  .slptr { display:flex; gap:6px; height:96px; margin:10px 0 2px; }
+  .slptr button { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; padding:0; min-width:0; font-size:11px; color:var(--muted); }
+  .slptr i { width:100%; max-width:34px; border-radius:7px 7px 3px 3px; min-height:3px; }
+  .slptr b { font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .slptr button.sel span { color:var(--ink); font-weight:700; } .slptr button.sel i { box-shadow:0 0 0 2px var(--card), 0 0 0 3.5px var(--ink); }
+  .slptl > div { position:relative; display:flex; gap:12px; padding-bottom:14px; }
+  .slptl > div::before { content:''; position:absolute; left:15px; top:34px; bottom:2px; width:2px; border-radius:2px; background:var(--line); }
+  .slptl > div:last-child { padding-bottom:4px; } .slptl > div:last-child::before { display:none; }
+  .slptl .ic { flex:none; width:32px; height:32px; border-radius:99px; background:var(--soft); display:flex; align-items:center; justify-content:center; color:var(--c-sleep); font-size:17px; }
+  .slptl .tx { flex:1; min-width:0; font-size:13px; line-height:1.4; color:var(--ink2); padding-top:1px; } .slptl .tx b { display:block; font-size:14px; color:var(--ink); }
+  .slptl .tm { font-weight:700; font-size:14px; font-variant-numeric:tabular-nums; padding-top:6px; }
+  .slptl .done { opacity:.45; } .slptl .next .ic { background:var(--c-sleep); color:var(--on-teal); }
+  .slptl .warn .ic { background:var(--orange); color:var(--on-teal); } .slptl .warn .tx { color:var(--warn); }
+  .slpcmp { display:grid; grid-template-columns:1fr auto auto; gap:0; font-size:13.5px; align-items:stretch; }
+  .slpcmp > * { padding:8px 0; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .slpcmp > span { display:flex; align-items:center; gap:7px; text-align:left; white-space:normal; } .slpcmp > span .ico { color:var(--c-sleep); font-size:16px; flex:none; }
+  .slpcmp .h { padding:0 0 4px; font-size:11.5px; font-weight:600; color:var(--muted); }
+  .slpcmp em { font-style:normal; padding-left:14px; display:flex; align-items:center; justify-content:flex-end; } .slpcmp em.bad { color:var(--orange); font-weight:700; }
+  .slpbr { position:relative; width:210px; height:210px; margin:6px auto 8px; display:flex; align-items:center; justify-content:center; }
+  .slpbr::before { content:''; position:absolute; inset:0; border-radius:50%; border:2px dashed var(--line2); }
+  .slpbr i { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 40%, var(--sl-rem), var(--c-sleep) 75%); transform:scale(.55); transition:transform 4s ease-in-out; }
+  .slpbr div { position:relative; text-align:center; color:var(--on-teal); } .slpbr b { display:block; font-size:17px; } .slpbr span { font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .slpbr.idle div { color:var(--ink); } .slpbr.idle i { opacity:.25; }
+  @media (prefers-reduced-motion: reduce) { .slpbr i { transition:none; } }
+  .slpplay { display:flex; align-items:center; gap:8px; width:100%; margin:0 0 12px; padding:10px 12px; border-radius:14px; background:var(--card); border:1px solid var(--line); font-size:13px; color:var(--ink); text-align:left; }
+  .slpplay .ico { color:var(--c-sleep); font-size:18px; } .slpplay em { margin-left:auto; font-style:normal; font-weight:700; color:var(--c-sleep); }
+  .actg.quick button:last-child:nth-child(3n+1) { grid-column:1 / -1; }
 </style>
 </head>
 <body>
@@ -673,6 +722,12 @@
     <symbol id="i-lvl3" viewBox="0 0 24 24"><rect x="1.5" y="15" width="2.6" height="5" rx="1" fill="currentColor" stroke="none"/><rect x="6.4" y="12" width="2.6" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="11.3" y="9" width="2.6" height="11" rx="1" fill="currentColor" stroke="none"/><rect x="16.2" y="6" width="2.6" height="14" rx="1" fill="currentColor" fill-opacity=".22" stroke="none"/><rect x="21.1" y="3" width="2.6" height="17" rx="1" fill="currentColor" fill-opacity=".22" stroke="none"/></symbol>
     <symbol id="i-lvl4" viewBox="0 0 24 24"><rect x="1.5" y="15" width="2.6" height="5" rx="1" fill="currentColor" stroke="none"/><rect x="6.4" y="12" width="2.6" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="11.3" y="9" width="2.6" height="11" rx="1" fill="currentColor" stroke="none"/><rect x="16.2" y="6" width="2.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="21.1" y="3" width="2.6" height="17" rx="1" fill="currentColor" fill-opacity=".22" stroke="none"/></symbol>
     <symbol id="i-lvl5" viewBox="0 0 24 24"><rect x="1.5" y="15" width="2.6" height="5" rx="1" fill="currentColor" stroke="none"/><rect x="6.4" y="12" width="2.6" height="8" rx="1" fill="currentColor" stroke="none"/><rect x="11.3" y="9" width="2.6" height="11" rx="1" fill="currentColor" stroke="none"/><rect x="16.2" y="6" width="2.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="21.1" y="3" width="2.6" height="17" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-wine" viewBox="0 0 24 24"><path d="M7.5 3.5h9c.4 3.2.2 5.6-1.2 7.1A4.4 4.4 0 0 1 12 12a4.4 4.4 0 0 1-3.3-1.4C7.3 9.1 7.1 6.7 7.5 3.5z" fill="currentColor" fill-opacity=".14"/><path d="M7.9 7.5h8.2M12 12v8M8.5 20.5h7"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M11 8.5h7a3 3 0 0 1 3 3v3H11z" fill="currentColor" fill-opacity=".14"/><path d="M3 5.5v13M3 14.5h18v4"/><circle cx="7" cy="11.5" r="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" fill="currentColor" fill-opacity=".14"/><path d="M10.5 5.6h3M11.2 18.2h1.6"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9.5h11.5a2.75 2.75 0 1 0-2.6-3.6M3 13.5h15a2.75 2.75 0 1 1-2.6 3.6M3 17.2h6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 15.5c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2V20h-19z" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M2.5 15.5c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2M2.5 9.5c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.2a4.65 4.65 0 0 1 .5 9.3z" fill="currentColor" fill-opacity=".14"/></symbol>
   </defs>
 </svg>
 
@@ -1709,19 +1764,19 @@ function header(){
   const now = vDate();
   $('#hdrDate').textContent = now.toLocaleDateString('da-DK', { weekday:'long', day:'numeric', month:'long' }) + (viewK ? (viewK < iso(new Date()) ? ' · tilbage i tid' : ' · frem i tid') : '');
   const w = weekInfo(), sch = schFor(now.getDay());
-  const titles = { today:'I dag', food:'Mad', train:'Træning', week:'Fremgang', guide:'Designguide' };
-  const overlay = settingsOpen || tab === 'guide';
+  const titles = { today:'I dag', food:'Mad', train:'Træning', week:'Fremgang', guide:'Designguide', sleep:'Søvn' };
+  const overlay = settingsOpen || tab === 'guide' || tab === 'sleep';
   $('#gear').innerHTML = overlay ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
   $('#hdrTitle').textContent = titles[tab];
   const work = workAt(now.getDay()) === 'office';
-  $('#hdrSub').innerHTML = overlay ? '<span>Gemmes automatisk på telefonen</span>' : `<span>${daysSinceStart()} ${daysSinceStart() === 1 ? 'dag' : 'dage'} i gang · ${w.title}</span><span>${work ? '🏢 Kontor' : '🏡 Hjemme'}</span><span>${sch.e} ${sch.title}</span>`;
+  $('#hdrSub').innerHTML = tab === 'sleep' && !settingsOpen ? sleepHdr() : overlay ? '<span>Gemmes automatisk på telefonen</span>' : `<span>${daysSinceStart()} ${daysSinceStart() === 1 ? 'dag' : 'dage'} i gang · ${w.title}</span><span>${work ? '🏢 Kontor' : '🏡 Hjemme'}</span><span>${sch.e} ${sch.title}</span>`;
 }
 
 /* Hver fane har sin kategorifarve (fuld farve til overskrift/aktiv fane, lys tint til siden). Samme farver som logoets prikker. */
-const TAB_COLORS = { today:['#1A1A1A','#E9E9E9'], food:['#2F5D50','#E1ECE7'], train:['#3F7A8C','#E2EEF1'], week:['#7D6B93','#ECE8F1'] };
+const TAB_COLORS = { today:['#1A1A1A','#E9E9E9'], food:['#2F5D50','#E1ECE7'], train:['#3F7A8C','#E2EEF1'], week:['#7D6B93','#ECE8F1'], sleep:['#5A6B9A','#E6E9F2'] };
 /* Mørk tilstand: [accent, baggrund, flade] pr. fane */
-const TAB_DARK = { today:['#E8E6E1','#121413','#222624'], food:['#6FB59E','#111614','#1C2723'], train:['#7DB7C9','#101517','#1B2528'], week:['#B3A3CC','#141318','#24212B'] };
+const TAB_DARK = { today:['#E8E6E1','#121413','#222624'], food:['#6FB59E','#111614','#1C2723'], train:['#7DB7C9','#101517','#1B2528'], week:['#B3A3CC','#141318','#24212B'], sleep:['#9AA9D6','#121420','#1E2130'] };
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 function isDark(){ const t = state.settings.theme || 'auto'; return t === 'dark' || (t === 'auto' && darkMQ.matches); }
 function applyTabColors(){
@@ -1739,7 +1794,7 @@ function render(){
   document.querySelectorAll('nav button[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   trainDay = vDate().getDay();
   $('#vnav').innerHTML = tab === 'guide' ? '' : weekNav() + weekStrip();
-  ({ today:renderToday, food:renderFood, train:renderTrain, week:renderWeek, guide:renderDesignGuide })[tab]();
+  ({ today:renderToday, food:renderFood, train:renderTrain, week:renderWeek, guide:renderDesignGuide, sleep:renderSleep })[tab]();
   renderDrawer();
 }
 /* Indstillinger åbnes som bundpanel (drawer) over den aktuelle fane */
@@ -1757,7 +1812,7 @@ function renderDrawer(){
     </div>`;
   renderSettings();
 }
-function toggleSettings(){ if (tab === 'guide') backFromGuide(); else { settingsOpen = !settingsOpen; render(); } }
+function toggleSettings(){ if (tab === 'guide') backFromGuide(); else if (tab === 'sleep' && !settingsOpen) closeSleepPage(); else { settingsOpen = !settingsOpen; render(); } }
 function closeSettings(){ settingsOpen = false; render(); }
 function backFromGuide(){ tab = prevTab; settingsOpen = true; render(); }
 function openDesignGuide(){ if (tab !== 'guide') prevTab = tab; tab = 'guide'; settingsOpen = false; render(); scrollTo(0,0); }
@@ -1807,8 +1862,8 @@ function rings3(items, size=136){
 /* Dagsform (Oura/Bevel): energi, søvn og humør, trukket ned af sygdom, menstruation og en hård træning i går */
 function readinessScore(k){
   const m = (state.days[k] || {}).mood || {}; if (!['energy','sleep','mood'].some(f => m[f])) return null;
-  // Målt søvn fra Apple Watch vægter lige så meget som din egen vurdering
-  const sr = sleepRating(k), v = [m.energy, m.sleep && sr ? (m.sleep + sr)/2 : m.sleep || sr, m.mood].filter(Boolean);
+  // Målt søvn fra Apple Watch (søvnscoren 0–100 omregnet til 1–5) vægter lige så meget som din egen vurdering
+  const sc = sleepScore(k), sr = sc ? Math.max(1, sc.total / 20) : 0, v = [m.energy, m.sleep && sr ? (m.sleep + sr)/2 : m.sleep || sr, m.mood].filter(Boolean);
   let s = v.reduce((a,b) => a+b, 0)/v.length * 20;
   const f = feelOf(k); if (f === 'sick') s -= 35; else if (f === 'cold') s -= 15; else if (f === 'cramps') s -= 10;
   const ph = cyclePhase(k); if (ph && ph.name === 'Menstruation') s -= 5;
@@ -1845,7 +1900,7 @@ function renderToday(){
       <h2>${sch.title}</h2><div style="font-size:14px">${sch.sub}</div>
       ${adjustFor(k) ? `<div class="adj">${adjustFor(k).msg}</div>` : ''}
     </button>
-    ${sleepCard(k)}
+    ${sleepCard(k)}${noisePill()}
     ${checkinCard(k)}
     ${goalCard(k)}
     ${workToggle(wd)}
@@ -2205,7 +2260,7 @@ function aiAdd(){
 /* Tilføj-ark */
 let addTab = 'plan', searchQ = '', picked = null, grams = 0, added = [], sheetPhoto = null;
 function openAdd(t, slot){ addMealSlot = slot || null; addTab = t || ((state.favs.length || state.meals.length || yesterdayFood().length) ? 'fav' : 'plan'); picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet(); }
-function closeSheet(){ stopScan(); addMealSlot = null; $('#overlay').innerHTML = ''; }
+function closeSheet(){ stopScan(); stopBreath(true); addMealSlot = null; $('#overlay').innerHTML = ''; }
 function fitSheet(){
   const s = $('#overlay .sheet'), vv = window.visualViewport; if (!s || !vv) return;
   s.style.maxHeight = vv.height * .88 + 'px';
@@ -2793,9 +2848,9 @@ function checkinCard(k){
   const isOn = ([id,,, t]) => t === 'feel' ? f === id : !!m[id];
   const tap = ([id,,, t]) => t === 'feel' ? `setFeel('${k}','${id}')` : `setMood('${id}',${m[id] ? 0 : 1})`;
   const bico = ([id, ic]) => `<svg class="ico" aria-hidden="true"${id === 'cramps' ? ' style="color:var(--c-blood)"' : ''}><use href="#i-${ic}"/></svg>`;
-  const SL = sleepOf(k), scales = MOOD.map(([x, ic, l]) => `<div class="mrow"><span class="ml">${icoS(ic)}${l}</span><div class="scale" role="group" aria-label="${l}">${[1,2,3,4,5].map(i =>
+  const SL = sleepOf(k), SC = SL && sleepScore(k), scales = MOOD.map(([x, ic, l]) => `<div class="mrow"><span class="ml">${icoS(ic)}${l}</span><div class="scale" role="group" aria-label="${l}">${[1,2,3,4,5].map(i =>
     `<button class="${m[x] === i ? 'on' : ''}" aria-label="${l}: ${i} af 5" aria-pressed="${m[x] === i}" onclick="setMood('${x}',${i})">${levelIcon(i)}</button>`).join('')}</div></div>${x === 'sleep' && SL
-    ? `<button class="slphint" onclick="openSleep('${k}')">${icoS('watch')}Målt: <b>${hm(SL.min)}</b> · ${clk(SL.b)}–${clk(SL.w)}<i aria-hidden="true">›</i></button>` : ''}`).join('');
+    ? `<button class="slphint" onclick="openSleepPage('${k}')">${icoS('watch')}Målt: <b>${hm(SL.min)}</b> · søvnscore <b>${SC.total}</b><i aria-hidden="true">›</i></button>` : ''}`).join('');
   const why = logged || f || body.some(isOn) ? moodWhy(k) : '';
   return `<div class="card" id="mood">
     <div class="ready"><div class="ringsm">${ring(s || 0, 100, s == null || s >= 50 ? 'var(--c-move)' : 'var(--orange)', 92)}<div class="c"><b>${s == null ? '–' : s}</b><span>${s == null ? 'dagsform' : 'af 100'}</span></div></div>
@@ -2836,6 +2891,12 @@ function moodWhy(k){
     if (P7 && P7.n >= 3 && SL.b - P7.b > 60) add('late', 'clock', `Du faldt i søvn kl. ${clk(SL.b)} – ${hmR(SL.b - P7.b)} senere end normalt.`, true, 1.3);
     if (W && W.n >= 3 && W.debt > 180) add('debt', 'gauge', `Du ${har} et søvnunderskud på ${hmR(W.debt)} over de sidste ${W.n} nætter.`, true, 1.6);
     if (SL.awake > 45) add('awake', 'moon', `Du lå vågen ${hm(SL.awake)} i løbet af natten.`, true, 1); }
+  // Aftenen før: alkohol, sen koffein og stress (fra madloggen og dine valg under Søvn)
+  const EV = eveningOf(y, SL ? SL.b + 1440 : null), ia = today ? 'i går aftes' : 'aftenen før';
+  if (EV.alc.v) add('alc', 'wine', `Alkohol ${ia}${EV.alc.why ? ` (${EV.alc.why})` : ''} – det giver ofte mere uro og mindre dyb søvn, også selv om du falder hurtigt i søvn.`, true, badSleep ? 2 : 1.3);
+  if (EV.caf.v) add('caf', 'coffee', `Koffein sent ${ig} (${EV.caf.why}) – det gør ofte søvnen lettere og mere urolig.`, true, badSleep ? 1.8 : 1.1);
+  if (EV.stress.v) add('stress', 'cloud', `Du var stresset ${ia} – det holder kroppen i alarmberedskab og giver ofte en uroligere nat.`, true, 1.4);
+  if (!EV.alc.v && !EV.caf.v && !EV.stress.v && (EV.breath.v || EV.read.v)) add('wind', 'wind', `Du ${EV.breath.v ? 'slappede af' : 'læste'} inden sengetid ${ig} – en rolig aften giver ofte en bedre nat.`, false, .9);
   const recent = [1,2,3].map(i => dayBefore(k, i)).filter(x => logged(state.days[x])).map(x => goalFor(x).kcal - totals(x).kcal), def3 = recent.length >= 2 ? avg(recent) : 0;
   if (def3 > 300) add('food', 'plate', `Du ${har} i snit spist ${fmt(def3)} kcal under dit mål de ${today ? 'sidste' : ''} ${recent.length} dage${today ? '' : ' før'}.`.replace('  ', ' '), true, 2.5);
   else if (logged(dy)) { const ty = totals(y), gy = goalFor(y);
@@ -2867,9 +2928,9 @@ function moodWhy(k){
     if (miss.length) add('habit', 'moon', `${today ? 'I går' : 'Dagen før'} fik du ikke krydset ${miss.map(x => `»${esc(x.l)}«`).join(' og ')} af.`, true, 1.1); }
   const neg = out.filter(x => x.neg).sort((a,b) => b.w - a.w), pos = out.filter(x => !x.neg).sort((a,b) => b.w - a.w);
   const main = (low ? neg : pos).slice(0, 3), other = (low ? pos : neg)[0], list = other ? [...main, other] : main;
-  const P = moodPatterns(), PMAP = { sleep:'slept', sleepq:'slept', late:'slept', debt:'slept', food:'ate', fuel:'ate', prot:'prot', hard:'hard', active:'active', streak:'active', water:'water', period:'period', cramps:'period' };
+  const P = moodPatterns(), PMAP = { sleep:'slept', sleepq:'slept', late:'slept', debt:'slept', food:'ate', fuel:'ate', prot:'prot', hard:'hard', active:'active', streak:'active', water:'water', period:'period', cramps:'period', alc:'alc', caf:'caf' };
   // Kun mønstre, der peger samme vej som årsagen (fx dårligere efter hård træning, bedre efter god søvn)
-  const want = x => ['hard','period','cramps'].includes(x.key) || (x.key === 'streak' && x.neg) ? -1 : 1;
+  const want = x => ['hard','period','cramps','alc','caf'].includes(x.key) || (x.key === 'streak' && x.neg) ? -1 : 1;
   for (const x of list) { const pt = P.list.find(p => p.key === PMAP[x.key] && Math.sign(p.dd) === want(x)); if (pt) { x.pat = pt.txt.charAt(0).toLowerCase() + pt.txt.slice(1); break; } }
   let todo = [];
   if (today) {
@@ -2891,7 +2952,10 @@ function moodWhy(k){
       loss:'Overvej et mindre underskud – 200–300 kcal mere om dagen giver mere overskud.',
       coldx:'Spis nok og gerne varmt, og hold dig varm. Fortsætter det, så tal med lægen.', symcold:'Spis et varmt måltid, og tag et ekstra lag tøj på.',
       hungry:'Spis noget med protein og fiber – fx skyr med havregryn eller rugbrød med æg.', bloat:'Spis langsomt, drik vand, og gå en kort tur efter maden.',
-      edrop:'Planlæg en rolig aften og en tidlig sengetid.', habit:'Husk dine søvnvaner i aften – og sæt kryds i tjeklisten.' };
+      edrop:'Planlæg en rolig aften og en tidlig sengetid.', habit:'Husk dine søvnvaner i aften – og sæt kryds i tjeklisten.',
+      alc:'Drop alkohol i aften – så får du mere dyb søvn og vågner mere frisk.',
+      caf:`Drik din sidste kop kaffe eller te senest kl. ${clk(bedPlan(k).bed - 480)} i dag.`,
+      stress:'Tag 5 minutters afslapning før sengetid – fx vejrtrækning under Søvn.' };
     if (!low) todo.push(trainLeft ? 'Du har overskud – giv den gas med dagens træning.' : 'Brug overskuddet på en gåtur eller 5 min stræk.');
     const bedSet = neg.some(y => y.key === 'sleep' || y.key === 'late');
     neg.forEach(x => { const t2 = x.key === 'debt' && bedSet ? null : T[x.key]; if (t2 && !todo.includes(t2) && (low || !['hard','streak','luteal'].includes(x.key))) todo.push(t2); });
@@ -2921,6 +2985,8 @@ function moodPatterns(){
     ['steps', 'steps', ' dagen efter, du har nået dit skridtmål', k => { const h = hOf(dayBefore(k)); return h && h.steps ? h.steps >= sg : null; }],
     ['water', 'drop', ' dagen efter, du har drukket mindst 1,5 l vand', k => everW && D(dayBefore(k)) ? (D(dayBefore(k)).water || 0) >= 6 : null],
     ['hard', 'dumbbell', ' dagen efter en hård træning', k => D(dayBefore(k)) ? D(dayBefore(k)).effort === 3 : null],
+    ['alc', 'wine', ' dagen efter, du har drukket alkohol', k => eveningOf(dayBefore(k)).alc.v],
+    ['caf', 'coffee', ' dagen efter sen koffein', k => eveningOf(dayBefore(k)).caf.v],
     ['slept', 'moon', ', når du har sovet godt', k => { const S = sleepOf(k), g = sleepGoal(); if (S && S.min >= g - 15) return true; if (S && S.min < g - 60) return false;
       const v = D(k).mood.sleep; return v >= 4 ? true : v && v <= 2 ? false : null; }, ['energy','mood']],
     ['office', 'office', ' på kontordage', k => { const wd = wdOfKey(k); return wd >= 1 && wd <= 5 ? (state.work[k] || ([1,2,3].includes(wd) ? 'office' : 'home')) === 'office' : null; }],
@@ -3277,8 +3343,8 @@ function hkCycle(R, seen, kOf){
   if (ps) cycTidy();
 }
 function hkSleepNow(k){ const d = state.days[k], own = d && d.sleep && d.sleep.src === 'manual' ? d.sleep : null; if (own) delete d.sleep;
-  const p = hkSync(true); if ($('#slpSheet')) openSleep(k, true);
-  return p.then(() => { if (own && !sleepOf(k)) { day(k).sleep = own; save(); } render(); if ($('#slpSheet')) openSleep(k); }); }
+  const p = hkSync(true); if (tab === 'sleep') render();
+  return p.then(() => { if (own && !sleepOf(k)) { day(k).sleep = own; save(); } render(); }); }
 function hkRender(){ const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; render(); }
 function hkOpen(k){ hkK = k || iso(new Date()); hkDraw(); hkSync(); }
 function hkDraw(busy){ const k = hkK, H = hOf(k) || {}, today = k === iso(new Date()), S = sleepOf(k), wo = H.wo || [], ex = extrasOf(k);
@@ -3378,21 +3444,102 @@ function hypno(S, big){ if (!S.seg || !S.seg.length) return ''; const T = Math.m
 function stageBar(S){ const st = S.deep + S.core + S.rem; if (!st) return '';
   return `<span class="slpbar">${[['d', S.deep], ['c', S.core + Math.max(0, S.min - st)], ['r', S.rem], ['a', S.awake || 0]].filter(x => x[1] > 0).map(([c, v]) => `<i class="h-${c}" style="flex:${v}"></i>`).join('')}</span>`; }
 function sleepCard(k){ const todayK = iso(new Date()); if (k > todayK) return ''; const S = sleepOf(k), g = sleepGoal();
+  const nxt = k === todayK && new Date().getHours() >= 17 ? `<span class="slpnext">${icoS('bed')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></span>` : '';
   if (!S) return k !== todayK ? '' : `<div class="card slpc"><div class="slph">${icoS('moon')}<b>Søvn i nat</b></div>
-    <div class="muted" style="margin:4px 0 10px">${HKN ? 'Ingen søvn fra Apple Watch for i nat endnu. Den hentes selv fra Sundhed – med søvnfaser og et forslag til sengetid.' : 'Hent nattens søvn fra Apple Watch – med søvnfaser og et forslag til sengetid.'}</div>
-    <div class="row" style="gap:8px">${HKN ? `<button class="btn small" onclick="hkSleepNow('${k}')">↻ Hent fra Sundhed</button>` : `<button class="btn small" onclick="pasteHealth()">📋 Indsæt data</button><button class="btn small gray" onclick="runSleepShortcut()">Kør genvej</button>`}<button class="btn small gray" onclick="openSleep('${k}')">Mere ›</button></div></div>`;
-  const st = S.deep + S.core + S.rem, pc = v => Math.round(v / S.min * 100) + ' %';
-  return `<button class="card slpc" onclick="openSleep('${k}')" aria-label="Søvn ${nightName(k)} – se detaljer">
+    <div class="muted" style="margin:4px 0 10px">${HKN ? 'Ingen søvn fra Apple Watch for i nat endnu. Den hentes selv fra Sundhed – med søvnscore, søvnfaser og en plan for i aften.' : 'Hent nattens søvn fra Apple Watch – med søvnscore, søvnfaser og en plan for i aften.'}</div>
+    <div class="row" style="gap:8px">${HKN ? `<button class="btn small" onclick="hkSleepNow('${k}')">↻ Hent fra Sundhed</button>` : `<button class="btn small" onclick="pasteHealth()">📋 Indsæt data</button><button class="btn small gray" onclick="runSleepShortcut()">Kør genvej</button>`}<button class="btn small gray" onclick="openSleepPage('${k}')">Mere ›</button></div>
+    ${nxt ? `<button class="slpnext" onclick="openSleepPage('${k}')">${icoS('bed')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></button>` : ''}</div>`;
+  const sc = sleepScore(k), st = S.deep + S.core + S.rem, pc = v => Math.round(v / S.min * 100) + ' %', EV = eveningOf(dayBefore(k), S.b + 1440), tg = SLT.filter(([key]) => EV[key].v);
+  return `<button class="card slpc" onclick="openSleepPage('${k}')" aria-label="Søvn ${nightName(k)}: søvnscore ${sc.total}, ${hm(S.min)} – se detaljer">
     <span class="slph">${icoS('moon')}<b>Søvn ${k === todayK ? 'i nat' : 'natten før'}</b><span>${clk(S.b)}–${clk(S.w)}</span><i aria-hidden="true">›</i></span>
-    <span class="slpn"><b>${hm(S.min)}</b><span>${S.min >= g ? `${icoS('check')}dit mål er ${hm(g)}` : `${hm(g - S.min)} under dit mål`}</span></span>
+    <span class="slpct">${scoreRing(sc, 64, true)}<span class="slpn"><b>${hm(S.min)}</b><span>${sc.lbl} · ${S.min >= g ? `${icoS('check')}mål nået` : `${hm(g - S.min)} under mål`}</span></span></span>
     ${hypno(S) || stageBar(S)}
     ${st ? `<span class="slpl">${[['d','Dyb',S.deep],['c','Kerne',S.core],['r','REM',S.rem]].map(([c, l, v]) => `<span><i class="h-${c}"></i>${l} ${pc(v)}</span>`).join('')}<span><i class="h-a"></i>Vågen ${hm(S.awake || 0)}</span></span>` : ''}
+    ${tg.length ? `<span class="slpnote">${icoS(tg[0][1])}<span>Aftenen før: ${tg.map(x => x[2].toLowerCase()).join(', ')}</span></span>` : ''}
+    ${nxt}
   </button>`; }
+/* ---------- Søvnscore: varighed (50) + sengetid i forhold til din rytme (30) + afbrydelser (20) ---------- */
+function tMin(s){ const m = String(s == null ? '' : s).match(/(\d{1,2})[:.](\d{2})/); return m ? +m[1]*60 + +m[2] : null; }
+// Hvornår blev maden spist? Logtidspunktet – medmindre det ligger uden for måltidets normale tid (fx aftensmad logget næste formiddag)
+const MEAL_T = { morgen:[300, 660, 480], frokost:[660, 900, 750], aften:[1020, 1260, 1110] };
+function fTime(f){ const t = tMin(f.time), M = MEAL_T[f.meal]; if (t != null && t < 300) return t; if (M && (t == null || t < M[0] || t > M[1])) return M[2]; return t == null ? 720 : t; }
+function sleepScore(k){ const S = sleepOf(k); if (!S) return null; const g = sleepGoal(), r = S.min / g, man = S.src === 'manual';
+  const dur = Math.round(r >= 1 ? 50 : 50 * Math.max(0, 1 - (1 - r)/.5));
+  const P = sleepStats(dayBefore(k)); let bed, dd = null;
+  if (P && P.n >= 3) { dd = Math.round(S.b - P.b); const dv = dd > 0 ? dd : -dd/2; bed = dv <= 20 ? 30 : dv >= 150 ? 0 : 30 * (150 - dv)/130; }
+  else bed = S.b <= -30 ? 30 : S.b >= 120 ? 5 : 30 - 25 * (S.b + 30)/150;
+  const ups = (S.seg || []).filter(x => x[2] === 'a' && x[1] >= 3).length, aw = S.awake || 0;
+  const intr = man ? 15 : Math.round(Math.max(0, (aw <= 20 ? 20 : aw >= 90 ? 3 : 20 - 17 * (aw - 20)/70) - Math.min(6, Math.max(0, ups - 4))));
+  const total = Math.min(100, dur + Math.round(bed) + intr);
+  return { total, dur, bed: Math.round(bed), intr, dd, ups, man,
+    lbl: total >= 90 ? 'Fremragende' : total >= 75 ? 'God' : total >= 60 ? 'OK' : total >= 40 ? 'Lav' : 'Meget lav',
+    col: total >= 75 ? 'var(--c-food)' : total >= 60 ? 'var(--c-sleep)' : 'var(--orange)' }; }
+function slpRing(v, col, size, sw){ const c = size/2, r = (size - sw)/2, C = 2*Math.PI*r, f = Math.max(0, Math.min(1, v/100));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${sw}"/>${f ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}"/>` : ''}</svg>`; }
+// Kun <span> – ringen bruges også inde i kortet på I dag, som selv er en knap
+function scoreRing(sc, size = 116, sm){ return `<span class="slpsc${sm ? ' sm' : ''}" style="--sz:${size}px" role="img" aria-label="Søvnscore ${sc.total} af 100 – ${sc.lbl}">${slpRing(sc.total, sc.col, size, sm ? 7 : 10)}<span class="c"><b>${sc.total}</b>${sm ? '' : '<span>søvnscore</span>'}</span></span>`; }
+/* ---------- Aftenen før: det, der påvirker natten. Findes selv i mad, træning og afkrydsninger – og kan rettes med et tryk ---------- */
+const SLT = [['caf','coffee','Sen koffein','efter sen koffein'],['alc','wine','Alkohol','efter alkohol'],['meal','plate','Sent måltid','efter et sent måltid'],
+  ['train','dumbbell','Sen træning','efter sen træning'],['screen','phone','Skærm i sengen','efter skærm i sengen'],['stress','cloud','Stress','efter stressede aftener'],
+  ['nap','bed','Lur i dagens løb','efter en lur i løbet af dagen'],['read','book','Læste','efter aftener, hvor du har læst',1],['breath','wind','Afslapning','efter afslapning før sengetid',1]];
+const SL_GEN = {
+  caf:'Koffein virker i 6–8 timer. Selv om du falder i søvn, bliver søvnen ofte lettere og mere urolig.',
+  alc:'Alkohol får dig til at falde hurtigere i søvn, men giver mindre REM-søvn og flere opvågninger sidst på natten.',
+  meal:'Et stort måltid tæt på sengetid kan give uro og halsbrand. Spis helst det sidste store måltid 3 timer før.',
+  train:'Hård træning lige før sengetid holder puls og temperatur oppe. Træning tidligere på dagen giver til gengæld ofte dybere søvn.',
+  screen:'Skærmen holder hjernen i gang – mest på grund af indholdet. Læg telefonen uden for rækkevidde.',
+  stress:'Stress holder kroppen i alarmberedskab. Skriv tankerne ned, eller tag et par minutters rolig vejrtrækning.',
+  nap:'En lur kan gøre det sværere at falde i søvn om aftenen. Hold den under 30 min og før kl. 15.',
+  read:'En fysisk bog er en god måde at falde ned på før sengetid.',
+  breath:'Langsom vejrtrækning sænker pulsen og gør det lettere at falde i søvn.' };
+// JavaScripts \b virker ikke med æøå, så ordgrænser skrives ud
+const CAF_RE = /kaffe|espresso|latte|cappuccino|americano|cortado|macchiato|flat ?white|(^|[^a-zæøå])(is)?te($|[^a-zæøå])|chai|matcha|cola|pepsi|energidrik|red ?bull|monster|☕|🍵|🫖/i,
+  CAF_NO = /kakao|kamille|pebermynte|rooibos|urte|koffeinfri|decaf|kaffefløde|kaffebrød/i,
+  ALC_RE = /(^|[^a-zæøå])(vin|øl|cider|drinks?|cocktails?|gin|whiske?y|vodka|rom|snaps|champagne|cava|prosecco|aperol|spritz|mojito|likør|alkohol|pilsner)($|[^a-zæøå])|rødvin|hvidvin|rosévin|fadøl|🍷|🥂|🍺|🍻|🍸|🍹|🥃|🍾/i,
+  ALC_NO = /alkoholfri|0[,.]0|uden alkohol|eddike|vinaigrette|protein|smoothie|yoghurt|juice|kakao/i;
+const isCaf = f => CAF_RE.test(`${f.name || ''} ${f.e || ''}`) && !CAF_NO.test(f.name || '');
+const isAlc = f => ALC_RE.test(`${f.name || ''} ${f.e || ''}`) && !ALC_NO.test(f.name || '');
+// Sengetid i minutter fra aftenens midnat (23:00 = 1380, 00:30 = 1470)
+function bedPlan(k){ const p = sleepPlan(k); if (p) { let b = tMin(p.bed); if (b < 720) b += 1440; return { bed: b, wake: tMin(p.wake) + 1440 }; }
+  return { bed: 1440 + 420 - sleepGoal() - 15, wake: 1860, est: true }; }
+// Aftenen på dag e før natten til næste dag. Hver faktor: v (true/false/null = ved ikke), auto (fundet i dine logs), man (rettet af dig), why
+function eveningOf(e, bed){ const nx = dayBefore(e, -1), d = state.days[e], dn = state.days[nx], ck = (d && d.checks) || {}, ov = (d && d.slTags) || {}, o = {};
+  if (bed == null) { const S = sleepOf(nx); bed = S ? S.b + 1440 : bedPlan(e).bed; }
+  const F = [...((d && d.food) || []).map(f => [f, fTime(f)]).filter(x => x[1] >= 300), ...((dn && dn.food) || []).map(f => [f, fTime(f)]).filter(x => x[1] < 300).map(x => [x[0], x[1] + 1440])];
+  const nF = ((d && d.food) || []).length, ticked = Object.values(ck).some(Boolean), hasCk = id => ticked && checkItems().some(x => x.id === id);
+  const set = (key, v, why) => o[key] = { v, auto: v, why: why || '' };
+  const caf = F.filter(([f, t]) => t >= bed - 480 && isCaf(f)).sort((a, b) => b[1] - a[1]);
+  set('caf', caf.length ? true : nF >= 2 || ck.nocaf ? false : null, caf.length ? `${esc(caf[0][0].name)} kl. ${clk(caf[0][1])}` : '');
+  const alc = F.filter(([f, t]) => t >= bed - 360 && isAlc(f));
+  set('alc', alc.length ? true : nF >= 2 ? false : null, [...new Set(alc.map(x => esc(x[0].name)))].slice(0, 2).join(', '));
+  const lk = F.filter(([, t]) => t >= bed - 180 && t <= bed).reduce((a, [f]) => a + (f.kcal || 0), 0);
+  set('meal', lk >= 300 ? true : nF >= 2 ? false : null, lk >= 300 ? `${fmt(lk)} kcal efter kl. ${clk(bed - 180)}` : '');
+  const T = [], calm = ['walk','yoga','house'], ex = extrasOf(e);
+  if (d && d.done && d.start) { const s0 = new Date(d.start), sch = schForKey(e); if (iso(s0) === e && !LIGHT.includes(sch.type)) T.push([sch.title || 'Træning', s0.getHours()*60 + s0.getMinutes() + durOf(e)]); }
+  ex.forEach(x => { const s = tMin(x.time); if (s != null && !calm.includes(x.t)) T.push([(ACT[x.t] || ACT.other).n, s + x.min]); });
+  ((hOf(e) || {}).wo || []).forEach(w => { const s = tMin(w.at); if (s != null && !calm.includes(w.t) && !ex.some(x => x.hk === w.id)) T.push([(ACT[w.t] || ACT.other).n, s + w.min]); });
+  const tr = T.filter(([, end]) => end >= bed - 120 && end <= bed + 60).sort((a, b) => b[1] - a[1]);
+  set('train', tr.length ? true : d ? false : null, tr.length ? `${esc(tr[0][0])} til kl. ${clk(tr[0][1])}` : '');
+  set('screen', ck.noscreen ? false : null); set('stress', null); set('nap', null);
+  set('read', ck.read ? true : hasCk('read') ? false : null);
+  set('breath', (d && d.wind >= 2) || ck.breath ? true : hasCk('breath') ? false : null, d && d.wind >= 2 ? `${d.wind} min` : '');
+  const any = Object.keys(ov).length > 0;
+  SLT.forEach(([key]) => { const x = o[key]; x.man = key in ov; if (x.man) x.v = ov[key]; else if (any && x.v == null) x.v = false; });
+  return o; }
+function slTag(e, key){ const d = day(e), ov = d.slTags = d.slTags || {};
+  if (key === 'ok') { if (ov.ok) delete ov.ok; else ov.ok = true; }
+  else { const x = eveningOf(e)[key], nv = !x.v; if (nv === x.auto || (!nv && x.auto == null)) delete ov[key]; else ov[key] = nv;
+    if (nv && !SLT.find(s => s[0] === key)[4]) delete ov.ok; }
+  if (!Object.keys(ov).length) delete d.slTags; save(); vibrate(15); render(); }
+function slpChips(e){ const EV = eveningOf(e), ov = (state.days[e] || {}).slTags || {}, bad = SLT.some(([key, , , , pos]) => !pos && EV[key].v);
+  return `<div class="slptags">${SLT.map(([key, ic, l, , pos]) => { const x = EV[key]; return `<button class="${x.v ? 'on' + (pos ? ' pos' : '') : ''}" onclick="slTag('${e}','${key}')" aria-pressed="${!!x.v}">${icoS(ic)}${l}${x.v && !x.man && x.auto ? '<small>fundet</small>' : ''}</button>`; }).join('')}
+    ${bad ? '' : `<button class="${ov.ok ? 'on pos' : ''}" onclick="slTag('${e}','ok')" aria-pressed="${!!ov.ok}">${icoS('check')}Intet af det</button>`}</div>
+    <div class="muted" style="font-size:11.5px;margin-top:8px">Tryk på det, der passer – resten tæller som nej. »Fundet« kommer fra din madlog, træning og afkrydsninger.</div>`; }
 function sleepNotes(k){ const S = sleepOf(k), g = sleepGoal(), out = [], add = (ic, t, neg) => out.push({ ic, t, neg }); if (!S) return out;
   if (S.min >= g) add('check', `Du nåede dit søvnmål på ${hm(g)}.`, false); else add('moon', `Du sov ${hm(g - S.min)} mindre end dit mål på ${hm(g)}.`, true);
   const P = sleepStats(dayBefore(k)); if (P && P.n >= 3) { const dd = Math.round(S.b - P.b);
-    if (dd > 45) add('clock', `Du faldt i søvn ${hm(dd)} senere end normalt (ca. kl. ${clk(P.b)}).`, true);
-    else if (dd < -45) add('clock', `Du faldt i søvn ${hm(-dd)} tidligere end normalt (ca. kl. ${clk(P.b)}).`, false);
+    if (dd > 20) add('clock', `Du faldt i søvn ${hm(dd)} senere end normalt (ca. kl. ${clk(P.b)}).`, true);
+    else if (dd < -20) add('clock', `Du faldt i søvn ${hm(-dd)} tidligere end normalt (ca. kl. ${clk(P.b)}).`, false);
     else add('clock', 'Du faldt i søvn på dit normale tidspunkt – en fast rytme giver bedre søvn.', false); }
   const W = sleepStats(k); if (W && W.n >= 3) { if (W.debt >= 120) add('gauge', `Søvnunderskud de sidste ${W.n} nætter: ${hmR(W.debt)}. En halv time ekstra i seng et par aftener indhenter meget af det.`, true);
     else if (W.debt <= 30) add('gauge', `Næsten intet søvnunderskud de sidste ${W.n} nætter.`, false); }
@@ -3401,32 +3548,175 @@ function sleepNotes(k){ const S = sleepOf(k), g = sleepGoal(), out = [], add = (
     if (pr < .15) add('moon', `Lidt REM-søvn (${Math.round(pr*100)} %). Den kommer mest sidst på natten, så den bliver kortest, når natten er kort.`, true); }
   if (S.awake > 45) add('moon', `Du var vågen ${hm(S.awake)} i løbet af natten. Koffein efter kl. 14, alkohol og et varmt soveværelse giver ofte uro.`, true);
   return out; }
-function openSleep(k, fetch){ const todayK = iso(new Date()); k = k || todayK; const S = sleepOf(k), g = sleepGoal(), nm = esc(state.settings.hsSleepName || 'Min uge søvn');
-  const btns = HKN ? `<button class="btn full" onclick="hkSleepNow('${k}')"${hkBusy ? ' disabled' : ''}>${hkBusy ? 'Henter …' : '↻ Hent fra Sundhed'}</button>` : `<button class="btn full" onclick="runSleepShortcut()">1 · Kør genvejen "${nm}"</button>
+/* ---------- Søvnsiden: score, aftenen før, i aften, sammenhænge begge veje ---------- */
+let slpMore = false;
+function openSleepPage(k, more){ closeSheet(); settingsOpen = false; if (tab !== 'sleep' && tab !== 'guide') prevTab = tab; tab = 'sleep'; slpMore = !!more; k = k || iso(new Date());
+  if (k !== vIso()) setView(k); else { render(); scrollTo(0, 0); } }
+function closeSleepPage(){ tab = prevTab && prevTab !== 'sleep' ? prevTab : 'today'; render(); scrollTo(0, 0); }
+function openSleep(k, fetch){ openSleepPage(k, fetch); }
+function sleepHdr(){ return `<span>🌙 Søvnmål ${hm(sleepGoal())}</span><span>🛏️ Sengetid i aften ca. kl. ${clk(bedPlan(iso(new Date())).bed)}</span>`; }
+function slpFetch(k, pri){ const nm = esc(state.settings.hsSleepName || 'Min uge søvn'), c = pri ? 'btn full' : 'btn full gray';
+  return HKN ? `<button class="${c}" onclick="hkSleepNow('${k}')"${hkBusy ? ' disabled' : ''}>${hkBusy ? 'Henter …' : '↻ Hent fra Sundhed'}</button>`
+    : `<button class="${c}" onclick="runSleepShortcut()">1 · Kør genvejen "${nm}"</button>
     <button class="btn full ghost" style="margin-top:8px" onclick="pasteHealth()">2 · 📋 Indsæt data fra genvejen</button>
-    <button class="btn full gray" style="margin-top:8px" onclick="openGuide('sleep')">📖 Har du ikke genvejen? Se hvordan</button>`;
-  const man = `<div class="row" style="gap:6px;align-items:flex-end"><label class="slpt">Faldt i søvn<input class="field" id="slB" type="time" value="${S ? clk(S.b) : '23:00'}"></label>
-    <label class="slpt">Vågnede<input class="field" id="slW" type="time" value="${S ? clk(S.w) : '07:00'}"></label><button class="btn" style="margin-bottom:10px" onclick="manualSleep('${k}')">Gem</button></div>`;
-  let body;
-  if (!S) body = `<div class="muted" style="margin-bottom:12px">${k === todayK ? 'Hent nattens søvn fra Apple Watch – så får du søvnfaser, søvnunderskud og et forslag til sengetid.' : 'Der er ingen søvn for den nat.'} ${HKN ? 'Appen henter selv søvnen fra Sundhed, når du åbner den. Mangler den, så tjek, at uret sporer søvn (Sundhed → Søvn), og at Min uge må læse Søvn (Sundhed → dit profilbillede → Apps → Min uge).' : 'Genvejen henter de sidste 7 nætter på én gang.'}</div>
-    ${btns}<div class="muted" style="margin:16px 0 6px">Eller skriv tiderne ind selv:</div>${man}`;
-  else { const st = S.deep + S.core + S.rem, un = Math.max(0, S.min - st), N = sleepNotes(k), plan = k === todayK ? sleepPlan(k) : null;
-    const row = (c, l, v, typ) => `<div class="slps"><i class="h-${c}"></i><span>${l}${typ ? `<small>${typ}</small>` : ''}</span><b>${hm(v)}</b><em>${c === 'a' ? '' : Math.round(v / S.min * 100) + ' %'}</em></div>`;
-    body = `<div class="slpn big"><b>${hm(S.min)}</b><span>søvn · i seng ${hm(S.inbed || S.min)} · ${clk(S.b)}–${clk(S.w)}</span></div>
-      ${hypno(S, true)}
-      ${st ? `<div class="slpss">${row('d', 'Dyb', S.deep, 'typisk 10–20 %')}${row('c', 'Kerne', S.core, 'typisk ca. 50–60 %')}${row('r', 'REM', S.rem, 'typisk 20–25 %')}${un >= 5 ? row('s', 'Søvn uden fase', un) : ''}${row('a', 'Vågen', S.awake || 0, 'korte opvågninger er normale')}</div>`
-        : `<div class="muted" style="margin:10px 0">${S.src === 'manual' ? 'Skrevet ind i hånden. Hent fra Apple Watch for at se søvnfaser.' : 'Ingen søvnfaser for den nat.'}</div>`}
-      ${N.length ? `<h4 class="sh">Din nat</h4><div class="mwhy">${N.map(x => `<div class="f ${x.neg ? '' : 'pos'}">${icoS(x.ic)}<div>${x.t}</div></div>`).join('')}</div>` : ''}
-      ${plan ? `<div class="mtodo"><b>${icoS('bulb')}I aften</b><div style="margin-top:4px">Gå i seng ca. kl. <strong>${plan.bed}</strong> for at nå ${hm(g)} søvn, hvis du står op ca. kl. ${plan.wake} som normalt.</div></div>` : ''}
-      <div class="muted" style="font-size:11px;margin-top:10px">Apple Watch skønner søvnfaserne ud fra puls og bevægelse. Brug dem som pejlemærke – ikke som en diagnose.</div>
-      <details class="more"${fetch ? ' open' : ''}><summary>Hent igen eller ret i hånden</summary><div>${btns}<div class="muted" style="margin:14px 0 6px">Ret tiderne:</div>${man}</div></details>`; }
-  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" id="slpSheet"><div class="grab"></div>
-    <div class="shead"><h3>🌙 Søvn ${nightName(k)}</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>${body}</div>`; }
+    <button class="btn full gray" style="margin-top:8px" onclick="openGuide('sleep')">📖 Har du ikke genvejen? Se hvordan</button>`; }
+function slpManual(k, S, gray){ return `<div class="row" style="gap:6px;align-items:flex-end"><label class="slpt">Faldt i søvn<input class="field" id="slB" type="time" value="${S ? clk(S.b) : '23:00'}"></label>
+    <label class="slpt">Vågnede<input class="field" id="slW" type="time" value="${S ? clk(S.w) : '07:00'}"></label><button class="btn${gray ? ' gray' : ''}" style="margin-bottom:10px" onclick="manualSleep('${k}')">Gem</button></div>`; }
+function slpHero(k, S){ const todayK = iso(new Date()), isT = k === todayK, g = sleepGoal();
+  if (!S) { const f = k >= dayBefore(todayK, 7);
+    return `<div class="card"><div class="slph">${icoS('moon')}<b>Søvn ${nightName(k)}</b></div>
+    <div class="muted" style="margin:6px 0 12px">${isT ? 'Hent nattens søvn fra Apple Watch – så får du en søvnscore, søvnfaser og en plan for i aften.' : 'Der er ingen søvn for den nat.'}${f ? (HKN ? ' Appen henter selv søvnen fra Sundhed, når du åbner den. Mangler den, så tjek, at uret sporer søvn (Sundhed → Søvn), og at Min uge må læse Søvn (Sundhed → dit profilbillede → Apps → Min uge).' : ' Genvejen henter de sidste 7 nætter på én gang.') : ''}</div>
+    ${f ? slpFetch(k, true) : ''}<div class="muted" style="margin:16px 0 6px">${f ? 'Eller skriv tiderne ind selv:' : 'Skriv tiderne ind selv:'}</div>${slpManual(k, null, f)}</div>`; }
+  const sc = sleepScore(k), lost = [50 - sc.dur, 30 - sc.bed, 20 - sc.intr], wk = lost.indexOf(Math.max(...lost));
+  const coach = Math.max(...lost) <= 6 ? (S.min >= g ? 'En rigtig god nat – du sov længe nok, på dit normale tidspunkt og roligt.' : `En god nat – kun ${hm(g - S.min)} fra dit mål, på dit normale tidspunkt og roligt.`)
+    : wk === 0 ? `Du sov ${hm(g - S.min)} mindre end dit mål.${isT ? ` Gå i seng ca. kl. ${clk(bedPlan(k).bed)} i aften for at indhente lidt.` : ''}`
+    : wk === 1 ? (sc.dd != null && sc.dd > 20 ? `Du faldt i søvn ${hmR(sc.dd)} senere end normalt. En fast sengetid – også i weekenden – er det, der oftest giver bedre søvn.`
+      : sc.dd != null && sc.dd < -20 ? `Du faldt i søvn ${hmR(-sc.dd)} tidligere end normalt. Det er fint en gang imellem, men en fast rytme giver den bedste søvn.`
+      : `Du faldt i søvn sent (kl. ${clk(S.b)}). Prøv at komme lidt før i seng.`)
+    : sc.man ? 'Tiderne er skrevet ind i hånden. Hent søvnen fra Apple Watch for at se søvnfaser og opvågninger.'
+    : `Du var vågen ${hm(S.awake || 0)} i løbet af natten${sc.ups > 4 ? `, fordelt på ${sc.ups} gange` : ''}. Et køligt, mørkt soveværelse og ingen alkohol om aftenen giver ofte en roligere nat.`;
+  const bar = (l, v, mx, sub) => `<div><span>${l} <small>· ${sub}</small></span><em>${v}/${mx}</em><i><span style="width:${(v/mx*100).toFixed(0)}%${v/mx < .6 ? ';background:var(--orange)' : ''}"></span></i></div>`;
+  const bt = sc.dd == null ? `kl. ${clk(S.b)}` : Math.abs(sc.dd) <= 20 ? `kl. ${clk(S.b)}, som du plejer` : `kl. ${clk(S.b)}, ${hmR(Math.abs(sc.dd))} ${sc.dd > 0 ? 'senere' : 'tidligere'} end normalt`;
+  return `<div class="card"><div class="slph">${icoS('moon')}<b>Søvn ${nightName(k)}</b><span>${clk(S.b)}–${clk(S.w)}</span></div>
+    <div class="slphero">${scoreRing(sc)}<div style="flex:1;min-width:0"><div class="lv" style="color:${sc.col}">${sc.lbl}</div><div class="muted">${hm(S.min)} søvn · mål ${hm(g)}</div><p>${coach}</p></div></div>
+    <div style="margin-top:14px">${hypno(S, true) || stageBar(S)}</div>
+    <div class="slpbd">${bar('Varighed', sc.dur, 50, `${hm(S.min)} af ${hm(g)}`)}${bar('Sengetid', sc.bed, 30, bt)}${bar('Afbrydelser', sc.intr, 20, sc.man ? 'ikke målt' : `vågen ${hm(S.awake || 0)}`)}</div></div>`; }
+function slpPhases(k, S){ const st = S.deep + S.core + S.rem, un = Math.max(0, S.min - st), N = sleepNotes(k), H = hOf(k) || {};
+  const row = (c, l, v, typ) => `<div class="slps"><i class="h-${c}"></i><span>${l}${typ ? `<small>${typ}</small>` : ''}</span><b>${hm(v)}</b><em>${c === 'a' ? '' : Math.round(v / S.min * 100) + ' %'}</em></div>`;
+  const tile = (ic, col, v, l) => `<div class="qt" style="--c:${col}">${icoS(ic)}<b>${v}</b><span>${l}</span></div>`;
+  let rb = null; if (H.rhr) { const v = []; for (let i = 1; i <= 14; i++) { const x = (hOf(dayBefore(k, i)) || {}).rhr; if (x) v.push(x); } if (v.length >= 3) rb = H.rhr - avg(v); }
+  const t2 = H.rhr ? tile('heart', 'var(--red)', `${Math.round(H.rhr)} bpm`, rb == null ? 'hvilepuls' : Math.abs(rb) < 1.5 ? 'hvilepuls · normal' : `hvilepuls · ${rb > 0 ? '+' : '−'}${Math.round(Math.abs(rb))} mod normalt`)
+    : tile('gauge', 'var(--c-sleep)', `${Math.round(S.min / Math.max(S.min, S.inbed || S.min) * 100)} %`, 'søvneffektivitet');
+  const t3 = H.hrv ? tile('gauge', 'var(--c-food)', `${Math.round(H.hrv)} ms`, 'HRV') : tile('moon', 'var(--sl-awake)', hm(S.awake || 0), 'vågen');
+  return `<div class="card"><h2>📊 Søvnfaser</h2>
+    ${st ? `<div class="slpss">${row('d', 'Dyb', S.deep, 'typisk 10–20 %')}${row('c', 'Kerne', S.core, 'typisk ca. 50–60 %')}${row('r', 'REM', S.rem, 'typisk 20–25 %')}${un >= 5 ? row('s', 'Søvn uden fase', un) : ''}${row('a', 'Vågen', S.awake || 0, 'korte opvågninger er normale')}</div>`
+      : `<div class="muted" style="margin:4px 0 6px">${S.src === 'manual' ? 'Skrevet ind i hånden. Hent fra Apple Watch for at se søvnfaser.' : 'Ingen søvnfaser for den nat.'}</div>`}
+    <div class="qts">${tile('bed', 'var(--c-sleep)', hm(S.inbed || S.min), 'i seng')}${t2}${t3}</div>
+    ${N.length ? `<h4 class="sh">Din nat</h4><div class="mwhy">${N.map(x => `<div class="f ${x.neg ? '' : 'pos'}">${icoS(x.ic)}<div>${x.t}</div></div>`).join('')}</div>` : ''}
+    <div class="muted" style="font-size:11px;margin-top:12px">Apple Watch skønner søvnfaserne ud fra puls og bevægelse – brug dem som pejlemærke, ikke som en diagnose. Søvnscoren er appens eget skøn: varighed (50 point), sengetid i forhold til din rytme (30) og afbrydelser (20).</div></div>`; }
+function slpTonight(k, S){ const bp = bedPlan(k), g = sleepGoal(), n = new Date(), nm = n.getHours()*60 + n.getMinutes(), EV = eveningOf(k, bp.bed);
+  const steps = [
+    ['coffee', 'Koffeinstop', bp.bed - 480, EV.caf.v && EV.caf.auto ? `Du har fået ${EV.caf.why} – koffein virker i 6–8 timer.` : 'Ingen kaffe, te, cola eller energidrik herefter.', EV.caf.v],
+    ['plate', 'Sidste store måltid', bp.bed - 180, EV.meal.v && EV.meal.auto ? `Du har spist ${EV.meal.why}. Hård træning helst også slut 2 timer før.` : 'Lidt at spise er fint, men et stort måltid giver uro. Hård træning helst også slut 2 timer før.', EV.meal.v],
+    ['phone', 'Skærme væk', bp.bed - 60, 'Dæmp lyset, og læg telefonen uden for rækkevidde.'],
+    ['wind', 'Afslapning', bp.bed - 30, 'Et par minutters rolig vejrtrækning, en bog eller en lyd at falde i søvn til.'],
+    ['bed', 'Sengetid', bp.bed, `Så får du ${hm(g)} søvn, hvis du står op kl. ${clk(bp.wake)}${bp.est ? '' : ' som normalt'}.`]];
+  const nx = steps.findIndex(s => s[2] > nm);
+  return `<div class="card"><h2>🛏️ I aften</h2><div class="muted" style="margin:-4px 0 14px">${bp.est ? `Ud fra dit søvnmål på ${hm(g)}. Når appen kender din rytme (3 nætter), bliver planen personlig.` : `Ud fra din rytme de sidste nætter og dit søvnmål på ${hm(g)}.`}</div>
+    <div class="slptl">${steps.map((s, i) => `<div class="${s[4] ? 'warn' : nx < 0 || i < nx ? 'done' : i === nx ? 'next' : ''}"><span class="ic">${icoS(s[0])}</span><span class="tx"><b>${s[1]}</b>${s[3]}</span><span class="tm">${clk(s[2])}</span></div>`).join('')}</div>
+    ${n.getHours() >= 18 ? `<h4 class="sh">Hvordan er din aften?</h4>${slpChips(k)}` : ''}
+    <button class="btn full${S ? '' : ' gray'}" style="margin-top:14px" onclick="openWindDown()">${icoS('wind')}Start afslapning</button></div>`; }
+function slpEvening(k, P){ const e = dayBefore(k), EV = eveningOf(e, sleepOf(k) ? sleepOf(k).b + 1440 : null), isT = k === iso(new Date());
+  const lines = SLT.filter(([key]) => EV[key].v).map(([key, ic, l, , pos]) => { const pt = P.list.find(x => x.key === 'ev:' + key);
+    return `<div class="f ${pos ? 'pos' : ''}">${icoS(ic)}<div><b>${l}</b>${EV[key].why ? ` · ${EV[key].why}` : ''}<small>${pt ? 'Hos dig: ' + pt.txt : SL_GEN[key]}</small></div></div>`; }).join('');
+  return `<div class="card"><h2>🌙 ${isT ? 'I går aftes' : 'Aftenen før'}</h2><div class="muted" style="margin:-4px 0 12px">Det, du spiser, drikker og gør om aftenen, kan ses på natten. Appen finder selv kaffe, alkohol, sene måltider og træning i dine logs.</div>
+    ${slpChips(e)}${lines ? `<div class="mwhy" style="margin-top:14px">${lines}</div>` : ''}</div>`; }
+/* Søvn → din dag: energi, humør, sult, mad og bevægelse dagen efter gode og korte nætter */
+function sleepEffects(k){ const todayK = iso(new Date()), g = sleepGoal(), grp = { 1:[], 2:[] }, D = kk => state.days[kk] || {}, past = kk => kk < todayK && !!state.days[kk];
+  for (let i = 0; i < 60; i++) { const kk = dayBefore(todayK, i), S = sleepOf(kk), m = D(kk).mood || {};
+    const c = S ? (S.min >= g - 15 ? 1 : S.min < g - 60 ? 2 : 0) : m.sleep >= 4 ? 1 : m.sleep && m.sleep <= 2 ? 2 : 0; if (c) grp[c].push(kk); }
+  const mv = (kk, f) => (D(kk).mood || {})[f] || null, ci = kk => mv(kk, 'energy') || mv(kk, 'mood'), pct = v => Math.round(v*100) + ' %';
+  const M = [
+    ['bolt', 'Energi', kk => mv(kk, 'energy'), .4, -1, v => n1(v) + ' / 5', () => 'mindre energi'],
+    ['heart', 'Humør', kk => mv(kk, 'mood'), .4, -1, v => n1(v) + ' / 5', () => 'dårligere humør'],
+    ['apple', 'Meget sulten', kk => ci(kk) ? (D(kk).mood.hungry ? 1 : 0) : null, .15, 1, pct, () => 'oftere meget sulten'],
+    ['plate', 'Kalorier i forhold til mål', kk => past(kk) && (D(kk).food || []).length >= 2 ? totals(kk).kcal - goalFor(kk).kcal : null, 150, 1, v => (v >= 0 ? '+' : '−') + fmt(v), x => `${fmt(x)} kcal mere`],
+    ['walk', 'Aktive dage', kk => past(kk) ? (isActive(kk) ? 1 : 0) : null, .15, -1, pct, () => 'færre aktive dage'],
+    ['steps', 'Skridt', kk => past(kk) && (hOf(kk) || {}).steps || null, 1000, -1, v => fmt(v), x => `${fmt(x)} færre skridt`]];
+  const rows = [], worse = [];
+  M.forEach(([ic, l, fn, th, dir, f, ph]) => { const a = grp[1].map(fn).filter(v => v != null), b = grp[2].map(fn).filter(v => v != null); if (a.length < 3 || b.length < 3) return;
+    const A = avg(a), B = avg(b), bad = (B - A) * dir >= th; rows.push(`<span>${icoS(ic)}${l}</span><em>${f(A)}</em><em class="${bad ? 'bad' : ''}">${f(B)}</em>`); if (bad) worse.push(ph(Math.abs(B - A))); });
+  const lst = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' og ' + a[a.length - 1] : a[0];
+  const S = sleepOf(k), isT = k === todayK, tip = !S ? '' : S.min < g - 60 ? `Efter en kort nat er sulten ofte større og energien lavere. Spis protein til morgenmad, gå en tur i dagslys, og drop koffein efter kl. ${clk(bedPlan(k).bed - 480)}.${isT ? ' Tag hellere en rolig træning end en hård.' : ''}`
+    : S.min >= g - 15 && isT ? 'Du har sovet nok i nat – en god dag til en hård træning.' : '';
+  return `<div class="card"><h2>☀️ Søvnen og din dag</h2><div class="muted" style="margin:-4px 0 12px">Dagen efter en god nat (mindst ${hm(g - 15)}) sammenlignet med en kort nat (under ${hm(g - 60)}) – de sidste 60 dage.</div>
+    ${rows.length ? `${worse.length ? `<div style="font-size:14px;margin-bottom:10px"><b>Efter en kort nat:</b> ${lst(worse)}.</div>` : '<div style="font-size:14px;margin-bottom:10px">Indtil videre ligner dine dage hinanden efter gode og korte nætter.</div>'}
+      <div class="slpcmp"><span class="h">Dagen efter …</span><em class="h">god nat</em><em class="h">kort nat</em>${rows.join('')}</div>`
+      : `<div class="mwhy"><div class="f">${icoS('bulb')}<div>Forskning viser, at man efter en kort nat typisk spiser 300–400 kcal mere, er mere sulten – især efter søde og fede sager – og har mindre energi og overskud til træning.<small>Når du har tjekket ind med energi og humør og logget mad efter både gode og korte nætter, viser appen, hvordan det er for dig.</small></div></div></div>`}
+    ${tip ? `<div class="mtodo"><b>${icoS('bulb')}${isT ? 'I dag' : 'Den dag'}</b><div style="margin-top:4px">${tip}</div></div>` : ''}</div>`; }
+function slpTrend(k){ const todayK = iso(new Date()), L = [6,5,4,3,2,1,0].map(i => dayBefore(k, i)).map(kk => ({ kk, sc: sleepScore(kk) })), has = L.filter(x => x.sc);
+  if (!has.length) return ''; const W = sleepStats(k);
+  return `<div class="card"><h2>📈 Seneste 7 nætter</h2>
+    <div class="slptr">${L.map(({ kk, sc }) => { const wd = SHORT[(wdOfKey(kk) + 6) % 7]; return kk > todayK ? '' : `<button class="${kk === k ? 'sel' : ''}" onclick="setView('${kk}', true)" aria-label="${wd}: ${sc ? `søvnscore ${sc.total}` : 'ingen søvn'}"><b>${sc ? sc.total : '–'}</b><i style="height:${sc ? Math.max(3, sc.total * .6) : 3}px;background:${sc ? sc.col : 'var(--track)'}"></i><span>${wd}</span></button>`; }).join('')}</div>
+    <div class="muted" style="margin-top:8px">Snit <b>${Math.round(avg(has.map(x => x.sc.total)))}</b> i søvnscore${W ? ` · <span class="slpnw">${hmR(W.min)} pr. nat</span>${W.debt >= 30 ? ` · <span class="slpnw">søvnunderskud ${hmR(W.debt)}</span>` : ''}` : ''}</div></div>`; }
+function slpPat(P){ return `<div class="card"><h2>🔎 Det påvirker din søvn</h2>${P.list.length ? `<div class="mwhy">${P.list.slice(0, 5).map(x => `<div class="f ${x.dd > 0 ? 'pos' : ''}">${icoS(x.ic)}<div>${x.txt}</div></div>`).join('')}</div>
+    <div class="muted" style="font-size:11px;margin-top:8px">Sammenhænge i dine egne data fra de sidste 60 nætter – ikke nødvendigvis årsager.</div>`
+    : `<div class="muted">${P.n < 14 ? `Når du har hentet søvn i ca. 2 uger, viser appen, hvad der giver dig bedre eller dårligere søvn – fx kaffe, alkohol, træning og sene måltider (${P.n} af 14 nætter).` : 'Ingen tydelige sammenhænge endnu. Tryk på det, der passer under »Aftenen før«, så bliver billedet tydeligere.'}</div>`}</div>`; }
+function renderSleep(){ const k = vIso(), todayK = iso(new Date()), isT = k === todayK, S = sleepOf(k), h = new Date().getHours();
+  if (k > todayK) { $('#view').innerHTML = `<div class="card"><div class="slph">${icoS('moon')}<b>Søvn ${nightName(k)}</b></div><div class="muted" style="margin:6px 0 12px">Den nat er ikke kommet endnu.</div><button class="btn full gray" onclick="setView('${todayK}')">Se i nat</button></div>`; return; }
+  const P = sleepPatterns(), tn = isT ? slpTonight(k, S) : '';
+  $('#view').innerHTML = noisePill() + slpHero(k, S) + (h >= 16 ? tn : '') + slpEvening(k, P) + (S ? slpPhases(k, S) : '') + sleepEffects(k) + slpTrend(k) + slpPat(P) + (h < 16 ? tn : '')
+    + (S ? `<div class="card"><details class="more"${slpMore ? ' open' : ''}><summary>Hent igen eller ret i hånden</summary><div>${k >= dayBefore(todayK, 7) ? slpFetch(k, false) : ''}<div class="muted" style="margin:14px 0 6px">Ret tiderne:</div>${slpManual(k, S, true)}</div></details></div>` : ''); }
+/* ---------- Afslapning: vejrtrækning og lyde at falde i søvn til ---------- */
+const BREATH = { calm:['Rolig', 'Ind i 4 sek., ud i 6 sek. Den lange udånding sænker pulsen.', [['Ånd ind', 4, 1], ['Ånd ud', 6, 0]]],
+  '478':['4-7-8', 'Ind i 4 sek., hold vejret i 7, ud i 8. God, når tankerne kører.', [['Ånd ind', 4, 1], ['Hold', 7, 1], ['Ånd ud', 8, 0]]],
+  box:['Firkant', 'Ind, hold, ud, hold – 4 sek. hver. Rolig og nem at huske.', [['Ånd ind', 4, 1], ['Hold', 4, 1], ['Ånd ud', 4, 0], ['Hold', 4, 0]]] };
+const brW = { mode:'calm', min:5, on:false, end:0, i:0, t0:0, t:null, tick:null, stepEnd:0 };
+function openWindDown(){ $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" id="windSheet"><div class="grab"></div>
+    <div class="shead"><h3>🌬️ Afslapning</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div id="brBox"></div><h4 class="sh">Lyd at falde i søvn til</h4><div id="nzBox"></div>
+    <div class="muted" style="font-size:11px;margin-top:12px">Lyden spiller, mens appen er åben, og stopper selv efter den valgte tid. Den kan stoppe, hvis du låser skærmen.</div></div>`; brDraw(); nzDraw(); }
+function brDraw(){ const el = $('#brBox'); if (!el) return; const B = BREATH[brW.mode], on = brW.on;
+  el.innerHTML = `${on ? '' : `<div class="wtog">${['calm', '478', 'box'].map(x => `<button class="${brW.mode === x ? 'on' : ''}" onclick="brSet('mode','${x}')">${BREATH[x][0]}</button>`).join('')}</div>`}
+    <div class="muted" style="text-align:center">${B[1]}</div>
+    <div class="slpbr${on ? '' : ' idle'}"><i id="brI"></i><div><b id="brL">${on ? B[2][brW.i][0] : 'Klar?'}</b><span id="brN">${on ? '' : brW.min + ' min'}</span></div></div>
+    ${on ? '' : `<div class="wtog">${[2, 5, 10].map(m => `<button class="${brW.min === m ? 'on' : ''}" onclick="brSet('min',${m})">${m} min</button>`).join('')}</div>`}
+    <button class="btn full${on ? ' gray' : ''}" id="brB" onclick="${on ? 'stopBreath()' : 'startBreath()'}">${on ? 'Stop' : '▶ Start vejrtrækning'}</button>`; }
+function brSet(f, v){ brW[f] = v; brDraw(); }
+function startBreath(){ if (brW.on) return; Object.assign(brW, { on:true, i:0, t0:Date.now(), end:Date.now() + brW.min*60000 }); brDraw(); vibrate(20); brStep(); brW.tick = setInterval(brTick, 250); }
+function brStep(){ if (!brW.on) return; const el = $('#brI'); if (!el || !$('#windSheet')) { stopBreath(true); return; }
+  if (brW.i === 0 && Date.now() >= brW.end) { brDone(); return; }
+  const [txt, sec, big] = BREATH[brW.mode][2][brW.i]; void el.offsetWidth; el.style.transitionDuration = sec + 's'; el.style.transform = `scale(${big ? 1 : .55})`;
+  $('#brL').textContent = txt; brW.stepEnd = Date.now() + sec*1000; brTick();
+  brW.t = setTimeout(() => { brW.i = (brW.i + 1) % BREATH[brW.mode][2].length; brStep(); }, sec*1000); }
+function brTick(){ const n = $('#brN'), b = $('#brB'); if (!n) return; n.textContent = Math.max(1, Math.ceil((brW.stepEnd - Date.now())/1000)); if (b) b.textContent = 'Stop · ' + fmtT((brW.end - Date.now())/1000); }
+// Hele minutter gemmes på aftenen (efter midnat: dagen før), så »Afslapning« under Aftenen før krydses af af sig selv
+function stopBreath(silent){ if (!brW.on) return 0; clearTimeout(brW.t); clearInterval(brW.tick); brW.on = false;
+  const m = Math.floor((Date.now() - brW.t0)/60000);
+  if (m >= 1) { const n = new Date(), d = day(n.getHours() < 5 ? dayBefore(iso(n)) : iso(n)); d.wind = (d.wind || 0) + m; save(); }
+  if (!silent) { brDraw(); if (tab === 'sleep') render(); } else if (m >= 1 && tab === 'sleep') setTimeout(render);
+  return m; }
+function brDone(){ const m = stopBreath(); vibrate([30, 60, 30]); toast(`🌬️ ${m} min afslapning – sov godt`); }
+// Støj laves i appen (ingen lydfiler): 20 sek. der looper uden klik, fordi enden blandes ind i starten
+const NOISE = { brown:['Brun', 'Brun støj', 'Dyb og rund – som et fjernt brus.'], pink:['Lyserød', 'Lyserød støj', 'Blød – som regn på taget.'],
+  white:['Hvid', 'Hvid støj', 'Lys og jævn – som en ventilator.'], sea:['Hav', 'Havbølger', 'Rolige bølger, der kommer og går.'] };
+const slNoise = { kind:'brown', min:30, el:null, url:'', t:null, end:0 };
+function noiseWav(kind){ const R = 22050, N = R*20, F = R, x = new Float32Array(N + F); let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, br = 0, lp = 0;
+  for (let i = 0; i < N + F; i++) { const w = Math.random()*2 - 1; let v;
+    if (kind === 'white') v = w;
+    else if (kind === 'brown') { br = (br + .02*w)/1.02; v = br; }
+    else { b0 = .99886*b0 + w*.0555179; b1 = .99332*b1 + w*.0750759; b2 = .969*b2 + w*.153852; b3 = .8665*b3 + w*.3104856; b4 = .55*b4 + w*.5329522; b5 = -.7616*b5 - w*.016898;
+      v = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w*.5362; b6 = w*.115926;
+      if (kind === 'sea') { lp += .08*(v - lp); const s = Math.sin(Math.PI * (i % (R*10)) / (R*10)); v = lp * (.15 + .85*s*s); } }
+    x[i] = v; }
+  const y = new Float32Array(N); let ss = 0;
+  for (let i = 0; i < N; i++) { let v = x[i]; if (i < F) { const a = Math.PI/2 * i/F; v = x[i]*Math.sin(a) + x[N + i]*Math.cos(a); } y[i] = v; ss += v*v; }
+  const gn = .1 / (Math.sqrt(ss/N) || 1), buf = new ArrayBuffer(44 + N*2), dv = new DataView(buf), str = (o, t) => [...t].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); dv.setUint32(4, 36 + N*2, true); str(8, 'WAVE'); str(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, R, true); dv.setUint32(28, R*2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); str(36, 'data'); dv.setUint32(40, N*2, true);
+  for (let i = 0; i < N; i++) dv.setInt16(44 + i*2, Math.round(Math.max(-1, Math.min(1, y[i]*gn)) * 32767), true);
+  return URL.createObjectURL(new Blob([buf], { type:'audio/wav' })); }
+// play() kaldes direkte i trykket – ellers blokerer iOS lyden
+function playNoise(){ stopNoise(true); const url = noiseWav(slNoise.kind), a = new Audio(url); a.loop = true;
+  Object.assign(slNoise, { el:a, url, end:Date.now() + slNoise.min*60000 });
+  const p = a.play(); if (p && p.catch) p.catch(() => { if (slNoise.el === a) { stopNoise(); toast('Lyden kunne ikke starte'); } });
+  slNoise.t = setInterval(() => { if (Date.now() >= slNoise.end) stopNoise(); else document.querySelectorAll('.slpplay em, #nzT').forEach(x => x.textContent = fmtT((slNoise.end - Date.now())/1000)); }, 1000);
+  nzDraw(); if (tab === 'sleep' || tab === 'today') render(); }
+function stopNoise(quiet){ const a = slNoise.el; clearInterval(slNoise.t); slNoise.t = null; slNoise.el = null;
+  if (a) { a.pause(); a.removeAttribute('src'); a.load(); } if (slNoise.url) URL.revokeObjectURL(slNoise.url); slNoise.url = '';
+  document.querySelectorAll('.slpplay').forEach(x => x.remove()); if (!quiet) nzDraw(); }
+function nzSet(f, v){ slNoise[f] = v; if (slNoise.el) playNoise(); else nzDraw(); }
+function nzDraw(){ const el = $('#nzBox'); if (!el) return; const on = !!slNoise.el;
+  el.innerHTML = `<div class="wtog">${Object.keys(NOISE).map(x => `<button class="${slNoise.kind === x ? 'on' : ''}" onclick="nzSet('kind','${x}')">${NOISE[x][0]}</button>`).join('')}</div>
+    <div class="muted" style="margin:-4px 0 10px;text-align:center">${NOISE[slNoise.kind][2]}</div>
+    <div class="wtog">${[15, 30, 60].map(m => `<button class="${slNoise.min === m ? 'on' : ''}" onclick="nzSet('min',${m})">${m} min</button>`).join('')}</div>
+    <button class="btn full ${on ? 'gray' : 'ghost'}" onclick="${on ? 'stopNoise()' : 'playNoise()'}">${on ? `Stop lyden · <span id="nzT">${fmtT((slNoise.end - Date.now())/1000)}</span>` : `▶ Afspil ${NOISE[slNoise.kind][1].toLowerCase()}`}</button>`; }
+function noisePill(){ return slNoise.el ? `<button class="slpplay" onclick="stopNoise()" aria-label="Stop lyden">${icoS('wave')}<span>${NOISE[slNoise.kind][1]} spiller – tryk for at stoppe</span><em>${fmtT((slNoise.end - Date.now())/1000)}</em></button>` : ''; }
 function manualSleep(k){ const t = v => { const m = String(v || '').match(/(\d{1,2})[:.](\d{2})/); return m ? +m[1]*60 + +m[2] : null; };
   let b = t($('#slB').value); const w = t($('#slW').value); if (b == null || w == null) { toast('Skriv, hvornår du faldt i søvn og vågnede'); return; }
   if (b >= 720) b -= 1440; const min = w - b; if (min < 60 || min > 960) { toast('Tjek tiderne – det giver ' + hm(Math.max(0, min))); return; }
   day(k).sleep = { min, inbed:min, awake:0, deep:0, core:0, rem:0, b, w, src:'manual', at: new Date().toTimeString().slice(0,5) };
-  save(); render(); openSleep(k); toast(`🌙 ${hm(min)} søvn gemt`); }
+  save(); openSleepPage(k); toast(`🌙 ${hm(min)} søvn gemt`); }
 let lastPaste = '';
 function sleepEmpty(){ const st = (n, t, body) => `<div class="gstep"><div class="gnum">${n}</div><div><b>${t}</b><div>${body}</div></div></div>`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
@@ -3437,28 +3727,30 @@ function sleepEmpty(){ const st = (n, t, body) => `<div class="gstep"><div class
     ${st(3, 'Må Genveje læse din søvn?', 'Sundhed → tryk på dit billede øverst → <b>Apps</b> → <b>Genveje</b> → slå <b>Søvn</b> til.')}
     <button class="btn full gray" style="margin-top:4px" onclick="healthDebug(lastPaste)">🔍 Se, hvad appen fik</button></div>`; }
 function sleepWeekCard(){ const todayK = iso(new Date()), ks = [1,2,3,4,5,6,0].map(keyForWeekday), L = ks.map(sleepOf), has = L.filter(Boolean), g = sleepGoal();
-  if (!has.length) return `<div class="card"><h2>🌙 Søvn – uge</h2><div class="muted" style="margin:6px 0 12px">Ingen søvn endnu. Hent den fra Apple Watch, så kommer ugens nætter her – med søvnfaser og hvad der påvirker din søvn.</div><button class="btn full" onclick="openSleep()">⌚ Hent søvn</button></div>`;
-  const mx = Math.max(g, ...has.map(S => S.min + (S.awake || 0))) * 1.08, H = 96, a = sleepStats(todayK, 1), avgMin = avg(has.map(S => S.min)), debt = has.reduce((s, S) => s + Math.max(0, g - S.min), 0);
+  if (!has.length) return `<div class="card"><h2>🌙 Søvn – uge</h2><div class="muted" style="margin:6px 0 12px">Ingen søvn endnu. Hent den fra Apple Watch, så kommer ugens nætter her – med søvnfaser og hvad der påvirker din søvn.</div><button class="btn full" onclick="openSleepPage()">⌚ Hent søvn</button></div>`;
+  const mx = Math.max(g, ...has.map(S => S.min + (S.awake || 0))) * 1.08, H = 96, a = sleepStats(todayK, 1), avgMin = avg(has.map(S => S.min)), debt = has.reduce((s, S) => s + Math.max(0, g - S.min), 0), avgSc = Math.round(avg(ks.filter(k => k <= todayK && sleepOf(k)).map(k => sleepScore(k).total)));
   const bars = L.map((S, i) => { if (!S || ks[i] > todayK) return `<div class="slpwb"><span class="bx" style="height:${H}px"></span><b>${SHORT[i]}</b><small>–</small></div>`;
     const st = S.deep + S.core + S.rem, parts = st ? [['d', S.deep], ['c', S.core + Math.max(0, S.min - st)], ['r', S.rem], ['a', S.awake || 0]] : [['s', S.min], ['a', S.awake || 0]];
-    return `<button class="slpwb" onclick="openSleep('${ks[i]}')" aria-label="${SHORT[i]}: ${hm(S.min)} søvn"><span class="bx" style="height:${H}px"><span class="st" style="height:${(S.min + (S.awake || 0))/mx*H}px">${parts.filter(p => p[1] > 0).map(([c, v]) => `<i class="h-${c}" style="flex:${v}"></i>`).join('')}</span></span><b>${SHORT[i]}</b><small class="${S.min >= g ? 'ok' : ''}">${n1(Math.floor(S.min/6)/10)}</small></button>`; }).join('');
+    return `<button class="slpwb" onclick="openSleepPage('${ks[i]}')" aria-label="${SHORT[i]}: ${hm(S.min)} søvn, søvnscore ${sleepScore(ks[i]).total}"><span class="bx" style="height:${H}px"><span class="st" style="height:${(S.min + (S.awake || 0))/mx*H}px">${parts.filter(p => p[1] > 0).map(([c, v]) => `<i class="h-${c}" style="flex:${v}"></i>`).join('')}</span></span><b>${SHORT[i]}</b><small class="${S.min >= g ? 'ok' : ''}">${n1(Math.floor(S.min/6)/10)}</small></button>`; }).join('');
   const P = sleepPatterns();
   return `<div class="card"><h2>🌙 Søvn – uge</h2>
     <div class="slpw" style="--g:${(g/mx*H).toFixed(1)}px">${bars}</div>
     <div class="slpl" style="margin-top:8px"><span><i class="h-d"></i>Dyb</span><span><i class="h-c"></i>Kerne</span><span><i class="h-r"></i>REM</span><span><i class="h-a"></i>Vågen</span></div>
-    <div class="muted" style="margin-top:8px">Snit <b>${hmR(avgMin)}</b> pr. nat · <span class="slpnw">i seng ca. kl. ${clk(avg(has.map(S => S.b)))}</span> · <span class="slpnw">op ca. kl. ${clk(avg(has.map(S => S.w)))}</span></div>
+    <div class="muted" style="margin-top:8px">Snit <b>${hmR(avgMin)}</b> pr. nat · <span class="slpnw">søvnscore <b>${avgSc}</b></span> · <span class="slpnw">i seng ca. kl. ${clk(avg(has.map(S => S.b)))}</span> · <span class="slpnw">op ca. kl. ${clk(avg(has.map(S => S.w)))}</span></div>
     <div class="muted">Stiplet = dit mål (${hm(g)}) · ${debt >= 5 ? `<span class="slpnw">søvnunderskud i ugen: <b>${hmR(debt)}</b></span>` : 'mål nået hver nat'}</div>
     <h4 class="sh">Det påvirker din søvn</h4>
     ${P.list.length ? `<div class="mwhy">${P.list.slice(0, 4).map(x => `<div class="f ${x.dd > 0 ? 'pos' : ''}">${icoS(x.ic)}<div>${x.txt}</div></div>`).join('')}</div>
       <div class="muted" style="font-size:11px;margin-top:8px">Sammenhænge i dine egne data fra de sidste 60 nætter – ikke nødvendigvis årsager.</div>`
-      : `<div class="muted">${P.n < 14 ? `Når du har hentet søvn i ca. 2 uger, viser appen, hvad der giver dig mere eller mindre søvn (${P.n} af 14 nætter).` : 'Ingen tydelige sammenhænge endnu – bliv ved med at hente din søvn.'}</div>`}</div>`; }
-/* Hvad påvirker søvnen? Sammenlign målt søvn i nætter efter dage med og uden en faktor. Kræver mindst 3 nætter i hver gruppe */
+      : `<div class="muted">${P.n < 14 ? `Når du har hentet søvn i ca. 2 uger, viser appen, hvad der giver dig bedre eller dårligere søvn (${P.n} af 14 nætter).` : 'Ingen tydelige sammenhænge endnu – bliv ved med at hente din søvn.'}</div>`}
+    <button class="btn full gray" style="margin-top:14px" onclick="openSleepPage()">Se søvn og sammenhænge ›</button></div>`; }
+/* Hvad påvirker søvnen? Sammenlign nætter efter dage med og uden en faktor – både længde og søvnscore. Kræver mindst 3 nætter i hver gruppe */
 function sleepPatterns(){ const todayK = iso(new Date()), rows = [];
-  for (let i = 0; i < 60; i++) { const k = dayBefore(todayK, i), S = sleepOf(k); if (S) rows.push({ k, p: dayBefore(k), v: S.min }); }
+  for (let i = 0; i < 60; i++) { const k = dayBefore(todayK, i), S = sleepOf(k); if (S) { const p = dayBefore(k); rows.push({ k, p, v: S.min, s: sleepScore(k).total, ev: eveningOf(p, S.b + 1440) }); } }
   const res = { n: rows.length, list: [] }; if (rows.length < 7) return res;
   const D = k => state.days[k], sg = state.settings.steps || 8000, everW = Object.values(state.days).some(x => x && x.water > 0);
-  const food = k => D(k) && D(k).food && D(k).food.length >= 2 ? { t: totals(k), g: goalFor(k) } : null;
+  const food = k => D(k) && D(k).food && D(k).food.length >= 2 ? { t: totals(k), g: goalFor(k) } : null, skip = ['sleep', 'nocaf', 'noscreen', 'read', 'breath'];
   const F = [
+    ...SLT.map(([key, ic, , ph]) => ['ev:' + key, ic, ' ' + ph, r => r.ev[key].v]),
     ['active', 'walk', ' efter dage, hvor du har været aktiv', r => D(r.p) ? isActive(r.p) : null],
     ['hard', 'dumbbell', ' efter en hård træning', r => D(r.p) ? D(r.p).effort === 3 : null],
     ['steps', 'steps', ' efter dage, hvor du har nået dit skridtmål', r => { const h = hOf(r.p); return h && h.steps ? h.steps >= sg : null; }],
@@ -3467,11 +3759,13 @@ function sleepPatterns(){ const todayK = iso(new Date()), rows = [];
     ['office', 'office', ' natten før kontordage', r => { const wd = wdOfKey(r.k); return wd >= 1 && wd <= 5 ? (state.work[r.k] || ([1,2,3].includes(wd) ? 'office' : 'home')) === 'office' : null; }],
     ['wkend', 'calendar', ' i weekenden', r => { const wd = wdOfKey(r.k); return wd === 0 || wd === 6; }],
     ['period', 'drop', ' under menstruation', r => { const p = cyclePhase(r.k); return p ? p.name === 'Menstruation' : null; }],
-    ...checkItems().filter(x => x.id !== 'sleep').map(x => ['ck:' + x.id, x.ic, ` efter dage, hvor du har krydset »${esc(x.l)}« af`, r => { const c = (D(r.p) || {}).checks || {}; return Object.values(c).some(Boolean) ? !!c[x.id] : null; }])];
-  F.forEach(([key, ic, ph, fn]) => { const a = [], b = []; rows.forEach(r => { const v = fn(r); if (v === true) a.push(r.v); else if (v === false) b.push(r.v); });
-    if (a.length < 3 || b.length < 3) return; const A = avg(a), B = avg(b), dd = A - B;
-    if (Math.abs(dd) >= 15) res.list.push({ key, ic, dd, txt: `Du sover ${hmR(Math.abs(dd))} ${dd > 0 ? 'længere' : 'kortere'}${ph} (${hmR(A)} mod ${hmR(B)}).` }); });
-  res.list.sort((a, b) => Math.abs(b.dd) - Math.abs(a.dd)); return res; }
+    ...checkItems().filter(x => !skip.includes(x.id)).map(x => ['ck:' + x.id, x.ic, ` efter dage, hvor du har krydset »${esc(x.l)}« af`, r => { const c = (D(r.p) || {}).checks || {}; return Object.values(c).some(Boolean) ? !!c[x.id] : null; }])];
+  F.forEach(([key, ic, ph, fn]) => { const a = [], b = []; rows.forEach(r => { const v = fn(r); if (v === true) a.push(r); else if (v === false) b.push(r); });
+    if (a.length < 3 || b.length < 3) return; const A = avg(a.map(r => r.v)), B = avg(b.map(r => r.v)), dd = A - B, ds = avg(a.map(r => r.s)) - avg(b.map(r => r.s)), sc = Math.round(Math.abs(ds));
+    let txt; if (Math.abs(dd) >= 15) txt = `Du sover ${hmR(Math.abs(dd))} ${dd > 0 ? 'længere' : 'kortere'}${ph} (${hmR(A)} mod ${hmR(B)})${sc >= 5 ? `, og søvnscoren er ${sc} point ${ds > 0 ? 'højere' : 'lavere'}` : ''}.`;
+    else if (sc >= 5) txt = `Din søvnscore er ${sc} point ${ds > 0 ? 'højere' : 'lavere'}${ph}.`; else return;
+    res.list.push({ key, ic, dd: Math.abs(dd) >= 15 ? dd : ds, w: Math.abs(dd)/15 + Math.abs(ds)/5, txt }); });
+  res.list.sort((a, b) => b.w - a.w); return res; }
 function openSleepGuide(){ const nm = esc(state.settings.hsSleepName || 'Min uge søvn');
   const st = (n, t, body) => `<div class="gstep"><div class="gnum">${n}</div><div><b>${t}</b><div>${body}</div></div></div>`, q = w => `<span class="gkey">🔍 ${w}</span>`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
@@ -3657,6 +3951,7 @@ function openQuick(){
         <button onclick="openExtra(vIso())"><span>🚶‍♀️</span>Aktivitet</button>
         <button onclick="openWeight()"><span>⚖️</span>Vægt</button>
         <button onclick="closeSheet();tab='today';render();setTimeout(()=>$('#mood')&&$('#mood').scrollIntoView({behavior:'smooth'}),50)"><span>💛</span>Dagsform</button>
+        <button onclick="openSleepPage()"><span>🌙</span>Søvn og aften</button>
       </div>
       ${cycOn() && !open ? `<button class="opt ${near ? 'sel' : ''}" onclick="logPeriodToday()"><span class="e">🩸</span><span class="t"><b>Menstruation startede i dag</b><span>${n ? (n.late ? `${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket · forventet ${dRange(n.fk, n.tk)}` : `Forventet ${dRange(n.fk, n.tk)} · appen lærer af hver registrering`) : 'Så kan appen lære din cyklus'}</span></span><span class="plus">＋</span></button>` : ''}
       ${open ? `<button class="opt sel" onclick="endPeriodToday()"><span class="e">✅</span><span class="t"><b>Menstruation sluttede i dag</b><span>Bruges til at lære længden af din menstruation</span></span><span class="plus">＋</span></button>` : ''}
@@ -3697,6 +3992,7 @@ const DG_LOG = [
   'Nye ikoner: citrus, boble, bog, flere (⋯) og virus',
   'Cyklus: lærer din længde og lutealfase, viser frugtbart vindue som sandsynlighed og næste menstruation som interval – kalender med ægløsningstest, udflåd og temperatur',
   'Søvn fra Apple Watch via genvejen »Min uge søvn«: søvnkort på I dag med faser og hypnogram, søvnpanel med søvnunderskud og forslag til sengetid, søvnmål i Daglige mål og »Søvn – uge« under Fremgang med det, der påvirker din søvn. Målt søvn indgår i dagsform og check-in',
+  'Ny søvnside: søvnscore (varighed, sengetid, afbrydelser), »Aftenen før« finder selv kaffe, alkohol, sene måltider og sen træning i dine logs, plan for i aften med koffeinstop og sengetid, afslapning med vejrtrækning og lyde at falde i søvn til, 7 nætters trend, »Søvnen og din dag« (energi, humør, sult, kalorier og skridt efter gode og korte nætter) og »Det påvirker din søvn«. Humørets »Hvorfor?« bruger også alkohol og sen koffein',
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: <svg class="ico"><use href="#i-navn"/></svg>. Ingen emojis i ny UI.',
@@ -4063,6 +4359,8 @@ const ICON_MAP = {
   '📸':'camera','🗒':'folder','📝':'pencil','✨':'sparkle','🌟':'sparkle','💪':'dumbbell','🔥':'flame',
   '🏆':'trophy','⏱':'clock','⏰':'clock','👟':'steps','👋':'sparkle',
   '🍋':'citrus','🍊':'citrus','📖':'book','📓':'book','📚':'book','🎈':'bubble',
+  '🍷':'wine','🥂':'wine','🍺':'wine','🍻':'wine','🍸':'wine','🍹':'wine','🥃':'wine','🍾':'wine',
+  '🛏':'bed','📱':'phone','📵':'phone','🌬':'wind','☁':'cloud',
 };
 const EMOJI_RE = /\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u20E3)*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*)*/gu;
 const EMOJI_SKIP = new Set([...'♀♂✓✕★●▶⏸⏭↻↺⇄➕➖⬇⬆→←©®']);
