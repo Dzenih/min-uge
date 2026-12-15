@@ -1557,12 +1557,28 @@ function logPeriodToday(){
   const n = nextPeriod();
   toast(`🩸 Registreret${n ? ' · næste ca. ' + dRange(n.fk, n.tk) : ''}`, () => { cycRestore(snap); render(); });
 }
+function restorePeriodEnd(last, prev){
+  if (prev) state.periodEnds[last] = prev; else delete state.periodEnds[last];
+  save(); cycRender(); render();
+}
 function setPeriodEnd(v){
   const last = lastPeriod(); if (!last) return false;
   if (!v) { delete state.periodEnds[last]; save(); return true; }
   const d = Math.round((new Date(v+'T12:00:00') - new Date(last+'T12:00:00')) / 864e5);
   if (d < 0 || d > 10 || v > iso(new Date())) { toast('Slutdatoen skal være 0–10 dage efter start og ikke i fremtiden'); return false; }
-  state.periodEnds[last] = v; save(); toast('✅ Slut registreret'); return true;
+  const prev = state.periodEnds[last];
+  state.periodEnds[last] = v; save(); toast('✅ Slut registreret', () => restorePeriodEnd(last, prev)); return true;
+}
+// Slutdato sat i dag eller i går: kan fjernes igen med "Bløder stadig?", hvis den blev trykket for tidligt
+function endedPeriod(){
+  const last = cycOn() && lastPeriod(), e = last && state.periodEnds[last], t = iso(new Date());
+  return e && e >= cAdd(t, -1) && cDiff(last, t) <= 10 ? last : null;
+}
+function reopenPeriod(){
+  const last = endedPeriod(); if (!last) return;
+  const prev = state.periodEnds[last];
+  delete state.periodEnds[last]; save(); cycRender(); render();
+  toast('🩸 Slutdatoen er fjernet – tryk på "Slut i dag?", når den slutter', () => restorePeriodEnd(last, prev));
 }
 function periodEndMax(){
   const last = lastPeriod(), today = iso(new Date());
@@ -1651,7 +1667,8 @@ function cycBody(){
     : n.late ? `Menstruationen er <b>${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket</b>${fert ? ' – overvej en graviditetstest' : ''}`
     : n.status === 'window' ? `Menstruationen er forventet nu (${dRange(n.fk, n.tk)})`
     : `Næste menstruation om ${cycSpan(n.dFrom, n.dTo)} dage · ${dRange(n.fk, n.tk)}`;
-  const btns = (open ? `<button class="btn small gray" onclick="if (setPeriodEnd('${t}')) { cycRender(); render(); }">Slut i dag?</button>` : '')
+  const btns = (open ? `<button class="btn small gray" onclick="if (setPeriodEnd('${t}')) { cycRender(); render(); }">Slut i dag?</button>`
+      : endedPeriod() ? `<button class="btn small gray" onclick="reopenPeriod()">Bløder stadig?</button>` : '')
     + (!I.per && (n.status !== 'soon' || n.dFrom <= 4) ? `<button class="btn small gray" onclick="togglePeriodDay('${t}')">Menstruation startede i dag</button>` : '');
   return `${head}
     <div class="cyhero"><div class="cyd ${I.per ? 'per' : I.fl ? 'fer' : ''}"><small>Cyklusdag</small><b>${I.cd}</b></div>
@@ -1746,7 +1763,7 @@ function periodLine(compact){
   const C = cycleStats(), I = cycInfo(C.today, C), fw = fertileWindow();
   const btn = (fn, lab) => ` <button class="btn small ghost" style="margin-left:4px;vertical-align:middle" onclick="${fn}()">${lab}</button>`;
   const ic = (nm, c) => `<span style="color:${c}">${icoS(nm)}</span>`, drop = ic('drop', 'var(--c-blood)'), sp = ic('sprout', 'var(--c-food)');
-  const act = openPeriod() ? btn('endPeriodToday', 'Slut i dag?') : '', start = btn('logPeriodToday', 'Startet i dag?');
+  const act = openPeriod() ? btn('endPeriodToday', 'Slut i dag?') : endedPeriod() ? btn('reopenPeriod', 'Bløder stadig?') : '', start = btn('logPeriodToday', 'Startet i dag?');
   const l1 = I && I.per ? `${drop} Menstruation · dag ${I.cd}${act}`
     : n.late ? `${drop} Menstruationen er <b>${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket</b>${state.settings.fert !== false ? ' – overvej en graviditetstest' : ''}${act || start}`
     : n.status === 'window' ? `${drop} Menstruationen er forventet nu (<b>${rg}</b>)${act || start}`
@@ -3992,7 +4009,7 @@ function feedCard(){
 
 /* ================= HURTIG LOG (+) ================= */
 function openQuick(){
-  const n = nextPeriod(), near = n && (n.status !== 'soon' || n.dFrom <= 4), open = openPeriod();
+  const n = nextPeriod(), near = n && (n.status !== 'soon' || n.dFrom <= 4), open = openPeriod(), ended = !open && endedPeriod();
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div>
     <div class="sheet"><div class="grab"></div><div class="shead"><h3>Hvad vil du logge?</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
       <div class="actg quick">
@@ -4007,8 +4024,9 @@ function openQuick(){
         <button onclick="openWeight()"><span>⚖️</span>Vægt</button>
       </div>
       <div class="qk2"><button onclick="openMeasure()">📏 Talje og hofte</button><button onclick="closeSheet();$('#phIn').click()">📸 Progressbillede</button></div>
-      ${cycOn() && !open ? `<button class="opt ${near ? 'sel' : ''}" onclick="logPeriodToday()"><span class="e">🩸</span><span class="t"><b>Menstruation startede i dag</b><span>${n ? (n.late ? `${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket · forventet ${dRange(n.fk, n.tk)}` : `Forventet ${dRange(n.fk, n.tk)} · appen lærer af hver registrering`) : 'Så kan appen lære din cyklus'}</span></span><span class="plus">＋</span></button>` : ''}
+      ${cycOn() && !open && !ended ? `<button class="opt ${near ? 'sel' : ''}" onclick="logPeriodToday()"><span class="e">🩸</span><span class="t"><b>Menstruation startede i dag</b><span>${n ? (n.late ? `${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket · forventet ${dRange(n.fk, n.tk)}` : `Forventet ${dRange(n.fk, n.tk)} · appen lærer af hver registrering`) : 'Så kan appen lære din cyklus'}</span></span><span class="plus">＋</span></button>` : ''}
       ${open ? `<button class="opt sel" onclick="endPeriodToday()"><span class="e">✅</span><span class="t"><b>Menstruation sluttede i dag</b><span>Bruges til at lære længden af din menstruation</span></span><span class="plus">＋</span></button>` : ''}
+      ${ended ? `<button class="opt" onclick="closeSheet();reopenPeriod()"><span class="e">🩸</span><span class="t"><b>Bløder stadig</b><span>Fjerner slutdatoen ${dk(cDate(state.periodEnds[ended]), { day:'numeric', month:'short' })}, hvis du trykkede for tidligt</span></span><span class="plus">＋</span></button>` : ''}
       ${cycOn() && state.settings.fert !== false ? `<button class="opt" onclick="openCycle()"><span class="e">${icoS('sprout')}</span><span class="t"><b>Ægløsningstest, udflåd og temperatur</b><span>Gør forudsigelsen af dine frugtbare dage mere præcis</span></span><span class="plus">›</span></button>` : ''}
     </div>`;
 }
@@ -4172,7 +4190,7 @@ function renderSettings(){
       <div class="srow"><span>Næste menstruation</span><span class="sv"><b>${n ? periodLine(false) : '–'}</b></span></div>
       ${fw ? `<div class="srow"><span>Frugtbart vindue<small>${fw.ov ? `Ægløsning ca. ${dk(fw.ov, { weekday:'short', day:'numeric', month:'short' })}` : 'Bedste tid, hvis du vil blive gravid'}</small></span><span class="sv"><b>${dRange(fw.f, fw.t)}</b></span></div>` : ''}
       ${srow('Vis frugtbare dage', `<input type="checkbox" ${g.fert !== false ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--teal)" onchange="setS('fert',this.checked);render()">`, 'Slå fra, hvis du bruger hormonel prævention')}
-      ${openPeriod() ? `<button class="srow act" onclick="endPeriodToday()">🩸 Den sluttede i dag</button>` : `<button class="srow act" onclick="logPeriodToday()">🩸 Den startede i dag</button>`}</div>
+      ${openPeriod() ? `<button class="srow act" onclick="endPeriodToday()">🩸 Den sluttede i dag</button>` : endedPeriod() ? `<button class="srow act" onclick="reopenPeriod()">🩸 Den bløder stadig</button>` : `<button class="srow act" onclick="logPeriodToday()">🩸 Den startede i dag</button>`}</div>
     <div class="gnote">Tip: tryk på en dag i cykluskalenderen for at registrere menstruation, pletblødning, ægløsningstest, udflåd og temperatur. Jo mere du registrerer, jo bedre lærer appen din cyklus.</div>` : ''}
 
     <div class="gtitle">Træningsplan</div>
