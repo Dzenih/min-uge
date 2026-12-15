@@ -1851,13 +1851,13 @@ let prevTab = 'today';
 function renderDrawer(){
   const d = $('#drawer');
   if (!settingsOpen) { d.innerHTML = ''; return; }
-  if (!d.firstElementChild) d.innerHTML = `
+  if (!d.firstElementChild) { if (HKN) aiStatus(); d.innerHTML = `
     <div class="backdrop drawer-bg" onclick="closeSettings()"></div>
     <div class="sheet settings-drawer" role="dialog" aria-label="Indstillinger">
       <div class="grab"></div>
       <div class="dhead"><h3>Indstillinger</h3><button class="dclose" onclick="closeSettings()" aria-label="Luk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div id="settingsBody"></div>
-    </div>`;
+    </div>`; }
   renderSettings();
 }
 function toggleSettings(){ if (tab === 'guide') backFromGuide(); else if (tab === 'sleep' && !settingsOpen) closeSleepPage(); else { settingsOpen = !settingsOpen; render(); } }
@@ -2270,27 +2270,58 @@ $('#cam').onchange = (e) => {
     pendingPhoto = c.toDataURL('image/jpeg', .7);
     const s2 = Math.min(1, 1024 / Math.max(img.width, img.height)), c2 = document.createElement('canvas'); c2.width = img.width*s2; c2.height = img.height*s2;
     c2.getContext('2d').drawImage(img, 0, 0, c2.width, c2.height); aiPhoto = c2.toDataURL('image/jpeg', .8); URL.revokeObjectURL(url);
-    if (gKey()) { openAdd('ai'); aiGuess(); } else openAdd('plan');
+    if (aiOn()) { openAdd('ai'); aiGuess(); } else { openAdd('plan'); if (HKN) aiStatus(); }
   };
   img.src = url;
 };
 
-/* ================= GÆT MAD FRA BILLEDE (Google Gemini) ================= */
+/* ================= GÆT MAD FRA BILLEDE =================
+   iPhone-appen: Apple Intelligence via MinUgePlugin.swift (guessFood) – kun på telefoner, der har det.
+   Web-versionen: Google Gemini med brugerens egen nøgle. */
 // Nøglen ligger kun i localStorage – ikke i state, så den kommer ikke med i backup-filer
 const gKey = () => (localStorage.getItem('minuge-gkey') || '').replace(/[^A-Za-z0-9_.\-]/g, '');
 function setGKey(v){ v = String(v || '').replace(/[^A-Za-z0-9_.\-]/g, ''); v ? localStorage.setItem('minuge-gkey', v) : localStorage.removeItem('minuge-gkey'); toast(v ? '🔑 Nøgle gemt – tag et billede af din mad' : 'Nøgle fjernet'); render(); }
-// iPhone-appen spørger, før det første billede sendes til Google (Apple kræver samtykke før deling med andres AI)
-const gOk = () => !HKN || localStorage.getItem('minuge-gok') === '1';
-function gAllow(on){ on ? localStorage.setItem('minuge-gok', '1') : localStorage.removeItem('minuge-gok'); }
+let appleAi = null;   // { available, model: 'device'|'cloud', reason } fra foodAiStatus
+const aiOn = () => HKN ? !!(appleAi && appleAi.available) : !!gKey();
+// Kan slås til: i appen kun når telefonen har Apple Intelligence, men den er slået fra eller ikke klar endnu
+const aiCanOn = () => HKN ? !!(appleAi && /^(appleIntelligenceNotEnabled|modelNotReady)$/.test(appleAi.reason)) : !gKey();
+// Appens indstillinger: intet på iPhones uden Apple Intelligence
+function aiAppSettings(){
+  if (!aiOn() && !aiCanOn()) return '';
+  const ok = aiOn(), sub = ok ? (appleAi.model === 'cloud' ? '✓ Klar – gætter hos Apple' : '✓ Klar – gætter på din iPhone')
+    : appleAi.reason === 'modelNotReady' ? 'Henter stadig – prøv igen om lidt' : 'Slået fra på din iPhone';
+  return `<div class="gtitle">📷 Gæt mad fra billede</div>
+    <div class="group">${srow('Apple Intelligence', ok ? '✓' : '–', sub)}</div>
+    <div class="gnote">${ok ? 'Tag et billede af din mad, så foreslår appen, hvad der er på tallerkenen.' : 'Slå Apple Intelligence til i iPhonens Indstillinger → Apple Intelligence og Siri.'} ${ok && appleAi.model === 'cloud' ? 'Billedet behandles af Apple og gemmes ikke.' : 'Billedet bliver på din telefon og sendes ikke til andre.'}</div>`;
+}
+function aiStatus(){ return hkCall('foodAiStatus').then(r => { const was = JSON.stringify(appleAi); appleAi = r || null; if (JSON.stringify(appleAi) === was) return;
+  if (settingsOpen) renderDrawer(); if ($('#overlay .photo-prev') && !picked && addTab !== 'search' && addTab !== 'custom') drawSheet(true); }, () => {}); }
+// Kendte madvarer får appens egne næringstal i stedet for modellens skøn
+function aiMatch(name){
+  const n0 = String(name).toLowerCase().trim(), n1 = n0.replace(STOP, ' ').replace(/\s+/g, ' ').trim();
+  const hit = n => n && FOOD_DB.find(f => { const nm = f[0].toLowerCase();
+    return nm === n || nm.split(/\s*[,/]\s*/).includes(n) || (ALIAS[f[0]] || '').split('|').includes(n); });
+  return hit(n0) || hit(n1) || null;
+}
+function aiFood(x){
+  const g = Math.max(1, +x.g || 100), f = aiMatch(x.name), e = String(x.emoji || '').replace(/\uFE0F/g, '');
+  const o = { name: String(x.name).slice(0, 40), e: ICON_MAP[[...e][0]] ? x.emoji : '🍽️', g0: g, g, kcal: +x.kcal || 0, p: +x.p || 0, c: +x.c || 0, fat: +x.fat || 0, fib: +x.fib || 0, on: true };
+  if (f) Object.assign(o, { name: f[0], e: f[1], kcal: f[2]*g/100, p: f[3]*g/100 }, macrosFor(f[0], g));
+  return o;
+}
 let aiPhoto = null, aiRes = null, aiBusy = false, aiErr = '';
 async function aiGuess(){
-  if (!aiPhoto || !gKey()) return;
-  if (!gOk()) { if (addTab === 'ai' && $('#overlay .sheet')) drawSheet(true); return; }
+  if (!aiPhoto || !aiOn()) return;
   aiBusy = true; aiErr = ''; aiRes = null; if (addTab === 'ai' && $('#overlay .sheet')) drawSheet(true);
   const prompt = 'Du er en dansk ernæringsekspert. Se på billedet af et måltid. Find hver madvare og drik, og vurdér mængden i gram ud fra tallerkenens, bestikkets og madens størrelse. '
     + 'Brug danske næringsværdier. Svar KUN med JSON: {"items":[{"name":"dansk navn","emoji":"🍳","g":120,"kcal":180,"p":12,"c":2,"fat":13,"fib":0}]} '
     + 'hvor kcal, p (protein g), c (kulhydrat g), fat (g) og fib (fibre g) gælder for hele den mængde. Er der ingen mad på billedet, så {"items":[]}.';
-  for (const m of ['gemini-flash-latest', 'gemini-2.5-flash']) {
+  if (HKN) {
+    // Status hentes igen, så teksten "på din iPhone / hos Apple" passer til den model, der faktisk bruges
+    try { await aiStatus(); if (!aiOn()) throw new Error('Apple Intelligence er ikke klar på telefonen lige nu.');
+      const r = await hkCall('guessFood', { image: aiPhoto.split(',')[1], cloud: appleAi.model === 'cloud' }); aiRes = (r.items || []).filter(x => x && x.name).map(aiFood); }
+    catch (e) { aiErr = (e && e.message) || 'Kunne ikke gætte maden – prøv igen.'; }
+  } else for (const m of ['gemini-flash-latest', 'gemini-2.5-flash']) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gKey() },
@@ -2312,14 +2343,9 @@ async function aiGuess(){
 }
 const aiK = x => x.g / x.g0;
 function aiBody(){
-  if (!gOk()) return `<div style="padding:4px 0 8px"><b>Må billedet sendes til Google?</b>
-    <div class="muted" style="margin:6px 0 12px">For at gætte maden sender Min uge billedet til Google Gemini med din egen nøgle. Google kan gemme billedet og bruge det til at forbedre deres AI. Intet andet sendes – heller ikke dine sundhedsdata.</div>
-    <button class="btn full" onclick="gAllow(true);aiGuess()">Ja, send billedet</button>
-    <button class="btn full gray" style="margin-top:8px" onclick="addTab='plan';drawSheet()">Nej tak</button>
-    <div class="muted" style="margin-top:8px;font-size:12px">Du bliver kun spurgt én gang. Du kan trække tilladelsen tilbage under Indstillinger → Gæt mad fra billede.</div></div>`;
-  if (aiBusy) return '<div class="muted" style="text-align:center;padding:24px 0">🤖 Kigger på billedet …</div>';
+  if (aiBusy) return `<div class="muted" style="text-align:center;padding:24px 0">🤖 Kigger på billedet …${HKN ? `<br><small>${appleAi && appleAi.model === 'cloud' ? 'Hos Apple – billedet gemmes ikke' : 'På din iPhone – billedet bliver på telefonen'}</small>` : ''}</div>`;
   if (aiErr) return `<div class="muted" style="padding:10px 0;color:var(--warn)">⚠️ ${esc(aiErr)}</div><button class="btn full" onclick="aiGuess()">Prøv igen</button>`;
-  if (!aiRes) return '';
+  if (!aiRes) return aiPhoto ? '<button class="btn full" style="margin:10px 0" onclick="aiGuess()">🤖 Gæt maden</button>' : '';
   if (!aiRes.length) return '<div class="muted" style="padding:10px 0">Jeg kunne ikke se noget mad. Brug "Søg" eller "Skriv" i stedet.</div>';
   const on = aiRes.filter(x => x.on), tk = on.reduce((a, x) => a + x.kcal*aiK(x), 0), tp = on.reduce((a, x) => a + x.p*aiK(x), 0);
   return `<div class="muted" style="margin-bottom:8px">Mit gæt – ret mængden, eller fjern det, der ikke passer.</div>
@@ -2378,13 +2404,13 @@ function drawSheet(keepScroll){
   }
   $('#overlay').innerHTML = `<div class="backdrop" onclick="cancelSheet()"></div>
     <div class="sheet${addTab === 'search' && !picked ? ' search' : ''}"><div class="grab"></div>
-      ${sheetPhoto ? `<img class="photo-prev" src="${sheetPhoto}"><div class="muted" style="margin:-4px 0 10px">📷 ${pendingPhoto ? 'Billedet gemmes sammen med det første, du vælger.' : 'Billedet er gemt. Vælg gerne flere ting.'}${gKey() ? '' : ' <a href="#" onclick="cancelSheet();toggleSettings();return false">Lad appen gætte maden ›</a>'}</div>` : ''}
+      ${sheetPhoto ? `<img class="photo-prev" src="${sheetPhoto}"><div class="muted" style="margin:-4px 0 10px">📷 ${pendingPhoto ? 'Billedet gemmes sammen med det første, du vælger.' : 'Billedet er gemt. Vælg gerne flere ting.'}${aiCanOn() ? ' <a href="#" onclick="cancelSheet();toggleSettings();return false">Lad appen gætte maden ›</a>' : ''}</div>` : ''}
       <div class="shead"><h3>${sheetPhoto ? 'Hvad er på billedet?' : 'Tilføj mad'}</h3><button class="btn small" onclick="closeSheet()">${added.length ? 'Færdig ✓' : 'Luk'}</button></div>
       <div class="fchips mealpick" role="group" aria-label="Måltid">${MEALS.map(([id, name]) => `<button class="${(addMealSlot || mealNow()) === id ? 'on' : ''}" onclick="pickMeal(this,'${id}')">${name}</button>`).join('')}</div>
       ${added.length ? `<div class="added"><div class="sum">✓ ${added.length} tilføjet · <b>${r0(added.reduce((a,f)=>a+f.kcal,0))} kcal</b> · ${r0(added.reduce((a,f)=>a+(f.p||0),0))} g protein</div>
         ${added.map(f => `<span class="chip">${f.e || '✓'} ${esc(f.name.length > 22 ? f.name.slice(0,21)+'…' : f.name)}<button onclick="undoAdd('${f.id}')" aria-label="Fortryd">✕</button></span>`).join('')}
         ${added.length > 1 ? `<div><button class="btn small ghost" style="margin-top:6px" onclick="saveMeal(added)">💾 Gem som måltid</button></div>` : ''}</div>` : ''}
-      ${picked ? '' : `<div class="tabs">${[...(sheetPhoto && aiPhoto && gKey() ? [['ai','🤖 Gæt']] : []),['fav','⭐ Mine'],['plan','⚡ Plan'],['search','🔎 Søg'],['custom','✏️ Skriv']].map(([id,l]) => `<button class="${addTab===id?'on':''}" onclick="addTab='${id}';drawSheet()">${l}</button>`).join('')}</div>`}
+      ${picked ? '' : `<div class="tabs">${[...(sheetPhoto && aiPhoto && aiOn() ? [['ai','🤖 Gæt']] : []),['fav','⭐ Mine'],['plan','⚡ Plan'],['search','🔎 Søg'],['custom','✏️ Skriv']].map(([id,l]) => `<button class="${addTab===id?'on':''}" onclick="addTab='${id}';drawSheet()">${l}</button>`).join('')}</div>`}
       ${body}
     </div>`;
   if (picked) calcG();
@@ -3334,7 +3360,8 @@ let hkBusy = null, hkAt = 0, hkAsked = false, hkErr = '', hkK = null;
 const hkHM = ms => new Date(ms).toTimeString().slice(0, 5);
 function hkStart(){
   document.body.classList.add('hkn');
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') hkSync(); else hkFlush(); });
+  aiStatus();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { hkSync(); aiStatus(); } else hkFlush(); });
   addEventListener('pagehide', hkFlush);
   if (!hkFresh) { hkSync(); return; }
   // Tomt lager ved start: gendan fra spejlet, hvis der er et
@@ -4105,6 +4132,7 @@ const DG_LOG = [
   'Ét ✕ i Indstillinger, »Gem« i Bevægelse er en sekundær knap, og lange madnavne vises på to linjer',
   'Overskriftens chips kan trykkes på: stimen åbner Fremgang, Kontor/Hjemme skifter dagens sted, og træningen åbner Træning. På Søvn åbner søvnmålet Indstillinger, og sengetiden viser planen for i aften',
   'Fremgang har tre faner – Uge, Krop og Historik – der bliver hængende øverst, når du scroller. Trivsel viser igen ugens dage på én række',
+  'I iPhone-appen gætter Apple Intelligence maden på billedet direkte på telefonen – uden Gemini-nøgle. »Gæt mad« vises kun på iPhones med Apple Intelligence',
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: <svg class="ico"><use href="#i-navn"/></svg>. Ingen emojis i ny UI.',
@@ -4223,11 +4251,10 @@ function renderSettings(){
     <div class="gnote">Sæt flueben ved de mål, du vil have. Et valgt mål ændrer din træningsplan og dine daglige mål – og du kan altid fjerne det igen.</div>
 
     ${eqSettings()}
-    <div class="gtitle">📷 Gæt mad fra billede</div>
+    ${HKN ? aiAppSettings() : `<div class="gtitle">📷 Gæt mad fra billede</div>
     <div class="group">${srow('Gemini-nøgle', `<input type="password" autocomplete="off" placeholder="sæt nøgle ind" value="${esc(gKey())}" onchange="setGKey(this.value)" style="width:150px">`, gKey() ? '✓ Aktiv – tag et billede af din mad' : 'Gratis fra Google')}
-      <button class="srow act" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 Hent gratis nøgle ›</button>
-      ${HKN && gOk() ? `<button class="srow act" onclick="gAllow(false);toast('Appen spørger igen, før næste billede sendes');render()">Træk tilladelsen til at sende billeder tilbage</button>` : ''}</div>
-    <div class="gnote">1. Tryk "Hent gratis nøgle", log ind med din Google-konto og tryk <b>Create API key</b>.<br>2. Kopiér nøglen og sæt den ind ovenfor.<br>Nøglen gemmes kun på din telefon. Billederne sendes til Google, som må bruge dem til at forbedre deres AI.</div>
+      <button class="srow act" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 Hent gratis nøgle ›</button></div>
+    <div class="gnote">1. Tryk "Hent gratis nøgle", log ind med din Google-konto og tryk <b>Create API key</b>.<br>2. Kopiér nøglen og sæt den ind ovenfor.<br>Nøglen gemmes kun på din telefon. Billederne sendes til Google, som må bruge dem til at forbedre deres AI.</div>`}
 
     <div class="gtitle">Apple Watch / Sundhed</div>
     ${HKN ? `<div class="group">

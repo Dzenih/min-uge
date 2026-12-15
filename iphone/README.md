@@ -14,9 +14,9 @@ Du skal ikke lave en Apple Watch-app: uret synker selv til Sundhed på iPhonen, 
 
 ## Det skal du bruge
 
-- En Mac med **Xcode** (gratis i App Store, kræver plads – ca. 15 GB)
+- En Mac med **Xcode** med iOS 27 SDK eller nyere (gratis i App Store, kræver plads – ca. 15 GB)
 - **Node.js** (fx `brew install node`)
-- En iPhone med iOS 16 eller nyere og et kabel
+- En iPhone med iOS 16 eller nyere og et kabel. *Gæt mad fra billede* kræver iOS 27 og Apple Intelligence (iPhone 15 Pro eller nyere)
 - Et Apple-id. Det gratis er nok – HealthKit virker også uden det betalte Developer Program
 
 ## Første gang (ca. 15 minutter)
@@ -75,12 +75,32 @@ Tryk derefter ▶ i Xcode. (`npm run sync` gør det samme uden at åbne Xcode.)
 
 Web-versionen virker som før, og Genvejen (`Min uge sundhed.shortcut`) kan stadig bruges dér. I iPhone-appen skjules genvejen, fordi appen selv henter fra Sundhed.
 
+## Gæt mad fra billede
+
+Appen bruger Apple Intelligence direkte på telefonen (Apples *Foundation Models*) til at gætte maden på et billede. Det er gratis, kræver ingen nøgle, og billedet forlader ikke telefonen. Madvarer, som appen kender, får appens egne næringstal – resten er modellens skøn.
+
+Funktionen vises kun, når telefonen har iOS 27 og Apple Intelligence. Er Apple Intelligence slået fra, forklarer *Indstillinger → Gæt mad fra billede*, hvordan man slår det til. På ældre iPhones er funktionen helt væk, og alt andet virker som før. Web-versionen bruger stadig Google Gemini med egen nøgle.
+
+Test på en rigtig iPhone – simulatoren og Mac'er uden Apple Intelligence har ikke modellen.
+
+### Apple Private Cloud Compute
+
+Apples større model på deres egne servere gætter som regel bedre, og billedet bliver ikke gemt. Appen er klar til den, men den er slået fra, fordi den kræver en tilladelse fra Apple:
+
+1. Meld dig ind i det betalte **Apple Developer Program**.
+2. Tilmeld dig **App Store Small Business Program** – så er Private Cloud Compute gratis, så længe appen har under 2 mio. førstegangs-downloads.
+3. Søg om tilladelsen på [developer.apple.com/contact/request/private-cloud-compute](https://developer.apple.com/contact/request/private-cloud-compute/).
+4. Når Apple har sagt ja: Xcode → **App** → **Signing & Capabilities** → **+ Capability** → *Private Cloud Compute*. Det tilføjer `com.apple.developer.private-cloud-compute` i `App.entitlements`.
+5. Sæt `MinUgeCloudAI` til **YES** i `ios/App/App/Info.plist`.
+
+Gør trin 5 **kun** efter trin 4 – uden tilladelsen går appen ned, når den prøver at bruge Apples servere. Når det er slået til, gætter appen hos Apple og bruger telefonens egen model, hvis der ikke er net, eller dagens kvote er brugt. Læs også App-privatliv i [APPSTORE.md](APPSTORE.md) igen, før du sender versionen ind. Du kan teste via TestFlight.
+
 ## Hvad ligger hvor
 
 | Fil | Hvad |
 |---|---|
-| `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data og deler backupfiler |
-| `ios/App/App/Info.plist` | Teksten, Sundhed viser, når den spørger om adgang, og at appen ikke bruger særlig kryptering |
+| `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data, deler backupfiler og gætter mad fra billeder med Apple Intelligence |
+| `ios/App/App/Info.plist` | Teksten, Sundhed viser, når den spørger om adgang, at appen ikke bruger særlig kryptering, og om Apple Private Cloud Compute er slået til (`MinUgeCloudAI`) |
 | `ios/App/App/App.entitlements` | Slår HealthKit til |
 | `capacitor.config.json` | App-navn og bundle id |
 | `../vendor/zxing.js` | Stregkodelæseren – ligger i appen, så intet hentes fra nettet |

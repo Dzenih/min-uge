@@ -1,6 +1,8 @@
 import Foundation
 import UIKit
 import HealthKit
+import ImageIO
+import FoundationModels
 import Capacitor
 
 /// Capacitor only registers plugins from npm packages by itself, so the app's own plugin is registered here.
@@ -10,7 +12,7 @@ class MinUgeBridgeViewController: CAPBridgeViewController {
     }
 }
 
-/// Reads Apple Health (read-only) for index.html and keeps a file copy of the app's data.
+/// Reads Apple Health (read-only) for index.html, keeps a file copy of the app's data and guesses food on photos with Apple Intelligence.
 /// JS: Capacitor.nativePromise('MinUge', method, options). Dates are local 'YYYY-MM-DD' keys, times are ms since 1970.
 @objc(MinUgePlugin)
 public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
@@ -24,7 +26,9 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "workouts", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveState", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "loadState", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "shareBackup", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "shareBackup", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "foodAiStatus", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "guessFood", returnType: CAPPluginReturnPromise)
     ]
 
     private let store = HKHealthStore()
@@ -276,5 +280,158 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
             }
             vc.present(sheet, animated: true)
         }
+    }
+
+    // MARK: Food photo
+
+    /// Info.plist 'MinUgeCloudAI' lets Apple's Private Cloud Compute do the guessing. Only turn it on once Apple has
+    /// granted the app the com.apple.developer.private-cloud-compute entitlement (see iphone/README.md).
+    private var cloudAI: Bool { Bundle.main.object(forInfoDictionaryKey: "MinUgeCloudAI") as? Bool ?? false }
+
+    /// 'available' is false on phones without Apple Intelligence; 'reason' tells index.html why.
+    @objc func foodAiStatus(_ call: CAPPluginCall) {
+        guard #available(iOS 27.0, *) else { call.resolve(["available": false, "reason": "oldIOS"]); return }
+        call.resolve(FoodGuesser(cloud: cloudAI).status)
+    }
+
+    /// 'image' is a base64 JPEG. 'cloud' must be true for Private Cloud Compute to be used, so the text index.html
+    /// shows ("på din iPhone" / "hos Apple") never promises less than what happens.
+    /// Each item has name, emoji, g (grams) and kcal, p, c, fat, fib for the whole amount.
+    @objc func guessFood(_ call: CAPPluginCall) {
+        guard #available(iOS 27.0, *) else { call.reject("Kræver iOS 27 med Apple Intelligence", "UNAVAILABLE"); return }
+        guard let b64 = call.getString("image"), let data = Data(base64Encoded: b64),
+              let src = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else {
+            call.reject("Billedet kunne ikke læses")
+            return
+        }
+        let guesser = FoodGuesser(cloud: cloudAI && (call.getBool("cloud") ?? false))
+        Task {
+            do {
+                let (meal, model) = try await guesser.guess(image)
+                call.resolve(["model": model, "items": meal.items.map { f -> [String: Any] in
+                    ["name": f.name, "emoji": f.emoji, "g": f.g, "kcal": f.kcal, "p": f.p, "c": f.c, "fat": f.fat, "fib": f.fib]
+                }])
+            } catch {
+                call.reject(FoodGuesser.message(error), "AI", error)
+            }
+        }
+    }
+}
+
+// MARK: - Food photo (Apple Intelligence)
+
+@available(iOS 27.0, *)
+@Generable
+struct FoodGuess {
+    @Guide(description: "Kort dansk navn på madvaren eller drikken, fx Rugbrød, Kartofler eller Frikadeller")
+    var name: String
+    @Guide(description: "Én emoji, der passer til madvaren")
+    var emoji: String
+    @Guide(description: "Skønnet mængde i gram")
+    var g: Int
+    @Guide(description: "Kalorier for hele mængden")
+    var kcal: Int
+    @Guide(description: "Protein i gram for hele mængden")
+    var p: Double
+    @Guide(description: "Kulhydrat i gram for hele mængden")
+    var c: Double
+    @Guide(description: "Fedt i gram for hele mængden")
+    var fat: Double
+    @Guide(description: "Kostfibre i gram for hele mængden")
+    var fib: Double
+}
+
+@available(iOS 27.0, *)
+@Generable
+struct MealGuess {
+    @Guide(description: "Hver madvare og drik på billedet. Tom, hvis der ikke er mad.", .maximumCount(12))
+    var items: [FoodGuess]
+}
+
+/// Uses Private Cloud Compute when it is turned on and reachable, otherwise the model on the phone.
+@available(iOS 27.0, *)
+struct FoodGuesser {
+    let cloud: Bool
+
+    static let instructions = """
+        Du er en dansk ernæringsekspert. Du ser på billeder af måltider, finder hver madvare og drik og vurderer \
+        mængden i gram ud fra tallerkenens, bestikkets og madens størrelse. Brug korte danske navne som i en \
+        madvaretabel, fx "Rugbrød", "Kartofler, kogte" eller "Frikadeller", og danske næringsværdier.
+        """
+
+    private var device: SystemLanguageModel { .default }
+
+    private var deviceReady: Bool {
+        guard case .available = device.availability else { return false }
+        return device.capabilities.contains(.vision)
+    }
+
+    private var pcc: PrivateCloudComputeLanguageModel? {
+        guard cloud else { return nil }
+        let model = PrivateCloudComputeLanguageModel()
+        guard case .available = model.availability, model.capabilities.contains(.vision) else { return nil }
+        return model
+    }
+
+    var status: [String: Any] {
+        if pcc != nil { return ["available": true, "model": "cloud"] }
+        switch device.availability {
+        case .available:
+            if device.capabilities.contains(.vision) { return ["available": true, "model": "device"] }
+            return ["available": false, "reason": "noVision"]
+        case .unavailable(let why):
+            switch why {
+            case .deviceNotEligible: return ["available": false, "reason": "deviceNotEligible"]
+            case .appleIntelligenceNotEnabled: return ["available": false, "reason": "appleIntelligenceNotEnabled"]
+            case .modelNotReady: return ["available": false, "reason": "modelNotReady"]
+            @unknown default: return ["available": false, "reason": "unknown"]
+            }
+        }
+    }
+
+    func guess(_ image: CGImage) async throws -> (MealGuess, String) {
+        if let pcc {
+            do {
+                return (try await ask(pcc, image), "cloud")
+            } catch is PrivateCloudComputeLanguageModel.Error where deviceReady {
+                // No network, quota used up or service down: the phone takes over.
+            }
+        }
+        return (try await ask(device, image), "device")
+    }
+
+    private func ask(_ model: some LanguageModel, _ image: CGImage) async throws -> MealGuess {
+        let session = LanguageModelSession(model: model, instructions: Self.instructions)
+        return try await session.respond(generating: MealGuess.self, options: GenerationOptions(temperature: 0.2)) {
+            "Hvad er der på billedet? Find hver madvare og drik, og vurdér mængden."
+            Attachment(image)
+        }.content
+    }
+
+    static func message(_ error: Error) -> String {
+        if let e = error as? LanguageModelError {
+            switch e {
+            case .guardrailViolation, .refusal:
+                return "Apple Intelligence vil ikke gætte på dette billede. Søg eller skriv maden i stedet."
+            case .contextSizeExceeded: return "Der var for meget på billedet – prøv med kun tallerkenen."
+            case .rateLimited: return "Apple Intelligence har travlt lige nu – prøv igen om lidt."
+            case .timeout: return "Det tog for lang tid – prøv igen."
+            case .unsupportedLanguageOrLocale: return "Apple Intelligence kan ikke dansk på denne telefon endnu."
+            default: break
+            }
+        }
+        if let e = error as? SystemLanguageModel.Error, case .assetsUnavailable = e {
+            return "Apple Intelligence bliver gjort klar på telefonen – prøv igen senere."
+        }
+        if let e = error as? PrivateCloudComputeLanguageModel.Error {
+            switch e {
+            case .networkFailure: return "Ingen forbindelse – prøv igen."
+            case .quotaLimitReached: return "Du har brugt dine gæt for nu – prøv igen senere."
+            case .serviceUnavailable: return "Apple svarer ikke lige nu – prøv igen senere."
+            @unknown default: break
+            }
+        }
+        return "Kunne ikke gætte maden (\(error.localizedDescription))."
     }
 }
