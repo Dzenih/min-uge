@@ -52,7 +52,7 @@ Min uge samler din mad, din træning og din krop i én rolig ugeplan.
 MAD
 • Se dagens mål for kalorier og protein, og log det, du spiser, med få tryk.
 • Scan stregkoden på varen, eller søg i en stor dansk madliste.
-• Tag et billede af maden og husk, hvad du spiste. Vil du, kan appen gætte maden fra billedet med din egen Google-nøgle – den spørger først.
+• Tag et billede af maden og husk, hvad du spiste. På iPhones med Apple Intelligence kan appen gætte maden fra billedet – direkte på telefonen.
 
 TRÆNING
 • Følg ugens træningsplan med styrke, gang, løb og hvil.
@@ -103,23 +103,18 @@ kalorier,protein,madplan,træningsplan,skridt,søvn,menstruation,cyklus,vægt,st
 
 *App Store Connect → appen → App-privatliv → Kom i gang*
 
-**Indsamler du eller dine tredjepartspartnere data fra denne app?** → **Ja** (kun fordi billeder kan sendes til Google, når man selv slår "Gæt mad fra billede" til).
+**Indsamler du eller dine tredjepartspartnere data fra denne app?** → **Nej**.
 
-Vælg kun denne datatype:
-
-| Datatype | Svar |
-|---|---|
-| **Fotos eller videoer** | Bruges til: *App-funktionalitet* |
-| Knyttet til brugeren? | **Ja** – billedet sendes med brugerens egen Google-nøgle |
-| Bruges til sporing? | **Nej** |
-
-Alt andet er **ikke indsamlet**, fordi det aldrig forlader telefonen eller kun sendes for at svare med det samme:
+Intet bliver indsamlet, fordi det aldrig forlader telefonen eller kun sendes for at svare med det samme:
 
 - Sundheds- og fitnessdata (fra Sundhed) – bliver på telefonen.
+- Madbilleder – gemmes kun på telefonen. "Gæt mad fra billede" bruger Apple Intelligence på telefonen (Gemini findes kun i web-versionen).
 - Stregkoder og søgeord til Open Food Facts – bruges kun til at slå varen op og er ikke knyttet til dig.
 - Backup-filer – brugeren gemmer dem selv, udvikleren får dem aldrig.
 
-Resultatet på App Store bliver: *Data, der er knyttet til dig: Fotos eller videoer*.
+Resultatet på App Store bliver: *Ingen data indsamlet*.
+
+> Slår du senere Apple Private Cloud Compute til (se [README](README.md#apple-private-cloud-compute)), behandler Apples servere billedet uden at gemme det. Det tæller normalt ikke som indsamling, men læs spørgeskemaet igen, før du sender den version ind.
 
 ## 6. Aldersgrænse
 
@@ -171,7 +166,7 @@ HealthKit: the app only READS from Health (steps, active energy, exercise minute
 
 Camera: used to scan barcodes (product lookup via the Open Food Facts API) and to take photos of meals, which are stored only on the device.
 
-Optional AI feature: "Gæt mad fra billede" sends a meal photo to Google Gemini only if the user enters their own Google API key AND agrees in an explicit consent dialog shown before the first photo is sent. Consent can be withdrawn in Settings. The reviewer does not need to test this.
+Optional AI feature: "Gæt mad fra billede" uses Apple's Foundation Models framework (Apple Intelligence) on the device to suggest the foods in a meal photo. Nothing is sent to third parties. The feature is only shown on devices where Apple Intelligence is available and enabled; on other devices the app works the same without it.
 
 The app is not a medical device and makes no diagnoses; the cycle view states that it is not contraception.
 
