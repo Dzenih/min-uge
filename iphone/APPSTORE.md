@@ -61,11 +61,13 @@ TRÆNING
 
 APPLE SUNDHED
 Med din tilladelse henter Min uge data fra Sundhed – også det, dit Apple Watch måler:
-• Skridt, aktiv energi og træningsminutter
-• Træninger med puls og distance
-• Søvn med søvnfaser, hvilepuls og pulsvariabilitet
-• Vægt
-• Cyklus: menstruation, ægløsningstests, udflåd, morgen- og håndledstemperatur
+• Skridt, aktiv energi, hvileenergi, dagslys og aktivitetsringe
+• Træninger med puls, pulszoner, anstrengelse og pulsfald – samlet til din træningsbelastning
+• Søvn med søvnfaser og nattens målinger: puls, pulsvariabilitet, vejrtrækning, iltmætning og håndledstemperatur
+• Kondital (VO₂ maks), hvilepuls og gangpuls
+• Vægt, fedtprocent og fedtfri masse
+• Mindfulness, sindstilstand og symptomer
+• Cyklus: menstruation, ægløsningstests, udflåd og morgentemperatur
 Min uge læser kun – den skriver aldrig i Sundhed.
 
 DAGSFORM OG CYKLUS
@@ -162,7 +164,7 @@ Test gerne selv via **TestFlight** på din telefon, før du sender til Apple.
 ```
 Min uge is a personal planner for meals, training, sleep and menstrual cycle. All content is bundled in the app and works offline; no account or login is needed.
 
-HealthKit: the app only READS from Health (steps, active energy, exercise minutes, workouts, sleep, resting heart rate, HRV, body mass and cycle tracking data) and never writes. The data is used to fill in the user's days, readiness score and cycle calendar, and never leaves the device. A test device without Health data will simply show empty values; everything else works without Health. Health data can be refreshed under Settings (gear icon) > "Hent fra Sundhed nu".
+HealthKit: the app only READS from Health (activity and energy, activity rings, workouts with heart rate and effort, heart rate, sleep and overnight vitals, resting heart rate, HRV, VO2 max, walking heart rate, heart rate recovery, body mass and composition, daylight, mindful minutes, state of mind, symptoms and cycle tracking data) and never writes. The data is used to fill in the user's days, sleep page, training load, fitness and body composition cards, readiness score and cycle calendar, and never leaves the device. A test device without Health data will simply show empty values; everything else works without Health. Health data can be refreshed under Settings (gear icon) > "Hent fra Sundhed nu".
 
 Camera: used to scan barcodes (product lookup via the Open Food Facts API) and to take photos of meals, which are stored only on the device.
 
@@ -179,7 +181,7 @@ Tryk **Tilføj til gennemgang → Send til App Review**. Svaret kommer typisk in
 
 | Grund | Hvad du gør |
 |---|---|
-| **2.5.1 / 27.x HealthKit** – brug af Sundhed er uklar | Henvis til noterne: appen viser Sundhed-data i dag-, søvn-, skridt- og cyklusvisningerne, og beskrivelsen nævner Apple Sundhed. |
+| **2.5.1 / 27.x HealthKit** – brug af Sundhed er uklar | Henvis til noterne: appen viser Sundhed-data i dag-, søvn-, skridt-, trænings-, krop- og cyklusvisningerne, og beskrivelsen nævner Apple Sundhed. |
 | **4.2 Minimum functionality** – "bare en hjemmeside" | Svar, at appen er offline og selvstændig, læser Sundhed direkte, scanner stregkoder med kameraet og gemmer data og backup lokalt via egen native kode. |
 | **5.1.1 / 5.1.2 privatliv** | Tjek at privatlivspolitikken virker, og at spørgeskemaet i punkt 5 er udfyldt. |
 | **2.1 Mangler information** | Svar i *Beskeder* med forklaringen fra noterne. |

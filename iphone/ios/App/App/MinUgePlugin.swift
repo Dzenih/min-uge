@@ -24,6 +24,9 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "dailySums", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "samples", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "workouts", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "symptoms", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "activity", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "hrStats", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "saveState", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "loadState", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shareBackup", returnType: CAPPluginReturnPromise),
@@ -42,9 +45,27 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
         case "steps": return (HKQuantityType(.stepCount), .count())
         case "active": return (HKQuantityType(.activeEnergyBurned), .kilocalorie())
         case "exercise": return (HKQuantityType(.appleExerciseTime), .minute())
+        case "basal": return (HKQuantityType(.basalEnergyBurned), .kilocalorie())
+        case "flights": return (HKQuantityType(.flightsClimbed), .count())
+        case "daylight":
+            if #available(iOS 17.0, *) { return (HKQuantityType(.timeInDaylight), .minute()) }
+            return nil
         default: return nil
         }
     }
+
+    private static let sumNames = ["steps", "active", "exercise", "basal", "flights", "daylight"]
+    private static let sampleNames = ["sleep", "flow", "spot", "lh", "cm", "bbt", "wrist", "rhr", "hrv", "weight",
+                                      "resp", "spo2", "vo2", "walkhr", "hrr", "fat", "lean", "mindful",
+                                      "bd", "effort", "effe", "som"]
+
+    /// Symptoms logged in Health (Cycle Tracking and Symptoms). Keys match HK_SYM in index.html.
+    private static let symptomTypes: [(String, HKCategoryTypeIdentifier)] = [
+        ("cramps", .abdominalCramps), ("acne", .acne), ("bloating", .bloating), ("breast", .breastPain),
+        ("fatigue", .fatigue), ("headache", .headache), ("back", .lowerBackPain), ("nausea", .nausea),
+        ("pelvic", .pelvicPain), ("hot", .hotFlashes), ("constipation", .constipation), ("diarrhea", .diarrhea),
+        ("dizzy", .dizziness), ("moodch", .moodChanges), ("sleepch", .sleepChanges), ("appetite", .appetiteChanges)
+    ]
 
     private func sampleType(_ name: String) -> (HKSampleType, HKUnit?)? {
         switch name {
@@ -58,6 +79,28 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
         case "rhr": return (HKQuantityType(.restingHeartRate), bpm)
         case "hrv": return (HKQuantityType(.heartRateVariabilitySDNN), .secondUnit(with: .milli))
         case "weight": return (HKQuantityType(.bodyMass), .gramUnit(with: .kilo))
+        case "resp": return (HKQuantityType(.respiratoryRate), bpm)
+        case "spo2": return (HKQuantityType(.oxygenSaturation), .percent())
+        case "vo2":
+            let unit = HKUnit.literUnit(with: .milli).unitDivided(by: HKUnit.gramUnit(with: .kilo).unitMultiplied(by: .minute()))
+            return (HKQuantityType(.vo2Max), unit)
+        case "walkhr": return (HKQuantityType(.walkingHeartRateAverage), bpm)
+        case "hrr": return (HKQuantityType(.heartRateRecoveryOneMinute), bpm)
+        case "fat": return (HKQuantityType(.bodyFatPercentage), .percent())
+        case "lean": return (HKQuantityType(.leanBodyMass), .gramUnit(with: .kilo))
+        case "mindful": return (HKCategoryType(.mindfulSession), nil)
+        case "bd":
+            if #available(iOS 18.0, *) { return (HKQuantityType(.appleSleepingBreathingDisturbances), .count()) }
+            return nil
+        case "effort":
+            if #available(iOS 18.0, *) { return (HKQuantityType(.workoutEffortScore), .appleEffortScore()) }
+            return nil
+        case "effe":
+            if #available(iOS 18.0, *) { return (HKQuantityType(.estimatedWorkoutEffortScore), .appleEffortScore()) }
+            return nil
+        case "som":
+            if #available(iOS 18.0, *) { return (HKObjectType.stateOfMindType(), nil) }
+            return nil
         default: return nil
         }
     }
@@ -65,11 +108,10 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
     private var readTypes: Set<HKObjectType> {
         var types: Set<HKObjectType> = [HKObjectType.workoutType(), HKQuantityType(.heartRate),
                                         HKQuantityType(.distanceWalkingRunning), HKQuantityType(.distanceCycling),
-                                        HKQuantityType(.distanceSwimming)]
-        for name in ["steps", "active", "exercise"] { if let t = sumType(name) { types.insert(t.0) } }
-        for name in ["sleep", "flow", "spot", "lh", "cm", "bbt", "wrist", "rhr", "hrv", "weight"] {
-            if let t = sampleType(name) { types.insert(t.0) }
-        }
+                                        HKQuantityType(.distanceSwimming), HKObjectType.activitySummaryType()]
+        for name in Self.sumNames { if let t = sumType(name) { types.insert(t.0) } }
+        for name in Self.sampleNames { if let t = sampleType(name) { types.insert(t.0) } }
+        for (_, id) in Self.symptomTypes { types.insert(HKCategoryType(id)) }
         return types
     }
 
@@ -166,6 +208,16 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
                     o["v"] = c.value
                 } else if let q = sample as? HKQuantitySample, let unit = unit {
                     o["v"] = q.quantity.doubleValue(for: unit)
+                    if #available(iOS 18.0, *), q.quantityType == HKQuantityType(.appleSleepingBreathingDisturbances),
+                       HKAppleSleepingBreathingDisturbancesClassification(classifying: q.quantity) == .elevated {
+                        o["hi"] = true
+                    }
+                }
+                // State of mind: v = valence (-1…1), k = 1 momentary emotion / 2 daily mood, l = HKStateOfMind.Label raw values
+                if #available(iOS 18.0, *), let m = sample as? HKStateOfMind {
+                    o["v"] = m.valence
+                    o["k"] = m.kind.rawValue
+                    o["l"] = m.labels.map { $0.rawValue }
                 }
                 if (sample.metadata?[HKMetadataKeyMenstrualCycleStart] as? NSNumber)?.boolValue == true { o["cs"] = true }
                 self.source(sample, into: &o)
@@ -198,15 +250,132 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
                         break
                     }
                 }
-                if let hr = w.statistics(for: HKQuantityType(.heartRate))?.averageQuantity() {
-                    o["hr"] = hr.doubleValue(for: self.bpm)
+                if let hr = w.statistics(for: HKQuantityType(.heartRate)) {
+                    if let avg = hr.averageQuantity() { o["hr"] = avg.doubleValue(for: self.bpm) }
+                    if let max = hr.maximumQuantity() { o["hrmax"] = max.doubleValue(for: self.bpm) }
                 }
+                if let up = w.metadata?[HKMetadataKeyElevationAscended] as? HKQuantity {
+                    o["elev"] = up.doubleValue(for: .meter())
+                }
+                if (w.metadata?[HKMetadataKeyIndoorWorkout] as? NSNumber)?.boolValue == true { o["indoor"] = true }
                 self.source(w, into: &o)
                 return o
             }
             call.resolve(["workouts": out])
         }
         store.execute(query)
+    }
+
+    /// Symptoms per day: k = HK_SYM key, v = 1 mild/present, 2 moderate, 3 severe. "Not present" is left out.
+    /// Appetite changes come back as k = "appetiteLow" or "appetiteHigh".
+    @objc func symptoms(_ call: CAPPluginCall) {
+        guard let (from, end) = range(call) else { return }
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: end, options: [])
+        let group = DispatchGroup(), lock = NSLock()
+        var out: [[String: Any]] = []
+        for (key, id) in Self.symptomTypes {
+            group.enter()
+            let query = HKSampleQuery(sampleType: HKCategoryType(id), predicate: predicate, limit: HKObjectQueryNoLimit,
+                                      sortDescriptors: nil) { [weak self] _, samples, _ in
+                defer { group.leave() }
+                guard let self = self else { return }
+                let rows: [[String: Any]] = (samples ?? []).compactMap { $0 as? HKCategorySample }.compactMap { c in
+                    var k = key, v: Int
+                    switch id {
+                    case .moodChanges, .sleepChanges: v = c.value == HKCategoryValuePresence.present.rawValue ? 1 : 0
+                    case .appetiteChanges:
+                        switch HKCategoryValueAppetiteChanges(rawValue: c.value) {
+                        case .decreased: k = "appetiteLow"; v = 1
+                        case .increased: k = "appetiteHigh"; v = 1
+                        default: v = 0
+                        }
+                    default:
+                        switch HKCategoryValueSeverity(rawValue: c.value) {
+                        case .notPresent: v = 0
+                        case .moderate: v = 2
+                        case .severe: v = 3
+                        default: v = 1
+                        }
+                    }
+                    guard v > 0 else { return nil }
+                    return ["k": k, "s": self.ms(c.startDate), "e": self.ms(c.endDate), "v": v]
+                }
+                lock.lock(); out.append(contentsOf: rows); lock.unlock()
+            }
+            store.execute(query)
+        }
+        group.notify(queue: .global()) { call.resolve(["symptoms": out]) }
+    }
+
+    /// Activity rings per day as the Fitness app shows them. mode = "kcal" or "min" (Move in minutes).
+    @objc func activity(_ call: CAPPluginCall) {
+        guard let (from, end) = range(call) else { return }
+        let cal = calendar
+        var start = cal.dateComponents([.era, .year, .month, .day], from: from)
+        var last = cal.dateComponents([.era, .year, .month, .day], from: end.addingTimeInterval(-1))
+        start.calendar = cal
+        last.calendar = cal
+        let predicate = HKQuery.predicate(forActivitySummariesBetweenStart: start, end: last)
+        let query = HKActivitySummaryQuery(predicate: predicate) { [weak self] _, summaries, error in
+            guard let self = self else { return }
+            if let error = error { call.reject(error.localizedDescription, nil, error); return }
+            let out: [[String: Any]] = (summaries ?? []).compactMap { s in
+                guard let date = cal.date(from: s.dateComponents(for: cal)) else { return nil }
+                var o: [String: Any] = ["date": self.dayKey(date)]
+                if s.activityMoveMode == .appleMoveTime {
+                    o["mode"] = "min"
+                    o["move"] = s.appleMoveTime.doubleValue(for: .minute())
+                    o["moveGoal"] = s.appleMoveTimeGoal.doubleValue(for: .minute())
+                } else {
+                    o["mode"] = "kcal"
+                    o["move"] = s.activeEnergyBurned.doubleValue(for: .kilocalorie())
+                    o["moveGoal"] = s.activeEnergyBurnedGoal.doubleValue(for: .kilocalorie())
+                }
+                o["ex"] = s.appleExerciseTime.doubleValue(for: .minute())
+                if let g = s.exerciseTimeGoal { o["exGoal"] = g.doubleValue(for: .minute()) }
+                o["stand"] = s.appleStandHours.doubleValue(for: .count())
+                if let g = s.standHoursGoal { o["standGoal"] = g.doubleValue(for: .count()) }
+                return o
+            }
+            call.resolve(["days": out])
+        }
+        store.execute(query)
+    }
+
+    /// Heart rate summaries for time windows (nights, workouts) so raw all-day heart rate never leaves the phone.
+    /// w = flat [start, end, start, end, …] in ms. zones = optional lower bounds in bpm for zones 2–5.
+    /// Returns one entry per window: min/avg/max of 1-minute averages and z = minutes in zones 1–5 (empty if no data).
+    @objc func hrStats(_ call: CAPPluginCall) {
+        let w = call.getArray("w", Double.self) ?? [], zones = call.getArray("zones", Double.self) ?? []
+        let count = w.count / 2
+        guard count > 0 else { call.resolve(["stats": []]); return }
+        let group = DispatchGroup(), lock = NSLock()
+        var out = [[String: Any]](repeating: [:], count: count)
+        for i in 0..<count {
+            let from = Date(timeIntervalSince1970: w[2 * i] / 1000), end = Date(timeIntervalSince1970: w[2 * i + 1] / 1000)
+            guard from < end else { continue }
+            group.enter()
+            let predicate = HKQuery.predicateForSamples(withStart: from, end: end, options: [])
+            let query = HKStatisticsCollectionQuery(quantityType: HKQuantityType(.heartRate), quantitySamplePredicate: predicate,
+                                                    options: .discreteAverage, anchorDate: from,
+                                                    intervalComponents: DateComponents(minute: 1))
+            query.initialResultsHandler = { [weak self] _, results, _ in
+                defer { group.leave() }
+                guard let self = self, let results = results else { return }
+                var lo = Double.infinity, hi = 0.0, sum = 0.0, n = 0.0, z = [Double](repeating: 0, count: 5)
+                results.enumerateStatistics(from: from, to: end) { stat, _ in
+                    guard let v = stat.averageQuantity()?.doubleValue(for: self.bpm) else { return }
+                    lo = min(lo, v); hi = max(hi, v); sum += v; n += 1
+                    if zones.count == 4 { z[zones.filter { v >= $0 }.count] += 1 }
+                }
+                guard n > 0 else { return }
+                var o: [String: Any] = ["min": lo, "avg": sum / n, "max": hi, "n": n]
+                if zones.count == 4 { o["z"] = z }
+                lock.lock(); out[i] = o; lock.unlock()
+            }
+            store.execute(query)
+        }
+        group.notify(queue: .global()) { call.resolve(["stats": out]) }
     }
 
     static func activity(_ type: HKWorkoutActivityType) -> String {
