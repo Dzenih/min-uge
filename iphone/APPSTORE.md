@@ -52,7 +52,7 @@ Min uge samler din mad, din træning og din krop i én rolig ugeplan.
 MAD
 • Se dagens mål for kalorier og protein, og log det, du spiser, med få tryk.
 • Scan stregkoden på varen, eller søg i en stor dansk madliste.
-• Tag et billede af maden og husk, hvad du spiste. På iPhones med Apple Intelligence kan appen gætte maden fra billedet – direkte på telefonen.
+• Tag et billede af maden og husk, hvad du spiste. Appen kan gætte maden fra billedet – direkte på telefonen, med Apple Intelligence, hvor den findes.
 
 TRÆNING
 • Følg ugens træningsplan med styrke, gang, løb og hvil.
@@ -110,7 +110,7 @@ kalorier,protein,madplan,træningsplan,skridt,søvn,menstruation,cyklus,vægt,st
 Intet bliver indsamlet, fordi det aldrig forlader telefonen eller kun sendes for at svare med det samme:
 
 - Sundheds- og fitnessdata (fra Sundhed) – bliver på telefonen.
-- Madbilleder – gemmes kun på telefonen. "Gæt mad fra billede" bruger Apple Intelligence på telefonen (Gemini findes kun i web-versionen).
+- Madbilleder – gemmes kun på telefonen. "Gæt mad fra billede" bruger Apple Intelligence eller Apples billedgenkendelse (Vision) på telefonen (Gemini findes kun i web-versionen).
 - Stregkoder og søgeord til Open Food Facts – bruges kun til at slå varen op og er ikke knyttet til dig.
 - Backup-filer – brugeren gemmer dem selv, udvikleren får dem aldrig.
 
@@ -168,7 +168,7 @@ HealthKit: the app only READS from Health (activity and energy, activity rings, 
 
 Camera: used to scan barcodes (product lookup via the Open Food Facts API) and to take photos of meals, which are stored only on the device.
 
-Optional AI feature: "Gæt mad fra billede" uses Apple's Foundation Models framework (Apple Intelligence) on the device to suggest the foods in a meal photo. Nothing is sent to third parties. The feature is only shown on devices where Apple Intelligence is available and enabled; on other devices the app works the same without it.
+Optional AI feature: "Gæt mad fra billede" uses Apple's Foundation Models framework (Apple Intelligence) on the device to suggest the foods in a meal photo. Nothing is sent to third parties. Where Apple Intelligence isn't available or ready, the app uses Apple's on-device Vision image classification (VNClassifyImageRequest) instead and suggests standard portions.
 
 The app is not a medical device and makes no diagnoses; the cycle view states that it is not contraception.
 

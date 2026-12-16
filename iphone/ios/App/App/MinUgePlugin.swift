@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import HealthKit
 import ImageIO
+import Vision
 import FoundationModels
 import Capacitor
 
@@ -31,7 +32,8 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "loadState", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shareBackup", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "foodAiStatus", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "guessFood", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "guessFood", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "foodLabels", returnType: CAPPluginReturnPromise)
     ]
 
     private let store = HKHealthStore()
@@ -457,10 +459,43 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
     /// granted the app the com.apple.developer.private-cloud-compute entitlement (see iphone/README.md).
     private var cloudAI: Bool { Bundle.main.object(forInfoDictionaryKey: "MinUgeCloudAI") as? Bool ?? false }
 
-    /// 'available' is false on phones without Apple Intelligence; 'reason' tells index.html why.
+    /// model 'device' / 'cloud' when Apple Intelligence is ready. Otherwise model 'vision' (foodLabels), with 'reason'
+    /// telling index.html why Apple Intelligence can't be used yet and 'free' the free storage in bytes, since iOS
+    /// only downloads the Apple Intelligence model when there is room for it.
     @objc func foodAiStatus(_ call: CAPPluginCall) {
-        guard #available(iOS 27.0, *) else { call.resolve(["available": false, "reason": "oldIOS"]); return }
-        call.resolve(FoodGuesser(cloud: cloudAI).status)
+        var status: [String: Any] = ["available": false, "reason": "oldIOS"]
+        if #available(iOS 27.0, *) { status = FoodGuesser(cloud: cloudAI).status }
+        if status["available"] as? Bool != true {
+            status["available"] = true
+            status["model"] = "vision"
+            let home = URL(fileURLWithPath: NSHomeDirectory())
+            if let free = try? home.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity {
+                status["free"] = free
+            }
+        }
+        call.resolve(status)
+    }
+
+    /// Apple's built-in image classification for phones where Apple Intelligence isn't ready. 'image' is a base64 JPEG.
+    /// Returns Vision's English labels with confidence 0–1; index.html turns the food labels into Danish foods.
+    @objc func foodLabels(_ call: CAPPluginCall) {
+        guard let b64 = call.getString("image"), let data = Data(base64Encoded: b64),
+              let src = CGImageSourceCreateWithData(data as CFData, nil),
+              let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else {
+            call.reject("Billedet kunne ikke læses")
+            return
+        }
+        DispatchQueue.global(qos: .userInitiated).async {
+            let request = VNClassifyImageRequest()
+            do {
+                try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+            } catch {
+                call.reject("Billedgenkendelsen virkede ikke – prøv igen.", "VISION", error)
+                return
+            }
+            let labels = (request.results ?? []).filter { $0.confidence >= 0.05 }.prefix(40)
+            call.resolve(["labels": labels.map { ["id": $0.identifier, "c": Double($0.confidence)] }])
+        }
     }
 
     /// 'image' is a base64 JPEG. 'cloud' must be true for Private Cloud Compute to be used, so the text index.html
