@@ -1,0 +1,5 @@
+# GitHub Pages bygger siden med Jekyll. iphone/ hører ikke til websiden, og dens
+# capacitor-ios-symlink peger på node_modules, som ikke findes på GitHub – det får
+# Jekyll til at gå ned, så ingen ændringer kommer ud.
+exclude:
+  - iphone
