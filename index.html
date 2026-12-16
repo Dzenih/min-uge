@@ -1113,18 +1113,6 @@
 const DAYNAMES = ['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
 const SHORT = ['Man','Tir','Ons','Tor','Fre','Lør','Søn'];
 
-const PLAN_FOODS = [
-  { e:'🥣', name:'Kefir-skål med frø og paranød', c:22, fat:13, fib:7, kcal:270, p:15, note:'250 g kefir, chia, græskar- og solsikkekerner, bær, 1 paranød' },
-  { e:'🥤', name:'Proteinshake', c:3, fat:1.5, fib:0, kcal:120, p:24, note:'30 g whey med vand' },
-  { e:'☕', name:'Kaffe med mælk (1 kop)', c:2.4, fat:0.8, fib:0, kcal:20, p:1.7, note:'ca. 50 ml letmælk' },
-  { e:'🥪', name:'Frokost: rugbrød + kylling/fisk', c:38, fat:11, fib:9, kcal:400, p:35, note:'2 skiver rugbrød, 110 g protein, grønt, 1 tsk. olie' },
-  { e:'🍎', name:'Æble + mandler', c:15, fat:5.5, fib:3.6, kcal:100, p:2.5, note:'1 æble og 10 g mandler' },
-  { e:'🍽️', name:'Aftensmad: laks/kylling + kartofler', c:32, fat:17, fib:6, kcal:450, p:38, note:'140 g protein, 120 g kartofler/ris, grønt, 1 tsk. olie' },
-  { e:'🥝', name:'Kiwi', c:10, fat:0.4, fib:2.3, kcal:45, p:0.8, note:'Aftenens kiwi' },
-  { e:'🥛', name:'Skyr (150 g)', c:6, fat:0.3, fib:0, kcal:95, p:16, note:'God snack ved sen hjemkomst' },
-  { e:'🍌', name:'Ekstra frugt', c:16, fat:0.3, fib:2, kcal:70, p:0.8, note:'Fx banan eller appelsin' },
-];
-
 const MACRO = {}; // navn -> [kulhydrat, fedt, fibre] pr. 100 g
 // name, emoji, kcal/100g, protein/100g, standardportion (g), portionstekst
 const FOOD_DB = [
@@ -2517,7 +2505,7 @@ function suggestFood(k){
   const title = left < 0 ? `Noget let${nm()}?` : need === 'fib' ? (isGreen(it) ? `Grønt ${ml}${nm()}?` : `Lidt mere fibre${nm()}?`) : `Mangler du protein${nm()}?`;
   const why = left < 0 ? `Du er ${fmt(-left)} kcal over dagens mål. ${cap(it.short)} ${ml} mætter uden at fylde meget – ${kp}.`
     : `${cap(it.short)} ${ml} giver ${it.why} – ${kp}. Du har ${fmt(left)} kcal${pL > 0 ? ` og ${r0(pL)} g protein` : ''} tilbage i dag.`;
-  return sgCard(title, why, [[`Tilføj ${it.short}`, `addSugg(${i})`, 'plus'], ['Se madforslag', "openAdd('plan')"]]); }
+  return sgCard(title, why, [[`Tilføj ${it.short}`, `addSugg(${i})`, 'plus']]); }
 let kzOpen = new Set();
 function kzToggle(id){ kzOpen.has(id) ? kzOpen.delete(id) : kzOpen.add(id); render(); }
 function renderFood(){
@@ -2902,19 +2890,28 @@ const fold = s => String(s).toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe'
 const fmtP = v => (v < 10 ? Math.round(v*10)/10 : Math.round(v)).toLocaleString('da-DK');
 /* Tilføj mad: ét ark uden faner. Søgefeltet øverst forstår også hele måltider, + tilføjer med det samme, og et tryk på navnet åbner mængden. */
 function openAdd(t, slot){ addMealSlot = slot || null; addTab = t === 'custom' ? 'custom' : 'main'; picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet();
-  if (t === 'search') adFocus();
-  if (t === 'plan') requestAnimationFrame(() => { const s = $('#overlay .sheet'), h = $('#adPlan'), b = $('.adtop'); if (s && h) s.scrollTop = h.offsetTop - (b ? b.offsetHeight : 0) - 12; }); }
+  if (t === 'search') adFocus(); }
 function closeSheet(){ stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
 // Højst én tilpasning pr. billede: iOS sender mange resize/scroll-hændelser, mens tastaturet glider op, og hver ændring flyttede arket igen (flimmer).
 let fitRaf = 0;
 function fitSheet(){ cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitSheetNow); }
 function fitSheetNow(){
   const s = $('#overlay .sheet'), vv = window.visualViewport; if (!s || !vv) return;
-  const set = (p, v) => { if (s.style[p] !== v) s.style[p] = v; };
-  set('maxHeight', Math.round(vv.height * .88) + 'px');
-  set('height', s.classList.contains('search') ? Math.round(vv.height * .82) + 'px' : '');
+  const set = (p, v) => { if (s.dataset[p] !== v) { s.dataset[p] = v; s.style[p] = v; } };
+  // Med tastaturet oppe fylder arket hele den synlige del af skærmen, så der er plads til søgeresultaterne
+  const kb = kbOpen(), full = `calc(${Math.round(vv.height) - 8}px - env(safe-area-inset-top))`;
+  set('maxHeight', kb ? full : Math.round(vv.height * .88) + 'px');
+  set('height', s.classList.contains('search') ? (kb ? full : Math.round(vv.height * .82) + 'px') : '');
   set('bottom', Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height)) + 'px');
+  if (kb && !s.dataset.kb && searchQ.trim() && document.activeElement === $('#adIn')) adTop();
+  s.dataset.kb = kb ? '1' : '';
 }
+// Tastaturet er oppe, når den synlige del af skærmen er mindst 120 px lavere end skærmen
+let vvBase = 0, vvW = 0;
+function kbOpen(){ const vv = window.visualViewport; if (!vv) return false;
+  if (innerWidth !== vvW) { vvW = innerWidth; vvBase = 0; }
+  const h = vv.height * vv.scale; vvBase = Math.max(vvBase, h, document.documentElement.clientHeight);
+  return vvBase - h > 120; }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
 // Mens et ark eller indstillingerne er åbne, står siden bagved helt stille. Ellers scroller iOS den, når tastaturet åbner, og man lander et andet sted, når arket lukkes.
 const bgLock = { on:false, y:0, top:0, tab:'', k:'' };
@@ -2969,7 +2966,7 @@ function homeHtml(){
     + adSec('Gemte måltider', state.meals.map((m, i) => adRow({ k:'meal', i })));
   const first = !day().food.length;
   return (first ? yest : '') + (mine || '<div class="muted adhint">Søg efter det, du har spist, eller scan stregkoden. Det, du spiser tit, kommer til at stå her, så du kan tilføje det med ét tryk.</div>')
-    + (first ? '' : yest) + adSec('Fra din madplan', PLAN_FOODS.map(f => adRow({ k:'plan', f })), 'adPlan');
+    + (first ? '' : yest);
 }
 function searchHtml(q){
   const fq = fold(q), st = foodStats(), pm = parseMeal(q), multi = /[,+;\n]|\b(og|med|samt|plus)\b/i.test(q);
@@ -3005,20 +3002,17 @@ function adRow(x){ const i = adItems.push(x) - 1, [e, name, sub] = adInfo(x);
   return `<div class="adr"><button class="m" onclick="adPick(${i})"><span class="e">${esc(e || '🍽️')}</span><span class="t"><b>${esc(name)}</b><span>${sub}</span></span></button><button class="p" onmousedown="event.preventDefault()" onclick="adQuick(${i})" aria-label="Tilføj ${esc(name)}">${icoS('plus')}</button></div>`; }
 function adInfo(x){
   if (x.k === 'meal') { const m = state.meals[x.i]; return [m.e, m.name, `${m.items.length} ting · ${fmt(m.items.reduce((a,f)=>a+f.kcal,0))} kcal`]; }
-  if (x.k === 'plan') { const f = x.f; return [f.e, f.name, `${f.kcal} kcal · ${fmtP(f.p)} g protein · ${esc(f.note)}`]; }
   if (x.k === 'own') { const f = x.f; return [f.e, f.name, `${f.g ? f.g + ' g · ' : ''}${fmt(f.kcal)} kcal · ${fmtP(f.p || 0)} g protein`]; }
   const f = x.f, g = x.g, u = g === f[4] ? f[5] + (/\d\s*(g|ml)\b/.test(f[5]) ? '' : ` (${g} g)`) : `${g} g`;
   return [f[1], f[0], `${esc(u)} · ${fmt(f[2]*g/100)} kcal · ${fmtP(f[3]*g/100)} g protein`]; }
 function dbItem(f, g){ return Object.assign({ name:f[0], e:f[1], g, kcal:f[2]*g/100, p:f[3]*g/100 }, macrosFor(f[0], g)); }
-function planItem(f){ return { name:f.name, e:f.e, kcal:f.kcal, p:f.p, c:f.c, fat:f.fat, fib:f.fib }; }
 function adQuick(i){ const x = adItems[i]; if (!x) return;
-  if (x.k === 'meal') addMeal(x.i); else if (x.k === 'plan') addFood(planItem(x.f)); else if (x.k === 'own') addFood(clean(x.f)); else addFood(dbItem(x.f, x.g)); }
+  if (x.k === 'meal') addMeal(x.i); else if (x.k === 'own') addFood(clean(x.f)); else addFood(dbItem(x.f, x.g)); }
 function adPick(i){ const x = adItems[i]; if (!x) return; adScroll = ($('#overlay .sheet') || {}).scrollTop || 0; picked = pickOf(x); pickX = picked.x0; drawSheet(); }
 function adPickRow(r){ picked = pickOf({ k:'db', f:r, g: usualG(r[0]) || r[4] }); pickX = picked.x0; drawSheet(); }
 function adBack(){ picked = null; drawSheet(); requestAnimationFrame(() => { const s = $('#overlay .sheet'); if (s) s.scrollTop = adScroll; }); }
 function pickOf(x){
   if (x.k === 'meal') { const m = state.meals[x.i]; return { name:m.name, e:m.e, unit:'1 portion', g0:0, items:m.items.map(clean), x0:1, meal:x.i, info:`${m.items.length} ting: ${esc(m.items.map(f => f.name).join(', '))}` }; }
-  if (x.k === 'plan') return { name:x.f.name, e:x.f.e, unit:'1 portion', g0:0, items:[planItem(x.f)], x0:1, info:esc(x.f.note) };
   const r = x.k === 'db' ? x.f : FOOD_DB.find(f => f[0] === x.f.name);
   if (r && r[4] > 0) { const g = x.k === 'own' ? x.f.g || r[4] : x.g || r[4];
     return { name:r[0], e:r[1], unit:r[5], g0:r[4], items:[dbItem(r, r[4])], x0:g / r[4], info:`${r[2]} kcal og ${fmtP(r[3])} g protein pr. 100 g` }; }
@@ -3082,9 +3076,11 @@ function drawList(){
   const l = $('#adList'); if (!l) return; const q = !!searchQ.trim(), s = $('#overlay .sheet'), t = $('.adtop');
   l.innerHTML = listInner();
   const x = $('#adX'); if (x) x.hidden = !searchQ; const a = $('.adacts'); if (a) a.hidden = q;
-  // Nye resultater starter lige under søgefeltet, også hvis du havde scrollet ned i listen
-  if (q && s && t) { const lim = Math.max(0, l.offsetTop - t.offsetHeight - 10); if (s.scrollTop > lim) s.scrollTop = lim; }
+  // Nye resultater starter lige under søgefeltet, også hvis du havde scrollet ned i listen. Med tastaturet oppe ligger søgefeltet øverst i arket.
+  if (q && s && t && (s.scrollTop > adLim() || kbOpen())) adTop();
 }
+const adLim = () => { const l = $('#adList'), t = $('.adtop'); return l && t ? Math.max(0, l.offsetTop - t.offsetHeight - 10) : 0; };
+function adTop(){ const s = $('#overlay .sheet'); if (s) s.scrollTop = adLim(); }
 function adClear(){ searchQ = ''; const i = $('#adIn'); if (i) i.value = ''; drawList(); adFocus(); }
 function adFocus(){ const i = $('#adIn'); if (i) i.focus(); }
 async function adLookup(){ const q = searchQ.trim(); if (!q || lookupBusy[q]) return; const p = lookupWord(q); drawList(); await p; drawList(); }
@@ -5040,7 +5036,8 @@ const DG_LOG = [
   'Hele appen bruger nu det nye udtryk: kategoriglyfferne for kost, bevægelse, søvn, væske og vægt i kategorifarven overalt (kort, ark, Hurtig log, check-in og Fremgang), serif-overskrifter på kort, søvnfaser og søvnscore i sand, ugeskifteren på Fremgang som på de andre faner, grå Luk-knapper, terrakotta fokusring på felter og ingen system-emojis.',
   'Gæt mad fra billede virker nu på alle iPhones: Er Apple Intelligence ikke klar, gætter appen med Apples enklere billedgenkendelse og foreslår en almindelig portion, og usikre gæt er fravalgt, til du vælger dem. Indstillinger viser, om Apple Intelligence stadig hentes, og om der er for lidt ledig plads til den.',
   'Kost har en ny »Upload«-knap ved siden af »Foto«, så du kan vælge et billede, du allerede har taget, og lade appen gætte maden. Et billede kan fjernes igen med ✕ på billedet – både i tilføj-arket og under »Flyt eller ret« på en ret, du har logget – og »Fortryd« sætter det tilbage.',
-  'Nemmere at tilføje mad: ét ark uden faner med søgefelt øverst, der også forstår hele måltider (»2 æg og 1 skive rugbrød«). Tryk + for at tilføje med det samme, eller på navnet for at vælge mængde med portionsknapper. »Spiser du tit« følger måltidet, søgningen sætter det bedste match først og finder »aeble« uden æ, ø og å, og Kost har »Hurtigt til …« med ét tryk og Fortryd.'
+  'Nemmere at tilføje mad: ét ark uden faner med søgefelt øverst, der også forstår hele måltider (»2 æg og 1 skive rugbrød«). Tryk + for at tilføje med det samme, eller på navnet for at vælge mængde med portionsknapper. »Spiser du tit« følger måltidet, søgningen sætter det bedste match først og finder »aeble« uden æ, ø og å, og Kost har »Hurtigt til …« med ét tryk og Fortryd.',
+  'Tilføj mad: »Fra din madplan« er fjernet fra arket. Når tastaturet er oppe, fylder arket hele skærmen over tastaturet, og når du skriver, lægger søgefeltet sig øverst med resultaterne lige under, så de ikke gemmer sig bag tastaturet.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',

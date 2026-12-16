@@ -89,7 +89,7 @@ Min uge er ikke medicinsk udstyr og kan ikke stille diagnoser. Cyklusvisningen e
 **Søgeord** (100) – adskilt af komma uden mellemrum. Hold dig lidt under grænsen, fordi æ, ø og å kan tælle dobbelt:
 
 ```
-kalorier,protein,madplan,træningsplan,skridt,søvn,menstruation,cyklus,vægt,stregkode,motion
+kalorier,protein,kost,træningsplan,skridt,søvn,menstruation,cyklus,vægt,stregkode,motion
 ```
 
 | Felt | Værdi |
@@ -99,7 +99,7 @@ kalorier,protein,madplan,træningsplan,skridt,søvn,menstruation,cyklus,vægt,st
 | Version | `1.0` |
 | Copyright | `2026 <dit fulde navn>` |
 
-**Skærmbilleder:** Apple kræver mindst ét billede i 6,9"-størrelse (1320 × 2868 eller 1290 × 2796 pixels). Skærmbilleder fra en iPhone 16 er for små. Den nemmeste vej er at køre appen i Xcode-simulatoren *iPhone 16 Pro Max* og trykke **⌘S** for hvert skærmbillede. Simulatoren har ingen sundhedsdata, så vis fx madplanen, træningen og ugen i tal. Brug ikke billeder af rigtige personer eller dine egne helbredsdata.
+**Skærmbilleder:** Apple kræver mindst ét billede i 6,9"-størrelse (1320 × 2868 eller 1290 × 2796 pixels). Skærmbilleder fra en iPhone 16 er for små. Den nemmeste vej er at køre appen i Xcode-simulatoren *iPhone 16 Pro Max* og trykke **⌘S** for hvert skærmbillede. Simulatoren har ingen sundhedsdata, så vis fx Kost, træningen og ugen i tal. Brug ikke billeder af rigtige personer eller dine egne helbredsdata.
 
 ## 5. App-privatliv (spørgeskemaet)
 
