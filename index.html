@@ -727,7 +727,9 @@
   .hero .btn, .hero .btn.gray, [data-theme=dark] .hero .btn, [data-theme=dark] .hero .btn.gray { background:var(--soft); color:var(--ink); }
   .adj, .moved, .hero .adj, .hero .moved, [data-theme=dark] .adj, [data-theme=dark] .moved, [data-theme=dark] .hero .adj, [data-theme=dark] .hero .moved { background:var(--soft); color:var(--ink); }
   .sumhero, [data-theme=dark] .sumhero { background:var(--soft); color:var(--ink); box-shadow:none; }
-  nav, [data-theme=dark] nav { background:var(--bg); background:color-mix(in srgb, var(--bg) 94%, transparent); border-top:1px solid var(--line); }
+  nav, [data-theme=dark] nav { background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none; border-top:1px solid var(--line); }
+  body.bglock { position:fixed; left:0; right:0; width:100%; overflow:hidden; }
+  .sheet { overscroll-behavior:contain; }
   nav button { color:var(--muted); font-size:12px; }
   nav button.on { color:var(--teal); font-weight:650; }
   nav .plusbtn span { width:50px; height:46px; line-height:44px; border-radius:14px; background:var(--teal); color:var(--on-teal); margin:-2px auto 2px; box-shadow:none; font-size:30px; }
@@ -2753,13 +2755,32 @@ function aiAdd(){
 let addTab = 'plan', searchQ = '', picked = null, grams = 0, added = [], sheetPhoto = null;
 function openAdd(t, slot){ addMealSlot = slot || null; addTab = t || ((state.favs.length || state.meals.length || yesterdayFood().length) ? 'fav' : 'plan'); picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet(); }
 function closeSheet(){ stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
-function fitSheet(){
+// Højst én tilpasning pr. billede: iOS sender mange resize/scroll-hændelser, mens tastaturet glider op, og hver ændring flyttede arket igen (flimmer).
+let fitRaf = 0;
+function fitSheet(){ cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitSheetNow); }
+function fitSheetNow(){
   const s = $('#overlay .sheet'), vv = window.visualViewport; if (!s || !vv) return;
-  s.style.maxHeight = vv.height * .88 + 'px';
-  s.style.height = s.classList.contains('search') ? vv.height * .82 + 'px' : '';
-  s.style.bottom = Math.max(0, window.innerHeight - vv.offsetTop - vv.height) + 'px';
+  const set = (p, v) => { if (s.style[p] !== v) s.style[p] = v; };
+  set('maxHeight', Math.round(vv.height * .88) + 'px');
+  set('height', s.classList.contains('search') ? Math.round(vv.height * .82) + 'px' : '');
+  set('bottom', Math.max(0, Math.round(window.innerHeight - vv.offsetTop - vv.height)) + 'px');
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
+// Mens et ark eller indstillingerne er åbne, står siden bagved helt stille. Ellers scroller iOS den, når tastaturet åbner, og man lander et andet sted, når arket lukkes.
+const bgLock = { on:false, y:0, top:0, tab:'', k:'' };
+function syncBgLock(){
+  const open = !!($('#overlay').firstElementChild || $('#drawer').firstElementChild), b = document.body, mainTop = () => $('main').getBoundingClientRect().top;
+  if (open === bgLock.on) return;
+  bgLock.on = open;
+  if (open) { Object.assign(bgLock, { y:scrollY, top:mainTop(), tab, k:vIso() }); b.style.top = -bgLock.y + 'px'; b.classList.add('bglock'); return; }
+  b.classList.remove('bglock'); b.style.top = '';
+  if (bgLock.tab !== tab || bgLock.k !== vIso()) return scrollTo(0, 0);
+  scrollTo(0, bgLock.y);
+  // Headeren kan skifte højde, mens arket er åbent; hold indholdet samme sted på skærmen.
+  const d = Math.round(mainTop() - bgLock.top); if (d) scrollBy(0, d);
+}
+const bgObs = new MutationObserver(syncBgLock);
+bgObs.observe($('#overlay'), { childList:true }); bgObs.observe($('#drawer'), { childList:true });
 function cancelSheet(){ stopScan(); pendingPhoto = null; addMealSlot = null; $('#overlay').innerHTML = ''; }
 function drawSheet(keepScroll){
   const oldSheet = $('#overlay .sheet'), top = keepScroll && oldSheet ? oldSheet.scrollTop : 0;
@@ -4763,6 +4784,7 @@ const DG_LOG = [
   'Fremgang har nye kort i iPhone-appen: »Træningsbelastning« under Uge og »Kondition og puls« og »Kropssammensætning« under Krop. De vises kun, når der er data fra Sundhed',
   'Dagslys, mindfulness, sindstilstand og symptomer fra Sundhed indgår nu i forklaringerne under Søvn og Trivsel, og symptomerne vises på cyklusdagen. Den målte hvileenergi fra Apple Watch bruges i energiregnskabet',,
   'Nyt udtryk og nyt logo: varm mørk/creme baggrund, serif-overskrifter med punktum og fire kategorifarver fra logoet (Kost terrakotta, Bevægelse salvie, Søvn creme, Væske støvblå). »I dag« hedder nu »Home« med Ugepulsen: skift mellem Dag (en cirkel, hvor hvert mål fyldes op) og Uge (ugens syv dage og ugens tal). Introduktionen spørger »Hvad vil du fokusere på?«. Kost og Træning har nyt layout med illustrationer, og Home, Kost og Træning giver »Et forslag til dig« ud fra dagens tal',
+  'Ark og indstillinger låser nu siden bagved, så den ikke flimrer, når tastaturet åbner på iPhone, og man lander samme sted, når arket lukkes. Bundmenuen har fast baggrund i stedet for blur.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
