@@ -899,6 +899,27 @@
   /* Logo og illustrationer */
   .lgm { display:block; flex:none; }
   .mart, .tart { display:block; }
+  /* Hele appen i det nye udtryk: serif-kortoverskrifter, kategoriglyffer og søvn i sand */
+  .card h2 { font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:-.01em; line-height:1.2; }
+  .card h2 .ico { font-size:22px; color:var(--tc); }
+  .card h2 .muted, .card h2 small { font-family:-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-size:15px; letter-spacing:0; }
+  .cdh { display:inline-flex; align-items:center; gap:8px; font-family:var(--serif); font-size:19px; font-weight:700; letter-spacing:-.01em; line-height:1.25; }
+  .cdh .ico { font-size:20px; color:var(--tc); }
+  .slph b { font-family:var(--serif); font-size:19px; font-weight:700; letter-spacing:-.01em; }
+  .slph .ico { font-size:20px; }
+  .ready .lv, .slphero .lv { font-family:var(--serif); font-size:21px; letter-spacing:-.01em; }
+  .evh b { font-family:var(--serif); font-size:19px; letter-spacing:-.01em; }
+  .evh > .ico, .prs .ico, .ebal > .ico { color:var(--tc); }
+  .mwhy .f.pos > .ico, .slpn span .ico { color:var(--sage); }
+  .slpwb small.ok { color:var(--sage); }
+  .actg.quick button span { filter:none; } .actg.quick .ico { color:var(--tc); }
+  .actg:not(.quick) button span .ico { color:var(--sage); }
+  .qk2 .ico { font-size:17px; color:var(--tc); }
+  .srow .ico { font-size:18px; }
+  .ckhead h2 { white-space:nowrap; min-width:0; } .calc b { color:var(--tc); }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--tc); outline-offset:1px; }
+  :root { --sl-deep:#5A4636; --sl-core:#8A7240; --sl-rem:#C9B68C; --sl-awake:#C2603B; }
+  :root[data-theme=dark] { --sl-deep:#8A7458; --sl-core:#C2AE86; --sl-rem:#EFE4CF; --sl-awake:#DE7A55; }
 </style>
 </head>
 <body>
@@ -962,6 +983,8 @@
     <symbol id="i-watch" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="3" fill="currentColor" fill-opacity=".14"/><path d="M9.5 7 10 3.5h4L14.5 7M9.5 17l.5 3.5h4l.5-3.5M12 10v2.2l1.5 1"/></symbol>
     <symbol id="i-pill" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="3" y="9" width="18" height="6" rx="3" fill="currentColor" fill-opacity=".14"/><path d="M12 9v6"/></g></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2.2h7.2a2 2 0 0 1 2 2V17.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".14"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-ul" viewBox="0 0 24 24"><path d="M12 15.5v-11M7.5 9 12 4.5 16.5 9M5 19.5h14"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4.5h11l3 3V18.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 18.5v-12.5A1.5 1.5 0 0 1 5.5 4.5z" fill="currentColor" fill-opacity=".14"/><path d="M8 4.5v5h7v-5M8 19.5v-5h8v5"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4.5M4 20h16"/><rect x="7.5" y="11" width="2.8" height="6.5" fill="currentColor" fill-opacity=".14"/><rect x="12" y="7" width="2.8" height="10.5" fill="currentColor" fill-opacity=".14"/><rect x="16.5" y="13" width="2.8" height="4.5" fill="currentColor" fill-opacity=".14"/></symbol>
     <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="9" width="19" height="6" rx="1.5" fill="currentColor" fill-opacity=".14"/><path d="M6 9v2.5M9.5 9v3.5M13 9v2.5M16.5 9v3.5"/></symbol>
@@ -2124,11 +2147,12 @@ document.querySelectorAll('nav button[data-tab]').forEach(b => b.onclick = () =>
 
 /* Ugenavigation og dagsstrip vises på alle faner. Valgt dag = vIso() */
 function weekNav(){
-  const mon = mondayOf(vDate()), sun = addDays(mon, 6), lbl = `${dk(mon, { day:'numeric', month:'short' })} – ${dk(sun, { day:'numeric', month:'short' })}`;
-  return `<div class="vnav"><button onclick="shiftView(-7)" aria-label="Uge tilbage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <span>${esc(lbl)}</span>
-    ${viewK ? '<button class="reset" onclick="setView(null)">I dag</button>' : ''}
-    <button onclick="shiftView(7)" aria-label="Uge frem" ${iso(mon) >= iso(addDays(mondayOf(new Date()), 7)) ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+  const mon = mondayOf(vDate()), sun = addDays(mon, 6), d = Math.round((mon - mondayOf(new Date())) / 6048e5);
+  const lbl = `${mon.getDate()}.${mon.getMonth() === sun.getMonth() ? '' : ' ' + dk(mon, { month:'short' })}–${dk(sun, { day:'numeric', month:'short' })}`;
+  const rel = d === 0 ? 'Denne uge · ' : d === -1 ? 'Sidste uge · ' : d === 1 ? 'Næste uge · ' : '';
+  return `<div class="dnav"><button onclick="shiftView(-7)" aria-label="Ugen før">${icoS('chev-l')}</button>
+    <div class="c"><span>${rel}${esc(lbl)}</span>${viewK ? '<button onclick="setView(null)">Til i dag</button>' : ''}</div>
+    <button onclick="shiftView(7)" aria-label="Ugen efter" ${iso(mon) >= iso(addDays(mondayOf(new Date()), 7)) ? 'disabled' : ''}>${icoS('chev')}</button></div>`;
 }
 /* Dagsskifter øverst på Kost, Træning og Søvn: ‹ I dag · 15. december › (swipe vandret = dag frem/tilbage) */
 function dayNav(){
@@ -2301,20 +2325,20 @@ function confetti(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches)
 /* I dag følger døgnet: søvn og check-in om morgenen, mad og træning i løbet af dagen, opsummering om aftenen */
 function dayPhase(k){ const t = iso(new Date()); if (k < t) return 'past'; if (k > t) return 'future'; const h = new Date().getHours(); return h < 11 ? 'morning' : h < 18 ? 'day' : 'evening'; }
 function cycleTodayCard(k, ph){
-  if (ph) return `<div class="card phase"><div class="row between"><b>${ph.e} ${ph.name} · cyklusdag ${ph.d}</b><button class="btn small gray" onclick="openCycle('${k}')">Cyklus ›</button></div>${cycleBar(ph)}<div style="margin-top:4px">${ph.tip}</div>${ph.more ? `<details class="more"><summary>Læs mere om ${ph.name.toLowerCase().replace(/e?$/, 'en')}</summary><div>${ph.more.split('\n').map(l => esc(l)).join('<br>')}</div></details>` : ''}${k === iso(new Date()) ? periodLine(true) : ''}</div>`;
-  return cycOn() && !state.periods.length && !state.hideCycHint && k === iso(new Date()) ? `<div class="card phase"><div class="row between"><b>${icoS('drop')} Følg din cyklus</b><span class="row" style="gap:4px"><button class="btn small gray" onclick="openCycle()">Start ›</button><button class="del" onclick="state.hideCycHint=true;save();render();toast('Du kan altid starte under Indstillinger')" aria-label="Skjul">✕</button></span></div><div class="muted" style="margin-top:6px">Registrér din menstruation, så lærer appen din cykluslængde, dine frugtbare dage og hvornår næste menstruation kommer.</div></div>` : ''; }
+  if (ph) return `<div class="card phase"><div class="row between"><b class="cdh">${ph.e} ${ph.name} · cyklusdag ${ph.d}</b><button class="btn small gray" onclick="openCycle('${k}')">Cyklus ›</button></div>${cycleBar(ph)}<div style="margin-top:4px">${ph.tip}</div>${ph.more ? `<details class="more"><summary>Læs mere om ${ph.name.toLowerCase().replace(/e?$/, 'en')}</summary><div>${ph.more.split('\n').map(l => esc(l)).join('<br>')}</div></details>` : ''}${k === iso(new Date()) ? periodLine(true) : ''}</div>`;
+  return cycOn() && !state.periods.length && !state.hideCycHint && k === iso(new Date()) ? `<div class="card phase"><div class="row between"><b class="cdh">${icoS('drop')} Følg din cyklus</b><span class="row" style="gap:4px"><button class="btn small gray" onclick="openCycle()">Start ›</button><button class="del" onclick="state.hideCycHint=true;save();render();toast('Du kan altid starte under Indstillinger')" aria-label="Skjul">✕</button></span></div><div class="muted" style="margin-top:6px">Registrér din menstruation, så lærer appen din cykluslængde, dine frugtbare dage og hvornår næste menstruation kommer.</div></div>` : ''; }
 /* Om aftenen: hvordan gik dagen, og hvad mangler – højst to ting */
 function eveCard(k, d, sch){ const t = totals(k), G = goalFor(k), H = hOf(k) || {}, stepG = state.settings.steps || 8000, rest = sch.type === 'rest';
   const ok = [t.kcal >= G.kcal * .9 && t.kcal <= G.kcal * 1.05, t.p >= G.p, (H.steps || 0) >= stepG, d.done || rest], n = ok.filter(Boolean).length;
   const todo = [];
-  if (!t.kcal) todo.push(`<button onclick="openAdd()">${icoS('bowl')}<span>Log dagens mad, så kan du se, hvordan dagen gik</span><i>›</i></button>`);
-  else if (t.p < G.p - 5) todo.push(`<button onclick="openAdd()">${icoS('egg')}<span>${G.p - r0(t.p)} g protein mangler – fx skyr, hytteost eller en shake</span><i>›</i></button>`);
-  if (!d.done && !rest && !feelOf(k)) todo.push(`<button onclick="tab='train';render();scrollTo(0,0)">${icoS('dumbbell')}<span>${sch.title} er ikke klaret endnu – en kort version tæller også</span><i>›</i></button>`);
-  if (!ciDone(k) && todo.length < 2) todo.push(`<button onclick="openCheckin('${k}')">${icoS('heart')}<span>Hvordan har dagen været? Tjek ind på få sekunder</span><i>›</i></button>`);
+  if (!t.kcal) todo.push(`<button onclick="openAdd()">${icoS('p-food')}<span>Log dagens mad, så kan du se, hvordan dagen gik</span><i>›</i></button>`);
+  else if (t.p < G.p - 5) todo.push(`<button onclick="openAdd()">${icoS('p-food')}<span>${G.p - r0(t.p)} g protein mangler – fx skyr, hytteost eller en shake</span><i>›</i></button>`);
+  if (!d.done && !rest && !feelOf(k)) todo.push(`<button onclick="tab='train';render();scrollTo(0,0)">${icoS('p-dumbbell')}<span>${sch.title} er ikke klaret endnu – en kort version tæller også</span><i>›</i></button>`);
+  if (!ciDone(k) && todo.length < 2) todo.push(`<button onclick="openCheckin('${k}')">${icoS('p-heart')}<span>Hvordan har dagen været? Tjek ind på få sekunder</span><i>›</i></button>`);
   const head = d.rings ? 'Hele cirklen er fyldt i dag 🎉' : n === 4 ? 'Sikke en dag – alt er klaret!' : n >= 2 ? 'God dag – du er godt på vej' : 'Hver dag tæller – i morgen er en ny chance';
-  return `<div class="card evec"><div class="evh">${icoS(n >= 2 ? 'sparkle' : 'moon')}<div><b>${head}</b><small>${n} af 4 klaret: mad, protein, skridt og træning</small></div></div>
+  return `<div class="card evec"><div class="evh">${icoS(n >= 2 ? 'sparkle' : 'p-sleep')}<div><b>${head}</b><small>${n} af 4 klaret: mad, protein, skridt og træning</small></div></div>
     ${todo.slice(0, 2).length ? `<div class="evt">${todo.slice(0, 2).join('')}</div>` : ''}
-    <button class="slpnext" onclick="openSleepPage('${k}')">${icoS('bed')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></button></div>`; }
+    <button class="slpnext" onclick="openSleepPage('${k}')">${icoS('p-sleep')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></button></div>`; }
 function renderToday(){
   const k = vIso(), todayK = iso(new Date()), head = homeHead(k, todayK);
   if (homeSeg === 'uge') { $('#view').innerHTML = `${head}<div id="hmPanel" role="tabpanel" aria-labelledby="hmt-uge">${homeWeek(k, todayK)}</div>${backupNag()}`; return; }
@@ -2481,7 +2505,9 @@ function renderFood(){
 function delFood(id){ const d = day(), i = d.food.findIndex(f => f.id === id); if (i < 0) return; const [f] = d.food.splice(i, 1); save(); render();
   toast(`${f.name} slettet`, () => { d.food.splice(i, 0, f); save(); render(); }); }
 /* Flyt mad mellem måltider (MyFitnessPal): tryk på en ret, eller ⋯ ved et måltid for at flytte det hele */
-const icoS = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+/* p-navn = fyldt kategoriglyf i kategorifarven (Kost tc, Bevægelse sage, Søvn sand, Væske dblue); andet = linjeikon */
+const PG_C = { food:'tc', move:'sage', sleep:'sand', water:'dblue', dumbbell:'sage', yoga:'sage', scale:'tc', heart:'tc', bolt:'tc', leaf:'tc' };
+const icoS = (n, c) => /^p-/.test(n) ? `<svg class="ico pg" aria-hidden="true" style="color:var(--${c || PG_C[n.slice(2)] || 'tc'})"><use href="#${n}"/></svg>` : `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function mealGrid(cur, on){ return `<div class="mmove">${MEALS.map(([id, name, e]) => `<button class="${id === cur ? 'on' : ''}"${id === cur ? ' aria-current="true"' : ''} onclick="${on(id)}">${icoS(iconFor(e))}${name}${id === cur ? '<small>Her nu</small>' : ''}</button>`).join('')}</div>`; }
 function openFoodItem(id){
   const f = day().food.find(x => x.id === id); if (!f) return;
@@ -2811,7 +2837,7 @@ function drawSheet(keepScroll){
   $('#overlay').innerHTML = `<div class="backdrop" onclick="cancelSheet()"></div>
     <div class="sheet${addTab === 'search' && !picked ? ' search' : ''}"><div class="grab"></div>
       ${sheetPhoto ? `<img class="photo-prev" src="${sheetPhoto}"><div class="muted" style="margin:-4px 0 10px">📷 ${pendingPhoto ? 'Billedet gemmes sammen med det første, du vælger.' : 'Billedet er gemt. Vælg gerne flere ting.'}${aiCanOn() ? ' <a href="#" onclick="cancelSheet();toggleSettings();return false">Lad appen gætte maden ›</a>' : ''}</div>` : ''}
-      <div class="shead"><h3>${sheetPhoto ? 'Hvad er på billedet?' : 'Tilføj mad'}</h3><button class="btn small" onclick="closeSheet()">${added.length ? 'Færdig ✓' : 'Luk'}</button></div>
+      <div class="shead"><h3>${sheetPhoto ? 'Hvad er på billedet?' : 'Tilføj mad'}</h3><button class="btn small${added.length ? '' : ' gray'}" onclick="closeSheet()">${added.length ? 'Færdig ✓' : 'Luk'}</button></div>
       <div class="fchips mealpick" role="group" aria-label="Måltid">${MEALS.map(([id, name]) => `<button class="${(addMealSlot || mealNow()) === id ? 'on' : ''}" onclick="pickMeal(this,'${id}')">${name}</button>`).join('')}</div>
       ${added.length ? `<div class="added"><div class="sum">✓ ${added.length} tilføjet · <b>${r0(added.reduce((a,f)=>a+f.kcal,0))} kcal</b> · ${r0(added.reduce((a,f)=>a+(f.p||0),0))} g protein</div>
         ${added.map(f => `<span class="chip">${f.e || '✓'} ${esc(f.name.length > 22 ? f.name.slice(0,21)+'…' : f.name)}<button onclick="undoAdd('${f.id}')" aria-label="Fortryd">✕</button></span>`).join('')}
@@ -2920,7 +2946,7 @@ function renderTrain(){
   const note = str ? w.note : sch.sub, art = str ? 'm-dumbbell' : sch.type === 'rest' ? 'm-yoga' : 'm-run';
   const tActive = timer.segs.length && timer.key === key, started = !d.done && (d.start || tActive || Object.values(d.sets || {}).some(a => (a || []).some(Boolean)));
   const show = trShowK === key && trShow != null ? trShow : !!started;
-  let html = `${key === todayK && !ciDone(key) ? `<button class="slpnext cipr" onclick="openCheckin('${key}')">${icoS('heart')}<span><b>Tjek ind først</b> – så passer træningen til din dagsform</span><i aria-hidden="true">›</i></button>` : ''}
+  let html = `${key === todayK && !ciDone(key) ? `<button class="slpnext cipr" onclick="openCheckin('${key}')">${icoS('p-heart')}<span><b>Tjek ind først</b> – så passer træningen til din dagsform</span><i aria-hidden="true">›</i></button>` : ''}
     <section class="trh" aria-label="Dagens pas"><div class="l">Dagens pas</div><h2>${esc(sch.title)}</h2>
       <div class="trrw"><div><div class="m">${meta}</div><div class="eqp"><svg class="ico" aria-hidden="true"><use href="#${eq[0]}"/></svg>${eq[1]}</div></div>
       <svg class="tart" viewBox="0 0 120 90" aria-hidden="true"><use href="#${art}"/></svg></div>
@@ -3272,7 +3298,7 @@ function drawExtra(){
   const w = curWeight(exKey), b = burnOf({ t:exT, min:exMin, i:exI }, w), xs = extrasOf(exKey);
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div>
     <div class="sheet"><div class="grab"></div>
-      <div class="shead"><h3>➕ Ekstra aktivitet</h3><button class="btn small" onclick="closeSheet()">${xs.length ? 'Færdig ✓' : 'Luk'}</button></div>
+      <div class="shead"><h3>Ekstra aktivitet</h3><button class="btn small${xs.length ? '' : ' gray'}" onclick="closeSheet()">${xs.length ? 'Færdig ✓' : 'Luk'}</button></div>
       <div class="muted" style="margin-bottom:10px">${DAYNAMES[wdOfKey(exKey)]} · fx en gåtur, cykeltur til byen eller et hold. Planen for resten af dagen tilpasser sig.</div>
       ${xs.length ? `<div class="added">${xs.map(x => `<span class="chip">${(ACT[x.t]||ACT.other).e} ${x.min} min<button onclick="delExtra('${x.id}')" aria-label="Slet">✕</button></span>`).join('')}</div>` : ''}
       <div class="actg">${Object.entries(ACT).map(([id,a]) => `<button class="${exT===id?'on':''}" onclick="exT='${id}';drawExtra()"><span>${a.e}</span>${a.n}</button>`).join('')}</div>
@@ -3392,7 +3418,7 @@ function progressCard(){
 }
 
 /* ================= DAGBOG ================= */
-const MOOD = [['energy','bolt','Energi'],['sleep','moon','Søvn i nat'],['mood','heart','Humør']];
+const MOOD = [['energy','p-bolt','Energi'],['sleep','p-sleep','Søvn i nat'],['mood','p-heart','Humør']];
 const levelIcon = n => `<svg class="ico" aria-hidden="true"><use href="#i-lvl${n}"/></svg>`;
 function setMood(f, v, k = vIso()){ const d = day(k); d.mood = d.mood || {}; d.mood[f] = d.mood[f] === v ? 0 : v; save(); render(); if (ciOpen) drawCheckin(); }
 function avg(a){ return a.length ? a.reduce((x,y) => x+y, 0)/a.length : null; }
@@ -3786,7 +3812,7 @@ function openGuide(kind){ if (kind === 'sleep') return openSleepGuide(); const n
   const q = w => `<span class="gkey">🔍 ${w}</span>`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
     <div class="shead"><h3>📖 Lav genvejen</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
-    <a class="btn full" href="Min%20uge%20sundhed.shortcut" download="Min uge sundhed.shortcut" style="display:block;text-align:center;text-decoration:none">⬇️ Hent den færdige genvej</a>
+    <a class="btn full" href="Min%20uge%20sundhed.shortcut" download="Min uge sundhed.shortcut" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">${icoS('dl')}Hent den færdige genvej</a>
     <div class="muted" style="margin:8px 0 14px">Tryk på knappen → <b>Tilføj genvej</b> i Genveje. Første gang du kører den, spørger iPhone om adgang til Sundhed – tryk <b>Tillad</b>. Den henter de sidste 7 dage. Virker den ikke, kan du lave den selv herunder.</div>
     <div class="gtitle" style="margin:4px 0 8px">Lav den selv (ca. 5 min)</div>
     <div class="muted" style="margin-bottom:12px">Du tilføjer handlinger ved at trykke i søgefeltet nederst og skrive ordet i 🔍.</div>
@@ -3805,10 +3831,10 @@ function stepsWeekCard(){ const wds = [1,2,3,4,5,6,0], ks = wds.map(keyForWeekda
   if (!st.some(Boolean)) return `<div class="card"><h2>👟 Skridt – uge</h2><div class="muted" style="margin:6px 0 12px">Ingen skridt endnu. Hent dem fra Apple Watch / iPhone, så kommer ugens søjler her.</div><button class="btn full" onclick="openHealth()">⌚ Hent skridt</button></div>`;
   const goal = state.settings.steps || 8000, mx = Math.max(goal, ...st), n = st.filter(Boolean).length, avg = n ? st.reduce((a,b) => a+b, 0)/n : 0;
   return `<div class="card"><h2>👟 Skridt – uge</h2>
-    <div style="display:flex;gap:6px;align-items:flex-end;height:90px;margin:8px 0 4px;position:relative"><div style="position:absolute;left:0;right:0;bottom:${goal/mx*90}px;border-top:1px dashed #a3a3a3"></div>
-      ${st.map(v => `<div style="flex:1;height:${v/mx*90}px;background:${v >= goal ? 'var(--c-move)' : 'var(--line2)'};border-radius:6px 6px 2px 2px"></div>`).join('')}</div>
+    <div style="display:flex;gap:6px;align-items:flex-end;height:90px;margin:8px 0 4px;position:relative"><div style="position:absolute;left:0;right:0;bottom:${goal/mx*90}px;border-top:1px dashed var(--line2)"></div>
+      ${st.map(v => `<div style="flex:1;height:${v/mx*90}px;background:${v >= goal ? 'var(--c-move)' : 'var(--sage-t)'};border-radius:6px 6px 2px 2px"></div>`).join('')}</div>
     <div style="display:flex;gap:6px">${st.map((v,i) => `<div style="flex:1;text-align:center;font-size:11px"><b>${SHORT[i]}</b><div class="muted">${v ? (v/1000).toFixed(1).replace('.',',') + 'k' : '–'}</div></div>`).join('')}</div>
-    <div class="muted" style="margin-top:8px">Snit ${fmt(avg)} skridt · stiplet = mål (${fmt(goal)}) · blå = mål nået</div></div>`; }
+    <div class="muted" style="margin-top:8px">Snit ${fmt(avg)} skridt · stiplet = mål (${fmt(goal)}) · mørkegrøn = mål nået</div></div>`; }
 /* ---------- Træningsbelastning (kun iPhone-appen), som i Apple Fitness: de sidste 7 dage holdt op mod snittet for 28 dage.
    Point pr. pas = anstrengelse (1–10) × minutter. Uden anstrengelse bruges tid i pulszoner, så gennemsnitspulsen og til sidst et middel ---------- */
 const ZW = [2, 3.5, 5.5, 7.5, 9.5];
@@ -4063,7 +4089,7 @@ function hkDraw(busy){ const k = hkK, H = hOf(k) || {}, today = k === iso(new Da
     ${S ? `<button class="hkslp" onclick="openSleep('${k}')"><span class="row between"><b>${hm(S.min)}</b><span class="muted">${clk(S.b)}–${clk(S.w)} ›</span></span>${hypno(S) || stageBar(S)}</button>`
       : '<div class="muted">Ingen søvn registreret. Brug dit Apple Watch om natten, eller slå Søvn til i Sundhed.</div>'}
     ${chips.length ? `<div class="why">${chips.join('')}</div>` : ''}
-    <h4 class="sh">🏃‍♀️ Træning fra Apple Watch</h4>
+    <h4 class="sh">${icoS('p-move')} Træning fra Apple Watch</h4>
     ${wo.length ? wo.map(w => { const a = ACT[w.t] || ACT.other, added = ex.some(x => x.hk === w.id);
       const det = [w.elev && `stigning ${w.elev} m`, w.eff && `anstrengelse ${w.eff}/10${w.effE ? ' (urets skøn)' : ''}`, w.hrr && `pulsen faldt ${w.hrr} efter 1 min`].filter(Boolean).join(' · ');
       return `<div class="entry"><div class="thumb">${a.e}</div><div class="t"><b>${w.t === 'other' ? 'Træning' : a.n} · ${w.min} min</b><span class="muted">kl. ${w.at}${w.km ? ` · ${String(w.km).replace('.', ',')} km` : ''}${w.kcal ? ` · ${w.kcal} kcal` : ''}${w.hr ? ` · puls ${w.hr}${w.hrmax ? `, maks ${w.hrmax}` : ''}` : ''}</span>${det ? `<small class="hxd">${det}</small>` : ''}${zoneBar(w.z)}</div>
@@ -4157,14 +4183,14 @@ function hypno(S, big){ if (!S.seg || !S.seg.length) return ''; const T = Math.m
 function stageBar(S){ const st = S.deep + S.core + S.rem; if (!st) return '';
   return `<span class="slpbar">${[['d', S.deep], ['c', S.core + Math.max(0, S.min - st)], ['r', S.rem], ['a', S.awake || 0]].filter(x => x[1] > 0).map(([c, v]) => `<i class="h-${c}" style="flex:${v}"></i>`).join('')}</span>`; }
 function sleepCard(k, noNext){ const todayK = iso(new Date()); if (k > todayK) return ''; const S = sleepOf(k), g = sleepGoal();
-  const nxt = !noNext && k === todayK && new Date().getHours() >= 17 ? `<span class="slpnext">${icoS('bed')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></span>` : '';
-  if (!S) return k !== todayK ? '' : `<div class="card slpc"><div class="slph">${icoS('moon')}<b>Søvn i nat</b></div>
+  const nxt = !noNext && k === todayK && new Date().getHours() >= 17 ? `<span class="slpnext">${icoS('p-sleep')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></span>` : '';
+  if (!S) return k !== todayK ? '' : `<div class="card slpc"><div class="slph">${icoS('p-sleep')}<b>Søvn i nat</b></div>
     <div class="muted" style="margin:4px 0 10px">${HKN ? 'Ingen søvn fra Apple Watch for i nat endnu. Den hentes selv fra Sundhed – med søvnscore, søvnfaser og en plan for i aften.' : 'Hent nattens søvn fra Apple Watch – med søvnscore, søvnfaser og en plan for i aften.'}</div>
     <div class="row" style="gap:8px">${HKN ? `<button class="btn small" onclick="hkSleepNow('${k}')">↻ Hent fra Sundhed</button>` : `<button class="btn small" onclick="pasteHealth()">📋 Indsæt data</button><button class="btn small gray" onclick="runSleepShortcut()">Kør genvej</button>`}<button class="btn small gray" onclick="openSleepPage('${k}')">Mere ›</button></div>
-    ${nxt ? `<button class="slpnext" onclick="openSleepPage('${k}')">${icoS('bed')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></button>` : ''}</div>`;
+    ${nxt ? `<button class="slpnext" onclick="openSleepPage('${k}')">${icoS('p-sleep')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></button>` : ''}</div>`;
   const sc = sleepScore(k), st = S.deep + S.core + S.rem, pc = v => Math.round(v / S.min * 100) + ' %', EV = eveningOf(dayBefore(k), S.b + 1440), tg = SLT.filter(([key]) => EV[key].v), vo = HKN ? nvOff(k) : [];
   return `<button class="card slpc" onclick="openSleepPage('${k}')" aria-label="Søvn ${nightName(k)}: søvnscore ${sc.total}, ${hm(S.min)} – se detaljer">
-    <span class="slph">${icoS('moon')}<b>Søvn ${k === todayK ? 'i nat' : 'natten før'}</b><span>${clk(S.b)}–${clk(S.w)}</span><i aria-hidden="true">›</i></span>
+    <span class="slph">${icoS('p-sleep')}<b>Søvn ${k === todayK ? 'i nat' : 'natten før'}</b><span>${clk(S.b)}–${clk(S.w)}</span><i aria-hidden="true">›</i></span>
     <span class="slpct">${scoreRing(sc, 64, true)}<span class="slpn"><b>${hm(S.min)}</b><span>${sc.lbl} · ${S.min >= g ? `${icoS('check')}mål nået` : `${hm(g - S.min)} under mål`}</span></span></span>
     ${hypno(S) || stageBar(S)}
     ${st ? `<span class="slpl">${[['d','Dyb',S.deep],['c','Kerne',S.core],['r','REM',S.rem]].map(([c, l, v]) => `<span><i class="h-${c}"></i>${l} ${pc(v)}</span>`).join('')}<span><i class="h-a"></i>Vågen ${hm(S.awake || 0)}</span></span>` : ''}
@@ -4187,7 +4213,7 @@ function sleepScore(k){ const S = sleepOf(k); if (!S) return null; const g = sle
   const total = Math.min(100, dur + Math.round(bed) + intr);
   return { total, dur, bed: Math.round(bed), intr, dd, ups, man,
     lbl: total >= 90 ? 'Fremragende' : total >= 75 ? 'God' : total >= 60 ? 'OK' : total >= 40 ? 'Lav' : 'Meget lav',
-    col: total >= 75 ? 'var(--c-food)' : total >= 60 ? 'var(--c-sleep)' : 'var(--orange)' }; }
+    col: total >= 60 ? 'var(--c-sleep)' : 'var(--orange)' }; }
 function slpRing(v, col, size, sw){ const c = size/2, r = (size - sw)/2, C = 2*Math.PI*r, f = Math.max(0, Math.min(1, v/100));
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${sw}"/>${f ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}"/>` : ''}</svg>`; }
 // Kun <span> – ringen bruges også inde i kortet på I dag, som selv er en knap
@@ -4285,7 +4311,7 @@ function slpManual(k, S, gray){ return `<div class="row" style="gap:6px;align-it
     <label class="slpt">Vågnede<input class="field" id="slW" type="time" value="${S ? clk(S.w) : '07:00'}"></label><button class="btn${gray ? ' gray' : ''}" style="margin-bottom:10px" onclick="manualSleep('${k}')">Gem</button></div>`; }
 function slpHero(k, S){ const todayK = iso(new Date()), isT = k === todayK, g = sleepGoal();
   if (!S) { const f = k >= dayBefore(todayK, 7);
-    return `<div class="card"><div class="slph">${icoS('moon')}<b>Søvn ${nightName(k)}</b></div>
+    return `<div class="card"><div class="slph">${icoS('p-sleep')}<b>Søvn ${nightName(k)}</b></div>
     <div class="muted" style="margin:6px 0 12px">${isT ? 'Hent nattens søvn fra Apple Watch – så får du en søvnscore, søvnfaser og en plan for i aften.' : 'Der er ingen søvn for den nat.'}${f ? (HKN ? ' Appen henter selv søvnen fra Sundhed, når du åbner den. Mangler den, så tjek, at uret sporer søvn (Sundhed → Søvn), og at Min uge må læse Søvn (Sundhed → dit profilbillede → Apps → Min uge).' : ' Genvejen henter de sidste 7 nætter på én gang.') : ''}</div>
     ${f ? slpFetch(k, true) : ''}<div class="muted" style="margin:16px 0 6px">${f ? 'Eller skriv tiderne ind selv:' : 'Skriv tiderne ind selv:'}</div>${slpManual(k, null, f)}</div>`; }
   const sc = sleepScore(k), lost = [50 - sc.dur, 30 - sc.bed, 20 - sc.intr], wk = lost.indexOf(Math.max(...lost));
@@ -4298,7 +4324,7 @@ function slpHero(k, S){ const todayK = iso(new Date()), isT = k === todayK, g = 
     : `Du var vågen ${hm(S.awake || 0)} i løbet af natten${sc.ups > 4 ? `, fordelt på ${sc.ups} gange` : ''}. Et køligt, mørkt soveværelse og ingen alkohol om aftenen giver ofte en roligere nat.`;
   const bar = (l, v, mx, sub) => `<div><span>${l} <small>· ${sub}</small></span><em>${v}/${mx}</em><i><span style="width:${(v/mx*100).toFixed(0)}%${v/mx < .6 ? ';background:var(--orange)' : ''}"></span></i></div>`;
   const bt = sc.dd == null ? `kl. ${clk(S.b)}` : Math.abs(sc.dd) <= 20 ? `kl. ${clk(S.b)}, som du plejer` : `kl. ${clk(S.b)}, ${hmR(Math.abs(sc.dd))} ${sc.dd > 0 ? 'senere' : 'tidligere'} end normalt`;
-  return `<div class="card"><div class="slph">${icoS('moon')}<b>Søvn ${nightName(k)}</b><span>${clk(S.b)}–${clk(S.w)}</span></div>
+  return `<div class="card"><div class="slph">${icoS('p-sleep')}<b>Søvn ${nightName(k)}</b><span>${clk(S.b)}–${clk(S.w)}</span></div>
     <div class="slphero">${scoreRing(sc)}<div style="flex:1;min-width:0"><div class="lv" style="color:${sc.col}">${sc.lbl}</div><div class="muted">${hm(S.min)} søvn · mål ${hm(g)}</div><p>${coach}</p></div></div>
     <div style="margin-top:14px">${hypno(S, true) || stageBar(S)}</div>
     <div class="slpbd">${bar('Varighed', sc.dur, 50, `${hm(S.min)} af ${hm(g)}`)}${bar('Sengetid', sc.bed, 30, bt)}${bar('Afbrydelser', sc.intr, 20, sc.man ? 'ikke målt' : `vågen ${hm(S.awake || 0)}`)}</div></div>`; }
@@ -4390,7 +4416,7 @@ function slpPat(P){ return `<div class="card"><h2>🔎 Det påvirker din søvn</
     <div class="muted" style="font-size:11px;margin-top:8px">Sammenhænge i dine egne data fra de sidste 60 nætter – ikke nødvendigvis årsager.</div>`
     : `<div class="muted">${P.n < 14 ? `Når du har hentet søvn i ca. 2 uger, viser appen, hvad der giver dig bedre eller dårligere søvn – fx kaffe, alkohol, træning og sene måltider (${P.n} af 14 nætter).` : 'Ingen tydelige sammenhænge endnu. Tryk på det, der passer under »Aftenen før«, så bliver billedet tydeligere.'}</div>`}</div>`; }
 function renderSleep(){ const k = vIso(), todayK = iso(new Date()), isT = k === todayK, S = sleepOf(k), h = new Date().getHours();
-  if (k > todayK) { $('#view').innerHTML = `<div class="card"><div class="slph">${icoS('moon')}<b>Søvn ${nightName(k)}</b></div><div class="muted" style="margin:6px 0 12px">Den nat er ikke kommet endnu.</div><button class="btn full gray" onclick="setView('${todayK}')">Se i nat</button></div>`; return; }
+  if (k > todayK) { $('#view').innerHTML = `<div class="card"><div class="slph">${icoS('p-sleep')}<b>Søvn ${nightName(k)}</b></div><div class="muted" style="margin:6px 0 12px">Den nat er ikke kommet endnu.</div><button class="btn full gray" onclick="setView('${todayK}')">Se i nat</button></div>`; return; }
   const P = sleepPatterns(), tn = isT ? slpTonight(k, S) : '';
   $('#view').innerHTML = noisePill() + slpHero(k, S) + (h >= 16 ? tn : '') + slpEvening(k, P) + (S ? slpPhases(k, S) + slpVitals(k) : '') + sleepEffects(k) + slpTrend(k) + slpPat(P) + (h < 16 ? tn : '')
     + (S ? `<div class="card"><details class="more"${slpMore ? ' open' : ''}><summary>Hent igen eller ret i hånden</summary><div>${k >= dayBefore(todayK, 7) ? slpFetch(k, false) : ''}<div class="muted" style="margin:14px 0 6px">Ret tiderne:</div>${slpManual(k, S, true)}</div></details></div>` : ''); }
@@ -4518,7 +4544,7 @@ function openSleepGuide(){ const nm = esc(state.settings.hsSleepName || 'Min uge
   const st = (n, t, body) => `<div class="gstep"><div class="gnum">${n}</div><div><b>${t}</b><div>${body}</div></div></div>`, q = w => `<span class="gkey">🔍 ${w}</span>`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
     <div class="shead"><h3>📖 Lav søvn-genvejen</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
-    <a class="btn full" href="Min%20uge%20s%C3%B8vn.shortcut" download="Min uge søvn.shortcut" style="display:block;text-align:center;text-decoration:none">⬇️ Hent den færdige søvn-genvej</a>
+    <a class="btn full" href="Min%20uge%20s%C3%B8vn.shortcut" download="Min uge søvn.shortcut" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">${icoS('dl')}Hent den færdige søvn-genvej</a>
     <div class="muted" style="margin:8px 0 14px">Tryk på knappen → <b>Tilføj genvej</b> i Genveje. Første gang du kører den, spørger iPhone om adgang til Sundhed – slå <b>Søvn</b> til og tryk <b>Tillad</b>. Den henter de sidste 7 nætter. Din skridt-genvej skal du ikke røre.</div>
     <div class="gtitle" style="margin:4px 0 8px">Lav den selv (ca. 5 min)</div>
     ${st(1, 'Opret genvejen', `Åbn <b>Genveje</b> → tryk <b>＋</b>. Tryk på navnet øverst → <b>Omdøb</b> → skriv <b>${nm}</b>.`)}
@@ -4588,11 +4614,11 @@ function energyWeekCard(){ const wds = [1,2,3,4,5,6,0], todayK = iso(new Date())
   return `<div class="card"><h2>⚖️ Energibalance – uge</h2>
     <div style="display:flex;gap:6px;align-items:center;height:120px;margin:6px 0">${Es.map((E,i) => { const h = E ? Math.abs(E.bal)/mx*50 : 0;
       return `<div style="flex:1;height:120px;position:relative;text-align:center">
-        <div style="position:absolute;left:20%;right:20%;${E && E.bal >= 0 ? `bottom:60px;height:${h}px;background:#a3a3a3` : `top:60px;height:${h}px;background:var(--c-move)`};border-radius:4px;${ks[i] === todayK ? 'opacity:.3' : ''}"></div>
+        <div style="position:absolute;left:20%;right:20%;${E && E.bal >= 0 ? `bottom:60px;height:${h}px;background:var(--muted)` : `top:60px;height:${h}px;background:var(--c-move)`};border-radius:4px;${ks[i] === todayK ? 'opacity:.3' : ''}"></div>
         <div style="position:absolute;left:0;right:0;top:59px;border-top:1px solid var(--line)"></div></div>`; }).join('')}</div>
     <div style="display:flex;gap:6px">${Es.map((E,i) => `<div style="flex:1;text-align:center;font-size:11px"><b>${SHORT[i]}</b><div class="muted">${E ? (E.bal > 0 ? '+' : E.bal < 0 ? '−' : '') + fmt(E.bal) : '–'}</div></div>`).join('')}</div>
     <div class="row between" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span>I alt (${done.length} afsluttede dage)</span><b>${sum > 0 ? '+' : sum < 0 ? '−' : ''}${fmt(sum)} kcal</b></div>
-    <div class="muted">${done.length ? `Snit ${balText(sum/done.length)} pr. dag · ca. ${(Math.abs(sum)/7700).toFixed(2).replace('.',',')} kg ${sum < 0 ? 'fedt forbrændt' : 'oplagret'}` : 'Log mad for at se din balance'} · blå = underskud, grå = overskud · i dag er lys, fordi dagen ikke er slut</div></div>`; }
+    <div class="muted">${done.length ? `Snit ${balText(sum/done.length)} pr. dag · ca. ${(Math.abs(sum)/7700).toFixed(2).replace('.',',')} kg ${sum < 0 ? 'fedt forbrændt' : 'oplagret'}` : 'Log mad for at se din balance'} · grøn = underskud, grå = overskud · i dag er lys, fordi dagen ikke er slut</div></div>`; }
 function statsCard(){
   const w = weekActive(mondayOf(vDate())), st = streak(), goal = Math.max(1, 5 - w.s), pct = Math.min(1, w.n/goal);
   return `<div class="card statc">
@@ -4689,7 +4715,7 @@ function feedCard(){
     extrasOf(k).slice().reverse().forEach(x => { const a = ACT[x.t] || ACT.other; items.push({ k, e:a.e, n:a.n, sub:`${x.time || ''} · ${x.min} min`, kc: burnOf(x, w) }); });
     if (d.done) { const sch = schForKey(k), m = durOf(k); items.push({ k, e:sch.e, n:sch.title, sub:`Fra planen · ${m} min`, kc: Math.round((MET[sch.type]-1)*w*m/60) }); }
   }
-  return `<div class="card"><h2>🏃‍♀️ Seneste aktiviteter</h2>${items.length ? items.slice(0,8).map(x => `<div class="entry"><div class="thumb">${x.e}</div><div class="t"><b>${x.n}</b><span class="muted">${relDay(x.k)} · ${x.sub}</span></div><div class="k">≈ ${x.kc}<span>kcal</span></div></div>`).join('')
+  return `<div class="card"><h2>${icoS('p-move')} Seneste aktiviteter</h2>${items.length ? items.slice(0,8).map(x => `<div class="entry"><div class="thumb">${x.e}</div><div class="t"><b>${x.n}</b><span class="muted">${relDay(x.k)} · ${x.sub}</span></div><div class="k">≈ ${x.kc}<span>kcal</span></div></div>`).join('')
     : '<div class="muted">Når du markerer træning som gennemført eller logger ekstra aktivitet, kommer den her.</div>'}</div>`;
 }
 
@@ -4699,17 +4725,17 @@ function openQuick(){
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div>
     <div class="sheet"><div class="grab"></div><div class="shead"><h3>Hvad vil du logge?</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
       <div class="actg quick">
-        <button onclick="closeSheet();openAdd()"><span>🍽️</span>Mad</button>
-        <button onclick="closeSheet();snap()"><span>📷</span>Foto af mad</button>
-        <button onclick="closeSheet();openScan()"><span>📦</span>Stregkode</button>
-        <button onclick="closeSheet();addWater()"><span>💧</span>Vand</button>
-        <button onclick="openCheckin()"><span>💛</span>Dagsform</button>
-        <button onclick="openExtra(vIso())"><span>🚶‍♀️</span>Aktivitet</button>
-        <button onclick="closeSheet();tab='train';setView(null)"><span>💪</span>Træning</button>
-        <button onclick="openSleepPage()"><span>🌙</span>Søvn og aften</button>
-        <button onclick="openWeight()"><span>⚖️</span>Vægt</button>
+        <button onclick="closeSheet();openAdd()"><span>${icoS('p-food')}</span>Mad</button>
+        <button onclick="closeSheet();snap()"><span>${icoS('camera')}</span>Foto af mad</button>
+        <button onclick="closeSheet();openScan()"><span>${icoS('barcode')}</span>Stregkode</button>
+        <button onclick="closeSheet();addWater()"><span>${icoS('p-water')}</span>Vand</button>
+        <button onclick="openCheckin()"><span>${icoS('p-heart')}</span>Dagsform</button>
+        <button onclick="openExtra(vIso())"><span>${icoS('p-move')}</span>Aktivitet</button>
+        <button onclick="closeSheet();tab='train';setView(null)"><span>${icoS('p-dumbbell')}</span>Træning</button>
+        <button onclick="openSleepPage()"><span>${icoS('p-sleep')}</span>Søvn og aften</button>
+        <button onclick="openWeight()"><span>${icoS('p-scale')}</span>Vægt</button>
       </div>
-      <div class="qk2"><button onclick="openMeasure()">📏 Talje og hofte</button><button onclick="closeSheet();$('#phIn').click()">📸 Progressbillede</button></div>
+      <div class="qk2"><button onclick="openMeasure()">${icoS('ruler')}Talje og hofte</button><button onclick="closeSheet();$('#phIn').click()">${icoS('camera')}Progressbillede</button></div>
       ${cycOn() && !open && !ended ? `<button class="opt ${near ? 'sel' : ''}" onclick="logPeriodToday()"><span class="e">🩸</span><span class="t"><b>Menstruation startede i dag</b><span>${n ? (n.late ? `${n.lateDays} ${n.lateDays === 1 ? 'dag' : 'dage'} forsinket · forventet ${dRange(n.fk, n.tk)}` : `Forventet ${dRange(n.fk, n.tk)} · appen lærer af hver registrering`) : 'Så kan appen lære din cyklus'}</span></span><span class="plus">＋</span></button>` : ''}
       ${open ? `<button class="opt sel" onclick="endPeriodToday()"><span class="e">✅</span><span class="t"><b>Menstruation sluttede i dag</b><span>Bruges til at lære længden af din menstruation</span></span><span class="plus">＋</span></button>` : ''}
       ${ended ? `<button class="opt" onclick="closeSheet();reopenPeriod()"><span class="e">🩸</span><span class="t"><b>Bløder stadig</b><span>Fjerner slutdatoen ${dk(cDate(state.periodEnds[ended]), { day:'numeric', month:'short' })}, hvis du trykkede for tidligt</span></span><span class="plus">＋</span></button>` : ''}
@@ -4784,7 +4810,8 @@ const DG_LOG = [
   'Fremgang har nye kort i iPhone-appen: »Træningsbelastning« under Uge og »Kondition og puls« og »Kropssammensætning« under Krop. De vises kun, når der er data fra Sundhed',
   'Dagslys, mindfulness, sindstilstand og symptomer fra Sundhed indgår nu i forklaringerne under Søvn og Trivsel, og symptomerne vises på cyklusdagen. Den målte hvileenergi fra Apple Watch bruges i energiregnskabet',,
   'Nyt udtryk og nyt logo: varm mørk/creme baggrund, serif-overskrifter med punktum og fire kategorifarver fra logoet (Kost terrakotta, Bevægelse salvie, Søvn creme, Væske støvblå). »I dag« hedder nu »Home« med Ugepulsen: skift mellem Dag (en cirkel, hvor hvert mål fyldes op) og Uge (ugens syv dage og ugens tal). Introduktionen spørger »Hvad vil du fokusere på?«. Kost og Træning har nyt layout med illustrationer, og Home, Kost og Træning giver »Et forslag til dig« ud fra dagens tal',
-  'Ark og indstillinger låser nu siden bagved, så den ikke flimrer, når tastaturet åbner på iPhone, og man lander samme sted, når arket lukkes. Bundmenuen har fast baggrund i stedet for blur.'
+  'Ark og indstillinger låser nu siden bagved, så den ikke flimrer, når tastaturet åbner på iPhone, og man lander samme sted, når arket lukkes. Bundmenuen har fast baggrund i stedet for blur.',
+  'Hele appen bruger nu det nye udtryk: kategoriglyfferne for kost, bevægelse, søvn, væske og vægt i kategorifarven overalt (kort, ark, Hurtig log, check-in og Fremgang), serif-overskrifter på kort, søvnfaser og søvnscore i sand, ugeskifteren på Fremgang som på de andre faner, grå Luk-knapper, terrakotta fokusring på felter og ingen system-emojis.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
@@ -4796,6 +4823,7 @@ const DG_RULES = [
   '»Et forslag til dig« giver ét konkret råd ad gangen ud fra dagens tal og har højst to handlinger.',
   'Nye komponenter får præfiksede klassenavne (hm, kz, tr, sg, fo), så de ikke rammer de korte globale klasser.',
   'Nye emojis skal have et ikon i ICON_MAP, ellers vises en standardprik.',
+  'Kategorier vises med deres fyldte glyf i kategorifarven: icoS(\'p-food\'), p-move, p-sleep, p-water, p-scale, p-heart. Emojis for kategorier (🌙 💧 👟 💪 ⚖️ 💛) bliver automatisk til glyffen.',
   'Hver ny funktion eller ændring tilføjes til DG_LOG i samme ændring.',
   'Alt trykbart er mindst 44×44 pt, og teksten er mindst 11 pt med kontrast på mindst 4,5:1.',
 ];
@@ -4962,8 +4990,8 @@ function renderSettings(){
     <div class="gtitle">Dine data</div>
     <div class="group">
       <div class="srow"><span>Seneste backup</span><span class="sv" style="color:${ago == null || ago > 14 ? 'var(--red)' : 'var(--muted)'}">${ago == null ? 'Aldrig' : ago === 0 ? 'I dag' : `${ago} dage siden`}</span></div>
-      <button class="srow act" onclick="exportData()">⬇️ Gem backup <small>Gem filen i Filer / iCloud</small></button>
-      <button class="srow act" onclick="$('#restoreIn').click()">⬆️ Gendan fra backup</button>
+      <button class="srow act" onclick="exportData()">${icoS('dl')} Gem backup <small>Gem filen i Filer / iCloud</small></button>
+      <button class="srow act" onclick="$('#restoreIn').click()">${icoS('ul')} Gendan fra backup</button>
       ${HKN ? `<button class="srow act" onclick="window.open('https://dzenih.github.io/min-uge/privacy.html','_blank')">🔒 Privatlivspolitik ›</button>` : ''}
       <button class="srow act red" onclick="wipeAll()">Slet alle data</button></div>
     <div class="gnote">Alt du taster ind – mad, træning, aktiviteter og indstillinger – gemmes med det samme på telefonen og bliver der, når appen opdateres. Det forsvinder kun, hvis du ${HKN ? 'sletter appen' : 'sletter appen fra hjemmeskærmen eller rydder Safaris data'}. Tag derfor en backup en gang imellem.</div>
@@ -4973,8 +5001,8 @@ function backupNag(){
   const n = Object.keys(state.days).length, lb = state.lastBackup, nag = state.backupNag;
   const old = k => !k || (new Date() - new Date(k+'T12:00:00')) / 864e5 > 14;
   if (n < 7 || !old(lb) || (nag && (new Date() - new Date(nag+'T12:00:00')) / 864e5 < 7)) return '';
-  return `<div class="card"><div class="row between"><b>💾 Tid til en backup?</b><button class="del" onclick="state.backupNag=iso(new Date());save();render()" aria-label="Skjul">✕</button></div>
-    <div class="muted" style="margin:4px 0 8px">Gem en kopi i Filer/iCloud, så du aldrig mister dine data.</div><button class="btn small" onclick="exportData()">⬇️ Gem backup</button></div>`;
+  return `<div class="card"><div class="row between"><b class="cdh">${icoS('save')}Tid til en backup?</b><button class="del" onclick="state.backupNag=iso(new Date());save();render()" aria-label="Skjul">✕</button></div>
+    <div class="muted" style="margin:4px 0 8px">Gem en kopi i Filer/iCloud, så du aldrig mister dine data.</div><button class="btn small" onclick="exportData()">${icoS('dl')} Gem backup</button></div>`;
 }
 async function exportData(){
   let photos = []; try { photos = await pAll(); } catch(e) {}
@@ -5038,7 +5066,7 @@ function weightCard(){ const ws = wSorted(), WG = wGoal(), tr = trendOf(ws), las
       <div><div class="muted">Mål</div><b style="font-size:18px">${f1(WG.goal)}</b></div></div>
     <div class="bar" style="height:10px"><div style="width:${WG.pct}%;background:#B0853F"></div></div>
     <div class="row between" style="font-size:13px;margin-top:6px"><span>${WG.reached ? '🎉 Mål nået!' : `${f1(WG.left)} kg tilbage · ${Math.round(WG.pct)} %`}</span><span class="muted">Mål: ${dk(new Date(state.settings.goalDate+'T12:00:00'), { day:'numeric', month:'short', year:'numeric' })}</span></div>`
-    : `<div class="muted" style="margin-bottom:10px">Sæt et mål, så kan du følge din fremgang. <a href="#" onclick="toggleSettings();return false">Sæt vægtmål ›</a></div>`;
+    : `<div class="muted">Sæt et mål, så kan du følge din fremgang.</div><button class="lnk" style="min-height:44px;margin-bottom:4px" onclick="toggleSettings()">Sæt vægtmål ›</button>`;
   const stats = tr.length > 1 ? `<div class="row" style="gap:6px;margin-top:12px">
       <div class="tile"><span class="muted">Trend</span><b>${f1(last.t)} kg</b></div>
       <div class="tile"><span class="muted">Tempo</span><b>${FC ? (FC.rate > 0.03 ? '−' + f1(FC.rate) : FC.rate < -0.03 ? '+' + f1(-FC.rate) : '±0') + ' kg/uge' : '–'}</b></div>
@@ -5187,31 +5215,32 @@ const ICON_MAP = {
   '🐟':'fish','🍣':'fish','🦐':'fish',
   '🫒':'leaf','🥑':'leaf','🥜':'leaf','🌿':'leaf','🥦':'leaf','🥬':'leaf','🥕':'leaf',
   '🍫':'dot','🍬':'dot','🍪':'dot','🎉':'sparkle','😄':'sparkle','🤩':'sparkle',
-  '🚶':'walk','🏃':'run','🚴':'bike','🧘':'yoga','🏋':'dumbbell','💧':'drop','🩸':'drop',
-  '⚖':'scale','🏅':'medal','✅':'check','😊':'check',
+  '🚶':'walk','🏃':'run','🚴':'bike','🧘':'yoga','🏋':'dumbbell','💧':'p-water','🩸':'drop',
+  '⚖':'p-scale','🏅':'medal','✅':'check','😊':'check',
   '📷':'camera','⚡':'bolt','🔎':'search','✏':'pencil','📦':'barcode','⭐':'star',
-  '🔒':'lock','🔑':'lock','🌙':'moon','😌':'moon','😴':'moon','🥱':'moon','🛌':'moon',
+  '🔒':'lock','🔑':'lock','🌙':'p-sleep','😌':'moon','😴':'p-sleep','🥱':'moon','🛌':'p-sleep',
   '🌱':'sprout','☀':'sun','🌞':'sun','📈':'chart','📊':'chart','💡':'bulb','⚠':'warning',
   '🏡':'home','🏠':'home','🏢':'office','🤒':'thermo','🩺':'thermo','🌡':'thermo',
-  '🤧':'germ','🥶':'snow','❄':'snow','💊':'pill','⌚':'watch','💛':'heart','❤':'heart',
+  '🤧':'germ','🥶':'snow','❄':'snow','💊':'pill','⌚':'watch','💛':'p-heart','❤':'p-heart',
   '📅':'calendar','🗓':'calendar','🎨':'bulb','📏':'ruler','📋':'folder','💾':'save','🔄':'sync',
   '🌊':'swim','🏊':'swim','🚣':'row','💃':'dance','🕺':'dance',
-  '📸':'camera','🗒':'folder','📝':'pencil','✨':'sparkle','🌟':'sparkle','💪':'dumbbell','🔥':'flame',
-  '🎯':'target','🏆':'trophy','⏱':'clock','⏰':'clock','👟':'steps','👋':'sparkle',
+  '📸':'camera','🗒':'folder','📝':'pencil','✨':'sparkle','🌟':'sparkle','💪':'p-dumbbell','🔥':'flame',
+  '🎯':'target','🏆':'trophy','⏱':'clock','⏰':'clock','👟':'p-move','👋':'sparkle',
   '🍋':'citrus','🍊':'citrus','📖':'book','📓':'book','📚':'book','🎈':'bubble',
   '🍷':'wine','🥂':'wine','🍺':'wine','🍻':'wine','🍸':'wine','🍹':'wine','🥃':'wine','🍾':'wine',
-  '🛏':'bed','📱':'phone','📵':'phone','🌬':'wind','☁':'cloud',
+  '🛏':'bed','🧹':'home','📱':'phone','📵':'phone','🌬':'wind','☁':'cloud',
 };
 const EMOJI_RE = /\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u20E3)*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*)*/gu;
 const EMOJI_SKIP = new Set([...'♀♂✓✕★●▶⏸⏭↻↺⇄➕➖⬇⬆→←©®']);
 const ART_SKIP_TAGS = new Set(['SCRIPT','STYLE','TEXTAREA','OPTION','INPUT','SVG','NOSCRIPT']);
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const ICON_COLOR = { '🩸':'var(--c-blood)', '💧':'var(--c-move)', '🌱':'var(--c-food)' };
+const ICON_COLOR = { '🩸':'var(--c-blood)', '🌱':'var(--sage)', '🛏':'var(--c-sleep)' };
 function icoEl(name, color){
   const s = document.createElementNS(SVG_NS, 'svg'), u = document.createElementNS(SVG_NS, 'use');
-  s.setAttribute('class', 'ico'); s.setAttribute('aria-hidden', 'true');
-  if (color) s.style.color = color;
-  u.setAttribute('href', '#i-' + name); s.append(u); return s;
+  const pg = name.startsWith('p-');
+  s.setAttribute('class', pg ? 'ico pg' : 'ico'); s.setAttribute('aria-hidden', 'true');
+  if (color || pg) s.style.color = color || `var(--${PG_C[name.slice(2)] || 'tc'})`;
+  u.setAttribute('href', pg ? '#' + name : '#i-' + name); s.append(u); return s;
 }
 // Variation selectors and ZWJ are stripped; ZWJ sequences fall back to their first code point.
 function iconFor(raw){
@@ -5232,7 +5261,7 @@ function artify(root){
     for (const m of text.matchAll(EMOJI_RE)){
       if (EMOJI_SKIP.has(m[0].replace(/\uFE0F/g, ''))) continue;
       if (m.index > last) frag.append(text.slice(last, m.index));
-      frag.append(icoEl(iconFor(m[0]), ICON_COLOR[m[0].replace(/\uFE0F/g, '')]));
+      const ek = m[0].replace(/\uFE0F/g, ''); frag.append(icoEl(iconFor(m[0]), ICON_COLOR[ek] || ICON_COLOR[[...ek][0]]));
       last = m.index + m[0].length; changed = true;
     }
     if (!changed) continue;
