@@ -2676,38 +2676,43 @@ $('#cam').onchange = (e) => {
     pendingPhoto = c.toDataURL('image/jpeg', .7);
     const s2 = Math.min(1, 1024 / Math.max(img.width, img.height)), c2 = document.createElement('canvas'); c2.width = img.width*s2; c2.height = img.height*s2;
     c2.getContext('2d').drawImage(img, 0, 0, c2.width, c2.height); aiPhoto = c2.toDataURL('image/jpeg', .8); URL.revokeObjectURL(url);
-    if (aiOn()) { openAdd('ai'); aiGuess(); } else { openAdd('plan'); if (HKN) aiStatus(); }
+    const go = () => { if (aiOn()) { openAdd('ai'); aiGuess(); } else openAdd('plan'); };
+    HKN && !appleAi ? aiStatus().then(go) : go();
   };
   img.src = url;
 };
 
 /* ================= GÆT MAD FRA BILLEDE =================
-   iPhone-appen: Apple Intelligence via MinUgePlugin.swift (guessFood) – kun på telefoner, der har det.
+   iPhone-appen: Apple Intelligence via MinUgePlugin.swift (guessFood), når telefonen har den klar –
+   ellers Apples enklere billedgenkendelse (foodLabels), som findes på alle iPhones.
    Web-versionen: Google Gemini med brugerens egen nøgle. */
 // Nøglen ligger kun i localStorage – ikke i state, så den kommer ikke med i backup-filer
 const gKey = () => (localStorage.getItem('minuge-gkey') || '').replace(/[^A-Za-z0-9_.\-]/g, '');
 function setGKey(v){ v = String(v || '').replace(/[^A-Za-z0-9_.\-]/g, ''); v ? localStorage.setItem('minuge-gkey', v) : localStorage.removeItem('minuge-gkey'); toast(v ? '🔑 Nøgle gemt – tag et billede af din mad' : 'Nøgle fjernet'); render(); }
-let appleAi = null, aiPoll = 0;   // { available, model: 'device'|'cloud', reason } fra foodAiStatus
+let appleAi = null, aiPoll = 0;   // { available, model: 'device'|'cloud'|'vision', reason, free } fra foodAiStatus
 const aiOn = () => HKN ? !!(appleAi && appleAi.available) : !!gKey();
-// Kan slås til: i appen kun når telefonen har Apple Intelligence, men den er slået fra eller ikke klar endnu
-const aiCanOn = () => HKN ? !!(appleAi && /^(appleIntelligenceNotEnabled|modelNotReady)$/.test(appleAi.reason)) : !gKey();
-// Appens indstillinger: intet på iPhones uden Apple Intelligence
+// Kan slås til: kun på web, hvor brugeren skal sætte en nøgle ind. I appen gætter telefonen altid selv.
+const aiCanOn = () => !HKN && !gKey();
+const aiVision = () => HKN && !!appleAi && appleAi.model === 'vision';
+// Appens indstillinger: Apple Intelligence, når den er klar – ellers Apples enklere billedgenkendelse (Vision)
 function aiAppSettings(){
-  if (!aiOn() && !aiCanOn()) return '';
-  const ok = aiOn(), wait = !ok && appleAi.reason === 'modelNotReady';
-  const sub = ok ? (appleAi.model === 'cloud' ? '✓ Klar – gætter hos Apple' : '✓ Klar – gætter på din iPhone')
-    : wait ? 'iPhonen henter stadig Apple Intelligence' : 'Slået fra på din iPhone';
-  const note = ok ? 'Tag et billede af din mad, så foreslår appen, hvad der er på tallerkenen.'
-    : wait ? 'Det gør iOS selv – helst på wi-fi, mens telefonen lader, og når der er ledig plads. Det kan tage et stykke tid. Du kan følge med i iPhonens Indstillinger → Apple Intelligence og Siri. Her skifter det af sig selv, når den er klar.'
-    : 'Slå Apple Intelligence til i iPhonens Indstillinger → Apple Intelligence og Siri.';
+  if (!aiOn()) return '';
+  const vis = aiVision(), r = appleAi.reason, wait = vis && r === 'modelNotReady', gb = (appleAi.free || 0) / 1e9;
+  const ai = vis ? (wait ? 'iPhonen henter stadig Apple Intelligence' : r === 'appleIntelligenceNotEnabled' ? 'Slået fra på din iPhone'
+    : r === 'oldIOS' ? 'Kræver iOS 27 eller nyere' : 'Findes ikke på denne iPhone') : appleAi.model === 'cloud' ? '✓ Klar – gætter hos Apple' : '✓ Klar – gætter på din iPhone';
+  const note = !vis ? 'Tag et billede af din mad, så foreslår appen, hvad der er på tallerkenen, og hvor meget.'
+    : 'Tag et billede af din mad, så foreslår appen, hvad der er på tallerkenen. Den enkle billedgenkendelse kan ikke se mængder, så du får en almindelig portion, som du kan rette.'
+      + (wait ? ' Når Apple Intelligence er klar, skifter appen selv til den, og så gætter den også mængder. iOS henter den selv – helst på wi-fi, mens telefonen lader. Du kan følge med i iPhonens Indstillinger → Apple Intelligence og Siri.'
+        + (appleAi.free && gb < 10 ? ` <b>Der er kun ${gb.toFixed(1).replace('.', ',')} GB ledig plads på din iPhone.</b> Apple Intelligence skal bruge omkring 7 GB, og iOS venter ofte med at hente den, til der er mere plads. Slet fx gamle videoer eller apps, du ikke bruger.` : '')
+        : r === 'appleIntelligenceNotEnabled' ? ' Slår du Apple Intelligence til i iPhonens Indstillinger → Apple Intelligence og Siri, gætter appen også mængder.' : '');
   return `<div class="gtitle">📷 Gæt mad fra billede</div>
-    <div class="group">${srow('Apple Intelligence', ok ? '✓' : '–', sub)}</div>
-    <div class="gnote">${note} ${ok && appleAi.model === 'cloud' ? 'Billedet behandles af Apple og gemmes ikke.' : 'Billedet bliver på din telefon og sendes ikke til andre.'}</div>`;
+    <div class="group">${vis ? srow('Billedgenkendelse', '✓', '✓ Klar – gætter på din iPhone') : ''}${srow('Apple Intelligence', vis ? '–' : '✓', ai)}</div>
+    <div class="gnote">${note} ${!vis && appleAi.model === 'cloud' ? 'Billedet behandles af Apple og gemmes ikke.' : 'Billedet bliver på din telefon og sendes ikke til andre.'}</div>`;
 }
-// Mens iOS henter modellen, spørger appen igen hvert 10. sekund, så længe Indstillinger eller et madbillede er åbent
-function aiStatus(){ return hkCall('foodAiStatus').then(r => { const was = JSON.stringify(appleAi); appleAi = r || null;
+// Mens iOS henter Apple Intelligence, spørger appen igen hvert 10. sekund, så længe Indstillinger eller et madbillede er åbent
+function aiStatus(){ return hkCall('foodAiStatus').then(r => { const key = o => o ? [o.available, o.model, o.reason].join() : '', was = key(appleAi); appleAi = r || null;
   clearTimeout(aiPoll); if (appleAi && appleAi.reason === 'modelNotReady') aiPoll = setTimeout(() => (settingsOpen || $('#overlay .photo-prev')) && aiStatus(), 10000);
-  if (JSON.stringify(appleAi) === was) return;
+  if (key(appleAi) === was) return;
   if (settingsOpen) renderDrawer(); if ($('#overlay .photo-prev') && !picked && addTab !== 'search' && addTab !== 'custom') drawSheet(true); }, () => {}); }
 // Kendte madvarer får appens egne næringstal i stedet for modellens skøn
 function aiMatch(name){
@@ -2722,6 +2727,26 @@ function aiFood(x){
   if (f) Object.assign(o, { name: f[0], e: f[1], kcal: f[2]*g/100, p: f[3]*g/100 }, macrosFor(f[0], g));
   return o;
 }
+/* Apples enkle billedgenkendelse (Vision) svarer med engelske ord fra en fast liste og ser ikke mængder.
+   R = en hel ret: så tæller dens ingredienser (I) ikke med. O = overbegreb (fx cake ved pandekager): bruges kun,
+   når intet mere præcist er fundet. Ord, der ikke står her (food, plate, dessert …), springes over. */
+const VIS_FOOD = {};
+[['R', 'pizza=Pizza|hamburger=Burger|sandwich=Sandwich|burrito=Burrito|taco=Tacos|sushi=Sushi|salad=Salat, agurk, tomat|caprese=Caprese (mozzarella og tomat)|soup=Suppe|curry=Kylling i karry|stir_fry=Wok med kød/kylling|paella=Paella|ramen=Ramen (japansk nudelsuppe)|risotto=Risotto|biryani=Biryani|kebab=Kebab / shawarma|shawarma=Kebab / shawarma|souvlaki=Kebab / shawarma|hotdog=Hotdog|quesadilla=Quesadilla|nachos=Nachos|omelet=Omelet|casserole=Gryderet|bruschetta=Bruschetta|tabbouleh=Tabbouleh|pancake=Pandekager|waffle=Vaffel|crepe=Crêpes|pie=Tærte'],
+ ['I', 'egg=Æg|cheese=Ost 30+|butter=Smør|bacon=Bacon|ham=Skinke / hamburgerryg|pepperoni=Spegepølse / salami|salami=Spegepølse / salami|salmon=Laks|tuna=Tun i vand|mackerel=Makrel i tomat|lettuce=Salat, agurk, tomat|arugula=Salat, agurk, tomat|tomato=Tomat|cucumber=Agurk|bell_pepper=Peberfrugt|pepper_veggie=Peberfrugt|spinach=Spinat|onion=Løg|mushroom=Champignon|zucchini=Squash|avocado=Avocado|bean=Bønner (kidney / sorte)|asparagus=Grøntsager, blandede|eggplant=Grøntsager, blandede|broccoli=Broccoli|carrot=Gulerod|cauliflower=Blomkål|corn=Majs|green_beans=Grønne bønner|pea=Ærter|potato=Kartofler, kogte|rice=Hvide ris, kogt|honey=Honning'],
+ ['O', 'bread=Rugbrød|cake=Kage|pastry=Wienerbrød|wine=Rødvin|beef=Oksebøf|poultry=Kyllingebryst, stegt|berry=Bær|nut=Nødder, blandede'],
+ ['', 'fried_egg=Æg|scrambled_eggs=Røræg|steak=Oksebøf|spareribs=Spareribs|meatball=Frikadeller|sausage=Pølse|fried_chicken=Chicken wings|grilled_chicken=Kyllingebryst, stegt|teriyaki=Teriyakikylling|dumpling=Dumplings / gyoza|gyoza=Dumplings / gyoza|wonton=Dumplings / gyoza|pierogi=Dumplings / gyoza|springroll=Forårsruller|samosa=Samosa|falafel=Falafel|fries=Pommes frites|quinoa=Quinoa, kogt|pasta=Pasta, kogt|spaghetti=Pasta, kogt|oatmeal=Havregrød|cereal=Müsli / granola|naan=Naan|pita=Pitabrød|tortilla=Tortilla / wrap|bagel=Bagel|croissant=Croissant|white_bread=Franskbrød / bolle|matzo=Knækbrød|hummus=Hummus|guacamole=Guacamole|edamame=Edamame|yogurt=Græsk yoghurt 2%|apple=Æble|banana=Banan|strawberry=Jordbær|blueberry=Bær|raspberry=Bær|blackberry=Bær|cranberry=Bær|cherry=Bær|grape=Vindruer|kiwi=Kiwi|oranges=Appelsin|mandarine=Appelsin|grapefruit=Appelsin|mango=Mango|melon=Melon|cantaloupe=Melon|honeydew=Melon|watermelon=Melon|pear=Pære|almond=Mandler|cashew=Nødder, blandede|pistachio=Nødder, blandede|pecan=Nødder, blandede|macadamia=Nødder, blandede|peanut=Jordnødder|popcorn=Popcorn|donut=Donut|muffin=Kage|cupcake=Kage|cheesecake=Kage|birthday_cake=Kage|wedding_cake=Kage|fruitcake=Kage|brownie=Kage|tiramisu=Tiramisu|baklava=Baklava|cookie=Småkage|biscuit=Småkage|biscotti=Småkage|gingerbread=Småkage|ice_cream=Is|frozen_dessert=Is|popsicle=Is|pudding=Vaniljepudding|flan=Vaniljepudding|candy=Slik|candy_other=Slik|lollipop=Slik|taffy=Slik|marshmallow=Slik|chocolate=Mælkechokolade|chewing_gum=Tyggegummi|beer=Øl|red_wine=Rødvin|white_wine=Hvidvin / rosé|sparkling_wine=Hvidvin / rosé|coffee=Kaffe, sort|tea_drink=Te|juice=Juice|smoothie=Smoothie|milkshake=Smoothie|soda=Sodavand']
+].forEach(([t, s]) => s.split('|').forEach(p => { const [k, n] = p.split('='); VIS_FOOD[k] = [n, t]; }));
+// Højst 6 forslag med en almindelig portion. Usikre gæt er fravalgt, men kan vælges med ↺.
+function visFoods(labels){
+  const L = (labels || []).map(l => ({ c: +l.c || 0, v: VIS_FOOD[l.id] })).filter(l => l.v && l.c >= 0.1);
+  const dish = L.some(l => l.v[1] === 'R' && l.c >= 0.3), best = {};
+  L.forEach(({ c, v: [n, t] }) => { if (t === 'I' && dish) return; if (!best[n] || c > best[n].c) best[n] = { n, t, c }; });
+  const R = Object.values(best).sort((a, b) => b.c - a.c);
+  return R.filter(x => x.t !== 'O' || !R.some(y => y.t !== 'O' && y.c >= x.c / 2)).slice(0, 6)
+    .map(x => [FOOD_DB.find(f => f[0] === x.n), x.c]).filter(([f]) => f)
+    .map(([f, conf], i) => { const g = f[4];
+      return Object.assign({ name: f[0], e: f[1], g0: g, g, kcal: f[2]*g/100, p: f[3]*g/100, c: 0, fat: 0, fib: 0 }, macrosFor(f[0], g), { on: conf >= 0.4 || (i === 0 && conf >= 0.25) }); });
+}
 let aiPhoto = null, aiRes = null, aiBusy = false, aiErr = '';
 async function aiGuess(){
   if (!aiPhoto || !aiOn()) return;
@@ -2731,8 +2756,10 @@ async function aiGuess(){
     + 'hvor kcal, p (protein g), c (kulhydrat g), fat (g) og fib (fibre g) gælder for hele den mængde. Er der ingen mad på billedet, så {"items":[]}.';
   if (HKN) {
     // Status hentes igen, så teksten "på din iPhone / hos Apple" passer til den model, der faktisk bruges
-    try { await aiStatus(); if (!aiOn()) throw new Error('Apple Intelligence er ikke klar på telefonen lige nu.');
-      const r = await hkCall('guessFood', { image: aiPhoto.split(',')[1], cloud: appleAi.model === 'cloud' }); aiRes = (r.items || []).filter(x => x && x.name).map(aiFood); }
+    try { await aiStatus(); if (!aiOn()) throw new Error('Kunne ikke gætte maden på telefonen lige nu – prøv igen.');
+      const image = aiPhoto.split(',')[1];
+      if (aiVision()) aiRes = visFoods((await hkCall('foodLabels', { image })).labels);
+      else { const r = await hkCall('guessFood', { image, cloud: appleAi.model === 'cloud' }); aiRes = (r.items || []).filter(x => x && x.name).map(aiFood); } }
     catch (e) { aiErr = (e && e.message) || 'Kunne ikke gætte maden – prøv igen.'; }
   } else for (const m of ['gemini-flash-latest', 'gemini-2.5-flash']) {
     try {
@@ -2759,9 +2786,9 @@ function aiBody(){
   if (aiBusy) return `<div class="muted" style="text-align:center;padding:24px 0">🤖 Kigger på billedet …${HKN ? `<br><small>${appleAi && appleAi.model === 'cloud' ? 'Hos Apple – billedet gemmes ikke' : 'På din iPhone – billedet bliver på telefonen'}</small>` : ''}</div>`;
   if (aiErr) return `<div class="muted" style="padding:10px 0;color:var(--warn)">⚠️ ${esc(aiErr)}</div><button class="btn full" onclick="aiGuess()">Prøv igen</button>`;
   if (!aiRes) return aiPhoto ? '<button class="btn full" style="margin:10px 0" onclick="aiGuess()">🤖 Gæt maden</button>' : '';
-  if (!aiRes.length) return '<div class="muted" style="padding:10px 0">Jeg kunne ikke se noget mad. Brug "Søg" eller "Skriv" i stedet.</div>';
+  if (!aiRes.length) return `<div class="muted" style="padding:10px 0">${aiVision() ? 'Jeg kunne ikke genkende maden.' : 'Jeg kunne ikke se noget mad.'} Brug "Søg" eller "Skriv" i stedet.</div>`;
   const on = aiRes.filter(x => x.on), tk = on.reduce((a, x) => a + x.kcal*aiK(x), 0), tp = on.reduce((a, x) => a + x.p*aiK(x), 0);
-  return `<div class="muted" style="margin-bottom:8px">Mit gæt – ret mængden, eller fjern det, der ikke passer.</div>
+  return `<div class="muted" style="margin-bottom:8px">${aiVision() ? 'Mit gæt med en almindelig portion – ret mængden, vælg det til, der passer, og fjern resten.' : 'Mit gæt – ret mængden, eller fjern det, der ikke passer.'}</div>
     ${aiRes.map((x, i) => `<div class="pl${x.on ? '' : ' unk'}" style="${x.on ? '' : 'opacity:.45'}"><span class="e">${esc(x.e)}</span>
       <span class="t"><b>${esc(x.name)}</b><br><span class="stepper" style="margin:4px 0 0;display:inline-flex"><button onclick="aiStep(${i},-1)">−</button><input type="number" inputmode="numeric" value="${r0(x.g)}" style="width:64px" onchange="aiSet(${i},this.value)"><button onclick="aiStep(${i},1)">+</button></span> g</span>
       <span class="v">${r0(x.kcal*aiK(x))} kcal<br><small>${(x.p*aiK(x)).toFixed(1).replace('.',',')} g prot.</small><br><button class="btn small ghost" onclick="aiRes[${i}].on=!aiRes[${i}].on;drawSheet(true)">${x.on ? '✕' : '↺'}</button></span></div>`).join('')}
@@ -4811,7 +4838,8 @@ const DG_LOG = [
   'Dagslys, mindfulness, sindstilstand og symptomer fra Sundhed indgår nu i forklaringerne under Søvn og Trivsel, og symptomerne vises på cyklusdagen. Den målte hvileenergi fra Apple Watch bruges i energiregnskabet',,
   'Nyt udtryk og nyt logo: varm mørk/creme baggrund, serif-overskrifter med punktum og fire kategorifarver fra logoet (Kost terrakotta, Bevægelse salvie, Søvn creme, Væske støvblå). »I dag« hedder nu »Home« med Ugepulsen: skift mellem Dag (en cirkel, hvor hvert mål fyldes op) og Uge (ugens syv dage og ugens tal). Introduktionen spørger »Hvad vil du fokusere på?«. Kost og Træning har nyt layout med illustrationer, og Home, Kost og Træning giver »Et forslag til dig« ud fra dagens tal',
   'Ark og indstillinger låser nu siden bagved, så den ikke flimrer, når tastaturet åbner på iPhone, og man lander samme sted, når arket lukkes. Bundmenuen har fast baggrund i stedet for blur.',
-  'Hele appen bruger nu det nye udtryk: kategoriglyfferne for kost, bevægelse, søvn, væske og vægt i kategorifarven overalt (kort, ark, Hurtig log, check-in og Fremgang), serif-overskrifter på kort, søvnfaser og søvnscore i sand, ugeskifteren på Fremgang som på de andre faner, grå Luk-knapper, terrakotta fokusring på felter og ingen system-emojis.'
+  'Hele appen bruger nu det nye udtryk: kategoriglyfferne for kost, bevægelse, søvn, væske og vægt i kategorifarven overalt (kort, ark, Hurtig log, check-in og Fremgang), serif-overskrifter på kort, søvnfaser og søvnscore i sand, ugeskifteren på Fremgang som på de andre faner, grå Luk-knapper, terrakotta fokusring på felter og ingen system-emojis.',
+  'Gæt mad fra billede virker nu på alle iPhones: Er Apple Intelligence ikke klar, gætter appen med Apples enklere billedgenkendelse og foreslår en almindelig portion, og usikre gæt er fravalgt, til du vælger dem. Indstillinger viser, om Apple Intelligence stadig hentes, og om der er for lidt ledig plads til den.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
