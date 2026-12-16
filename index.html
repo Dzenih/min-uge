@@ -814,7 +814,7 @@
   .kzmac .n i { width:12px; height:12px; border-radius:99px; background:var(--c); flex:none; }
   .kzmac .v { font-size:19px; margin:4px 0 8px; white-space:nowrap; font-variant-numeric:tabular-nums; } .kzmac .v b { font-weight:700; } .kzmac .v span { color:var(--ink2); }
   .kzmac .br { height:6px; }
-  .kztools { display:grid; grid-template-columns:repeat(5, 1fr); gap:2px; margin:10px -4px 18px; }
+  .kztools { display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; margin:10px -4px 18px; }
   .kztools button { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; border-radius:14px; font-size:12px; color:var(--ink2); min-height:62px; }
   .kztools button .ico { font-size:24px; color:var(--ink); }
   .kztools button:active, .kzrow:active, .trrec .r:active, .hmst:active { background:var(--soft); }
@@ -835,6 +835,50 @@
   .kztip { font-size:14px; color:var(--ink2); margin:-6px 0 14px; display:flex; gap:8px; align-items:flex-start; } .kztip .ico { color:var(--tc); font-size:18px; margin-top:1px; }
   .kzfib { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink2); margin:-6px 0 18px; }
   .kzfib .br { flex:1; height:6px; border-radius:99px; background:var(--track); overflow:hidden; } .kzfib .br i { display:block; height:100%; background:var(--sand); border-radius:99px; }
+  /* Hurtigt til … på Kost: det, du plejer at spise nu, med ét tryk */
+  .kzqh { font-size:16px; font-weight:600; color:var(--muted); margin:-6px 0 8px; }
+  .kzq { display:flex; gap:8px; overflow-x:auto; margin:0 -20px 18px; padding:0 20px 2px; scrollbar-width:none; }
+  .kzq::-webkit-scrollbar { display:none; }
+  .kzq button { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:6px 14px 6px 10px; border-radius:99px; border:1px solid var(--line2); background:var(--card); color:var(--ink); font-size:14px; }
+  .kzq button .ico { font-size:16px; color:var(--teal); } .kzq button .e { font-size:18px; line-height:1; } .kzq button b { font-weight:600; } .kzq button span:last-child { color:var(--muted); font-size:13px; }
+  .kzq button:active { background:var(--soft); }
+  /* Tilføj mad: ét ark med søgefeltet øverst, rækker med + og et mængdevalg med portionsknapper */
+  .adtop { position:sticky; top:-10px; z-index:2; background:var(--card); margin:0 -16px; padding:4px 16px 10px; }
+  .adsearch { display:flex; align-items:center; gap:8px; background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:0 2px 0 12px; min-height:50px; }
+  .adsearch:focus-within { border-color:var(--tc); box-shadow:0 0 0 1px var(--tc); }
+  .adsearch > .ico { font-size:20px; color:var(--muted); flex:none; }
+  .adsearch input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:16px; color:var(--ink); padding:12px 0; outline:none; }
+  .adsearch input::placeholder { color:var(--muted); opacity:1; }
+  .adsearch input:focus-visible { outline:none; }
+  .adx { width:44px; height:44px; flex:none; border-radius:99px; color:var(--muted); font-size:15px; display:grid; place-items:center; }
+  .adacts { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 4px; }
+  .adacts button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:48px; border-radius:14px; background:var(--soft); color:var(--ink); font-weight:600; font-size:14px; }
+  .adacts button .ico { font-size:20px; }
+  .adacts[hidden], .adx[hidden] { display:none; }
+  .adl { margin:0 0 6px; }
+  .adr { display:flex; align-items:center; gap:4px; border-bottom:1px solid var(--line); }
+  .adr:last-child { border-bottom:0; }
+  .adr .m { flex:1; min-width:0; display:flex; align-items:center; gap:12px; text-align:left; padding:8px 0; min-height:60px; color:var(--ink); border-radius:12px; }
+  .adr .m:active { background:var(--soft); }
+  .adr .e { width:32px; flex:none; text-align:center; font-size:24px; line-height:1; } .adr .e .ico { font-size:22px; color:var(--ink2); }
+  .adr .t { min-width:0; flex:1; } .adr .t b { display:block; font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .adr .t span { display:block; font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:1px; }
+  .adr .p { width:44px; height:44px; flex:none; padding:0; border-radius:99px; border:5px solid transparent; background:var(--teal); background-clip:padding-box; color:var(--on-teal); display:grid; place-items:center; transition:transform .12s; }
+  .adr .p .ico { font-size:18px; } .adr .p:active { transform:scale(.9); }
+  .adparse { margin:2px 0 12px; } .adparse > .muted { margin:0 0 6px; } .adparse .btn { margin-top:4px; }
+  .admore { display:flex; flex-wrap:wrap; gap:0 16px; margin:4px 0 8px; }
+  .admore button { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 2px; color:var(--teal); font-weight:600; font-size:14px; }
+  .admore button[disabled] { color:var(--muted); }
+  .adhint { margin:12px 2px; font-size:14px; line-height:1.45; }
+  .adback { margin-bottom:4px; }
+  .adpk { display:flex; align-items:center; gap:10px; margin:0 0 2px; }
+  .adpk .adbk { width:44px; height:44px; flex:none; padding:0; border-radius:99px; background:var(--soft); color:var(--ink); display:grid; place-items:center; }
+  .adpk .adbk .ico { font-size:20px; } .adpk .e { font-size:34px; line-height:1; flex:none; } .adpk > div { min-width:0; }
+  .adpk h3 { margin:0; line-height:1.2; } .adpk .muted { margin-top:2px; }
+  .adpo { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:0 0 4px; }
+  .adpo button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:0; padding:8px 2px; min-height:68px; border-radius:14px; border:1px solid var(--line2); background:var(--card); color:var(--ink); }
+  .adpo button b { font-size:18px; line-height:1.2; } .adpo button span { font-size:12px; line-height:1.2; color:var(--ink2); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .adpo button small { font-size:11px; color:var(--muted); }
+  .adpo button.on { background:var(--teal); border-color:var(--teal); color:var(--on-teal); } .adpo button.on :is(span, small) { color:var(--on-teal); }
   /* Træning */
   .trh { margin:6px 0 14px; }
   .trh .l { font-size:16px; font-weight:600; color:var(--muted); }
@@ -1418,9 +1462,10 @@ function cNote(){
   n.innerHTML = cManual ? 'Du har rettet tallene selv. <a href="#" onclick="cManual=false;cParse();return false">↺ Brug beregningen</a>'
     : u ? 'Det ukendte er ikke talt med. Tryk "Slå op", eller ret tallene selv.' : 'Tallene er beregnet – du kan rette dem, hvis du ved bedre.';
 }
-async function lookup(i){
-  const u = cParse.last.unknown[i]; if (!u) return; const q = u.q;
-  lookupBusy[q] = true; cParse();
+async function lookup(i){ const u = cParse.last && cParse.last.unknown[i]; if (!u || lookupBusy[u.q]) return; const p = lookupWord(u.q); cParse(); await p; cParse(); }
+// Slår en madvare op i Open Food Facts og husker den, så den kan findes i søgningen og i "Skriv selv" bagefter
+async function lookupWord(q){
+  lookupBusy[q] = true; let row = null;
   try {
     const r = await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=20&fields=product_name,nutriments&search_terms=' + encodeURIComponent(q));
     const d = await r.json();
@@ -1430,11 +1475,11 @@ async function lookup(i){
       const name = hit.product_name.trim().slice(0, 40), f = [name, '🌐', Math.round(hit.nutriments['energy-kcal_100g']), Math.round(hit.nutriments.proteins_100g*10)/10, 100, '100 g', q];
       f[7] = [hit.nutriments.carbohydrates_100g, hit.nutriments.fat_100g, hit.nutriments.fiber_100g].map(v => Math.round((+v||0)*10)/10); MACRO[name] = f[7];
       state.learned = (state.learned || []).filter(x => x[6] !== q).concat([f]); save();
-      FOOD_DB.push(f); ALIAS[name] = q; buildMatchers();
+      FOOD_DB.push(f); ALIAS[name] = q; buildMatchers(); row = f;
       toast(`🌐 ${name}: ${f[2]} kcal / 100 g – husket`);
     }
   } catch (e) { toast('Ingen forbindelse – skriv tallene selv'); }
-  delete lookupBusy[q]; cParse();
+  delete lookupBusy[q]; return row;
 }
 
 Object.assign(MACRO, {"Æbleskiver":[50,8,1],"Tarteletter med fyld":[35,18,2],"Tærte":[35,13,2],"Flødeboller":[45,13,1],"Rødgrød med fløde":[25,1.5,1],
@@ -2425,7 +2470,8 @@ function mealAt(t){ const h = parseInt(t, 10); if (isNaN(h)) return null; return
 function mealNow(){ return mealAt(new Date().getHours()); }
 function mealOf(f){ return MEALS.some(m => m[0] === f.meal) ? f.meal : mealAt(f.time) || 'snack'; }
 function mealName(id){ return (MEALS.find(m => m[0] === id) || MEALS[3])[1]; }
-function pickMeal(b, id){ addMealSlot = id; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+function pickMeal(b, id){ addMealSlot = id; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  if (!searchQ.trim() && !picked && $('#adList')) drawList(); }
 function foodEntry(f){ return `
         <div class="entry tap" role="button" tabindex="0" aria-label="${esc(f.name)}: flyt eller ret" onclick="openFoodItem('${f.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openFoodItem('${f.id}')}">
           <div class="thumb">${f.photo ? `<img src="${f.photo}">` : esc(f.e || '🍽️')}</div>
@@ -2492,7 +2538,8 @@ function renderFood(){
     ${t.miss ? `<div class="kztip">${icoS('warning')}<span>${t.miss} ting mangler tal for kulhydrat/fedt/fibre (fx egne tal).</span></div>` : ''}
     ${t.kcal > 300 && t.fat*9/kc > .4 ? `<div class="kztip">${icoS('bulb')}<span>Meget fedt i dag – vælg magert protein og mere grønt til næste måltid.</span></div>` : ''}
     <button class="btn full" onclick="openAdd()">${icoS('plus')} Tilføj mad</button>
-    <div class="kztools">${tool('barcode', 'Scan', 'openScan()', 'Scan stregkode')}${tool('camera', 'Foto', 'snap()', 'Tag billede af maden')}${tool('bolt', 'Madplan', "openAdd('plan')", 'Fra min madplan')}${tool('star', 'Mine', "openAdd('fav')", 'Mine favoritter')}${tool('pencil', 'Skriv', "openAdd('custom')", 'Skriv selv')}</div>
+    <div class="kztools">${tool('search', 'Søg', "openAdd('search')", 'Søg efter mad')}${tool('barcode', 'Scan', 'openScan()', 'Scan stregkode')}${tool('camera', 'Foto', 'snap()', 'Tag billede af maden')}${tool('pencil', 'Skriv', "openAdd('custom')", 'Skriv selv')}</div>
+    ${kzQuick(k)}
     <h2 class="h2s">Dine måltider</h2>
     <div class="kzmeals">${meals}</div>
     ${yf || d.food.length > 1 ? `<div class="kzmore">
@@ -2504,6 +2551,19 @@ function renderFood(){
 }
 function delFood(id){ const d = day(), i = d.food.findIndex(f => f.id === id); if (i < 0) return; const [f] = d.food.splice(i, 1); save(); render();
   toast(`${f.name} slettet`, () => { d.food.splice(i, 0, f); save(); render(); }); }
+// Hurtigt til …: det, du plejer at spise til måltidet nu, med ét tryk (favoritter og de sidste 30 dage)
+let kzQ = [];
+function kzQuick(k){
+  if (k > iso(new Date())) return '';
+  const slot = mealNow(), m = new Map();
+  state.favs.forEach(f => m.set(f.name, { f, sc: 2 }));
+  foodStats().forEach((r, name) => { const sc = 3*(r.s[slot] || 0) + r.n, o = m.get(name); if (o) o.sc += sc; else m.set(name, { f: r.f, sc }); });
+  kzQ = [...m.values()].sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => clean(x.f));
+  if (!kzQ.length) return '';
+  return `<div class="kzqh">Hurtigt til ${mealName(slot).toLowerCase()}</div>
+    <div class="kzq">${kzQ.map((f, i) => `<button onclick="kzAdd(${i})" aria-label="Tilføj ${esc(f.name)}, ${fmt(f.kcal)} kcal">${icoS('plus')}<span class="e">${esc(f.e || '🍽️')}</span><b>${esc(f.name.length > 18 ? f.name.slice(0, 17) + '…' : f.name)}</b><span>${fmt(f.kcal)} kcal</span></button>`).join('')}</div>`;
+}
+function kzAdd(i){ const f = kzQ[i]; if (!f) return; addMealSlot = mealNow(); addFood(clean(f)); }
 /* Flyt mad mellem måltider (MyFitnessPal): tryk på en ret, eller ⋯ ved et måltid for at flytte det hele */
 /* p-navn = fyldt kategoriglyf i kategorifarven (Kost tc, Bevægelse sage, Søvn sand, Væske dblue); andet = linjeikon */
 const PG_C = { food:'tc', move:'sage', sleep:'sand', water:'dblue', dumbbell:'sage', yoga:'sage', scale:'tc', heart:'tc', bolt:'tc', leaf:'tc' };
@@ -2544,11 +2604,12 @@ function moveMeal(from, to){
 }
 function saveMealOf(mid){ closeSheet(); saveMeal(day().food.filter(f => mealOf(f) === mid)); }
 function addFood(item){
-  const d = day();
-  d.food.push(Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), time: new Date().toLocaleTimeString('da-DK', { hour:'2-digit', minute:'2-digit' }) }, item, { meal: addMealSlot || mealNow() }, pendingPhoto ? { photo: pendingPhoto } : {}));
-  pendingPhoto = null; save(); render(); checkBadges();
-  toast(`${item.e || '✓'} ${r0(item.kcal)} kcal tilføjet`);
-  if ($('#overlay .sheet')) { added.push(d.food[d.food.length-1]); picked = null; drawSheet(true); } else closeSheet();
+  const d = day(), inSheet = !!$('#overlay .sheet'), nm = String(item.name || '');
+  const f = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), time: new Date().toLocaleTimeString('da-DK', { hour:'2-digit', minute:'2-digit' }) }, item, { meal: addMealSlot || mealNow() }, pendingPhoto ? { photo: pendingPhoto } : {});
+  d.food.push(f); pendingPhoto = null; save(); render(); checkBadges();
+  // I arket fortryder du med ✕ på chippen; udenfor (fx Hurtigt til … på Kost) giver toasten Fortryd
+  toast(`${item.e || '✓'} ${nm.length > 24 ? nm.slice(0, 23) + '…' : nm} · ${r0(item.kcal)} kcal tilføjet`, inSheet ? null : () => { const i = d.food.indexOf(f); if (i >= 0) { d.food.splice(i, 1); save(); render(); } });
+  if (inSheet) { added.push(f); adAfterAdd(); } else closeSheet();
 }
 /* Makroer */
 function macroBlock(t){
@@ -2615,7 +2676,7 @@ async function gotCode(code){
     }
   } catch (e) { scanBusy = false; if (m) m.textContent = 'Ingen forbindelse. Prøv igen eller brug "Skriv selv".'; return; }
   if (!x) { scanBusy = false; if (m) m.innerHTML = `Varen ${code} findes ikke i Open Food Facts endnu. <a href="#" onclick="openAdd('custom');return false">Skriv den selv ›</a>`; return; }
-  addTab = 'search'; searchQ = ''; added = []; sheetPhoto = pendingPhoto; picked = x.r; grams = x.r[4]; drawSheet();
+  addTab = 'main'; searchQ = ''; added = []; sheetPhoto = pendingPhoto; adPickRow(x.r);
   toast('📦 ' + x.r[0]);
 }
 
@@ -2627,41 +2688,40 @@ function toggleFav(id){ const f = day().food.find(x => x.id === id); if (!f) ret
   if (isFav(f.name)) { state.favs = state.favs.filter(x => x.name !== f.name); toast('Fjernet fra favoritter'); }
   else { state.favs.unshift(clean(f)); toast('⭐ Gemt som favorit'); }
   save(); render(); if ($('#overlay .sheet')) drawSheet(true); }
-function unFav(i){ state.favs.splice(i, 1); save(); drawSheet(true); }
 function yesterdayFood(){ const y = vDate(); y.setDate(y.getDate()-1); return (state.days[iso(y)] || {}).food || []; }
 function addMany(items, label, keepMeal){
-  const d = day(), now = new Date().toLocaleTimeString('da-DK', { hour:'2-digit', minute:'2-digit' });
+  const d = day(), now = new Date().toLocaleTimeString('da-DK', { hour:'2-digit', minute:'2-digit' }), inSheet = !!$('#overlay .sheet');
   const news = items.map(f => Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), time: now }, clean(f), { meal: keepMeal ? mealOf(f) : addMealSlot || mealNow() }));
+  if (pendingPhoto && news[0]) { news[0].photo = pendingPhoto; pendingPhoto = null; }
   d.food.push(...news); save(); render(); checkBadges();
-  toast(`${label} · ${r0(news.reduce((a,f)=>a+f.kcal,0))} kcal tilføjet`);
-  if ($('#overlay .sheet')) { added.push(...news); drawSheet(true); }
+  toast(`${label} · ${r0(news.reduce((a,f)=>a+f.kcal,0))} kcal tilføjet`, inSheet ? null : () => { d.food = d.food.filter(f => !news.includes(f)); save(); render(); });
+  if (inSheet) { added.push(...news); adAfterAdd(); }
 }
 function copyYesterday(){ const y = yesterdayFood(); if (y.length) addMany(y, '📋 Gårsdagens mad', true); }
 function saveMeal(items){
   if (!items.length) return;
   const name = prompt('Hvad skal måltidet hedde?', items.length > 3 ? 'Min dag' : 'Mit måltid'); if (!name) return;
-  state.meals.unshift({ name: name.trim(), e: items[0].e || '🍽️', items: items.map(clean) }); save(); toast('💾 Måltid gemt under ⭐ Mine');
+  state.meals.unshift({ name: name.trim(), e: items[0].e || '🍽️', items: items.map(clean) }); save(); toast('💾 Måltid gemt – find det under Tilføj mad');
   if ($('#overlay .sheet')) drawSheet(true); else render();
 }
 function addMeal(i){ const m = state.meals[i]; addMany(m.items, m.e + ' ' + m.name); }
-function delMeal(i){ if (!confirm('Slet måltidet "' + state.meals[i].name + '"?')) return; state.meals.splice(i, 1); save(); drawSheet(true); }
-function recentFoods(){
+function delMeal(i){ if (!confirm('Slet måltidet "' + state.meals[i].name + '"?')) return; state.meals.splice(i, 1); save(); picked = null; drawSheet(); }
+// Hvad du har spist de sidste 30 dage: antal gange i alt og pr. måltid, og den seneste udgave (din normale mængde)
+function foodStats(){
   const m = new Map(), today = iso(new Date());
-  Object.keys(state.days).filter(k => k <= today).sort().slice(-21).forEach(k => state.days[k].food.forEach(f => {
-    const r = m.get(f.name) || { f, n:0 }; r.n++; r.f = f; m.set(f.name, r); }));
-  return [...m.values()].filter(r => !isFav(r.f.name)).sort((a,b) => b.n - a.n).slice(0, 12).map(r => r.f);
+  Object.keys(state.days).filter(k => k <= today).sort().slice(-30).forEach(k => (state.days[k].food || []).forEach(f => {
+    const r = m.get(f.name) || { f, n:0, s:{} }, sl = mealOf(f); r.n++; r.f = f; r.s[sl] = (r.s[sl] || 0) + 1; m.set(f.name, r); }));
+  return m;
 }
-function favOpt(f, onclick, extra=''){ return `<button class="opt" onclick="${onclick}"><span class="e">${esc(f.e || '🍽️')}</span><span class="t"><b>${esc(f.name)}</b><span>${f.g ? f.g + ' g · ' : ''}${r0(f.kcal)} kcal · ${r0(f.p||0)} g protein</span></span><span class="plus">＋</span></button>${extra}`; }
-function favBody(){
-  const y = yesterdayFood(), rec = recentFoods();
-  let h = y.length ? `<button class="btn full gray" style="margin-bottom:8px" onclick="copyYesterday()">📋 Kopiér gårsdagens mad · ${y.length} ting · ${r0(y.reduce((a,f)=>a+f.kcal,0))} kcal</button>` : '';
-  if (state.meals.length) h += `<h4 class="sh">💾 Gemte måltider</h4>` + state.meals.map((m,i) => { const k = m.items.reduce((a,f)=>a+f.kcal,0), p = m.items.reduce((a,f)=>a+(f.p||0),0);
-    return `<div class="row" style="gap:6px"><button class="opt" style="flex:1" onclick="addMeal(${i})"><span class="e">${esc(m.e)}</span><span class="t"><b>${esc(m.name)}</b><span>${m.items.length} ting · ${r0(k)} kcal · ${r0(p)} g protein</span></span><span class="plus">＋</span></button><button class="del" onclick="delMeal(${i})">✕</button></div>`; }).join('');
-  if (state.favs.length) h += `<h4 class="sh">⭐ Favoritter</h4>` + state.favs.map((f,i) => `<div class="row" style="gap:6px"><div style="flex:1">${favOpt(f, `addFood(clean(state.favs[${i}]))`)}</div><button class="del" onclick="unFav(${i})" aria-label="Fjern favorit">✕</button></div>`).join('');
-  if (rec.length) h += `<h4 class="sh">🕒 Spiser du tit</h4>` + rec.map((f,i) => favOpt(f, `addFood(clean(recentFoods()[${i}]))`)).join('');
-  return h || '<div class="muted">Her kommer dine favoritter, gemte måltider og det du spiser tit. Tryk ★ ved en ret under Mad, eller "💾 Gem som måltid" når du har tilføjet flere ting.</div>';
+// Det, du spiser tit – det, du plejer at spise til netop dette måltid, kommer først
+function recentFoods(slot, n = 8){
+  return [...foodStats().values()].filter(r => !isFav(r.f.name)).map(r => ({ f: r.f, sc: 3*(r.s[slot] || 0) + r.n }))
+    .sort((a,b) => b.sc - a.sc).slice(0, n).map(r => r.f);
 }
-function undoAdd(id){ added = added.filter(f => f.id !== id); delFood(id); drawSheet(true); }
+// Din normale mængde af en madvare: favoritten, ellers den seneste gang du spiste den
+function usualG(name, st = foodStats()){ const fv = state.favs.find(f => f.name === name), r = st.get(name);
+  return (fv && fv.g) || (r && r.f.g) || 0; }
+function undoAdd(id){ added = added.filter(f => f.id !== id); delFood(id); if (addTab === 'main' && !picked && $('#adList')) adRefresh(); else drawSheet(true); }
 
 /* Kamera */
 let pendingPhoto = null;
@@ -2676,7 +2736,7 @@ $('#cam').onchange = (e) => {
     pendingPhoto = c.toDataURL('image/jpeg', .7);
     const s2 = Math.min(1, 1024 / Math.max(img.width, img.height)), c2 = document.createElement('canvas'); c2.width = img.width*s2; c2.height = img.height*s2;
     c2.getContext('2d').drawImage(img, 0, 0, c2.width, c2.height); aiPhoto = c2.toDataURL('image/jpeg', .8); URL.revokeObjectURL(url);
-    if (aiOn()) { openAdd('ai'); aiGuess(); } else { openAdd('plan'); if (HKN) aiStatus(); }
+    openAdd(); if (aiOn()) aiGuess(); else if (HKN) aiStatus();
   };
   img.src = url;
 };
@@ -2708,7 +2768,7 @@ function aiAppSettings(){
 function aiStatus(){ return hkCall('foodAiStatus').then(r => { const was = JSON.stringify(appleAi); appleAi = r || null;
   clearTimeout(aiPoll); if (appleAi && appleAi.reason === 'modelNotReady') aiPoll = setTimeout(() => (settingsOpen || $('#overlay .photo-prev')) && aiStatus(), 10000);
   if (JSON.stringify(appleAi) === was) return;
-  if (settingsOpen) renderDrawer(); if ($('#overlay .photo-prev') && !picked && addTab !== 'search' && addTab !== 'custom') drawSheet(true); }, () => {}); }
+  if (settingsOpen) renderDrawer(); aiRedraw(); }, () => {}); }
 // Kendte madvarer får appens egne næringstal i stedet for modellens skøn
 function aiMatch(name){
   const n0 = String(name).toLowerCase().trim(), n1 = n0.replace(STOP, ' ').replace(/\s+/g, ' ').trim();
@@ -2725,7 +2785,7 @@ function aiFood(x){
 let aiPhoto = null, aiRes = null, aiBusy = false, aiErr = '';
 async function aiGuess(){
   if (!aiPhoto || !aiOn()) return;
-  aiBusy = true; aiErr = ''; aiRes = null; if (addTab === 'ai' && $('#overlay .sheet')) drawSheet(true);
+  aiBusy = true; aiErr = ''; aiRes = null; aiRedraw();
   const prompt = 'Du er en dansk ernæringsekspert. Se på billedet af et måltid. Find hver madvare og drik, og vurdér mængden i gram ud fra tallerkenens, bestikkets og madens størrelse. '
     + 'Brug danske næringsværdier. Svar KUN med JSON: {"items":[{"name":"dansk navn","emoji":"🍳","g":120,"kcal":180,"p":12,"c":2,"fat":13,"fib":0}]} '
     + 'hvor kcal, p (protein g), c (kulhydrat g), fat (g) og fib (fibre g) gælder for hele den mængde. Er der ingen mad på billedet, så {"items":[]}.';
@@ -2752,24 +2812,27 @@ async function aiGuess(){
       aiErr = ''; break;
     } catch (e) { aiErr = 'Kunne ikke få svar fra Gemini (' + ((e && (e.name + ': ' + e.message)) || e) + ').'; }
   }
-  aiBusy = false; if (addTab === 'ai' && $('#overlay .sheet')) drawSheet(true);
+  aiBusy = false; aiRedraw();
 }
+// Gættet står i sin egen boks i arket, så søgefeltet ikke mister fokus, når svaret kommer
+function aiRedraw(){ if (!$('#overlay .photo-prev') || picked || addTab !== 'main') return;
+  const b = $('#adAi'); if (b && aiPhoto && aiOn()) b.innerHTML = aiBody(); else drawSheet(true); }
 const aiK = x => x.g / x.g0;
 function aiBody(){
   if (aiBusy) return `<div class="muted" style="text-align:center;padding:24px 0">🤖 Kigger på billedet …${HKN ? `<br><small>${appleAi && appleAi.model === 'cloud' ? 'Hos Apple – billedet gemmes ikke' : 'På din iPhone – billedet bliver på telefonen'}</small>` : ''}</div>`;
   if (aiErr) return `<div class="muted" style="padding:10px 0;color:var(--warn)">⚠️ ${esc(aiErr)}</div><button class="btn full" onclick="aiGuess()">Prøv igen</button>`;
   if (!aiRes) return aiPhoto ? '<button class="btn full" style="margin:10px 0" onclick="aiGuess()">🤖 Gæt maden</button>' : '';
-  if (!aiRes.length) return '<div class="muted" style="padding:10px 0">Jeg kunne ikke se noget mad. Brug "Søg" eller "Skriv" i stedet.</div>';
+  if (!aiRes.length) return '<div class="muted" style="padding:10px 0">Jeg kunne ikke se noget mad. Søg efter maden herunder i stedet.</div>';
   const on = aiRes.filter(x => x.on), tk = on.reduce((a, x) => a + x.kcal*aiK(x), 0), tp = on.reduce((a, x) => a + x.p*aiK(x), 0);
   return `<div class="muted" style="margin-bottom:8px">Mit gæt – ret mængden, eller fjern det, der ikke passer.</div>
     ${aiRes.map((x, i) => `<div class="pl${x.on ? '' : ' unk'}" style="${x.on ? '' : 'opacity:.45'}"><span class="e">${esc(x.e)}</span>
       <span class="t"><b>${esc(x.name)}</b><br><span class="stepper" style="margin:4px 0 0;display:inline-flex"><button onclick="aiStep(${i},-1)">−</button><input type="number" inputmode="numeric" value="${r0(x.g)}" style="width:64px" onchange="aiSet(${i},this.value)"><button onclick="aiStep(${i},1)">+</button></span> g</span>
-      <span class="v">${r0(x.kcal*aiK(x))} kcal<br><small>${(x.p*aiK(x)).toFixed(1).replace('.',',')} g prot.</small><br><button class="btn small ghost" onclick="aiRes[${i}].on=!aiRes[${i}].on;drawSheet(true)">${x.on ? '✕' : '↺'}</button></span></div>`).join('')}
+      <span class="v">${r0(x.kcal*aiK(x))} kcal<br><small>${(x.p*aiK(x)).toFixed(1).replace('.',',')} g prot.</small><br><button class="btn small ghost" onclick="aiRes[${i}].on=!aiRes[${i}].on;aiRedraw()">${x.on ? '✕' : '↺'}</button></span></div>`).join('')}
     <div class="pl tot"><span class="t"><b>I alt</b></span><span class="v"><b>${r0(tk)} kcal</b><br><small>${tp.toFixed(1).replace('.',',')} g protein</small></span></div>
     <button class="btn full" onclick="aiAdd()" ${on.length ? '' : 'disabled'}>Tilføj ${on.length > 1 ? on.length + ' ting' : ''}</button>`;
 }
-function aiStep(i, d){ const x = aiRes[i]; x.g = Math.max(0, x.g + d * (x.g0 >= 100 ? 25 : 10)); drawSheet(true); }
-function aiSet(i, v){ aiRes[i].g = Math.max(0, +v || 0); drawSheet(true); }
+function aiStep(i, d){ const x = aiRes[i]; x.g = Math.max(0, x.g + d * (x.g0 >= 100 ? 25 : 10)); aiRedraw(); }
+function aiSet(i, v){ aiRes[i].g = Math.max(0, +v || 0); aiRedraw(); }
 function aiAdd(){
   const L = aiRes.filter(x => x.on && x.g > 0); if (!L.length) return;
   const items = L.map(x => { const k = aiK(x); return { name: x.name, e: x.e, g: Math.round(x.g), kcal: x.kcal*k, p: x.p*k, c: x.c*k, fat: x.fat*k, fib: x.fib*k }; });
@@ -2778,8 +2841,14 @@ function aiAdd(){
 }
 
 /* Tilføj-ark */
-let addTab = 'plan', searchQ = '', picked = null, grams = 0, added = [], sheetPhoto = null;
-function openAdd(t, slot){ addMealSlot = slot || null; addTab = t || ((state.favs.length || state.meals.length || yesterdayFood().length) ? 'fav' : 'plan'); picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet(); }
+let addTab = 'main', searchQ = '', picked = null, pickX = 1, added = [], sheetPhoto = null, adItems = [], adParsed = [], adUnknown = [], adScroll = 0;
+// Søgning uden dansk tastatur: "aeble" finder Æble, "cevapi" finder Ćevapi
+const fold = s => String(s).toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/[éè]/g,'e').replace(/ü/g,'u').replace(/[ćč]/g,'c').replace(/š/g,'s').replace(/ž/g,'z').replace(/đ/g,'d');
+const fmtP = v => (v < 10 ? Math.round(v*10)/10 : Math.round(v)).toLocaleString('da-DK');
+/* Tilføj mad: ét ark uden faner. Søgefeltet øverst forstår også hele måltider, + tilføjer med det samme, og et tryk på navnet åbner mængden. */
+function openAdd(t, slot){ addMealSlot = slot || null; addTab = t === 'custom' ? 'custom' : 'main'; picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet();
+  if (t === 'search') adFocus();
+  if (t === 'plan') requestAnimationFrame(() => { const s = $('#overlay .sheet'), h = $('#adPlan'), b = $('.adtop'); if (s && h) s.scrollTop = h.offsetTop - (b ? b.offsetHeight : 0) - 12; }); }
 function closeSheet(){ stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
 // Højst én tilpasning pr. billede: iOS sender mange resize/scroll-hændelser, mens tastaturet glider op, og hver ændring flyttede arket igen (flimmer).
 let fitRaf = 0;
@@ -2809,61 +2878,163 @@ const bgObs = new MutationObserver(syncBgLock);
 bgObs.observe($('#overlay'), { childList:true }); bgObs.observe($('#drawer'), { childList:true });
 function cancelSheet(){ stopScan(); pendingPhoto = null; addMealSlot = null; $('#overlay').innerHTML = ''; }
 function drawSheet(keepScroll){
-  const oldSheet = $('#overlay .sheet'), top = keepScroll && oldSheet ? oldSheet.scrollTop : 0;
-  let body = '';
-  if (picked) {
-    const [name, e, kc, pr, , unit] = picked;
-    body = `<button class="btn small gray" onclick="picked=null;drawSheet()">‹ Tilbage</button>
-      <div style="text-align:center;font-size:44px;margin-top:6px">${e}</div>
-      <h3 style="text-align:center;margin:4px 0 0">${esc(name)}</h3>
-      <div class="muted" style="text-align:center">${kc} kcal og ${pr} g protein pr. 100 g · standard: ${unit}</div>
-      <div class="stepper"><button onclick="stepG(-1)">−</button><input id="gIn" type="number" inputmode="numeric" value="${grams}" oninput="grams=+this.value||0;calcG()"><button onclick="stepG(1)">+</button></div>
-      <div class="muted" style="text-align:center;margin-top:-6px">gram</div>
-      <div class="calc" id="gCalc"></div>
-      <button class="btn full" onclick="addPicked()">Tilføj</button>`;
-  } else if (addTab === 'fav') {
-    body = favBody();
-  } else if (addTab === 'plan') {
-    body = PLAN_FOODS.map((f,i) => `<button class="opt" onclick="addPlan(${i})"><span class="e">${f.e}</span><span class="t"><b>${esc(f.name)}</b><span>${f.kcal} kcal · ${f.p} g protein · ${esc(f.note)}</span></span><span class="plus">＋</span></button>`).join('');
-  } else if (addTab === 'search') {
-    const res = searchRes(searchQ);
-    body = `<input class="field" id="sIn" placeholder="Søg fx kylling, æg, pasta…" value="${esc(searchQ)}" oninput="searchQ=this.value;drawList()">
-      <div id="sList">${freeBtn()}${listHtml(res)}</div>`;
-  } else if (addTab === 'ai') {
-    body = aiBody();
-  } else {
-    body = customBody();
-  }
+  const oldSheet = $('#overlay .sheet'), top = keepScroll && oldSheet ? oldSheet.scrollTop : 0, main = addTab === 'main' && !picked;
+  const body = picked ? pickBody() : main ? mainBody() : `<button class="btn small gray adback" onclick="addTab='main';drawSheet()">‹ Tilbage</button>${customBody()}`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="cancelSheet()"></div>
-    <div class="sheet${addTab === 'search' && !picked ? ' search' : ''}"><div class="grab"></div>
+    <div class="sheet${main ? ' search' : ''}"><div class="grab"></div>
       ${sheetPhoto ? `<img class="photo-prev" src="${sheetPhoto}"><div class="muted" style="margin:-4px 0 10px">📷 ${pendingPhoto ? 'Billedet gemmes sammen med det første, du vælger.' : 'Billedet er gemt. Vælg gerne flere ting.'}${aiCanOn() ? ' <a href="#" onclick="cancelSheet();toggleSettings();return false">Lad appen gætte maden ›</a>' : ''}</div>` : ''}
-      <div class="shead"><h3>${sheetPhoto ? 'Hvad er på billedet?' : 'Tilføj mad'}</h3><button class="btn small${added.length ? '' : ' gray'}" onclick="closeSheet()">${added.length ? 'Færdig ✓' : 'Luk'}</button></div>
+      <div class="shead"><h3>${sheetPhoto ? 'Hvad er på billedet?' : 'Tilføj mad'}</h3><button id="adDone" class="btn small${added.length ? '' : ' gray'}" onclick="closeSheet()">${added.length ? 'Færdig ✓' : 'Luk'}</button></div>
       <div class="fchips mealpick" role="group" aria-label="Måltid">${MEALS.map(([id, name]) => `<button class="${(addMealSlot || mealNow()) === id ? 'on' : ''}" onclick="pickMeal(this,'${id}')">${name}</button>`).join('')}</div>
-      ${added.length ? `<div class="added"><div class="sum">✓ ${added.length} tilføjet · <b>${r0(added.reduce((a,f)=>a+f.kcal,0))} kcal</b> · ${r0(added.reduce((a,f)=>a+(f.p||0),0))} g protein</div>
-        ${added.map(f => `<span class="chip">${f.e || '✓'} ${esc(f.name.length > 22 ? f.name.slice(0,21)+'…' : f.name)}<button onclick="undoAdd('${f.id}')" aria-label="Fortryd">✕</button></span>`).join('')}
-        ${added.length > 1 ? `<div><button class="btn small ghost" style="margin-top:6px" onclick="saveMeal(added)">💾 Gem som måltid</button></div>` : ''}</div>` : ''}
-      ${picked ? '' : `<div class="tabs">${[...(sheetPhoto && aiPhoto && aiOn() ? [['ai','🤖 Gæt']] : []),['fav','⭐ Mine'],['plan','⚡ Plan'],['search','🔎 Søg'],['custom','✏️ Skriv']].map(([id,l]) => `<button class="${addTab===id?'on':''}" onclick="addTab='${id}';drawSheet()">${l}</button>`).join('')}</div>`}
+      <div id="adAdded">${picked ? '' : addedHtml()}</div>
       ${body}
     </div>`;
-  if (picked) calcG();
+  if (picked) adCalc();
   if (addTab === 'custom' && !picked) { cManual = false; $('#cName').focus(); }
   if (top) $('#overlay .sheet').scrollTop = top;
   fitSheet();
-  if (addTab === 'search' && !picked && !searchQ) { const i = $('#sIn'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
 }
-function listHtml(res){ return res.length ? res.map(f => `<button class="opt" onclick="pickFood('${esc(f[0])}')"><span class="e">${f[1]}</span><span class="t"><b>${esc(f[0])}</b><span>${f[5]} (${f[4]} g) ≈ ${r0(f[2]*f[4]/100)} kcal · ${(f[3]*f[4]/100).toFixed(1).replace('.',',')} g protein</span></span><span class="plus">›</span></button>`).join('') : ''; }
-function searchRes(q){ q = q.toLowerCase().trim(); if (!q) return FOOD_DB;
-  const parsed = parseMeal(q).items.map(x => x.f);
-  const byName = FOOD_DB.filter(f => f[0].toLowerCase().includes(q) || (ALIAS[f[0]] || '').split('|').some(x => x.includes(q)));
-  return [...new Set([...parsed, ...byName])]; }
-function freeBtn(){ return searchQ.trim() ? `<button class="opt" onclick="toFree()"><span class="e">✏️</span><span class="t"><b>Skriv "${esc(searchQ.trim())}"</b><span>Hele måltidet med mængder – vi regner kcal ud</span></span><span class="plus">›</span></button>` : ''; }
+function addedHtml(){ if (!added.length) return '';
+  return `<div class="added"><div class="sum">✓ ${added.length} tilføjet · <b>${r0(added.reduce((a,f)=>a+f.kcal,0))} kcal</b> · ${r0(added.reduce((a,f)=>a+(f.p||0),0))} g protein</div>
+    ${added.map(f => `<span class="chip">${f.e || '✓'} ${esc(f.name.length > 22 ? f.name.slice(0,21)+'…' : f.name)}<button onclick="undoAdd('${f.id}')" aria-label="Fortryd ${esc(f.name)}">✕</button></span>`).join('')}
+    ${added.length > 1 ? `<div><button class="btn small ghost" style="margin-top:6px" onclick="saveMeal(added)">💾 Gem som måltid</button></div>` : ''}</div>`; }
+function mainBody(){ const q = !!searchQ.trim();
+  return `${sheetPhoto && aiPhoto && aiOn() ? `<div id="adAi">${aiBody()}</div>` : ''}
+    <div class="adtop"><div class="adsearch">${icoS('search')}<input id="adIn" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+      placeholder="Søg, eller skriv fx 2 æg og rugbrød" aria-label="Søg efter mad, eller skriv hele måltidet" value="${esc(searchQ)}"
+      oninput="searchQ=this.value;drawList()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"><button id="adX" class="adx" onclick="adClear()" aria-label="Ryd søgning"${searchQ ? '' : ' hidden'}>✕</button></div></div>
+    <div class="adacts"${q ? ' hidden' : ''}><button onclick="openScan()">${icoS('barcode')}Scan</button><button onclick="snap()">${icoS('camera')}Foto</button><button onclick="toFree()">${icoS('pencil')}Skriv selv</button></div>
+    <div id="adList">${listInner()}</div>`; }
+function listInner(){ adItems = []; const q = searchQ.trim(); return q ? searchHtml(q) : homeHtml(); }
+function adSec(t, rows, id){ return rows.length ? `<h4 class="sh"${id ? ` id="${id}"` : ''}>${t}</h4><div class="adl">${rows.join('')}</div>` : ''; }
+function homeHtml(){
+  const slot = addMealSlot || mealNow(), yf = yesterdayFood(), yl = viewK ? 'Kopiér dagen før' : 'Kopiér i går';
+  const yest = yf.length ? adSec(viewK ? 'Dagen før' : 'I går', [`<div class="adr"><button class="m" onclick="copyYesterday()"><span class="e">${icoS('sync')}</span><span class="t"><b>${yl}</b><span>${yf.length} ting · ${fmt(yf.reduce((a,f)=>a+f.kcal,0))} kcal</span></span></button><button class="p" onclick="copyYesterday()" aria-label="${yl}">${icoS('plus')}</button></div>`]) : '';
+  const mine = adSec('Favoritter', state.favs.map(f => adRow({ k:'own', f })))
+    + adSec(`Spiser du tit til ${mealName(slot).toLowerCase()}`, recentFoods(slot).map(f => adRow({ k:'own', f })))
+    + adSec('Gemte måltider', state.meals.map((m, i) => adRow({ k:'meal', i })));
+  const first = !day().food.length;
+  return (first ? yest : '') + (mine || '<div class="muted adhint">Søg efter det, du har spist, eller scan stregkoden. Det, du spiser tit, kommer til at stå her, så du kan tilføje det med ét tryk.</div>')
+    + (first ? '' : yest) + adSec('Fra din madplan', PLAN_FOODS.map(f => adRow({ k:'plan', f })), 'adPlan');
+}
+function searchHtml(q){
+  const fq = fold(q), st = foodStats(), pm = parseMeal(q), multi = /[,+;\n]|\b(og|med|samt|plus)\b/i.test(q);
+  const showParse = pm.items.length > 0 && ((multi && pm.items.length + pm.unknown.length >= 2) || parseQty(q).num !== null);
+  let h = '';
+  adParsed = []; adUnknown = pm.unknown;
+  if (showParse) {
+    adParsed = pm.items.map(x => Object.assign({ name:x.f[0], e:x.f[1], g:Math.round(x.g), kcal:x.kcal, p:x.p }, macrosFor(x.f[0], x.g)));
+    const kc = pm.items.reduce((a, x) => a + x.kcal, 0), p = pm.items.reduce((a, x) => a + x.p, 0), n = adParsed.length;
+    h += `<div class="adparse"><div class="muted">Jeg læser det som</div>${pm.items.map(x => `<div class="pl"><span class="e">${x.f[1]}</span><span class="t"><b>${esc(x.f[0])}</b> · ${fmtG(x.g)}</span><span class="v">${r0(x.kcal)} kcal<br><small>${fmtP(x.p)} g prot.</small></span></div>`).join('')}
+      ${pm.unknown.map((u, i) => `<div class="pl unk"><span class="e">❓</span><span class="t"><b>"${esc(u.q)}"</b> kender jeg ikke</span><button class="btn small" onclick="adLookupU(${i})" ${lookupBusy[u.q] ? 'disabled' : ''}>${lookupBusy[u.q] ? 'Søger …' : icoS('search') + 'Slå op'}</button></div>`).join('')}
+      ${n > 1 ? `<div class="pl tot"><span class="t"><b>I alt</b></span><span class="v"><b>${r0(kc)} kcal</b><br><small>${fmtP(p)} g protein</small></span></div>` : ''}
+      <button class="btn full" onmousedown="event.preventDefault()" onclick="adAddParsed()">${icoS('plus')}Tilføj ${n > 1 ? n + ' ting' : esc(adParsed[0].name.toLowerCase())} · ${fmt(kc)} kcal</button></div>`;
+  }
+  // Bedste match først: præcist navn, så navnet begynder med det, du skriver, så et ord i navnet … og det, du spiser tit, rykker op
+  const words = fq.split(/\s+/).filter(Boolean), parsed = new Set(pm.items.map(x => x.f));
+  const score = (name, alias) => { const n = fold(name), al = alias ? fold(alias).split('|').map(s => s.trim()).filter(Boolean) : [], nw = n.split(/[^a-z0-9]+/);
+    if (n === fq) return 100; if (n.startsWith(fq)) return 80; if (al.includes(fq)) return 70;
+    if (nw.some(w => w.startsWith(fq))) return 60; if (al.some(a => a.startsWith(fq))) return 50;
+    if (words.length > 1 && words.every(w => nw.some(x => x.startsWith(w)) || al.some(a => a.includes(w)))) return 45;
+    return n.includes(fq) ? 30 : al.some(a => a.includes(fq)) ? 20 : 0; };
+  const bonus = name => Math.min(15, 3 * ((st.get(name) || {}).n || 0)), res = [], inDb = new Set(FOOD_DB.map(f => f[0]));
+  FOOD_DB.forEach(f => { const s = Math.max(score(f[0], ALIAS[f[0]]), parsed.has(f) ? 40 : 0); if (s) res.push({ s: s + bonus(f[0]), n: f[0], x: { k:'db', f, g: usualG(f[0], st) || f[4] } }); });
+  const own = new Map(); state.favs.forEach(f => own.set(f.name, f)); st.forEach((r, name) => { if (!own.has(name)) own.set(name, r.f); });
+  own.forEach((f, name) => { if (inDb.has(name)) return; const s = score(name); if (s) res.push({ s: s + 10 + bonus(name), n: name, x: { k:'own', f } }); });
+  state.meals.forEach((m, i) => { const s = score(m.name); if (s) res.push({ s: s + 10, n: m.name, x: { k:'meal', i } }); });
+  res.sort((a, b) => b.s - a.s || a.n.length - b.n.length);
+  if (res.length) h += `<div class="adl">${res.slice(0, 40).map(r => adRow(r.x)).join('')}</div>`;
+  else if (!showParse) h += `<div class="muted adhint">Ingen madvarer hedder "${esc(q)}". Slå det op online, eller skriv dine egne tal.</div>`;
+  return h + `<div class="admore">${showParse ? '' : `<button onclick="adLookup()"${lookupBusy[q] ? ' disabled' : ''}>${icoS('search')}<span>${lookupBusy[q] ? 'Søger …' : `Slå "${esc(q)}" op online`}</span></button>`}<button onclick="toFree()">${icoS('pencil')}<span>Skriv egne tal</span></button></div>`;
+}
+function adRow(x){ const i = adItems.push(x) - 1, [e, name, sub] = adInfo(x);
+  return `<div class="adr"><button class="m" onclick="adPick(${i})"><span class="e">${esc(e || '🍽️')}</span><span class="t"><b>${esc(name)}</b><span>${sub}</span></span></button><button class="p" onmousedown="event.preventDefault()" onclick="adQuick(${i})" aria-label="Tilføj ${esc(name)}">${icoS('plus')}</button></div>`; }
+function adInfo(x){
+  if (x.k === 'meal') { const m = state.meals[x.i]; return [m.e, m.name, `${m.items.length} ting · ${fmt(m.items.reduce((a,f)=>a+f.kcal,0))} kcal`]; }
+  if (x.k === 'plan') { const f = x.f; return [f.e, f.name, `${f.kcal} kcal · ${fmtP(f.p)} g protein · ${esc(f.note)}`]; }
+  if (x.k === 'own') { const f = x.f; return [f.e, f.name, `${f.g ? f.g + ' g · ' : ''}${fmt(f.kcal)} kcal · ${fmtP(f.p || 0)} g protein`]; }
+  const f = x.f, g = x.g, u = g === f[4] ? f[5] + (/\d\s*(g|ml)\b/.test(f[5]) ? '' : ` (${g} g)`) : `${g} g`;
+  return [f[1], f[0], `${esc(u)} · ${fmt(f[2]*g/100)} kcal · ${fmtP(f[3]*g/100)} g protein`]; }
+function dbItem(f, g){ return Object.assign({ name:f[0], e:f[1], g, kcal:f[2]*g/100, p:f[3]*g/100 }, macrosFor(f[0], g)); }
+function planItem(f){ return { name:f.name, e:f.e, kcal:f.kcal, p:f.p, c:f.c, fat:f.fat, fib:f.fib }; }
+function adQuick(i){ const x = adItems[i]; if (!x) return;
+  if (x.k === 'meal') addMeal(x.i); else if (x.k === 'plan') addFood(planItem(x.f)); else if (x.k === 'own') addFood(clean(x.f)); else addFood(dbItem(x.f, x.g)); }
+function adPick(i){ const x = adItems[i]; if (!x) return; adScroll = ($('#overlay .sheet') || {}).scrollTop || 0; picked = pickOf(x); pickX = picked.x0; drawSheet(); }
+function adPickRow(r){ picked = pickOf({ k:'db', f:r, g: usualG(r[0]) || r[4] }); pickX = picked.x0; drawSheet(); }
+function adBack(){ picked = null; drawSheet(); requestAnimationFrame(() => { const s = $('#overlay .sheet'); if (s) s.scrollTop = adScroll; }); }
+function pickOf(x){
+  if (x.k === 'meal') { const m = state.meals[x.i]; return { name:m.name, e:m.e, unit:'1 portion', g0:0, items:m.items.map(clean), x0:1, meal:x.i, info:`${m.items.length} ting: ${esc(m.items.map(f => f.name).join(', '))}` }; }
+  if (x.k === 'plan') return { name:x.f.name, e:x.f.e, unit:'1 portion', g0:0, items:[planItem(x.f)], x0:1, info:esc(x.f.note) };
+  const r = x.k === 'db' ? x.f : FOOD_DB.find(f => f[0] === x.f.name);
+  if (r && r[4] > 0) { const g = x.k === 'own' ? x.f.g || r[4] : x.g || r[4];
+    return { name:r[0], e:r[1], unit:r[5], g0:r[4], items:[dbItem(r, r[4])], x0:g / r[4], info:`${r[2]} kcal og ${fmtP(r[3])} g protein pr. 100 g` }; }
+  const f = clean(x.f); return { name:f.name, e:f.e || '🍽️', unit: f.g ? f.g + ' g' : '1 portion', g0:f.g || 0, items:[f], x0:1, info:'' };
+}
+function scaleItem(f, x){ const o = clean(f); ['kcal','p','c','fat','fib'].forEach(k => { if (o[k] != null) o[k] *= x; }); if (o.g) o.g = Math.round(o.g * x); return o; }
+/* Portionsknapper ud fra enheden i databasen: "1 skive" → 1–4 skiver, "1 skål" → ½–2 skåle, "100 g" → 50–200 g */
+const PL = { skive:'skiver', portion:'portioner', skål:'skåle', kop:'kopper', dåse:'dåser', bæger:'bægre', flaske:'flasker', håndfuld:'håndfulde', stykke:'stykker', kugle:'kugler', bar:'barer',
+  bøf:'bøffer', filet:'fileter', pakke:'pakker', rulle:'ruller', pose:'poser', tallerken:'tallerkner', agurk:'agurker', æske:'æsker', scoop:'scoops', slice:'slices' };
+const SG = Object.fromEntries(Object.entries(PL).map(([a, b]) => [b, a]));
+function fmtX(n){ const w = Math.floor(n + 1e-9), r = n - w, fr = [[.25,'¼'],[.5,'½'],[.75,'¾']].find(([v]) => Math.abs(r - v) < .01);
+  return r < .01 ? String(w) : fr ? (w || '') + fr[1] : (Math.round(n*10)/10).toLocaleString('da-DK'); }
+function portionOpts(unit, g0){
+  const u = String(unit || '').split(/[–(]/)[0].trim(), m = u.match(/^(?:ca\.\s*)?(½|¼|¾|\d+(?:[.,]\d+)?)\s+(.+)$/);
+  const n = m ? ({ '½':.5, '¼':.25, '¾':.75 })[m[1]] || +m[1].replace(',', '.') : 1, noun = m ? m[2].trim() : 'portion';
+  if (/^(g|ml)$/.test(noun)) return [.5, 1, 1.5, 2].map(x => ({ x, n: fmtX(n*x), u: noun }));
+  const small = /^lille\s/.test(noun), base = noun.replace(/^lille\s+/, ''), sg = SG[base] || base, pl = PL[sg] || sg;
+  const half = /^(portion|skål|tallerken|lag|pose|pakke|bøf|filet|håndfuld|bæger|kop|glas|dåse|flaske|æske|agurk|rulle)$/.test(sg);
+  const cs = n % 1 ? [n, 2*n, 3*n, 4*n] : half && n === 1 ? [.5, 1, 1.5, 2] : n <= 2 ? [1, 2, 3, 4] : n === 3 ? [2, 3, 4, 6] : n === 4 ? [2, 4, 6, 8] : [Math.ceil(n/2), n, Math.round(n*1.5), 2*n];
+  return cs.map(c => ({ x: c / n, n: fmtX(c), u: c <= 1 ? (small ? 'lille ' : '') + sg : (small ? 'små ' : '') + pl, g: g0 ? r0(g0 * c / n) : 0 }));
+}
+function pickBody(){
+  const P = picked, single = P.meal == null && P.items.length === 1;
+  return `<div class="adpk"><button class="adbk" onclick="adBack()" aria-label="Tilbage til listen">${icoS('chev-l')}</button><span class="e">${esc(P.e)}</span><div><h3>${esc(P.name)}</h3>${P.info ? `<div class="muted">${P.info}</div>` : ''}</div></div>
+    <h4 class="sh">Hvor meget?</h4>
+    <div class="adpo" role="group" aria-label="Mængde">${portionOpts(P.unit, P.g0).map(o => { const on = Math.abs(o.x - pickX) < .001;
+      return `<button data-x="${o.x}" class="${on ? 'on' : ''}" aria-pressed="${on}" onclick="adSetX(${o.x})"><b>${o.n}</b><span>${esc(o.u)}</span>${o.g ? `<small>${o.g} g</small>` : ''}</button>`; }).join('')}</div>
+    ${P.g0 ? `<div class="stepper"><button onclick="adStep(-1)" aria-label="Mindre">−</button><input id="adG" type="number" inputmode="numeric" aria-label="Gram" value="${r0(P.g0 * pickX)}" oninput="adSetG(this.value)"><button onclick="adStep(1)" aria-label="Mere">+</button></div>
+      <div class="muted" style="text-align:center;margin-top:-6px">gram</div>` : ''}
+    <div class="calc" id="adCalc"></div>
+    <button class="btn full" id="adGo" onclick="adAddPicked()">Tilføj</button>
+    <div class="sacts">${single ? `<button class="btn gray" id="adFavB" onclick="adFav()">${favLbl(P.name)}</button>` : P.meal != null ? `<button class="btn gray" onclick="delMeal(${P.meal})">Slet måltid</button>` : ''}</div>`;
+}
+function favLbl(name){ return `${icoS('star')}${isFav(name) ? 'Fjern favorit' : 'Gem som favorit'}`; }
+function adSetX(x){ pickX = x; adUpd(); }
+function adStep(d){ const P = picked, st = P.g0 >= 100 ? 25 : 5; pickX = Math.max(0, r0(P.g0 * pickX) + d * st) / P.g0; adUpd(); }
+function adSetG(v){ pickX = Math.max(0, +v || 0) / picked.g0; adUpd(true); }
+function adUpd(keepIn){
+  document.querySelectorAll('.adpo button').forEach(b => { const on = Math.abs(+b.dataset.x - pickX) < .001; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const i = $('#adG'); if (i && !keepIn) i.value = r0(picked.g0 * pickX); adCalc(); }
+function adCalc(){
+  const its = picked.items.map(f => scaleItem(f, pickX)), s = k => its.reduce((a, f) => a + (f[k] || 0), 0), kc = s('kcal');
+  $('#adCalc').innerHTML = `<b>${fmt(kc)} kcal</b> · ${fmtP(s('p'))} g protein` + (its.every(f => f.c != null) ? `<div class="muted" style="font-size:13px">🍞 ${r0(s('c'))} g kulh. · 🥑 ${r0(s('fat'))} g fedt · 🌾 ${r0(s('fib'))} g fibre</div>` : '');
+  const b = $('#adGo'); b.disabled = !(pickX > 0); b.innerHTML = `${icoS('plus')}Tilføj · ${fmt(kc)} kcal`; }
+function adAddPicked(){ if (!(pickX > 0)) return; const P = picked, its = P.items.map(f => scaleItem(f, pickX));
+  if (its.length > 1) addMany(its, `${P.e} ${P.name}`); else addFood(its[0]); }
+function adFav(){ const P = picked;
+  if (isFav(P.name)) { state.favs = state.favs.filter(x => x.name !== P.name); toast('Fjernet fra favoritter'); }
+  else { state.favs.unshift(scaleItem(P.items[0], pickX)); toast('⭐ Gemt som favorit'); }
+  save(); render(); const b = $('#adFavB'); if (b) b.innerHTML = favLbl(P.name); }
+function adAddParsed(){ const its = adParsed; if (!its.length) return; if (its.length > 1) addMany(its, `${its[0].e} ${its.length} ting`); else addFood(its[0]); }
+// Efter hver tilføjelse: tøm søgningen og opdatér kun listen, så tastaturet bliver oppe (+ tager ikke fokus fra feltet), og du kan skrive det næste
+function adAfterAdd(){ const was = !!searchQ.trim(); searchQ = '';
+  if (addTab === 'main' && !picked && $('#adList')) { adRefresh(); const s = $('#overlay .sheet'); if (was && s) s.scrollTop = 0; }
+  else { picked = null; addTab = 'main'; drawSheet(); } }
+function adRefresh(){
+  const a = $('#adAdded'); if (a) a.innerHTML = addedHtml();
+  const d = $('#adDone'); if (d) { d.textContent = added.length ? 'Færdig ✓' : 'Luk'; d.classList.toggle('gray', !added.length); }
+  const i = $('#adIn'); if (i) i.value = searchQ; drawList(); }
+function drawList(){
+  const l = $('#adList'); if (!l) return; const q = !!searchQ.trim(), s = $('#overlay .sheet'), t = $('.adtop');
+  l.innerHTML = listInner();
+  const x = $('#adX'); if (x) x.hidden = !searchQ; const a = $('.adacts'); if (a) a.hidden = q;
+  // Nye resultater starter lige under søgefeltet, også hvis du havde scrollet ned i listen
+  if (q && s && t) { const lim = Math.max(0, l.offsetTop - t.offsetHeight - 10); if (s.scrollTop > lim) s.scrollTop = lim; }
+}
+function adClear(){ searchQ = ''; const i = $('#adIn'); if (i) i.value = ''; drawList(); adFocus(); }
+function adFocus(){ const i = $('#adIn'); if (i) i.focus(); }
+async function adLookup(){ const q = searchQ.trim(); if (!q || lookupBusy[q]) return; const p = lookupWord(q); drawList(); await p; drawList(); }
+async function adLookupU(i){ const u = adUnknown[i]; if (!u || lookupBusy[u.q]) return; const p = lookupWord(u.q); drawList(); await p; drawList(); }
 function toFree(){ const t = searchQ.trim(); addTab = 'custom'; drawSheet(); $('#cName').value = t; cParse(); }
-function drawList(){ $('#sList').innerHTML = freeBtn() + listHtml(searchRes(searchQ)); }
-function pickFood(name){ picked = FOOD_DB.find(f => f[0] === name); grams = picked[4]; drawSheet(); }
-function stepG(dir){ const st = picked[4] >= 100 ? 25 : 5; grams = Math.max(0, grams + dir*st); $('#gIn').value = grams; calcG(); }
-function calcG(){ const [name, , kc, pr] = picked, m = macrosFor(name, grams); $('#gCalc').innerHTML = `<b>${r0(kc*grams/100)} kcal</b> · ${(pr*grams/100).toFixed(1).replace('.',',')} g protein` + (m.c != null ? `<div class="muted" style="font-size:13px">🍞 ${r0(m.c)} g kulh. · 🥑 ${r0(m.fat)} g fedt · 🌾 ${r0(m.fib)} g fibre</div>` : ''); }
-function addPicked(){ const [name, e, kc, pr] = picked; addFood(Object.assign({ name, e, g: grams, kcal: kc*grams/100, p: pr*grams/100 }, macrosFor(name, grams))); }
-function addPlan(i){ const f = PLAN_FOODS[i]; addFood({ name:f.name, e:f.e, kcal:f.kcal, p:f.p, c:f.c, fat:f.fat, fib:f.fib }); }
 function addCustom(){
   const name = $('#cName').value.trim().replace(/\s+/g,' '), kcal = parseFloat($('#cKcal').value), p = parseFloat(($('#cP').value||'0').replace(',','.')) || 0;
   if (!name) { toast('Skriv hvad du spiste'); return; }
@@ -4811,7 +4982,8 @@ const DG_LOG = [
   'Dagslys, mindfulness, sindstilstand og symptomer fra Sundhed indgår nu i forklaringerne under Søvn og Trivsel, og symptomerne vises på cyklusdagen. Den målte hvileenergi fra Apple Watch bruges i energiregnskabet',,
   'Nyt udtryk og nyt logo: varm mørk/creme baggrund, serif-overskrifter med punktum og fire kategorifarver fra logoet (Kost terrakotta, Bevægelse salvie, Søvn creme, Væske støvblå). »I dag« hedder nu »Home« med Ugepulsen: skift mellem Dag (en cirkel, hvor hvert mål fyldes op) og Uge (ugens syv dage og ugens tal). Introduktionen spørger »Hvad vil du fokusere på?«. Kost og Træning har nyt layout med illustrationer, og Home, Kost og Træning giver »Et forslag til dig« ud fra dagens tal',
   'Ark og indstillinger låser nu siden bagved, så den ikke flimrer, når tastaturet åbner på iPhone, og man lander samme sted, når arket lukkes. Bundmenuen har fast baggrund i stedet for blur.',
-  'Hele appen bruger nu det nye udtryk: kategoriglyfferne for kost, bevægelse, søvn, væske og vægt i kategorifarven overalt (kort, ark, Hurtig log, check-in og Fremgang), serif-overskrifter på kort, søvnfaser og søvnscore i sand, ugeskifteren på Fremgang som på de andre faner, grå Luk-knapper, terrakotta fokusring på felter og ingen system-emojis.'
+  'Hele appen bruger nu det nye udtryk: kategoriglyfferne for kost, bevægelse, søvn, væske og vægt i kategorifarven overalt (kort, ark, Hurtig log, check-in og Fremgang), serif-overskrifter på kort, søvnfaser og søvnscore i sand, ugeskifteren på Fremgang som på de andre faner, grå Luk-knapper, terrakotta fokusring på felter og ingen system-emojis.',
+  'Nemmere at tilføje mad: ét ark uden faner med søgefelt øverst, der også forstår hele måltider (»2 æg og 1 skive rugbrød«). Tryk + for at tilføje med det samme, eller på navnet for at vælge mængde med portionsknapper. »Spiser du tit« følger måltidet, søgningen sætter det bedste match først og finder »aeble« uden æ, ø og å, og Kost har »Hurtigt til …« med ét tryk og Fortryd.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
