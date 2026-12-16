@@ -22,7 +22,7 @@ Du skal ikke lave en Apple Watch-app: uret synker selv til Sundhed på iPhonen, 
 
 - En Mac med **Xcode** med iOS 27 SDK eller nyere (gratis i App Store, kræver plads – ca. 15 GB)
 - **Node.js** (fx `brew install node`)
-- En iPhone med iOS 16 eller nyere og et kabel. *Gæt mad fra billede* kræver iOS 27 og Apple Intelligence (iPhone 15 Pro eller nyere)
+- En iPhone med iOS 16 eller nyere og et kabel. *Gæt mad fra billede* gætter bedst med iOS 27 og Apple Intelligence (iPhone 15 Pro eller nyere)
 - Et Apple-id. Det gratis er nok – HealthKit virker også uden det betalte Developer Program
 
 ## Første gang (ca. 15 minutter)
@@ -85,9 +85,11 @@ Web-versionen virker som før, og Genvejen (`Min uge sundhed.shortcut`) kan stad
 
 Appen bruger Apple Intelligence direkte på telefonen (Apples *Foundation Models*) til at gætte maden på et billede. Det er gratis, kræver ingen nøgle, og billedet forlader ikke telefonen. Madvarer, som appen kender, får appens egne næringstal – resten er modellens skøn.
 
-Funktionen vises kun, når telefonen har iOS 27 og Apple Intelligence. Er Apple Intelligence slået fra, forklarer *Indstillinger → Gæt mad fra billede*, hvordan man slår det til. Lige efter Apple Intelligence er slået til (og efter nogle iOS-opdateringer), henter iOS selv modellen – helst på wi-fi, mens telefonen lader, og når der er ledig plads. Indtil da står der »iPhonen henter stadig Apple Intelligence«. Appen kan ikke sætte det i gang, men skifter selv, når modellen er klar. På ældre iPhones er funktionen helt væk, og alt andet virker som før. Web-versionen bruger stadig Google Gemini med egen nøgle.
+Er Apple Intelligence ikke klar (ældre iPhone, iOS før 27, slået fra eller ikke hentet endnu), bruger appen Apples indbyggede billedgenkendelse (*Vision*, `foodLabels`), som findes på alle iPhones. Den svarer med engelske ord som *pizza* eller *banana*, som `VIS_FOOD` i `index.html` oversætter til appens madvarer. Den kan ikke se mængder, så hvert forslag får madvarens almindelige portion, og usikre gæt er fravalgt, til man vælger dem.
 
-Test på en rigtig iPhone – simulatoren og Mac'er uden Apple Intelligence har ikke modellen.
+Lige efter Apple Intelligence er slået til (og efter nogle iOS-opdateringer), henter iOS selv modellen – helst på wi-fi, mens telefonen lader, og når der er ledig plads (omkring 7 GB). Indtil da står der »iPhonen henter stadig Apple Intelligence« i *Indstillinger → Gæt mad fra billede*, og med under 10 GB ledig plads også hvor meget der er. Appen kan ikke sætte det i gang, men skifter selv til Apple Intelligence, når modellen er klar. Web-versionen bruger stadig Google Gemini med egen nøgle.
+
+Test på en rigtig iPhone – simulatoren og Mac'er uden Apple Intelligence har ikke modellen, og Vision-billedgenkendelsen virker ikke altid i simulatoren.
 
 ### Apple Private Cloud Compute
 
@@ -105,7 +107,7 @@ Gør trin 5 **kun** efter trin 4 – uden tilladelsen går appen ned, når den p
 
 | Fil | Hvad |
 |---|---|
-| `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data, deler backupfiler og gætter mad fra billeder med Apple Intelligence |
+| `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data, deler backupfiler og gætter mad fra billeder med Apple Intelligence eller Vision |
 | `ios/App/App/Info.plist` | Teksten, Sundhed viser, når den spørger om adgang, at appen ikke bruger særlig kryptering, og om Apple Private Cloud Compute er slået til (`MinUgeCloudAI`) |
 | `ios/App/App/App.entitlements` | Slår HealthKit til |
 | `capacitor.config.json` | App-navn og bundle id |
