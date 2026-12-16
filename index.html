@@ -7,9 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Min uge">
-<meta name="theme-color" content="#F5F3EE">
-<link rel="apple-touch-icon" href="icon.png?v=2">
-<link rel="icon" href="icon.png?v=2">
+<meta name="theme-color" content="#F5EFE6">
+<link rel="apple-touch-icon" href="icon.png?v=3">
+<link rel="icon" href="icon.png?v=3">
 <title>Min uge</title>
 <script>try { const t = localStorage.getItem('minuge-theme') || 'auto'; document.documentElement.dataset.theme = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; } catch (e) {}</script>
 <style>
@@ -695,6 +695,208 @@
   .mrow { gap:8px; } .mrow .ml { width:80px; }
   .slptr, .slpw { gap:3px; } .cal { gap:2px; }
   .ppb { display:block; width:100%; padding:0; line-height:0; }
+  /* ===== Nyt udtryk 2026 (»Min uge.«): varm og rolig, serif-overskrifter og fire kategorifarver fra logoet – se designguiden =====
+     Kost = terrakotta · Bevægelse = salvie · Søvn = creme/sand · Væske = dueblå. Lyse farver er mørkere varianter, så kontrasten holder. */
+  :root { --serif: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+    --art-tc:#C2603B; --art-tc2:#9A4628; --art-sage:#8C9A6E; --art-sage2:#6F7D52; --art-cream:#E3D2B3; --art-blue:#7E99AE; --art-dark:#5A4636;
+    --bg:#F5EFE6; --card:#FFFDF9; --ink:#1E1A16; --ink2:#4A433C; --muted:#6B635A; --line:rgba(30,26,22,.11); --line2:rgba(30,26,22,.2); --hair:rgba(30,26,22,.07);
+    --soft:#EFE7DB; --soft2:#E6DCCD; --track:#E6DDCF; --teal:#A84F2D; --teal2:#A84F2D; --on-teal:#FFFFFF; --spruce-t:#F8EEE6;
+    --tc:#C2603B; --sage:#66744A; --sand:#8A7240; --dblue:#5E7A90; --tc-d:#9A4628; --sage-d:#4F5A38; --sand-d:#6E5A30; --dblue-d:#46606F;
+    --tc-t:#E8CABA; --sage-t:#D0CFBD; --sand-t:#D9CEBB; --dblue-t:#CED1D0; --on-fill:#FFFFFF; --bread:#B07F4E; --yolk:#E2B04A;
+    --c-food:var(--tc); --c-prot:var(--sage); --c-move:var(--sage); --c-sleep:var(--sand); --c-water:var(--dblue); }
+  :root[data-theme=dark] { --art-tc:#DE7A55; --art-tc2:#B35A3A; --art-sage:#A7B48C; --art-sage2:#7F8C66; --art-cream:#EFE4CF; --art-blue:#8DA9BF; --art-dark:#8A6A50;
+    --bg:#121110; --card:#1E1C1A; --ink:#F3EADB; --ink2:#D3C9BB; --muted:#A9A196; --line:rgba(242,232,216,.09); --line2:rgba(242,232,216,.2); --hair:rgba(242,232,216,.06);
+    --soft:#272421; --soft2:#302C28; --track:#2D2A26; --teal:#DE7A55; --teal2:#DE7A55; --on-teal:#1A1310; --spruce-t:#2E221C;
+    --tc:#DE7A55; --sage:#A7B48C; --sand:#EFE4CF; --dblue:#8DA9BF; --tc-d:#DE7A55; --sage-d:#A7B48C; --sand-d:#EFE4CF; --dblue-d:#8DA9BF;
+    --tc-t:#4B2E23; --sage-t:#3C3F33; --sand-t:#504C45; --dblue-t:#343C41; --on-fill:#141210; --bread:#C49A6C; --yolk:#E9B949; }
+  html, body { background:var(--bg); color:var(--ink); }
+  header, [data-theme=dark] header { background:var(--bg); color:var(--ink); padding:calc(12px + env(safe-area-inset-top)) 20px 2px; max-width:560px; margin:0 auto; }
+  header .date, [data-theme=dark] header .date { color:var(--muted); opacity:1; font-size:15px; font-weight:500; text-transform:none; min-height:20px; }
+  header h1 { font-family:var(--serif); font-size:40px; font-weight:700; letter-spacing:-.025em; line-height:1.08; margin:0; }
+  header .sub:empty, header .date:empty { display:none; } header .sub span { color:var(--muted); }
+  .gear, [data-theme=dark] .gear { width:44px; height:44px; background:none; border:0; color:var(--ink); margin:-6px -10px 0 0; border-radius:99px; }
+  .gear svg { width:26px; height:26px; }
+  #vnav { max-width:560px; margin:0 auto; padding:0 20px; }
+  main { padding:4px 20px 28px; }
+  .card, [data-theme=dark] .card { background:var(--card); border:1px solid var(--line); border-radius:22px; }
+  .btn { background:var(--teal); color:var(--on-teal); border-radius:14px; font-weight:650; }
+  .btn.full { min-height:54px; font-size:17px; border-radius:16px; }
+  .btn.ghost { background:transparent; color:var(--teal); box-shadow:inset 0 0 0 1.5px var(--line2); }
+  .btn.gray { background:var(--soft); color:var(--ink); }
+  .hero, [data-theme=dark] .hero, [data-theme=dark] .hero.t-rest { background:var(--card); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line); }
+  .hero .btn, .hero .btn.gray, [data-theme=dark] .hero .btn, [data-theme=dark] .hero .btn.gray { background:var(--soft); color:var(--ink); }
+  .adj, .moved, .hero .adj, .hero .moved, [data-theme=dark] .adj, [data-theme=dark] .moved, [data-theme=dark] .hero .adj, [data-theme=dark] .hero .moved { background:var(--soft); color:var(--ink); }
+  .sumhero, [data-theme=dark] .sumhero { background:var(--soft); color:var(--ink); box-shadow:none; }
+  nav, [data-theme=dark] nav { background:var(--bg); background:color-mix(in srgb, var(--bg) 94%, transparent); border-top:1px solid var(--line); }
+  nav button { color:var(--muted); font-size:12px; }
+  nav button.on { color:var(--teal); font-weight:650; }
+  nav .plusbtn span { width:50px; height:46px; line-height:44px; border-radius:14px; background:var(--teal); color:var(--on-teal); margin:-2px auto 2px; box-shadow:none; font-size:30px; }
+  .sheet { background:var(--card); }
+  .sheet h3 { font-family:var(--serif); font-size:24px; font-weight:700; letter-spacing:-.02em; }
+  body.hkn::before { background:var(--ink); }
+  .bar { background:var(--track); }
+  /* Overskrift i sektioner */
+  .h2s { font-family:var(--serif); font-size:28px; font-weight:700; letter-spacing:-.02em; line-height:1.15; margin:8px 0 4px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .h2s button { font-family:-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-size:16px; font-weight:500; letter-spacing:0; color:var(--ink); padding:0 2px; }
+  .lnk { display:inline-flex; align-items:center; gap:6px; color:var(--teal); font-weight:650; font-size:16px; padding:0; }
+  /* Dagsskifter (Kost, Træning, Søvn): ‹ I dag · 15. december › */
+  .dnav { display:grid; grid-template-columns:44px 1fr 44px; align-items:center; margin:2px -12px 6px; }
+  .dnav > button { width:44px; height:44px; display:grid; place-items:center; color:var(--ink); border-radius:99px; }
+  .dnav > button:disabled { opacity:.25; }
+  .dnav > button svg { width:22px; height:22px; }
+  .dnav .c { display:flex; align-items:center; justify-content:center; gap:6px; font-size:17px; min-width:0; }
+  .dnav .c button { font-size:13px; font-weight:650; color:var(--teal); padding:0 8px; }
+  /* Home: Ugepulsen med Dag/Uge */
+  .hmseg { margin:12px 0 2px; }
+  .hmseg h2 { font-size:22px; font-weight:700; letter-spacing:-.01em; margin:0; }
+  .hmtabs { display:flex; align-items:center; gap:20px; } .hmtl { display:flex; gap:20px; }
+  .hmtabs [role=tab] { position:relative; font-size:19px; font-weight:650; color:var(--muted); padding:0 2px; min-height:44px; }
+  .hmtabs [role=tab][aria-selected=true] { color:var(--ink); }
+  .hmtabs [role=tab][aria-selected=true]::after { content:''; position:absolute; left:0; right:0; bottom:5px; height:3px; border-radius:3px; background:var(--tc); }
+  .hmdate { margin-left:auto; display:flex; align-items:center; font-size:15px; margin-right:-12px; white-space:nowrap; }
+  .hmdate button { width:40px; height:44px; display:grid; place-items:center; color:var(--muted); }
+  .hmdate button:disabled { opacity:.3; } .hmdate button svg { width:18px; height:18px; }
+  .hmdate .reset { width:auto; padding:0 6px; font-size:13px; font-weight:650; color:var(--teal); }
+  .hmpie { display:block; width:min(100%, 290px); height:auto; margin:10px auto 4px; overflow:visible; }
+  .hmpie text { font-family:-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .hmstats { display:grid; grid-template-columns:1fr 1fr; margin:8px 0 18px; }
+  .hmst { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:14px 8px 14px 16px; text-align:left; min-width:0; }
+  .hmst:nth-child(odd) { border-right:1px solid var(--line); padding-left:4px; }
+  .hmst:nth-child(n+3) { border-top:1px solid var(--line); }
+  .hmst .l { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:650; margin-bottom:2px; }
+  .hmst .l .ico { font-size:22px; }
+  .hmst b { font-size:28px; font-weight:700; letter-spacing:-.02em; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .hmst small { font-size:15px; color:var(--ink2); }
+  .hmst .x { font-size:13px; color:var(--muted); }
+  .hmadd { position:absolute; right:0; top:4px; width:44px; height:44px; display:grid; place-items:center; }
+  .hmadd span { width:32px; height:32px; border-radius:99px; background:var(--dblue-t); color:var(--ink); display:grid; place-items:center; font-size:22px; line-height:1; font-weight:400; }
+  .hmdays { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin:6px 0 4px; }
+  .hmdays button { display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 0; border-radius:12px; font-size:12px; color:var(--muted); min-height:52px; }
+  .hmdays button b { font-size:14px; color:var(--ink); font-variant-numeric:tabular-nums; font-weight:650; }
+  .hmdays button.t { background:var(--soft); } .hmdays button.t span { color:var(--ink); font-weight:650; }
+  .hmdays button:disabled b { color:var(--muted); font-weight:400; }
+  .hmact { display:grid; grid-template-columns:1fr 54px 54px; gap:8px; margin:0 0 6px; }
+  .hmact .btn { min-height:54px; padding:0; font-size:17px; border-radius:16px; } .hmact .btn .ico { font-size:22px; }
+  .hmwhy { display:flex; justify-content:center; margin:0 0 14px; } .hmwhy button { font-size:14px; color:var(--muted); padding:0 8px; }
+  .hmtr { display:grid; grid-template-columns:48px 1fr auto; gap:14px; align-items:center; width:100%; text-align:left; padding:14px 16px; margin-bottom:12px; }
+  .hmtr > .ico { font-size:44px; color:var(--sage); }
+  .hmtr small { display:block; font-size:13px; color:var(--muted); font-weight:600; }
+  .hmtr b { display:block; font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:-.01em; line-height:1.2; }
+  .hmtr span span { display:block; font-size:14px; color:var(--ink2); }
+  .hmtr .go { color:var(--teal); font-weight:650; font-size:15px; white-space:nowrap; }
+  .hmtr .adj { grid-column:1 / -1; margin-top:0; }
+  /* Et forslag til dig */
+  .sg { margin:6px 0 22px; padding:2px; }
+  .sgh { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:650; }
+  .sgh .ico { font-size:22px; color:var(--tc); }
+  .sg h3 { font-family:var(--serif); font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.12; margin:8px 0 6px; }
+  .sg p { font-size:17px; line-height:1.42; color:var(--ink2); margin:0 0 2px; }
+  .sga { display:flex; flex-wrap:wrap; gap:0 22px; }
+  .sga button { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--teal); font-weight:650; font-size:17px; padding:0; }
+  .sga .ico { font-size:18px; stroke-width:2; }
+  /* Kost */
+  .kzlbl { font-size:16px; font-weight:600; color:var(--muted); margin:8px 0 0; }
+  .kzbig { display:flex; align-items:baseline; gap:8px; margin:0; }
+  .kzbig b { font-family:var(--serif); font-size:56px; font-weight:700; letter-spacing:-.03em; line-height:1.05; font-variant-numeric:lining-nums tabular-nums; }
+  .kzbig span { font-size:22px; font-weight:600; }
+  .kzgoal { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:16px; color:var(--ink2); margin:-4px 0 4px; }
+  .kzgoal button { color:inherit; padding:0; text-align:left; }
+  .kzgoal button i { font-style:normal; color:var(--muted); margin-left:4px; }
+  .kzgoal .over { color:var(--red); font-weight:650; }
+  .kzbar, .kzmac .br, .trbar { height:14px; border-radius:99px; background:var(--track); overflow:hidden; }
+  .kzbar i, .kzmac .br i, .trbar i { display:block; height:100%; border-radius:99px; background:var(--c, var(--tc)); max-width:100%; transition:width .4s; }
+  .kzmac { display:grid; grid-template-columns:repeat(3, 1fr); margin:18px 0 18px; }
+  .kzmac > div { padding:0 12px; min-width:0; } .kzmac > div:first-child { padding-left:0; } .kzmac > div:last-child { padding-right:0; }
+  .kzmac > div + div { border-left:1px solid var(--line); }
+  .kzmac .n { display:flex; align-items:center; gap:8px; font-size:15px; color:var(--ink2); }
+  .kzmac .n i { width:12px; height:12px; border-radius:99px; background:var(--c); flex:none; }
+  .kzmac .v { font-size:19px; margin:4px 0 8px; white-space:nowrap; font-variant-numeric:tabular-nums; } .kzmac .v b { font-weight:700; } .kzmac .v span { color:var(--ink2); }
+  .kzmac .br { height:6px; }
+  .kztools { display:grid; grid-template-columns:repeat(5, 1fr); gap:2px; margin:10px -4px 18px; }
+  .kztools button { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; border-radius:14px; font-size:12px; color:var(--ink2); min-height:62px; }
+  .kztools button .ico { font-size:24px; color:var(--ink); }
+  .kztools button:active, .kzrow:active, .trrec .r:active, .hmst:active { background:var(--soft); }
+  .kzmeals { margin:0 0 18px; }
+  .kzm { border-bottom:1px solid var(--line); }
+  .kzrow { display:grid; grid-template-columns:64px 1fr auto 22px; align-items:center; gap:12px; width:100%; text-align:left; padding:12px 0; min-height:78px; border-radius:12px; }
+  .kzrow .mart { width:64px; height:52px; }
+  .kzrow .t { min-width:0; } .kzrow .t b { display:block; font-family:var(--serif); font-size:20px; font-weight:700; letter-spacing:-.01em; line-height:1.2; }
+  .kzrow .t span { display:block; font-size:15px; color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .kzrow .t .add { color:var(--teal); font-weight:650; }
+  .kzrow .k { font-size:17px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .kzrow .k.plus { color:var(--teal); font-size:30px; font-weight:300; line-height:1; }
+  .kzrow .ch { width:22px; height:22px; color:var(--ink2); stroke-width:2; transition:transform .2s; }
+  .kzm.open .kzrow .ch { transform:rotate(90deg); }
+  .kzbody { padding:0 0 12px; }
+  .kzbody .kzacts { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .kzmore { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .kztip { font-size:14px; color:var(--ink2); margin:-6px 0 14px; display:flex; gap:8px; align-items:flex-start; } .kztip .ico { color:var(--tc); font-size:18px; margin-top:1px; }
+  .kzfib { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink2); margin:-6px 0 18px; }
+  .kzfib .br { flex:1; height:6px; border-radius:99px; background:var(--track); overflow:hidden; } .kzfib .br i { display:block; height:100%; background:var(--sand); border-radius:99px; }
+  /* Træning */
+  .trh { margin:6px 0 14px; }
+  .trh .l { font-size:16px; font-weight:600; color:var(--muted); }
+  .trh h2 { font-family:var(--serif); font-size:44px; font-weight:700; letter-spacing:-.025em; line-height:1.05; margin:2px 0 6px; overflow-wrap:break-word; }
+  .trh .m { font-size:18px; }
+  .trrw { display:flex; align-items:center; gap:10px; } .trrw > div { flex:1; min-width:0; }
+  .trh .eqp { display:flex; align-items:center; gap:10px; font-size:16px; margin-top:8px; color:var(--ink2); } .trh .eqp .ico { color:var(--sage); font-size:24px; }
+  .trh .nt { font-size:16px; color:var(--ink2); margin-top:8px; line-height:1.4; }
+  .trh .tart { flex:none; width:44%; max-width:180px; height:auto; margin:-14px -6px -6px 0; pointer-events:none; }
+  .trh .adj, .trh .moved { margin-top:10px; }
+  .trlinks { display:flex; justify-content:space-between; margin:2px 0 10px; }
+  .trlinks button { font-size:16px; display:inline-flex; gap:6px; align-items:center; padding:0 2px; }
+  .trlinks .ico { stroke-width:2; }
+  .trwk { display:grid; grid-template-columns:repeat(7, 1fr); text-align:center; margin:4px -4px 10px; }
+  .trwk button { position:relative; display:flex; flex-direction:column; align-items:center; gap:8px; padding:4px 0 12px; font-size:15px; color:var(--ink2); border-radius:12px; }
+  .trwk .s { width:38px; height:38px; border-radius:99px; display:grid; place-items:center; font-size:20px; }
+  .trwk .s.dot::before { content:''; width:9px; height:9px; border-radius:9px; background:var(--muted); opacity:.75; }
+  .trwk .s.done { background:var(--sage); color:var(--on-fill); }
+  .trwk .s.now { box-shadow:inset 0 0 0 2.5px var(--tc); color:var(--tc); }
+  .trwk .s.plan { box-shadow:inset 0 0 0 2px var(--sage); color:var(--sage-d); }
+  .trwk .s .ico { stroke-width:2.2; }
+  .trwk button.t::after { content:''; position:absolute; bottom:2px; left:50%; margin-left:-3.5px; width:7px; height:7px; border-radius:7px; background:var(--tc); }
+  .trwk button.sel { background:var(--soft); color:var(--ink); font-weight:650; }
+  .trprog { font-size:16px; margin:0 0 8px; }
+  .trbar { --c:var(--sage); height:12px; }
+  .trsep { border:0; border-top:1px solid var(--line); margin:20px 0 10px; }
+  .trrec .r { display:grid; grid-template-columns:48px 1fr auto 20px; gap:12px; align-items:center; width:100%; text-align:left; padding:10px 0; border-bottom:1px solid var(--line); min-height:64px; border-radius:10px; }
+  .trrec .r > .ico:first-child { font-size:36px; }
+  .trrec b { display:block; font-family:var(--serif); font-size:19px; font-weight:700; } .trrec small { display:block; font-size:14px; color:var(--ink2); }
+  .trrec .k { font-size:17px; font-variant-numeric:tabular-nums; } .trrec .ch { color:var(--ink2); stroke-width:2; }
+  .trrec .none { color:var(--muted); font-size:15px; padding:10px 0; }
+  .trreg { display:flex; align-items:center; gap:10px; color:var(--teal); font-size:17px; font-weight:600; padding:0; margin:4px 0 14px; }
+  .trreg .ico { font-size:24px; stroke-width:2; }
+  .trex { margin:0 0 6px; scroll-margin-top:12px; }
+  /* Introduktion: fuld skærm (Hvad vil du fokusere på?) */
+  .sheet.fo { top:0; max-height:none; height:100%; border-radius:0; background:var(--bg); padding:calc(14px + env(safe-area-inset-top)) 22px calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; }
+  .sheet.fo .grab { display:none; }
+  .fotop { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:26px; }
+  .fotop b { font-family:var(--serif); font-size:30px; font-weight:700; letter-spacing:-.02em; }
+  .fotop .lgm { width:54px; height:54px; }
+  .fo .ob { flex:1; text-align:left; padding:0; }
+  .fo .ob h3 { font-family:var(--serif); font-size:38px; font-weight:700; letter-spacing:-.025em; line-height:1.1; margin:0 0 10px; }
+  .fo .ob > p { font-size:17px; color:var(--ink2); margin:0 0 22px; max-width:none; }
+  .fo .ob .art { display:none; }
+  .foopts { display:flex; flex-direction:column; gap:12px; margin:0 0 14px; }
+  .foopt { display:grid; grid-template-columns:52px 1fr 26px; align-items:center; gap:16px; padding:14px 16px; border-radius:16px; background:var(--card); text-align:left; box-shadow:inset 0 0 0 1px var(--line); min-height:76px; }
+  .foopt > .ico { font-size:44px; color:var(--c); justify-self:center; }
+  .foopt b { display:block; font-size:18px; font-weight:700; } .foopt small { display:block; font-size:13px; color:var(--muted); margin-top:2px; line-height:1.3; }
+  .foopt .rd { width:24px; height:24px; border-radius:99px; box-shadow:inset 0 0 0 2px var(--line2); transition:background .15s; }
+  .foopt[aria-pressed=true] { box-shadow:inset 0 0 0 1.5px var(--tc); }
+  .foopt[aria-pressed=true] .rd { background:var(--tc); box-shadow:none; transform:scale(.9); }
+  .fohint { font-size:13px; color:var(--muted); margin:-6px 0 14px; }
+  .fo .oblist div, .fo .obset label, .fo .oblist .obgoal { background:var(--card); box-shadow:inset 0 0 0 1px var(--line); }
+  .fo .wtog { background:var(--card); box-shadow:inset 0 0 0 1px var(--line); }
+  .fo .field { background:var(--card); }
+  .fofoot { margin-top:16px; }
+  .fofoot .btn.full { position:relative; }
+  .fofoot .btn.full .ico { position:absolute; right:18px; font-size:22px; stroke-width:2; }
+  .fonav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; margin-top:6px; }
+  .fonav button { font-size:15px; color:var(--muted); padding:0 6px; justify-self:start; } .fonav button:last-child { justify-self:end; }
+  .fonav .obdots { margin:0; }
+  /* Logo og illustrationer */
+  .lgm { display:block; flex:none; }
+  .mart, .tart { display:block; }
 </style>
 </head>
 <body>
@@ -778,11 +980,39 @@
     <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9.5h11.5a2.75 2.75 0 1 0-2.6-3.6M3 13.5h15a2.75 2.75 0 1 1-2.6 3.6M3 17.2h6"/></symbol>
     <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 15.5c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2V20h-19z" fill="currentColor" fill-opacity=".14" stroke="none"/><path d="M2.5 15.5c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2M2.5 9.5c2.4 0 2.4-2 4.75-2s2.4 2 4.75 2 2.4-2 4.75-2 2.4 2 4.75 2"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.2a4.65 4.65 0 0 1 .5 9.3z" fill="currentColor" fill-opacity=".14"/></symbol>
+    <!-- Nyt udtryk 2026: linjeikoner -->
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3.5 7.5h9.5M18.5 7.5h2M3.5 16.5h2.5M11 16.5h9.5"/><circle cx="15.8" cy="7.5" r="2.6"/><circle cx="8.6" cy="16.5" r="2.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.8 12z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+    <!-- Piktogrammer (fyldte) til cirklen, tal og fokus -->
+    <symbol id="p-food" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M2.5 12.5h19a9.5 8.5 0 0 1-19 0z"/><path d="M11.2 11C11.2 7 8.7 4.4 4.6 4.2 4.4 8 7.1 10.9 11.2 11z"/><path d="M12.8 11c0-4.4 2.8-7.3 7-7.5.2 4.3-2.6 7.4-7 7.5z"/></g></symbol>
+    <symbol id="p-move" viewBox="0 0 24 24"><circle cx="15.6" cy="4.1" r="2.4" fill="currentColor" stroke="none"/><path d="M13.8 8.4 11 13.2m0 0 3.4 2.6-1.4 5.2M11 13.2l-2.6 3.4-4 .8m9.4-9 3.4 2.4 2.8-1.2m-6.2-1.2-4.2-.2-2 2.4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="p-sleep" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M18 1.8l.85 2.15L21 4.8l-2.15.85L18 7.8l-.85-2.15L15 4.8l2.15-.85z"/></g></symbol>
+    <symbol id="p-water" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5c3.6 4.4 6.8 8 6.8 11.7a6.8 6.8 0 0 1-13.6 0c0-3.7 3.2-7.3 6.8-11.7zM9 14.3a3.1 3.1 0 0 0 2.7 3.2l.25-1.5A1.6 1.6 0 0 1 10.5 14.2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="p-leaf" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M11.2 19.5C11.4 13 8 8.6 2.5 8.2c-.2 6 3.3 10.6 8.7 11.3z"/><path d="M12.8 19.5c-.2-6.5 3.2-10.9 8.7-11.3.2 6-3.3 10.6-8.7 11.3z"/></g></symbol>
+    <symbol id="p-scale" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3.5h10a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zM8.1 9.7a5.2 5.2 0 0 1 7.8 0l-1.6 1.7a3 3 0 0 0-4.6 0z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="p-dumbbell" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5" y="5.5" width="3.6" height="13" rx="1.3"/><rect x="15.4" y="5.5" width="3.6" height="13" rx="1.3"/><rect x="1.5" y="8.4" width="2.9" height="7.2" rx="1.1"/><rect x="19.6" y="8.4" width="2.9" height="7.2" rx="1.1"/><rect x="8" y="10.6" width="8" height="2.8"/></g></symbol>
+    <symbol id="p-heart" viewBox="0 0 24 24"><path d="M12 20.5C5.5 16.3 2.5 12.6 2.5 8.8 2.5 6 4.6 4 7.2 4c1.9 0 3.6 1 4.8 2.7C13.2 5 14.9 4 16.8 4c2.6 0 4.7 2 4.7 4.8 0 3.8-3 7.5-9.5 11.7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="p-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 4.5 13.5h6.2L9.8 21.5l9.7-11.6h-6.3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="p-yoga" viewBox="0 0 24 24"><circle cx="12" cy="4.4" r="2.4" fill="currentColor" stroke="none"/><path d="M4.5 10.6c2.3 1.4 4.8 2 7.5 2s5.2-.6 7.5-2M12 12.6v3M7.6 20.6c0-3.1 2-5 4.4-5s4.4 1.9 4.4 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- Logo: fire kvarte = Kost, Bevægelse, Søvn, Væske -->
+    <symbol id="lg-mark" viewBox="0 0 40 40"><path style="fill:var(--art-tc)" d="M18.5 18.5V1.06A19 19 0 0 0 1.06 18.5Z"/><path style="fill:var(--art-sage)" d="M21.5 18.5V1.06A19 19 0 0 1 38.94 18.5Z"/><path style="fill:var(--art-cream)" d="M18.5 21.5V38.94A19 19 0 0 1 1.06 21.5Z"/><path style="fill:var(--art-blue)" d="M21.5 21.5V38.94A19 19 0 0 0 38.94 21.5Z"/></symbol>
+    <!-- Illustrationer: måltider (64×52) og træning (120×90) -->
+    <symbol id="m-morgen" viewBox="0 0 64 52"><path style="fill:none;stroke:var(--art-tc);stroke-width:3.6;stroke-linecap:round" d="M38 19 50.5 5"/><path style="fill:var(--art-tc2)" d="M11 24c2.4-6 10.4-9.2 21-9.2S50.6 18 53 24z"/><circle style="fill:var(--art-cream)" cx="23" cy="18.6" r="2.7"/><circle style="fill:var(--art-cream)" cx="30.5" cy="16.8" r="2.4"/><path style="fill:var(--art-tc)" d="M6 24h52c0 12.7-11.6 23-26 23S6 36.7 6 24z"/><path style="fill:var(--art-tc2);opacity:.55" d="M24 46.2h16l-1.6 3.3H25.6z"/></symbol>
+    <symbol id="m-frokost" viewBox="0 0 64 52"><path style="fill:var(--bread)" d="M5.5 31c-3-9.4 3.4-17.6 16.5-17.6S41.5 21.6 38.5 31c-.8 2.6-2.5 4-5.2 4H10.7c-2.7 0-4.4-1.4-5.2-4z"/><g style="fill:var(--art-dark);opacity:.55"><ellipse cx="14.5" cy="21" rx="1.9" ry="1.1" transform="rotate(-25 14.5 21)"/><ellipse cx="22" cy="18.8" rx="1.9" ry="1.1"/><ellipse cx="29.4" cy="21" rx="1.9" ry="1.1" transform="rotate(25 29.4 21)"/></g><ellipse style="fill:#FBF6EC;stroke:var(--line2);stroke-width:1" cx="45" cy="35" rx="13" ry="11.2" transform="rotate(-20 45 35)"/><circle style="fill:var(--yolk)" cx="45.6" cy="35.6" r="5.4"/></symbol>
+    <symbol id="m-aften" viewBox="0 0 64 52"><ellipse style="fill:var(--art-sage)" cx="32" cy="30" rx="29" ry="13.5"/><ellipse style="fill:var(--art-sage2)" cx="32" cy="29" rx="20" ry="8.4"/></symbol>
+    <symbol id="m-snack" viewBox="0 0 64 52"><path style="fill:none;stroke:var(--art-dark);stroke-width:2.2;stroke-linecap:round" d="M26 16c0-3 1-5.2 3-6.8"/><path style="fill:var(--art-blue)" d="M28.4 10.8c1.6-3.6 5.6-4.8 8.8-3.8-1.2 3.6-4.8 5.2-8.8 3.8z"/><path style="fill:var(--art-blue)" d="M26 16c-3.6-2.6-13-2.6-14 6.4-.9 8.2 3.6 19.6 9 19.6 1.8 0 2.8-.9 5-.9s3.2.9 5 .9c5.4 0 9.9-11.4 9-19.6C39 13.4 29.6 13.4 26 16z"/><ellipse style="fill:var(--art-cream)" cx="45.5" cy="41.5" rx="5.2" ry="3.3" transform="rotate(-30 45.5 41.5)"/><ellipse style="fill:var(--art-cream)" cx="54.5" cy="39.5" rx="4.8" ry="3.1" transform="rotate(-55 54.5 39.5)"/></symbol>
+    <symbol id="m-dumbbell" viewBox="0 0 120 90"><ellipse style="fill:var(--art-dark);opacity:.1" cx="62" cy="82" rx="46" ry="4.5"/><g transform="rotate(-18 60 45)"><rect style="fill:var(--art-sage2)" x="36" y="39.5" width="48" height="11" rx="3"/><rect style="fill:var(--art-sage)" x="12" y="26" width="13" height="38" rx="5"/><rect style="fill:var(--art-sage)" x="23" y="17" width="16" height="56" rx="6"/><rect style="fill:var(--art-sage2)" x="35" y="21" width="4" height="48" rx="2"/><rect style="fill:var(--art-sage)" x="81" y="17" width="16" height="56" rx="6"/><rect style="fill:var(--art-sage2)" x="81" y="21" width="4" height="48" rx="2"/><rect style="fill:var(--art-sage)" x="95" y="26" width="13" height="38" rx="5"/></g></symbol>
+    <symbol id="m-run" viewBox="0 0 120 90"><ellipse style="fill:var(--art-dark);opacity:.1" cx="60" cy="82" rx="50" ry="4.5"/><path style="fill:var(--art-cream)" d="M10 66h90c6.5 0 9 4.6 7 9.5H13c-5 0-6.5-9.5-3-9.5z"/><path style="fill:var(--art-tc)" d="M13 67c0-11 4.6-22 11-28.5 6.6 4.4 15.4 6.4 24 4.4l12.8-6.4c8.6 11 26 17 43.2 19.4 6.4.9 8.4 6.2 5.6 11.1z"/><path style="fill:none;stroke:var(--art-cream);stroke-width:2.8;stroke-linecap:round" d="M47 47.5l6.2 6.4M53.5 43.4l6.2 6.4M60 40.3l6.2 6.4"/><path style="fill:var(--art-sage)" d="M27 63c15-2.2 32-8.6 47-6.6C61 60.8 46 65 27 65z"/></symbol>
+    <symbol id="m-yoga" viewBox="0 0 120 90"><ellipse style="fill:var(--art-dark);opacity:.12" cx="58" cy="82" rx="52" ry="5"/><path style="fill:var(--art-sage)" d="M6 78h74l18-22H30z"/><path style="fill:var(--art-sage2)" d="M6 78h74v3H6z"/><rect style="fill:var(--art-sage2)" x="27" y="45" width="73" height="13" rx="6.5"/><circle style="fill:var(--art-sage)" cx="99" cy="51.5" r="6.5"/><path style="fill:none;stroke:var(--art-cream);stroke-width:1.8;stroke-linecap:round" d="M99 51.5a2.6 2.6 0 1 1 2.6-2.6"/><path style="fill:var(--art-tc)" d="M108 80c-5.6-10.6-4-26.4 4-35.2 4.4 11.8 2.6 26.4-4 35.2z"/><path style="fill:var(--art-tc2)" d="M107 80c-8.8-5.8-12.6-17.2-10.6-26.4 8.3 5.3 11.8 15.8 10.6 26.4z"/></symbol>
   </defs>
 </svg>
 
 <header>
-  <div class="htop"><div><div class="date" id="hdrDate"></div><h1 id="hdrTitle">Min uge</h1></div>
+  <div class="htop"><div><div class="date" id="hdrDate"></div><h1 id="hdrTitle">Min uge.</h1></div>
     <button class="gear" id="gear" onclick="toggleSettings()" aria-label="Indstillinger"></button></div>
   <div class="sub" id="hdrSub"></div>
 </header>
@@ -791,7 +1021,7 @@
 <main id="view"></main>
 
 <nav>
-  <button data-tab="today" class="on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>I dag</button>
+  <button data-tab="today" class="on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button data-tab="food"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1.5-4 4-4 8h4"/></svg>Mad</button>
   <button class="plusbtn" onclick="openQuick()" aria-label="Log noget"><span>+</span></button>
   <button data-tab="train"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Træning</button>
@@ -1829,33 +2059,32 @@ let actx;
 function beep(f=880, dur=.18){ try { actx = actx || new (window.AudioContext||window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(.25, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+dur); o.start(); o.stop(actx.currentTime+dur); } catch(e){} }
 function fmtT(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
 
+const GEAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+function logoSvg(s){ return `<svg class="lgm" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><use href="#lg-mark"/></svg>`; }
+function cap(t){ t = String(t); return t.charAt(0).toUpperCase() + t.slice(1); }
 function header(){
-  const now = vDate();
-  $('#hdrDate').textContent = now.toLocaleDateString('da-DK', { weekday:'long', day:'numeric', month:'long' }) + (viewK ? (viewK < iso(new Date()) ? ' · tilbage i tid' : ' · frem i tid') : '');
-  const w = weekInfo(), sch = schFor(now.getDay());
-  const titles = { today:'I dag', food:'Mad', train:'Træning', week:'Fremgang', guide:'Designguide', sleep:'Søvn' };
+  const now = vDate(), todayK = iso(new Date());
+  const showDate = !settingsOpen && (tab === 'today' || tab === 'week');
+  $('#hdrDate').textContent = showDate ? cap(now.toLocaleDateString('da-DK', { weekday:'long', day:'numeric', month:'long' }).replace(' den ', ' ')) + (viewK ? (viewK < todayK ? ' · tilbage i tid' : ' · frem i tid') : '') : '';
+  const titles = { today:'Min uge.', food:'Kost.', train:'Træning.', week:'Fremgang.', guide:'Designguide.', sleep:'Søvn.' };
   const overlay = settingsOpen || tab === 'guide' || tab === 'sleep';
-  const pageX = !settingsOpen && (tab === 'guide' || tab === 'sleep'); $('#gear').setAttribute('aria-label', pageX ? 'Luk' : 'Indstillinger');
-  $('#gear').innerHTML = pageX ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+  const pageX = !settingsOpen && (tab === 'guide' || tab === 'sleep'), find = !settingsOpen && tab === 'food', g = $('#gear');
+  g.setAttribute('aria-label', pageX ? 'Luk' : find ? 'Søg efter mad' : tab === 'train' && !settingsOpen ? 'Tilpas træning og indstillinger' : 'Indstillinger');
+  g.innerHTML = pageX ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+    : find || (tab === 'train' && !settingsOpen) ? `<svg class="ico" style="stroke-width:1.9" aria-hidden="true"><use href="#i-${find ? 'search' : 'sliders'}"/></svg>` : GEAR_SVG;
+  g.onclick = find ? () => openAdd('search') : toggleSettings;
   $('#hdrTitle').textContent = titles[tab];
-  const work = workAt(now.getDay()) === 'office', st = viewK ? 0 : streak(), dn = daysSinceStart();
-  const lead = st > 0 ? `🔥 ${st} ${st === 1 ? 'uge' : 'uger'} i træk` : dn <= 1 ? 'Dag 1 – velkommen' : `Dag ${dn}`;
-  $('#hdrSub').innerHTML = tab === 'sleep' && !settingsOpen ? sleepHdr() : overlay ? '<span>Gemmes automatisk på telefonen</span>' : `<button onclick="goTab('week','uge')" aria-label="${lead.replace('🔥 ', '')} · ${w.title} – se din fremgang">${lead} · ${w.title}</button><button onclick="setWork(${now.getDay()},'${work ? 'home' : 'office'}')" aria-label="${work ? 'Kontordag' : 'Hjemmedag'} – tryk for at skifte til ${work ? 'hjemme' : 'kontor'}">${work ? '🏢 Kontor' : '🏡 Hjemme'}</button><button onclick="goTab('train')" aria-label="Dagens træning: ${sch.title} – se træning">${sch.e} ${sch.title}</button>`;
+  $('#hdrSub').innerHTML = tab === 'sleep' && !settingsOpen ? sleepHdr() : overlay ? '<span>Gemmes automatisk på telefonen</span>' : '';
 }
 
-/* Hver fane har sin kategorifarve (fuld farve til overskrift/aktiv fane, lys tint til siden). Samme farver som logoets prikker. */
-const TAB_COLORS = { today:['#1A1A1A','#E9E9E9'], food:['#2F5D50','#E1ECE7'], train:['#3A7081','#E2EEF1'], week:['#736287','#ECE8F1'], sleep:['#576895','#E6E9F2'] };
-/* Mørk tilstand: [accent, baggrund, flade] pr. fane */
-const TAB_DARK = { today:['#E8E6E1','#121413','#222624'], food:['#6FB59E','#111614','#1C2723'], train:['#7DB7C9','#101517','#1B2528'], week:['#B3A3CC','#141318','#24212B'], sleep:['#9AA9D6','#121420','#1E2130'] };
+/* Nyt udtryk: én fælles palet for alle faner (terrakotta, salvie, creme og dueblå) – farverne ligger i CSS-variablerne */
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 function isDark(){ const t = state.settings.theme || 'auto'; return t === 'dark' || (t === 'auto' && darkMQ.matches); }
 function applyTabColors(){
-  const dark = isDark(), P = dark ? TAB_DARK : TAB_COLORS, [c, t, f] = P[tab] || P.today, s = document.documentElement.style;
+  const dark = isDark(), s = document.documentElement.style;
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  s.setProperty('--teal', c); s.setProperty('--teal2', c); s.setProperty('--spruce-t', dark ? f : t); s.setProperty('--bg', t);
-  document.querySelector('meta[name="theme-color"]').content = dark ? t : c;
-  document.querySelectorAll('nav button[data-tab]').forEach(b => b.style.setProperty('--c', P[b.dataset.tab][0]));
+  ['--teal','--teal2','--spruce-t','--bg'].forEach(v => s.removeProperty(v));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#121110' : '#F5EFE6';
 }
 function setTheme(v){ state.settings.theme = v; save(); try { localStorage.setItem('minuge-theme', v); } catch (e) {} render(); }
 if (darkMQ.addEventListener) darkMQ.addEventListener('change', () => { if ((state.settings.theme || 'auto') === 'auto') render(); });
@@ -1864,7 +2093,7 @@ function render(){
   header();
   document.querySelectorAll('nav button[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   trainDay = vDate().getDay();
-  $('#vnav').innerHTML = tab === 'guide' ? '' : weekNav() + weekStrip();
+  $('#vnav').innerHTML = tab === 'week' ? weekNav() : tab === 'guide' || tab === 'today' ? '' : dayNav();
   ({ today:renderToday, food:renderFood, train:renderTrain, week:renderWeek, guide:renderDesignGuide, sleep:renderSleep })[tab]();
   renderDrawer();
   celebrate();
@@ -1899,12 +2128,17 @@ function weekNav(){
     ${viewK ? '<button class="reset" onclick="setView(null)">I dag</button>' : ''}
     <button onclick="shiftView(7)" aria-label="Uge frem" ${iso(mon) >= iso(addDays(mondayOf(new Date()), 7)) ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
 }
-function weekStrip(){
-  const todayK = iso(new Date()), cur = vIso(), order = [1,2,3,4,5,6,0];
-  return `<div class="days">${order.map((wd,i) => { const k = keyForWeekday(wd), dd = state.days[k]; return `<button class="${k===cur?'on':''} ${k===todayK?'today':''}" onclick="setView('${k}')">${SHORT[i]}<span class="ok">${dd && dd.done ? '✅' : schFor(wd).e}</span>${srcFor(wd)!==wd?'<i class="sw">⇄</i>':''}${((state.plus||{})[k]||[]).length ? '<i class="pl">＋</i>' : ''}</button>`; }).join('')}</div>`;
+/* Dagsskifter øverst på Kost, Træning og Søvn: ‹ I dag · 15. december › (swipe vandret = dag frem/tilbage) */
+function dayNav(){
+  const k = vIso(), todayK = iso(new Date()), d = vDate(), diff = Math.round((new Date(k+'T12:00:00') - new Date(todayK+'T12:00:00')) / 864e5);
+  const rel = diff === 0 ? 'I dag' : diff === -1 ? 'I går' : diff === 1 ? 'I morgen' : cap(dk(d, { weekday:'long' }));
+  const max = iso(addDays(mondayOf(new Date()), 13));
+  return `<div class="dnav"><button onclick="shiftView(-1)" aria-label="Dagen før">${icoS('chev-l')}</button>
+    <div class="c"><span>${rel} · ${esc(dk(d, { day:'numeric', month:'long' }))}</span>${viewK ? '<button onclick="setView(null)">Til i dag</button>' : ''}</div>
+    <button onclick="shiftView(1)" aria-label="Dagen efter" ${k >= max ? 'disabled' : ''}>${icoS('chev')}</button></div>`;
 }
 function shiftView(n){ const base = vDate(); base.setDate(base.getDate() + n); const k = iso(base); if (k > iso(addDays(mondayOf(new Date()), 13))) return; setView(k); }
-/* Vandret swipe på alle faner skifter uge (venstre = frem, højre = tilbage) */
+/* Vandret swipe: dag frem/tilbage – på Fremgang og Home › Uge skifter den uge (venstre = frem, højre = tilbage) */
 let swipeX = null, swipeY = null;
 document.addEventListener('touchstart', e => {
   const t = e.touches[0];
@@ -1913,7 +2147,7 @@ document.addEventListener('touchstart', e => {
 document.addEventListener('touchend', e => {
   if (swipeX == null) return;
   const t = e.changedTouches[0], dx = t.clientX - swipeX, dy = t.clientY - swipeY; swipeX = null;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) shiftView(dx < 0 ? 7 : -7);
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { const n = tab === 'week' || (tab === 'today' && homeSeg === 'uge') ? 7 : 1; shiftView(dx < 0 ? n : -n); }
 }, { passive:true });
 document.addEventListener('touchcancel', () => { swipeX = null; }, { passive:true });
 
@@ -1945,25 +2179,103 @@ function readinessScore(k){
 }
 function addWater(){ const d = day(); if (d.water >= 8) { toast('💧 Du har nået 2 l i dag'); return; } d.water = (d.water || 0) + 1; save(); render();
   toast(`💧 ${String(d.water*0.25).replace('.',',')} l vand i dag`, () => { d.water = Math.max(0, (d.water || 0) - 1); save(); render(); }); if (d.water >= 8) checkBadges(); }
-/* Dagens overblik (Apple Fitness-ringe + MyFitnessPal "tilbage"): mad, protein og skridt. Tryk på ringene for at se, hvorfor målet er, som det er */
-function todaySummary(k){
-  const d = day(k), t = totals(k), G = goalFor(k), H = hOf(k) || {}, stepG = state.settings.steps || 8000, steps = H.steps || 0;
-  const left = G.kcal - t.kcal, over = left < 0, kcalCol = over ? 'var(--red)' : 'var(--c-food)';
-  const w = weekActive(mondayOf(vDate())), wg = Math.max(1, 5 - w.s), hasW = state.weights.some(x => x.date <= k);
-  const li = (col, l, v) => `<div class="li"><i style="background:${col}"></i><span>${l}</span><b>${v}</b></div>`;
-  const qt = (ic, col, v, l, on, aria) => `<button class="qt" style="--c:${col}" onclick="${on}" aria-label="${aria}"><svg class="ico" aria-hidden="true"><use href="#i-${ic}"/></svg><b>${v}</b><span>${l}</span></button>`;
-  return `<div class="card">
-    <div class="srings"><button class="r3" onclick="openGoal('${k}')" aria-label="Dagens mål – se hvorfor">${rings3([[t.kcal, G.kcal, kcalCol], [t.p, G.p, 'var(--c-prot)'], [steps, stepG, 'var(--c-move)']])}</button>
-      <div class="legend3"><div class="lbig ${over ? 'over' : ''}"><b>${fmt(left)}</b><span>${over ? 'kcal over dagens mål' : 'kcal tilbage i dag'}</span></div>
-        ${li(kcalCol, 'Mad', `${fmt(t.kcal)} af ${fmt(G.kcal)} kcal`)}${li('var(--c-prot)', 'Protein', `${r0(t.p)} af ${G.p} g`)}${li('var(--c-move)', 'Skridt', `${steps ? fmt(steps) : 0} af ${fmt(stepG)}`)}
-        <button class="glink" onclick="openGoal('${k}')">Hvorfor dette mål? ›</button></div></div>
-    ${energyRow(k)}
-    <div class="qts">${qt('drop', 'var(--c-move)', `${String(d.water*0.25).replace('.',',')} l`, 'af 2 l vand', 'addWater()', 'Tilføj et glas vand')}
-      ${qt('scale', 'var(--ink)', hasW ? `${String(curWeight(k)).replace('.',',')} kg` : '–', hasW ? 'vægt' : 'log vægt', 'openWeight()', 'Vægt')}
-      ${qt('calendar', 'var(--c-food)', `${w.n} af ${wg}`, 'aktive dage', "goTab('week','uge')", 'Aktive dage denne uge')}</div>
-    <div class="sumbtns"><button class="btn" onclick="openAdd()"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg> Tilføj mad</button><button class="btn gray" onclick="snap()" aria-label="Tag billede af maden"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></button></div>
-  </div>`;
+/* ===== Home: Ugepulsen. Dag = én cirkel med dagens fire mål (Kost, Bevægelse, Søvn, Væske). Uge = ugens syv dage.
+   Jo mere et felt er fyldt, jo tættere er du på målet – helt fyldt = nået. Fyldet vokser fra midten (areal = andel). */
+let homeSeg = 'dag';
+function setHomeSeg(v){ homeSeg = v; render(); }
+const PIE_Q = [['food','Kost','tc','p-food'], ['move','Bevægelse','sage','p-move'], ['sleep','Søvn','sand','p-sleep'], ['water','Væske','dblue','p-water']];
+const clamp01 = x => Math.max(0, Math.min(1, x || 0));
+const lit = l => String(Math.round(l * 10) / 10).replace('.', ',');
+function nm(){ const n = (state.settings.name || '').trim(); return n ? `, ${esc(n)}` : ''; }
+/* Dagens fremskridt uden at oprette tomme dage */
+function dayProg(k){ const d = state.days[k], G = goalFor(k), t = d ? totals(k) : { kcal:0, p:0, fib:0 }, S = sleepOf(k), am = activeMin(k), w = d ? d.water || 0 : 0;
+  const p = { food:clamp01(t.kcal / G.kcal), move:clamp01(am / 30), sleep:clamp01(S ? S.min / sleepGoal() : 0), water:clamp01(w / 8) };
+  return { ...p, avg:(p.food + p.move + p.sleep + p.water) / 4, t, G, S, am, w, steps:(hOf(k) || {}).steps || 0 }; }
+function dayPie(P){
+  const c = 150, R = 132, Q = [[-1,-1],[1,-1],[-1,1],[1,1]];
+  const quad = (i, r) => { const [sx, sy] = Q[i]; return `M${c} ${c}H${c + sx*r}A${r} ${r} 0 0 ${sx*sy > 0 ? 1 : 0} ${c} ${c + sy*r}Z`; };
+  const parts = PIE_Q.map(([id, , col, ic], i) => { const p = P[id], r = R * Math.sqrt(p), [sx, sy] = Q[i], ix = c + sx*R*.43 - 26, iy = c + sy*R*.43 - 26;
+    return `<path d="${quad(i, R)}" style="fill:var(--${col}-t)"/>${p > 0 ? `<path d="${quad(i, r)}" style="fill:var(--${col})"/>` : ''}
+      <use href="#${ic}" x="${ix}" y="${iy}" width="52" height="52" style="color:var(--${col}-d)"/>
+      ${p > 0 ? `<clipPath id="pq${i}"><circle cx="${c}" cy="${c}" r="${r}"/></clipPath><g clip-path="url(#pq${i})"><use href="#${ic}" x="${ix}" y="${iy}" width="52" height="52" style="color:var(--on-fill)"/></g>` : ''}`; }).join('');
+  const lbl = PIE_Q.map(([id, l]) => `${l} ${Math.round(P[id] * 100)} %`).join(', ');
+  return `<svg class="hmpie" viewBox="0 0 300 300" role="img" aria-label="Dagens mål: ${lbl}">${parts}<path d="M${c} ${c-R-2}V${c+R+2}M${c-R-2} ${c}H${c+R+2}" style="stroke:var(--bg);stroke-width:7;fill:none"/></svg>`; }
+function weekPie(mon, todayK){
+  const c = 150, R = 120, r0 = 34, n = 7, step = 2*Math.PI/n, a0 = -Math.PI/2 - step/2;
+  const pt = (a, r) => `${(c + r*Math.cos(a)).toFixed(1)} ${(c + r*Math.sin(a)).toFixed(1)}`;
+  const wedge = (i, r) => `M${c} ${c}L${pt(a0 + i*step, r)}A${r} ${r} 0 0 1 ${pt(a0 + (i+1)*step, r)}Z`;
+  let sum = 0, cnt = 0; const lbl = [];
+  const parts = SHORT.map((s, i) => { const k = iso(addDays(mon, i)), fut = k > todayK, p = fut ? 0 : dayProg(k).avg, rf = Math.sqrt(r0*r0 + p*(R*R - r0*r0));
+    if (!fut) { sum += p; cnt++; } lbl.push(`${s} ${fut ? 'kommer' : Math.round(p*100) + ' %'}`);
+    const am = a0 + (i + .5)*step, now = k === todayK;
+    return `<path d="${wedge(i, R)}" style="fill:var(--tc-t)${fut ? ';opacity:.5' : ''}"/>${p > 0 ? `<path d="${wedge(i, rf)}" style="fill:var(--tc)"/>` : ''}
+      <text x="${pt(am, R + 15).split(' ')[0]}" y="${pt(am, R + 15).split(' ')[1]}" text-anchor="middle" dominant-baseline="central" style="font-size:13px;font-weight:${now ? 800 : 600};fill:var(${now ? '--tc' : fut ? '--muted' : '--ink2'})">${s[0]}</text>`; }).join('');
+  const seps = SHORT.map((s, i) => `M${c} ${c}L${pt(a0 + i*step, R + 2)}`).join('');
+  const wp = cnt ? Math.round(sum / cnt * 100) : 0;
+  return { wp, svg:`<svg class="hmpie" viewBox="0 0 300 300" role="img" aria-label="Ugens dage: ${lbl.join(', ')}. I alt ${wp} % af ugens mål">${parts}
+    <path d="${seps}" style="stroke:var(--bg);stroke-width:5;fill:none"/><circle cx="${c}" cy="${c}" r="${r0 + 2}" style="fill:var(--bg)"/>
+    <text x="${c}" y="${c - 5}" text-anchor="middle" style="font-size:22px;font-weight:800;fill:var(--ink)">${wp} %</text><text x="${c}" y="${c + 14}" text-anchor="middle" style="font-size:9.5px;font-weight:600;fill:var(--muted)">af ugens mål</text></svg>` }; }
+function homeHead(k, todayK){
+  const uge = homeSeg === 'uge', mon = mondayOf(vDate()), sun = addDays(mon, 6), d = vDate();
+  const lbl = uge ? `${mon.getDate()}.${mon.getMonth() === sun.getMonth() ? '' : ' ' + dk(mon, { month:'short' })}–${dk(sun, { day:'numeric', month:'short' })}` : dk(d, { day:'numeric', month:'short' });
+  const max = uge ? iso(mon) >= iso(addDays(mondayOf(new Date()), 7)) : k >= iso(addDays(mondayOf(new Date()), 13)), st = uge ? 7 : 1;
+  const tb = (v, l) => `<button role="tab" id="hmt-${v}" aria-selected="${homeSeg === v}" aria-controls="hmPanel" onclick="setHomeSeg('${v}')">${l}</button>`;
+  return `<div class="hmseg"><h2>Ugepulsen</h2><div class="hmtabs"><div class="hmtl" role="tablist" aria-label="Vis dag eller uge">${tb('dag','Dag')}${tb('uge','Uge')}</div>
+    <div class="hmdate">${viewK ? '<button class="reset" onclick="setView(null)">I dag</button>' : ''}<button onclick="shiftView(-${st})" aria-label="${uge ? 'Ugen før' : 'Dagen før'}">${icoS('chev-l')}</button><span>${esc(lbl)}</span><button onclick="shiftView(${st})" aria-label="${uge ? 'Ugen efter' : 'Dagen efter'}" ${max ? 'disabled' : ''}>${icoS('chev')}</button></div></div></div>`; }
+const stTile = (ic, col, l, v, sub, on, aria, extra = '') => `<${on ? 'button' : 'div'} class="hmst"${on ? ` onclick="${on}" aria-label="${aria}"` : ''}><span class="l"><svg class="ico" aria-hidden="true" style="color:var(--${col})"><use href="#${ic}"/></svg>${l}</span><b>${v}</b><small>${sub}</small>${extra}</${on ? 'button' : 'div'}>`;
+function homeDay(k, todayK){
+  const P = dayProg(k), G = P.G, fut = k > todayK, over = P.t.kcal > G.kcal * 1.05;
+  const sl = P.S ? hm(P.S.min) : '–', sg = sleepGoal(), sgl = sg % 60 ? hm(sg) : `${sg/60} timer`;
+  const tiles = [
+    stTile('p-food', 'tc', 'Kost', fmt(P.t.kcal), `af ${fmt(G.kcal)} kcal`, `goTab('food')`, `Kost: ${fmt(P.t.kcal)} af ${fmt(G.kcal)} kcal – åbn Kost`, over ? `<span class="x" style="color:var(--red)">${fmt(P.t.kcal - G.kcal)} kcal over</span>` : ''),
+    stTile('p-move', 'sage', 'Bevægelse', `${P.am} min`, 'af 30 min', `goTab('train')`, `Bevægelse: ${P.am} af 30 minutter – åbn Træning`, P.steps ? `<span class="x">${fmt(P.steps)} skridt</span>` : ''),
+    stTile('p-sleep', 'sand', 'Søvn', sl, `mål: ${sgl}`, `openSleepPage('${k}')`, `Søvn: ${P.S ? hm(P.S.min) : 'ikke registreret'}, mål ${sgl} – åbn Søvn`),
+    `<div class="hmst"><span class="l"><svg class="ico" aria-hidden="true" style="color:var(--dblue)"><use href="#p-water"/></svg>Væske</span><b>${lit(P.w * .25)} L</b><small>af 2 L</small>${fut ? '' : `<button class="hmadd" onclick="${k === todayK ? 'addWater()' : `setView(null);addWater()`}" aria-label="Tilføj et glas vand (0,25 l)${k === todayK ? '' : ' i dag'}"><span aria-hidden="true">+</span></button>`}</div>`];
+  return `${dayPie(P)}<div class="hmstats">${tiles.join('')}</div>`; }
+function homeWeek(k, todayK){
+  const mon = mondayOf(vDate()), W = weekPie(mon, todayK), ks = [...Array(7)].map((_, i) => iso(addDays(mon, i))), past = ks.filter(x => x <= todayK);
+  const Ps = past.map(x => [x, dayProg(x)]), withF = Ps.filter(([, P]) => P.t.kcal > 0), withS = Ps.filter(([, P]) => P.S);
+  const avgK = withF.length ? withF.reduce((a, [, P]) => a + P.t.kcal, 0) / withF.length : 0, gK = goalFor(todayK).kcal;
+  const am = Ps.reduce((a, [, P]) => a + P.am, 0), avgS = withS.length ? Math.round(withS.reduce((a, [, P]) => a + P.S.min, 0) / withS.length) : 0;
+  const avgW = past.length ? Ps.reduce((a, [, P]) => a + P.w, 0) / past.length * .25 : 0, steps = Ps.reduce((a, [, P]) => a + P.steps, 0);
+  const plan = ks.filter(x => schForKey(x).type !== 'rest'), done = ks.filter(x => (state.days[x] || {}).done).length, st = streak(), wi = weekInfo();
+  const days = ks.map((x, i) => { const fut = x > todayK, p = fut ? null : Math.round(dayProg(x).avg * 100);
+    return `<button class="${x === todayK ? 't' : ''}" ${fut ? 'disabled' : `onclick="homeSeg='dag';setView('${x}')"`} aria-label="${SHORT[i]} ${dk(new Date(x+'T12:00:00'), { day:'numeric', month:'long' })}: ${fut ? 'kommer' : p + ' % – vis dagen'}"><span>${SHORT[i]}</span><b>${fut ? '·' : p + '%'}</b></button>`; }).join('');
+  const tiles = [
+    stTile('p-food', 'tc', 'Kost', withF.length ? fmt(avgK) : '–', `kcal pr. dag · mål ${fmt(gK)}`, `goTab('week','uge')`, 'Kost i snit pr. dag – se Fremgang'),
+    stTile('p-move', 'sage', 'Bevægelse', `${am} min`, `af 210 min · ${done} af ${plan.length} pas`, `goTab('train')`, `Bevægelse: ${am} af 210 minutter, ${done} af ${plan.length} pas – åbn Træning`, steps ? `<span class="x">${fmt(steps)} skridt</span>` : ''),
+    stTile('p-sleep', 'sand', 'Søvn', avgS ? hm(avgS) : '–', 'i snit pr. nat', `openSleepPage('${past[past.length-1] || todayK}')`, 'Søvn i snit – åbn Søvn'),
+    stTile('p-water', 'dblue', 'Væske', `${lit(avgW)} L`, 'i snit · mål 2 L', '', '')];
+  return `${W.svg}<div class="hmdays" aria-label="Vælg en dag">${days}</div><div class="hmstats">${tiles.join('')}</div>
+    <div class="hmtr card" style="grid-template-columns:48px 1fr"><svg class="ico" aria-hidden="true" style="color:var(--tc)"><use href="#i-flame"/></svg><span><small>${esc(wi.title)}</small><b>${st > 0 ? `${st} ${st === 1 ? 'uge' : 'uger'} i træk` : 'En ny stime starter nu'}</b><span>Aktiv mindst 3 dage om ugen for at holde stimen.</span></span></div>
+    <div class="hmwhy"><button class="lnk" onclick="goTab('week','uge')">Se hele ugen i Fremgang ${icoS('arrow-r')}</button></div>`; }
+/* Et forslag til dig: ét konkret råd ud fra, hvad der mangler i dag (grønt, protein, væske, søvn, bevægelse) */
+function sgCard(title, text, acts){ return `<section class="sg" aria-label="Et forslag til dig"><div class="sgh"><svg class="ico" aria-hidden="true"><use href="#p-leaf"/></svg>Et forslag til dig</div>
+  <h3>${title}</h3><p>${text}</p>${acts.length ? `<div class="sga">${acts.map(([l, on, ic = 'arrow-ur']) => `<button onclick="${on}">${l} ${icoS(ic)}</button>`).join('')}</div>` : ''}</section>`; }
+function dayFrac(){ const n = new Date(); return clamp01((n.getHours() + n.getMinutes()/60 - 7) / 14); }
+const MEAL_SEQ = [['morgen','til morgenmaden',10], ['frokost','til frokost',14], ['snack','som eftermiddagssnack',16], ['aften','til aftensmaden',20], ['snack','som aftensnack',24]];
+/* Næste måltid ud fra klokken – et hovedmåltid, der allerede er logget, springes over */
+function nextMealLbl(k = iso(new Date())){ const h = new Date().getHours(), food = (state.days[k] || {}).food || [];
+  let i = MEAL_SEQ.findIndex(m => h < m[2]);
+  while (i < MEAL_SEQ.length - 1 && MEAL_SEQ[i][0] !== 'snack' && food.some(x => x.meal === MEAL_SEQ[i][0])) i++;
+  return MEAL_SEQ[i].slice(0, 2); }
+const isGreen = it => ['🥦','🥗','🥕'].includes(it.e);
+function suggestHome(k){
+  const P = dayProg(k), t = P.t, G = P.G, f = dayFrac(), h = new Date().getHours(), pick = pickSugg(k), ml = pick ? pick.ml : nextMealLbl(k)[1];
+  const moveLeft = Math.max(0, 30 - P.am), moveTxt = moveLeft && h < 21 ? ` Måske en lille gåtur bagefter – du har ${moveLeft} minutter tilbage til dit bevægelsesmål.` : '';
+  if (h < 11 && P.S && P.S.min < sleepGoal() * .85) return sgCard(`Tidligere i seng i aften${nm()}?`, `Du sov ${hm(P.S.min)} i nat – dit mål er ${hm(sleepGoal())}. Gå i seng ca. kl. ${clk(bedPlan(k).bed)}, så får du mere overskud i morgen.`, [['Se søvnplan', `openSleepPage('${k}')`]]);
+  const add = pick ? [[`Tilføj ${pick.it.short}`, `addSugg(${pick.i})`, 'plus'], ['Se madforslag', "goTab('food')"]] : [['Se madforslag', "goTab('food')"]];
+  if (h >= 11 && t.fib < 25 * f * .75 && pick && pick.need === 'fib') return sgCard(isGreen(pick.it) ? `Grønt ${ml}${nm()}?` : `Lidt mere fibre${nm()}?`, `Du har fået ${r0(t.fib)} af 25 g fibre i dag. ${cap(pick.it.short)} ${ml} giver ${pick.it.why}.${moveTxt}`, add);
+  if (h >= 10 && t.p < G.p * f * .8 && pick && pick.it.p >= 8) return sgCard(`Lidt mere protein${nm()}?`, `Du mangler ${r0(G.p - t.p)} g protein i dag. ${cap(pick.it.short)} ${ml} giver ${r0(pick.it.p)} g.${moveTxt}`, add);
+  if (h >= 10 && P.w < 8 * f * .7) return sgCard(`Et glas vand${nm()}?`, `Du har drukket ${lit(P.w * .25)} l i dag – målet er 2 l. Væske hjælper på energien og koncentrationen.${moveTxt}`, [['Tilføj et glas', 'addWater()', 'plus']]);
+  if (moveTxt && h >= 12) return sgCard(`En lille gåtur${nm()}?`, `Du har ${moveLeft} minutter tilbage til dit bevægelsesmål. 10–15 minutters rask gang efter et måltid tæller – og hjælper blodsukkeret.`, [['Registrér aktivitet', `openMoreTrain('${k}')`, 'plus']]);
+  if (P.avg >= .95) return sgCard(`Godt gået${nm()}!`, `Du har nået alle fire mål i dag. Sengetid ca. kl. ${clk(bedPlan(k).bed)} holder den gode rytme.`, [['Se søvnplan', `openSleepPage('${k}')`]]);
+  return sgCard(`Godt på vej${nm()}`, `Du følger planen for i dag.${pick ? ` ${cap(pick.it.short)} ${ml} passer godt ind.` : ''}`, add);
 }
+function homeTrain(k, d, sch, wd){
+  const go = `tab='train';trainDay=${wd};render();scrollTo(0,0)`, art = sch.type === 'str' ? 'p-dumbbell' : sch.type === 'rest' ? 'p-yoga' : 'p-move', a = adjustFor(k);
+  return `<button class="hmtr card" onclick="${go}" aria-label="Dagens pas: ${esc(sch.title)}${d.done ? ' – klaret' : ''}">${d.done ? `<svg class="ico" aria-hidden="true" style="color:var(--sage)"><use href="#i-check"/></svg>` : `<svg class="ico" aria-hidden="true"><use href="#${art}"/></svg>`}
+    <span><small>Dagens pas</small><b>${esc(sch.title)}</b><span>${d.done ? `Klaret på ${durOf(k)} min` : esc(sch.sub)}</span></span><span class="go">${d.done ? '' : sch.type === 'rest' ? 'Se ›' : 'Start ›'}</span>${a && !d.done ? `<div class="adj">${a.msg}</div>` : ''}</button>`; }
 function openGoal(k = vIso()){ const G = goalFor(k), stepG = state.settings.steps || 8000;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
     <div class="shead"><h3>🎯 Dagens mål</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
@@ -1972,13 +2284,13 @@ function openGoal(k = vIso()){ const G = goalFor(k), stepG = state.settings.step
     <div class="why">${G.why.map(x => `<span>${x}</span>`).join('')}</div>
     ${G.tips.length ? `<div style="font-size:14px;margin-top:10px;line-height:1.5">${G.tips.join('<br>')}</div>` : ''}
     ${!G.auto ? `<div class="muted" style="margin-top:10px">Du bruger dine egne mål. Automatisk ville være ${G.autoK} kcal · ${G.autoP} g. <a href="#" style="color:inherit;font-weight:700;text-decoration:underline" onclick="setS('auto',true);render();openGoal('${k}');return false">Brug automatisk</a></div>` : ''}
-    <div class="muted" style="margin-top:10px">Kalorie-ringen er lukket, når du har spist 90–105 % af målet. Protein og skridt, når du har nået målet.</div>
+    <div class="muted" style="margin-top:10px">Cirklen på Home fyldes, jo tættere du kommer på dagens fire mål: Kost (kcal), Bevægelse (30 min), Søvn (dit søvnmål) og Væske (2 l). Kost tæller som nået ved 90–105 % af målet.</div>
     <button class="btn full gray" style="margin-top:14px" onclick="closeSheet();toggleSettings()">Ret dine mål i Indstillinger</button></div>`; }
-/* Fejring (Apple Fitness): første gang alle tre ringe er lukket i dag */
-function ringsClosed(k){ const t = totals(k), G = goalFor(k), H = hOf(k) || {};
-  return t.kcal >= G.kcal * .9 && t.kcal <= G.kcal * 1.05 && t.p >= G.p && (H.steps || 0) >= (state.settings.steps || 8000); }
+/* Fejring (Apple Fitness): første gang hele cirklen er fyldt i dag – alle fire mål nået */
+function ringsClosed(k){ const P = dayProg(k), G = P.G;
+  return P.t.kcal >= G.kcal * .9 && P.t.kcal <= G.kcal * 1.05 && P.move >= 1 && P.sleep >= 1 && P.water >= 1; }
 function celebrate(){ const k = iso(new Date()), d = state.days[k]; if (!d || d.rings || !state.onboarded || !ringsClosed(k)) return;
-  d.rings = true; save(); vibrate([30,50,30,50,60]); confetti(); toastLater('🎉 Alle tre ringe er lukket i dag – flot!'); }
+  d.rings = true; save(); vibrate([30,50,30,50,60]); confetti(); toastLater('🎉 Hele cirklen er fyldt i dag – flot!'); }
 function confetti(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = document.createElement('div'), cols = ['var(--c-food)','var(--c-prot)','var(--c-move)','var(--orange)','var(--c-sleep)'];
   box.className = 'cfx'; box.setAttribute('aria-hidden', 'true');
@@ -1986,14 +2298,6 @@ function confetti(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches)
   document.body.append(box); setTimeout(() => box.remove(), 2600); }
 /* I dag følger døgnet: søvn og check-in om morgenen, mad og træning i løbet af dagen, opsummering om aftenen */
 function dayPhase(k){ const t = iso(new Date()); if (k < t) return 'past'; if (k > t) return 'future'; const h = new Date().getHours(); return h < 11 ? 'morning' : h < 18 ? 'day' : 'evening'; }
-function trainCard(k, d, sch, wd){
-  if (d.done) return `<button class="tdl" onclick="tab='train';trainDay=${wd};render();scrollTo(0,0)">${icoS('check')}<span><b>${sch.title}</b><small>Dagens træning · klaret på ${durOf(k)} min</small></span><i aria-hidden="true">›</i></button>`;
-  return `<button class="hero t-${sch.type}" style="width:100%;text-align:left" onclick="tab='train';trainDay=${wd};render();scrollTo(0,0)">
-      <div class="row between"><span class="big">${sch.e}</span><span class="btn small gray">Start ›</span></div>
-      <div style="font-size:12px;font-weight:600;opacity:.75;margin-top:6px">Dagens træning</div>
-      <h2>${sch.title}</h2><div style="font-size:14px">${sch.sub}</div>
-      ${adjustFor(k) ? `<div class="adj">${adjustFor(k).msg}</div>` : ''}
-    </button>`; }
 function cycleTodayCard(k, ph){
   if (ph) return `<div class="card phase"><div class="row between"><b>${ph.e} ${ph.name} · cyklusdag ${ph.d}</b><button class="btn small gray" onclick="openCycle('${k}')">Cyklus ›</button></div>${cycleBar(ph)}<div style="margin-top:4px">${ph.tip}</div>${ph.more ? `<details class="more"><summary>Læs mere om ${ph.name.toLowerCase().replace(/e?$/, 'en')}</summary><div>${ph.more.split('\n').map(l => esc(l)).join('<br>')}</div></details>` : ''}${k === iso(new Date()) ? periodLine(true) : ''}</div>`;
   return cycOn() && !state.periods.length && !state.hideCycHint && k === iso(new Date()) ? `<div class="card phase"><div class="row between"><b>${icoS('drop')} Følg din cyklus</b><span class="row" style="gap:4px"><button class="btn small gray" onclick="openCycle()">Start ›</button><button class="del" onclick="state.hideCycHint=true;save();render();toast('Du kan altid starte under Indstillinger')" aria-label="Skjul">✕</button></span></div><div class="muted" style="margin-top:6px">Registrér din menstruation, så lærer appen din cykluslængde, dine frugtbare dage og hvornår næste menstruation kommer.</div></div>` : ''; }
@@ -2005,23 +2309,28 @@ function eveCard(k, d, sch){ const t = totals(k), G = goalFor(k), H = hOf(k) || 
   else if (t.p < G.p - 5) todo.push(`<button onclick="openAdd()">${icoS('egg')}<span>${G.p - r0(t.p)} g protein mangler – fx skyr, hytteost eller en shake</span><i>›</i></button>`);
   if (!d.done && !rest && !feelOf(k)) todo.push(`<button onclick="tab='train';render();scrollTo(0,0)">${icoS('dumbbell')}<span>${sch.title} er ikke klaret endnu – en kort version tæller også</span><i>›</i></button>`);
   if (!ciDone(k) && todo.length < 2) todo.push(`<button onclick="openCheckin('${k}')">${icoS('heart')}<span>Hvordan har dagen været? Tjek ind på få sekunder</span><i>›</i></button>`);
-  const head = d.rings ? 'Alle ringe er lukket i dag 🎉' : n === 4 ? 'Sikke en dag – alt er klaret!' : n >= 2 ? 'God dag – du er godt på vej' : 'Hver dag tæller – i morgen er en ny chance';
+  const head = d.rings ? 'Hele cirklen er fyldt i dag 🎉' : n === 4 ? 'Sikke en dag – alt er klaret!' : n >= 2 ? 'God dag – du er godt på vej' : 'Hver dag tæller – i morgen er en ny chance';
   return `<div class="card evec"><div class="evh">${icoS(n >= 2 ? 'sparkle' : 'moon')}<div><b>${head}</b><small>${n} af 4 klaret: mad, protein, skridt og træning</small></div></div>
     ${todo.slice(0, 2).length ? `<div class="evt">${todo.slice(0, 2).join('')}</div>` : ''}
     <button class="slpnext" onclick="openSleepPage('${k}')">${icoS('bed')}<span>Sengetid i aften ca. kl. <b>${clk(bedPlan(k).bed)}</b></span><i aria-hidden="true">›</i></button></div>`; }
 function renderToday(){
-  const k = vIso(), d = day(k), wd = vDate().getDay(), sch = schFor(wd), ph = cyclePhase(k), P = dayPhase(k);
-  const rings = todaySummary(k) + (HKN && (hOf(k) || {}).src ? '' : healthBar(k)), train = trainCard(k, d, sch, wd), ci = checkinCard(k), cid = ciDone(k);
+  const k = vIso(), todayK = iso(new Date()), head = homeHead(k, todayK);
+  if (homeSeg === 'uge') { $('#view').innerHTML = `${head}<div id="hmPanel" role="tabpanel" aria-labelledby="hmt-uge">${homeWeek(k, todayK)}</div>${backupNag()}`; return; }
+  const d = day(k), wd = vDate().getDay(), sch = schFor(wd), ph = cyclePhase(k), P = dayPhase(k);
+  const acts = P === 'future' ? '' : `<div class="hmact"><button class="btn" onclick="openAdd()">${icoS('plus')} Tilføj mad</button><button class="btn gray" onclick="snap()" aria-label="Tag billede af maden">${icoS('camera')}</button><button class="btn gray" onclick="openWeight()" aria-label="Log vægt">${icoS('scale')}</button></div>`;
+  const pulse = `${head}<div id="hmPanel" role="tabpanel" aria-labelledby="hmt-dag">${homeDay(k, todayK)}${acts}<div class="hmwhy"><button onclick="openGoal('${k}')">Hvorfor disse mål? ›</button></div></div>`;
+  const extra = energyRow(k) + (HKN && (hOf(k) || {}).src ? '' : healthBar(k)), sg = k === todayK ? suggestHome(k) : '';
+  const train = homeTrain(k, d, sch, wd), ci = checkinCard(k), cid = ciDone(k);
   const sleep = sleepCard(k, P === 'evening') + noisePill(), after = d.done ? afterCard(k, sch) : '', cyc = cycleTodayCard(k, ph), checks = checkCard(k);
   const work = P === 'past' ? '' : workCard(wd) + suggestCard(wd);
   const order = {
-    morning: [sleep, ci, work, train, rings, after, cyc, checks],
-    day: [rings, cid ? '' : ci, train, after, cid ? ci : '', work, sleep, cyc, checks],
-    evening: [eveCard(k, d, sch), rings, train, checks, sleep, ci, after, cyc, work],
-    past: [rings, train, ci, sleep, after, cyc, checks],
-    future: [work, train, rings, cyc],
+    morning: [sg, sleep, ci, extra, work, train, after, cyc, checks],
+    day: [sg, cid ? '' : ci, train, extra, after, cid ? ci : '', work, sleep, cyc, checks],
+    evening: [eveCard(k, d, sch), sg, train, extra, checks, sleep, ci, after, cyc, work],
+    past: [extra, train, ci, sleep, after, cyc, checks],
+    future: [work, train, cyc],
   }[P];
-  $('#view').innerHTML = `${order.join('')}${backupNag()}`;
+  $('#view').innerHTML = `${pulse}${order.join('')}${backupNag()}`;
 }
 function toggleCheck(id){ const d = day(); d.checks[id] = !d.checks[id]; save(); render(); }
 /* Dagens tjekliste: du vælger selv punkterne – almindelige kosttilskud, gode vaner eller dine egne. Flueben gemmes pr. dag under punktets id */
@@ -2099,28 +2408,73 @@ function foodEntry(f){ return `
           <button class="star ${isFav(f.name)?'on':''}" onclick="event.stopPropagation();toggleFav('${f.id}')" aria-label="Favorit" aria-pressed="${isFav(f.name)}">★</button>
           <button class="del" onclick="event.stopPropagation();delFood('${f.id}')" aria-label="Slet">✕</button>
         </div>`; }
+/* Et forslag til dig (Kost): vælger den ret, der bedst dækker det, du mangler (fibre/grønt, protein) inden for de kalorier, du har tilbage,
+   og som passer til næste måltid. Ting, du allerede har spist i dag, foreslås ikke igen. */
+const SUGG_FOODS = [
+  { e:'🥦', name:'Broccoli, dampet (150 g)', short:'en portion broccoli', kcal:51, p:4.2, c:6, fat:0.6, fib:4.5, why:'fibre, C-vitamin og lidt protein', m:['frokost','aften'] },
+  { e:'🥗', name:'Grøn salat med kikærter', short:'en grøn salat med kikærter', kcal:220, p:9, c:24, fat:8, fib:8, why:'fibre og god mæthed', m:['frokost','aften'] },
+  { e:'🥕', name:'Gulerødder og agurk (200 g)', short:'gulerødder og agurk', kcal:60, p:1.5, c:11, fat:0.4, fib:4, why:'fibre og noget sprødt at tygge på', m:['snack','frokost'] },
+  { e:'🍎', name:'Æble + mandler', short:'et æble med mandler', kcal:100, p:2.5, c:15, fat:5.5, fib:3.6, why:'fibre og stabil energi', m:['snack'] },
+  { e:'🥣', name:'Havregryn med bær og skyr', short:'havregryn med bær og skyr', kcal:330, p:20, c:48, fat:6, fib:7, why:'fibre, protein og langsom energi', m:['morgen'] },
+  { e:'🍞', name:'Rugbrød med æg og tomat', short:'rugbrød med æg og tomat', kcal:260, p:13, c:30, fat:9, fib:6, why:'fibre og protein', m:['frokost','morgen'] },
+  { e:'🥛', name:'Skyr (150 g)', short:'en skyr', kcal:95, p:16, c:6, fat:0.3, fib:0, why:'16 g protein for få kalorier', m:['snack','morgen'] },
+  { e:'🥚', name:'2 kogte æg', short:'2 kogte æg', kcal:150, p:13, c:1, fat:10, fib:0, why:'protein og mæthed', m:['snack','morgen','frokost'] },
+  { e:'🍗', name:'Kyllingebryst med grøntsager', short:'kylling med grøntsager', kcal:300, p:38, c:12, fat:8, fib:5, why:'masser af protein og grønt', m:['aften','frokost'] },
+  { e:'🐟', name:'Laks med grønt (150 g laks)', short:'laks med grønt', kcal:380, p:33, c:8, fat:23, fib:4, why:'protein og omega-3', m:['aften'] },
+  { e:'🥤', name:'Proteinshake', short:'en proteinshake', kcal:120, p:24, c:3, fat:1.5, fib:0, why:'24 g protein på et minut', m:['snack'] },
+];
+function pickSugg(k){
+  const d = state.days[k], t = d ? totals(k) : { kcal:0, p:0, fib:0 }, G = goalFor(k), f = dayFrac(), [slot, ml] = nextMealLbl(k);
+  const left = G.kcal - t.kcal, pL = Math.max(0, G.p - t.p), fL = Math.max(0, 25 - t.fib), eaten = new Set(((d || {}).food || []).map(x => x.name));
+  const wF = fL / 25, wP = pL / G.p, room = left < 150 ? 80 : left + 60;
+  let best = null;
+  SUGG_FOODS.forEach((it, i) => { if (eaten.has(it.name)) return;
+    const sF = wF * Math.min(it.fib, fL) / Math.max(fL, 1), sP = wP * Math.min(it.p, pL) / Math.max(pL, 1);
+    const sc = sF + sP + (it.m.includes(slot) ? .5 : 0) - (it.kcal > room ? 2 : 0) - (f > .8 && it.kcal > 200 ? .3 : 0);
+    if (!best || sc > best.sc) best = { it, i, sc, need: sF >= sP ? 'fib' : 'p', slot, ml, left, pL, fL }; });
+  return best && best.sc > 0 ? best : null; }
+function addSugg(i){ const it = SUGG_FOODS[i], s = nextMealLbl(iso(new Date()))[0]; if (!it) return; if (viewK) setView(null);
+  addMealSlot = s; addFood({ name:it.name, e:it.e, kcal:it.kcal, p:it.p, c:it.c, fat:it.fat, fib:it.fib }); addMealSlot = null; }
+function suggestFood(k){
+  const S = pickSugg(k); if (!S) return '';
+  const { it, i, need, ml, left, pL } = S, kp = `${it.kcal} kcal${it.p >= 5 ? ` og ${r0(it.p)} g protein` : ''}`;
+  const title = left < 0 ? `Noget let${nm()}?` : need === 'fib' ? (isGreen(it) ? `Grønt ${ml}${nm()}?` : `Lidt mere fibre${nm()}?`) : `Mangler du protein${nm()}?`;
+  const why = left < 0 ? `Du er ${fmt(-left)} kcal over dagens mål. ${cap(it.short)} ${ml} mætter uden at fylde meget – ${kp}.`
+    : `${cap(it.short)} ${ml} giver ${it.why} – ${kp}. Du har ${fmt(left)} kcal${pL > 0 ? ` og ${r0(pL)} g protein` : ''} tilbage i dag.`;
+  return sgCard(title, why, [[`Tilføj ${it.short}`, `addSugg(${i})`, 'plus'], ['Se madforslag', "openAdd('plan')"]]); }
+let kzOpen = new Set();
+function kzToggle(id){ kzOpen.has(id) ? kzOpen.delete(id) : kzOpen.add(id); render(); }
 function renderFood(){
-  const k = vIso(), d = day(k), t = totals(k), G = goalFor(k), left = G.kcal - t.kcal;
-  const ic = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const k = vIso(), d = day(k), t = totals(k), G = goalFor(k), left = G.kcal - t.kcal, todayK = iso(new Date());
+  const cg = Math.max(1, Math.round((G.kcal - G.p*4 - G.kcal*.3) / 4)), fg = Math.round(G.kcal * .3 / 9);
+  const mac = (l, col, v, g) => `<div style="--c:var(--${col})"><div class="n"><i></i>${l}</div><div class="v"><b>${r0(v)}</b><span> / ${g} g</span></div><div class="br" role="progressbar" aria-label="${l}" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${r0(v)}"><i style="width:${Math.min(100, v/g*100)}%"></i></div></div>`;
+  const tool = (ic, l, on, aria) => `<button onclick="${on}"${aria ? ` aria-label="${aria}"` : ''}>${icoS(ic)}${l}</button>`;
+  const kc = t.c*4 + t.fat*9 + t.p*4 || 1;
+  const meals = MEALS.map(([id, name]) => { const fs = d.food.filter(f => mealOf(f) === id), sum = fs.reduce((a,f) => a + f.kcal, 0), open = kzOpen.has(id);
+    const art = `<svg class="mart" viewBox="0 0 64 52" aria-hidden="true"><use href="#m-${id}"/></svg>`;
+    if (!fs.length) return `<div class="kzm"><button class="kzrow" onclick="openAdd(null,'${id}')" aria-label="Tilføj til ${name.toLowerCase()}">${art}<span class="t"><b>${name}</b><span class="add">Tilføj dit måltid</span></span><span class="k plus" aria-hidden="true">+</span><span></span></button></div>`;
+    return `<div class="kzm${open ? ' open' : ''}"><button class="kzrow" onclick="kzToggle('${id}')" aria-expanded="${open}" aria-controls="kz-${id}" aria-label="${name}: ${fs.length} ting, ${fmt(sum)} kcal">${art}<span class="t"><b>${name}</b><span>${esc(fs.map(f => f.name).join(', '))}</span></span><span class="k">${fmt(sum)} kcal</span><svg class="ico ch" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      ${open ? `<div class="kzbody" id="kz-${id}"><div class="list">${fs.map(foodEntry).join('')}</div><div class="kzacts"><button class="btn small" onclick="openAdd(null,'${id}')">${icoS('plus')} Tilføj til ${name.toLowerCase()}</button><button class="btn small gray" onclick="openMealMenu('${id}')">${icoS('more')} Flyt eller gem</button></div></div>` : ''}</div>`; }).join('');
+  const yf = yesterdayFood().length;
   $('#view').innerHTML = `
-    <div class="searchbar"><button onclick="openAdd('search')">${ic('search')}Søg efter mad</button>
-      <button class="ib" onclick="openScan()" aria-label="Scan stregkode">${ic('barcode')}</button>
-      <button class="ib" onclick="snap()" aria-label="Tag billede af maden">${ic('camera')}</button></div>
-    <div class="fchips"><button onclick="openAdd('plan')">⚡ Fra min plan</button><button onclick="openAdd('fav')">⭐ Mine</button><button onclick="openAdd('custom')">✏️ Skriv selv</button></div>
-    <div class="card">
-      <div class="eq"><div><b>${fmt(G.kcal)}</b><span>Mål</span></div><i>−</i><div><b>${fmt(t.kcal)}</b><span>Mad</span></div><i>=</i>
-        <div class="left ${left < 0 ? 'over' : ''}"><b>${fmt(left)}</b><span>${left < 0 ? 'kcal over' : 'Tilbage'}</span></div></div>
-      <div class="stat"><div class="row between"><span>💪 ${r0(t.p)} af ${G.p} g protein</span><b>${t.p >= G.p ? '✓' : r0(G.p - t.p) + ' g mangler'}</b></div><div class="bar"><div style="width:${Math.min(100,t.p/G.p*100)}%;background:var(--c-prot)"></div></div></div>
-      ${macroBlock(t)}
-    </div>
-    ${MEALS.map(([id, name, e]) => { const fs = d.food.filter(f => mealOf(f) === id), kc = fs.reduce((a,f) => a + f.kcal, 0);
-      return `<div class="card meal"><div class="mh"><h2>${e} ${name}</h2>${fs.length ? `<span class="k">${fmt(kc)} kcal</span><button class="mmore" onclick="openMealMenu('${id}')" aria-label="Flyt eller gem ${name.toLowerCase()}">${ic('more')}</button>` : ''}<button class="madd" onclick="openAdd(null,'${id}')" aria-label="Tilføj til ${name.toLowerCase()}">${ic('plus')}</button></div>
-        ${fs.length ? `<div class="list">${fs.map(foodEntry).join('')}</div>` : `<div class="empty">${!viewK && id === 'morgen' && !d.food.length ? 'Intet logget endnu. Start med din kefir-skål ☀️' : 'Intet logget'}</div>`}</div>`; }).join('')}
-    ${yesterdayFood().length || d.food.length > 1 ? `<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
-      ${yesterdayFood().length ? `<button class="btn small gray" onclick="copyYesterday()">📋 ${viewK ? 'Kopiér dagen før' : 'Kopiér i går'} (${yesterdayFood().length})</button>` : ''}
-      ${d.food.length > 1 ? `<button class="btn small gray" onclick="saveMeal(day().food)">💾 Gem dagen som måltid</button>` : ''}
+    <div class="kzlbl">Dagens energi</div>
+    <div class="kzbig"><b>${fmt(t.kcal)}</b><span>kcal</span></div>
+    <div class="kzgoal"><button onclick="openGoal('${k}')" aria-label="Dit mål er ${fmt(G.kcal)} kcal – se hvorfor">Dit mål · ${fmt(G.kcal)} kcal<i aria-hidden="true">›</i></button><span class="${left < 0 ? 'over' : ''}">${left < 0 ? `${fmt(-left)} kcal over` : `${fmt(left)} kcal tilbage`}</span></div>
+    <div class="kzbar" role="progressbar" aria-label="Kalorier" aria-valuemin="0" aria-valuemax="${G.kcal}" aria-valuenow="${r0(t.kcal)}" style="--c:${left < 0 ? 'var(--red)' : 'var(--tc)'}"><i style="width:${Math.min(100, t.kcal / G.kcal * 100)}%"></i></div>
+    <div class="kzmac">${mac('Protein', 'sage', t.p, G.p)}${mac('Kulhydrat', 'sand', t.c, cg)}${mac('Fedt', 'dblue', t.fat, fg)}</div>
+    <div class="kzfib"><span>Fibre ${r0(t.fib)} / 25 g</span><span class="br" aria-hidden="true"><i style="width:${Math.min(100, t.fib/25*100)}%"></i></span><span>${t.fib >= 25 ? '✓' : `${r0(25 - t.fib)} g mangler`}</span></div>
+    ${t.miss ? `<div class="kztip">${icoS('warning')}<span>${t.miss} ting mangler tal for kulhydrat/fedt/fibre (fx egne tal).</span></div>` : ''}
+    ${t.kcal > 300 && t.fat*9/kc > .4 ? `<div class="kztip">${icoS('bulb')}<span>Meget fedt i dag – vælg magert protein og mere grønt til næste måltid.</span></div>` : ''}
+    <button class="btn full" onclick="openAdd()">${icoS('plus')} Tilføj mad</button>
+    <div class="kztools">${tool('barcode', 'Scan', 'openScan()', 'Scan stregkode')}${tool('camera', 'Foto', 'snap()', 'Tag billede af maden')}${tool('bolt', 'Madplan', "openAdd('plan')", 'Fra min madplan')}${tool('star', 'Mine', "openAdd('fav')", 'Mine favoritter')}${tool('pencil', 'Skriv', "openAdd('custom')", 'Skriv selv')}</div>
+    <h2 class="h2s">Dine måltider</h2>
+    <div class="kzmeals">${meals}</div>
+    ${yf || d.food.length > 1 ? `<div class="kzmore">
+      ${yf ? `<button class="btn small gray" onclick="copyYesterday()">${icoS('sync')} ${viewK ? 'Kopiér dagen før' : 'Kopiér i går'} (${yf})</button>` : ''}
+      ${d.food.length > 1 ? `<button class="btn small gray" onclick="saveMeal(day().food)">${icoS('save')} Gem dagen som måltid</button>` : ''}
     </div>` : ''}
-    ${d.food.length ? '<div class="muted" style="margin-bottom:12px">Tryk på en ret for at flytte den til et andet måltid. Tryk ★ for at gemme den som favorit.</div>' : ''}`;
+    ${d.food.length ? '<div class="muted" style="margin:0 0 16px;font-size:13px">Tryk på et måltid for at se det. Tryk på en ret for at flytte den, og ★ for at gemme den som favorit.</div>' : ''}
+    ${k === todayK ? suggestFood(k) : ''}`;
 }
 function delFood(id){ const d = day(), i = d.food.findIndex(f => f.id === id); if (i < 0) return; const [f] = d.food.splice(i, 1); save(); render();
   toast(`${f.name} slettet`, () => { d.food.splice(i, 0, f); save(); render(); }); }
@@ -2491,49 +2845,103 @@ function figure(id){
 }
 function full(o){ const r = Object.assign({}, o); r.kr = r.kr || r.kl; r.fr = r.fr || r.fl; r.er = r.er || r.el; r.hr = r.hr || r.hl; return r; }
 
+/* Træning (nyt udtryk): Dagens pas øverst med én tydelig handling. Øvelser, timer og sæt-logning ligger under »Se øvelser«
+   og åbner af sig selv, når passet er i gang. Derefter ugens pas, seneste aktiviteter og et forslag. */
+let trShow = null, trShowK = null;
+const TR_ICO = { str:'dumbbell', walk:'walk', run:'run', row:'row', rest:'yoga' };
+function trToggle(key, v){ trShowK = key; trShow = v; render(); if (v) setTimeout(() => { const e = $('#trEx'); e && e.scrollIntoView({ behavior:'smooth', block:'start' }); }, 30); }
+function trSegsFor(key, sch, w, adj){ return sch.type === 'rest' ? STRETCHES : adj && adj.segs ? adj.segs : adj && adj.factor ? scaleSegs(segsFor(srcFor(trainDay), w), adj.factor) : segsFor(srcFor(trainDay), w); }
+function startTrain(key){
+  const sch = schFor(trainDay), w0 = weekInfo(), adj = adjustFor(key), w = adj && adj.lighter ? Object.assign({}, w0, { sets: Math.min(2, w0.sets) }) : w0;
+  trShowK = key; trShow = true;
+  if (sch.type === 'str') { const d = day(key); if (!d.start && key === iso(new Date())) { d.start = Date.now(); save(); } openEx = sch.ids[0]; render(); }
+  else startTimer(trSegsFor(key, sch, w, adj), key);
+  setTimeout(() => { const e = $('#trEx'); e && e.scrollIntoView({ behavior:'smooth', block:'start' }); }, 30); }
+function trWeek(key, todayK){
+  const order = [1,2,3,4,5,6,0], ks = order.map(wd => keyForWeekday(wd));
+  const plan = order.filter(wd => schFor(wd).type !== 'rest'), done = order.filter(wd => (state.days[keyForWeekday(wd)] || {}).done).length;
+  const btns = order.map((wd, i) => { const k = ks[i], sch = schFor(wd), dd = state.days[k] || {}, rest = sch.type === 'rest';
+    const st = dd.done ? 'done' : rest ? 'dot' : k === todayK ? 'now' : 'plan', miss = !dd.done && !rest && k < todayK;
+    const inner = dd.done ? icoS('check') : rest ? '' : icoS(TR_ICO[sch.type] || 'walk');
+    return `<button class="${k === todayK ? 't' : ''} ${k === key ? 'sel' : ''}" onclick="setView('${k}')" ${k === key ? 'aria-current="date"' : ''} aria-label="${DAYNAMES[wd]}: ${esc(sch.title)}${dd.done ? ' – klaret' : miss ? ' – ikke klaret' : ''}"><span aria-hidden="true">${SHORT[i]}</span><span class="s ${st}" aria-hidden="true"${miss ? ' style="opacity:.45"' : ''}>${inner}</span></button>`; }).join('');
+  return `<h2 class="h2s">Din træningsuge<button onclick="goTab('week','uge')">Se plan</button></h2>
+    <div class="trwk">${btns}</div>
+    <div class="trprog"><b>${done}</b> af ${plan.length} pas gennemført</div>
+    <div class="trbar" role="progressbar" aria-label="Ugens pas" aria-valuemin="0" aria-valuemax="${plan.length}" aria-valuenow="${done}"><i style="width:${plan.length ? Math.min(100, done / plan.length * 100) : 0}%"></i></div>`; }
+function trRecent(key, todayK){
+  const rows = [];
+  for (let i = 0; i < 14 && rows.length < 6; i++) { const k = iso(addDays(new Date(), -i)), dd = state.days[k]; if (!dd) continue; const w = curWeight(k);
+    if (dd.done) { const sch = schForKey(k); rows.push({ k, ic: TR_ICO[sch.type] || 'walk', t: sch.title, min: durOf(k), on: `openSummary('${k}')` }); }
+    (dd.extra || []).forEach(x => { const a = ACT[x.t] || ACT.other; rows.push({ k, ic: { walk:'walk', run:'run', bike:'bike', row:'row', swim:'swim', dance:'dance', yoga:'yoga', str:'dumbbell' }[x.t] || 'flame', t: a.n, min: x.min, kc: burnOf(x, w), on: `setView('${k}')` }); }); }
+  const list = rows.slice(0, 3).map(r => `<button class="r" onclick="${r.on}" aria-label="${esc(r.t)}, ${relDay(r.k).toLowerCase()}, ${r.min} minutter">${icoS(r.ic)}<span><b>${esc(r.t)}</b><small>${cap(relDay(r.k))}${r.kc ? ` · ${r.kc} kcal` : ''}</small></span><span class="k">${r.min} min</span><svg class="ico ch" aria-hidden="true"><use href="#i-chev"/></svg></button>`).join('');
+  const xs = extrasOf(key), tot = xs.reduce((a, x) => a + burnOf(x, curWeight(key)), 0), fut = key > todayK;
+  return `<hr class="trsep"><h2 class="h2s">Seneste aktiviteter</h2>
+    <div class="trrec">${list || '<div class="none">Ingen aktiviteter de sidste 14 dage endnu. Dit første pas dukker op her.</div>'}</div>
+    ${xs.length ? `<div class="muted" style="font-size:13px;margin:8px 0 0">Ekstra aktivitet ${key === todayK ? 'i dag' : 'denne dag'} ≈ ${tot} kcal · ca. halvdelen er lagt oveni dagens mål.</div>` : ''}
+    <button class="trreg" onclick="${fut ? 'openPlus()' : `openMoreTrain('${key}')`}" style="margin-top:12px">${icoS('plus')} ${fut ? 'Tilføj et ekstra pas' : 'Registrér en aktivitet'}</button>`; }
+function suggestTrain(key, sch, d){
+  const h = new Date().getHours(), S = sleepOf(key), wl = lit(((state.days[key] || {}).water || 0) * .25);
+  if (d.done) { const A = AFTER[sch.type], food = A ? A.food.replace(/^\S+\s/, '') : 'Spis protein og drik vand inden for et par timer.';
+    return sgCard(`Godt klaret${nm()}!`, `${food} Husk også væske – du har drukket ${wl} l i dag.`, [['Tilføj et glas vand', 'addWater()', 'plus'], ['Se madforslag', "goTab('food')"]]); }
+  if (sch.type === 'rest') { const am = activeMin(key), left = Math.max(0, 30 - am);
+    return left && h < 21 ? sgCard(`En rolig gåtur${nm()}?`, `På en hviledag er 20–30 minutters rolig gang god restitution – ${am ? `du mangler ${left} minutter` : 'det giver også dine 30 minutter'} til dit bevægelsesmål.`, [['Registrér en gåtur', `openMoreTrain('${key}')`, 'plus']])
+      : sgCard(`Godt hvilet${nm()}`, 'Musklerne bygges op mellem passene. Spis protein til aftensmaden, og gå i seng til tiden.', [['Se søvnplan', `openSleepPage('${key}')`]]); }
+  if (h >= 19) return sgCard(`Kort tid i dag${nm()}?`, 'Et kort pas er bedre end intet. Byt til en let gåtur eller stræk, eller flyt passet til en anden dag i ugen.', [['Skift pas', 'openSwap()']]);
+  if (S && S.min < sleepGoal() * .85) return sgCard(`Tag den lidt lettere${nm()}`, `Du sov ${hm(S.min)} i nat. Fokusér på god teknik og rolig vejrtrækning – og gå tidligere i seng i aften.`, [['Skift pas', 'openSwap()'], ['Se søvnplan', `openSleepPage('${key}')`]]);
+  return sgCard(`Lidt energi før træning${nm()}?`, `En banan eller en skyr 1 time før giver kræfter til passet. Drik et glas vand – du har drukket ${wl} l i dag.`, [['Tilføj et glas vand', 'addWater()', 'plus'], ['Se madforslag', "goTab('food')"]]); }
 function renderTrain(){
   const todayK = iso(new Date()), key = keyForWeekday(trainDay), d = state.days[key] || { sets:{}, done:false }, future = key > todayK, sch = schFor(trainDay), w0 = weekInfo(), moved = srcFor(trainDay) !== trainDay, adj = adjustFor(key);
   const w = adj && adj.lighter ? Object.assign({}, w0, { sets: Math.min(2, w0.sets) }) : w0;
-  const order = [1,2,3,4,5,6,0];
+  const str = sch.type === 'str', rest = adj && adj.rest && !d.done, segs = str ? null : trSegsFor(key, sch, w, adj);
+  const nEx = str ? sch.ids.filter(id => !isWarm(id)).length : 0, mins = str ? (/ca\.\s*(\d+)\s*min/.exec(sch.sub) || [])[1] || durOf(key) : Math.round(segs.reduce((a, x) => a + x[1], 0) / 60);
+  const meta = str ? `${mins} min · ${nEx} øvelser` : `${mins} min${segs.length > 1 ? ` · ${segs.length} trin` : ''}`;
+  const eq = str ? (eqOf(trainDay).haand && state.settings.eq.pref.strength !== 'krop' ? ['p-dumbbell', 'Håndvægte'] : ['p-yoga', 'Kropsvægt']) : sch.type === 'rest' ? ['p-yoga', 'Måtte'] : ['p-move', sch.type === 'run' ? 'Udenfor' : walkLabel(trainDay)];
+  const note = str ? w.note : sch.sub, art = str ? 'm-dumbbell' : sch.type === 'rest' ? 'm-yoga' : 'm-run';
+  const tActive = timer.segs.length && timer.key === key, started = !d.done && (d.start || tActive || Object.values(d.sets || {}).some(a => (a || []).some(Boolean)));
+  const show = trShowK === key && trShow != null ? trShow : !!started;
   let html = `${key === todayK && !ciDone(key) ? `<button class="slpnext cipr" onclick="openCheckin('${key}')">${icoS('heart')}<span><b>Tjek ind først</b> – så passer træningen til din dagsform</span><i aria-hidden="true">›</i></button>` : ''}
-    <div class="hero t-${sch.type}"><div class="big">${sch.e}</div><h2>${sch.title}</h2><div style="font-size:14px">${DAYNAMES[trainDay]} · ${sch.sub}</div>
-      ${moved ? `<div class="moved">⇄ Ændret denne uge · planen var ${SCHEDULE[trainDay].e} ${SCHEDULE[trainDay].title}</div>` : ''}
-      ${adj ? `<div class="adj">${adj.msg}${adj.covered && !d.done && !future ? `<div><button class="btn small" style="margin-top:6px" onclick="setDone('${key}',true)">✓ Marker som klaret</button></div>` : ''}</div>` : ''}
-      <button class="btn small swapbtn" onclick="openSwap()">🔄 ${moved ? 'Ændr' : 'Byt dag'}</button></div>`;
-  const more = future ? `<button class="btn small ghost" style="width:100%" onclick="openPlus()">＋ Tilføj et ekstra pas</button>` : extraCard(key);
-  if (adj && adj.rest && !d.done) { $('#view').innerHTML = html + `<div class="card"><h2>🛌 Hvil i dag</h2><div style="font-size:14px">Ingen sæt og ingen timer i dag. Vil du gerne tage træningen senere på ugen, kan du flytte den.</div>
-    <button class="btn small ghost" style="margin-top:10px" onclick="openSwap()">🔄 Flyt ${sch.title.toLowerCase()} til en anden dag</button></div>${plusCards(key)}${more}`; return; }
-
-  if (sch.type === 'str') {
+    <section class="trh" aria-label="Dagens pas"><div class="l">Dagens pas</div><h2>${esc(sch.title)}</h2>
+      <div class="trrw"><div><div class="m">${meta}</div><div class="eqp"><svg class="ico" aria-hidden="true"><use href="#${eq[0]}"/></svg>${eq[1]}</div></div>
+      <svg class="tart" viewBox="0 0 120 90" aria-hidden="true"><use href="#${art}"/></svg></div>
+      <div class="nt">${note}</div>
+      ${moved ? `<div class="moved">⇄ Ændret denne uge · planen var ${SCHEDULE[trainDay].title}</div>` : ''}
+      ${adj ? `<div class="adj">${adj.msg}${adj.covered && !d.done && !future ? `<div><button class="btn small" style="margin-top:6px" onclick="setDone('${key}',true)">✓ Marker som klaret</button></div>` : ''}</div>` : ''}</section>`;
+  const cta = future ? '' : d.done ? `<button class="btn full" onclick="openSummary('${key}')">${icoS('trophy')} Se opsummering</button>`
+    : rest ? '' : started ? (show ? '' : `<button class="btn full" onclick="trToggle('${key}',true)">${icoS('play')} Fortsæt træning</button>`)
+    : key < todayK ? `<button class="btn full" onclick="setDone('${key}',true)">${icoS('check')} Marker som gennemført</button>`
+    : `<button class="btn full" onclick="startTrain('${key}')">${icoS('play')} ${sch.type === 'rest' ? 'Start stræk' : 'Start træning'}</button>`;
+  html += `${cta}<div class="trlinks"><button onclick="trToggle('${key}',${!show})" aria-expanded="${show}" aria-controls="trEx">${show ? (str ? 'Skjul øvelser' : 'Skjul timer og trin') : str ? 'Se øvelser' : 'Se timer og trin'} ${icoS(show ? 'chev' : 'arrow-r')}</button><button onclick="openSwap()">${moved ? 'Ændr pas' : 'Skift pas'} ${icoS('sync')}</button></div>`;
+  let ex = '';
+  if (rest) ex = `<div class="card"><h2>Hvil i dag</h2><div style="font-size:14px">Ingen sæt og ingen timer i dag. Vil du gerne tage træningen senere på ugen, kan du flytte den.</div>
+    <button class="btn small ghost" style="margin-top:10px" onclick="openSwap()">${icoS('sync')} Flyt ${sch.title.toLowerCase()} til en anden dag</button></div>`;
+  else if (str) {
     const ids = sch.ids, need = id => isWarm(id) ? 1 : w.sets;
     const tot = ids.reduce((a, id) => a + need(id), 0), dn = ids.reduce((a, id) => a + Math.min((d.sets[id] || []).filter(Boolean).length, need(id)), 0);
     const el = d.dur || (d.start && key === todayK ? Math.round((Date.now() - d.start)/60000) : 0);
-    html += `<div class="card wprog"><div class="row between"><b>${w.title}</b><span class="muted"><b>${dn}</b> af ${tot} sæt${el ? ` · <svg class="ico"><use href="#i-clock"/></svg> ${el} min` : ''}</span></div>
+    ex += `<div class="card wprog"><div class="row between"><b>${w.title}</b><span class="muted"><b>${dn}</b> af ${tot} sæt${el ? ` · <svg class="ico"><use href="#i-clock"/></svg> ${el} min` : ''}</span></div>
       <div class="bar"><div style="width:${tot ? dn/tot*100 : 0}%"></div></div>
       <div style="font-size:14px;margin-top:8px">${w.note} Pause 60 sek. mellem sæt – timeren starter automatisk.</div></div>`;
     ids.forEach((id, i) => {
-      const ex = EX[id], sets = isWarm(id) ? 1 : w.sets, got = (d.sets[id] || []);
+      const e = EX[id], sets = isWarm(id) ? 1 : w.sets, got = (d.sets[id] || []);
       const done = got.filter(Boolean).length >= sets;
-      html += `<div class="ex ${sch.prog} ${openEx===id?'open':''} ${done?'done':''}">
-        <button class="top" onclick="openEx=openEx==='${id}'?null:'${id}';render()"><span class="num">${done ? '✓' : i}</span><span class="t"><b>${ex.name}</b><span>${isWarm(id) ? ex.reps : sets + ' × ' + ex.reps}${ex.db ? ' · 🏋️ håndvægt' : ' · 🧘 måtte'}</span></span><span class="chev">›</span></button>
-        ${openEx===id ? `<div class="body"><div class="fig">${figure(id)}</div><ul>${ex.tips.map(t => `<li>${t}</li>`).join('')}</ul>${ex.time ? `<button class="btn small ghost" onclick="exTimer('${id}')">⏱️ Start ${fmtT(ex.time)}</button>` : ''}</div>` : ''}
+      ex += `<div class="ex ${sch.prog} ${openEx===id?'open':''} ${done?'done':''}">
+        <button class="top" onclick="openEx=openEx==='${id}'?null:'${id}';render()" aria-expanded="${openEx===id}"><span class="num">${done ? '✓' : i}</span><span class="t"><b>${e.name}</b><span>${isWarm(id) ? e.reps : sets + ' × ' + e.reps}${e.db ? ' · 🏋️ håndvægt' : ' · 🧘 måtte'}</span></span><span class="chev">›</span></button>
+        ${openEx===id ? `<div class="body"><div class="fig">${figure(id)}</div><ul>${e.tips.map(t => `<li>${t}</li>`).join('')}</ul>${e.time ? `<button class="btn small ghost" onclick="exTimer('${id}')">⏱️ Start ${fmtT(e.time)}</button>` : ''}</div>` : ''}
         ${openEx===id || got.some(Boolean) ? logRow(key, id) : ''}
-        <div class="sets">${Array.from({length:sets}, (_,s) => `<button class="set ${got[s]?'on':''}" onclick="tapSet('${key}','${id}',${s},${sets})">${got[s] ? '✓' : s+1}</button>`).join('')}<span class="lbl">${isWarm(id) ? 'tryk når du er varm' : 'tryk efter hvert sæt'}</span></div>
+        <div class="sets">${Array.from({length:sets}, (_,s) => `<button class="set ${got[s]?'on':''}" onclick="tapSet('${key}','${id}',${s},${sets})" aria-label="Sæt ${s+1}${got[s] ? ' – klaret' : ''}">${got[s] ? '✓' : s+1}</button>`).join('')}<span class="lbl">${isWarm(id) ? 'tryk når du er varm' : 'tryk efter hvert sæt'}</span></div>
       </div>`;
     });
-    if (sch.prog === 'B') html += `<div class="card"><b>🚶‍♀️ Bagefter: rolig gåtur 30 min</b><div class="muted">${walkLabel(trainDay) === 'Gangbånd' ? 'På gangbåndet.' : 'Udenfor.'}</div></div>`;
-    if (!eqOf(trainDay).haand && sch.prog === 'B') html += `<div class="card"><b>Uden håndvægte</b><div class="muted">Curl og rækker med vægt: brug vandflasker eller en rygsæk med bøger.</div></div>`;
-  } else if (sch.type === 'rest') {
-    html += timerCard(STRETCHES, 'Stræk-program', key);
+    if (sch.prog === 'B') ex += `<div class="card"><b>🚶‍♀️ Bagefter: rolig gåtur 30 min</b><div class="muted">${walkLabel(trainDay) === 'Gangbånd' ? 'På gangbåndet.' : 'Udenfor.'}</div></div>`;
+    if (!eqOf(trainDay).haand && sch.prog === 'B') ex += `<div class="card"><b>Uden håndvægte</b><div class="muted">Curl og rækker med vægt: brug vandflasker eller en rygsæk med bøger.</div></div>`;
   } else {
-    html += timerCard(adj && adj.segs ? adj.segs : adj && adj.factor ? scaleSegs(segsFor(srcFor(trainDay), w), adj.factor) : segsFor(srcFor(trainDay), w), adj && adj.segs ? 'Tilpasset timer' : adj && adj.factor ? 'Forkortet timer' : 'Timer', key);
-    if (srcFor(trainDay) === 6) html += `<div class="card"><b>❄️ Vinter</b><div style="font-size:14px">Mørkt, glat eller meget koldt? Lav samme intervaller ${walkLabel(trainDay) === 'Gangbånd' ? 'på gangbåndet' : 'indendørs'}. Husk refleks og lys udenfor.</div></div>`;
+    ex += timerCard(segs, sch.type === 'rest' ? 'Stræk-program' : adj && adj.segs ? 'Tilpasset timer' : adj && adj.factor ? 'Forkortet timer' : 'Timer', key);
+    if (srcFor(trainDay) === 6) ex += `<div class="card"><b>❄️ Vinter</b><div style="font-size:14px">Mørkt, glat eller meget koldt? Lav samme intervaller ${walkLabel(trainDay) === 'Gangbånd' ? 'på gangbåndet' : 'indendørs'}. Husk refleks og lys udenfor.</div></div>`;
   }
-  html += plusCards(key);
-  if (!future) html += d.done
-    ? `<button class="btn full ghost" style="margin-bottom:8px" onclick="openSummary('${key}')"><svg class="ico"><use href="#i-trophy"/></svg> Se opsummering</button><button class="btn full gray" onclick="setDone('${key}',false)">✅ Gennemført – fortryd</button>`
-    : `<button class="btn full" onclick="setDone('${key}',true)">Marker dagens træning som gennemført</button>`;
-  html += `<div style="margin-top:12px">${more}</div>`;
+  if (!future && !rest) ex += d.done
+    ? `<button class="btn full gray" onclick="setDone('${key}',false)">${icoS('check')} Gennemført – fortryd</button>`
+    : `<button class="btn full gray" onclick="setDone('${key}',true)">Marker dagens træning som gennemført</button>`;
+  html += `<div class="trex" id="trEx"${show ? '' : ' hidden'}>${ex}</div>${plusCards(key)}`;
+  html += trWeek(key, todayK) + trRecent(key, todayK) + (key === todayK ? suggestTrain(key, sch, d) : '');
   $('#view').innerHTML = html;
   if (timer.run && timer.key && timer.key.indexOf(key) === 0) tickUI();
 }
@@ -2862,13 +3270,6 @@ function addExtra(){
 }
 function delExtra(id){ const d = day(exKey), i = (d.extra || []).findIndex(x => x.id === id); if (i < 0) return; const [x] = d.extra.splice(i, 1); save(); render(); drawExtra();
   toast(`${(ACT[x.t]||ACT.other).n} slettet`, () => { d.extra.splice(i, 0, x); save(); render(); if ($('#overlay .sheet')) drawExtra(); }); }
-function extraCard(k){
-  const xs = extrasOf(k), w = curWeight(k), tot = xs.reduce((a,x) => a + burnOf(x, w), 0);
-  return `<div class="card"><div class="row between"><h2 style="margin:0">➕ Ekstra aktivitet</h2><button class="btn small ghost" onclick="openMoreTrain('${k}')">＋ Tilføj</button></div>
-    ${xs.length ? `<div style="margin-top:8px">${xs.map(x => `<div class="entry"><div class="thumb">${(ACT[x.t]||ACT.other).e}</div><div class="t"><b>${(ACT[x.t]||ACT.other).n} · ${x.min} min</b><span class="muted">${x.time || ''} · ${INTENS.find(i => i[1]===x.i)[0].toLowerCase()}</span></div><div class="k">${burnOf(x, w)} kcal</div></div>`).join('')}
-      <div class="muted">I alt ≈ ${tot} kcal · ca. halvdelen er lagt oveni dagens mål.</div></div>`
-    : `<div class="muted" style="margin-top:6px">Har du gået en tur, cyklet eller andet ud over planen? Log det her.</div>`}</div>`;
-}
 /* Ét + på Træning: log noget, du har lavet, eller læg et ekstra pas fra planen oveni */
 function openMoreTrain(k){
   const o = (e, t, s, f) => `<button class="opt" onclick="${f}"><span class="e">${e}</span><span class="t"><b>${t}</b><span>${s}</span></span><span class="plus">›</span></button>`;
@@ -3175,7 +3576,7 @@ function moodWeekCard(){
     const mv = m.mood || (S ? Math.max(1, Math.min(5, Math.round(3 + 2 * S.v))) : 0); if (!m.mood && S) som = true;
     return `<div class="d"><b>${SHORT[i]}</b><span class="e">${m.energy ? levelIcon(m.energy) : '·'}</span><span>${m.sleep ? levelIcon(m.sleep) : '·'}</span><span>${mv ? levelIcon(mv) : '·'}</span>${m.cold ? '❄' : ''}</div>`; }).join('');
   const P = moodPatterns();
-  const pats = P.n < 7 ? `<div class="muted">Check ind under »Hvordan har du det i dag?« på I dag. Efter 7 dage finder appen dine personlige mønstre (${P.n} af 7 dage).</div>`
+  const pats = P.n < 7 ? `<div class="muted">Check ind under »Hvordan har du det i dag?« på Home. Efter 7 dage finder appen dine personlige mønstre (${P.n} af 7 dage).</div>`
     : P.list.length || P.cyc ? `<div class="mwhy">${P.list.slice(0, 4).map(x => `<div class="f ${x.dd > 0 ? 'pos' : ''}">${icoS(x.ic)}<div>${x.txt}</div></div>`).join('')}${P.cyc ? `<div class="f pos">${icoS('moon')}<div>${P.cyc}</div></div>` : ''}</div>
       <div class="muted" style="font-size:11px;margin-top:8px">Sammenhænge i dine egne data fra de sidste 60 dage – ikke nødvendigvis årsager.</div>`
     : '<div class="muted">Ingen tydelige mønstre endnu – bliv ved med at checke ind.</div>';
@@ -4360,39 +4761,63 @@ const DG_LOG = [
   'iPhone-appen henter mere fra Apple Watch: aktivitetsringe, etager, dagslys, mindfulness, hvileenergi, vejrtrækning, iltmætning og sindstilstand vises under Sundhed. Hvert træningspas viser maks-puls, stigning, anstrengelse og tid i pulszoner',
   'Søvn har et nyt kort, »Nattens målinger«, der holder puls, pulsvariation, vejrtrækning, iltmætning og håndledstemperatur op mod dit eget normale område og advarer, når to eller flere ligger uden for',
   'Fremgang har nye kort i iPhone-appen: »Træningsbelastning« under Uge og »Kondition og puls« og »Kropssammensætning« under Krop. De vises kun, når der er data fra Sundhed',
-  'Dagslys, mindfulness, sindstilstand og symptomer fra Sundhed indgår nu i forklaringerne under Søvn og Trivsel, og symptomerne vises på cyklusdagen. Den målte hvileenergi fra Apple Watch bruges i energiregnskabet',
+  'Dagslys, mindfulness, sindstilstand og symptomer fra Sundhed indgår nu i forklaringerne under Søvn og Trivsel, og symptomerne vises på cyklusdagen. Den målte hvileenergi fra Apple Watch bruges i energiregnskabet',,
+  'Nyt udtryk og nyt logo: varm mørk/creme baggrund, serif-overskrifter med punktum og fire kategorifarver fra logoet (Kost terrakotta, Bevægelse salvie, Søvn creme, Væske støvblå). »I dag« hedder nu »Home« med Ugepulsen: skift mellem Dag (en cirkel, hvor hvert mål fyldes op) og Uge (ugens syv dage og ugens tal). Introduktionen spørger »Hvad vil du fokusere på?«. Kost og Træning har nyt layout med illustrationer, og Home, Kost og Træning giver »Et forslag til dig« ud fra dagens tal',
 ];
 const DG_RULES = [
-  'Ikoner kommer fra sprite-biblioteket: <svg class="ico"><use href="#i-navn"/></svg>. Ingen emojis i ny UI.',
+  'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
   'Farver hentes fra tokens (var(--teal), var(--ink) osv.), ikke fra hex-værdier.',
-  'Én primær knap pr. skærm (.btn.full). Sekundære knapper bruger .gray.',
+  'Kategorifarverne fra logoet bruges altid til det samme: Kost var(--tc), Bevægelse var(--sage), Søvn var(--sand), Væske var(--dblue). Spor bruger *-t, ikoner på spor *-d.',
+  'Overskrifter på skærme, kort og forslag er serif (var(--serif)) – skærmtitler slutter med punktum (»Kost.«). Brødtekst, tal og knapper bruger systemfonten.',
+  'Fyld betyder fremskridt: jo mere et felt er fyldt, jo tættere er du på målet, og helt fyldt er nået.',
+  'Én primær knap pr. skærm (.btn.full). Sekundære knapper bruger .gray, og links er terrakotta med en pil.',
+  '»Et forslag til dig« giver ét konkret råd ad gangen ud fra dagens tal og har højst to handlinger.',
+  'Nye komponenter får præfiksede klassenavne (hm, kz, tr, sg, fo), så de ikke rammer de korte globale klasser.',
   'Nye emojis skal have et ikon i ICON_MAP, ellers vises en standardprik.',
   'Hver ny funktion eller ændring tilføjes til DG_LOG i samme ændring.',
   'Alt trykbart er mindst 44×44 pt, og teksten er mindst 11 pt med kontrast på mindst 4,5:1.',
 ];
 function renderDesignGuide(){
-  const tok = [['--teal','Teal'],['--ink','Blæk'],['--muted','Dæmpet'],['--line','Linje'],['--bg','Baggrund'],['--red','Rød'],['--orange','Orange'],
-    ['--c-sleep','Søvn'],['--sl-deep','Dyb søvn'],['--sl-core','Kernesøvn'],['--sl-rem','REM-søvn'],['--sl-awake','Vågen']];
+  const tok = [['--bg','Baggrund'],['--card','Flade'],['--ink','Blæk'],['--muted','Dæmpet'],['--teal','Accent'],['--tc','Kost'],['--sage','Bevægelse'],['--sand','Søvn'],
+    ['--dblue','Væske'],['--line','Linje'],['--red','Rød'],['--orange','Orange'],['--sl-deep','Dyb søvn'],['--sl-core','Kernesøvn'],['--sl-rem','REM-søvn'],['--sl-awake','Vågen']];
   const ids = [...document.querySelectorAll('symbol[id^="i-"]')].map(s => s.id).filter(id => !id.startsWith('i-lvl'));
+  const gl = [...document.querySelectorAll('symbol[id^="p-"]')].map(s => s.id);
   const byIcon = {};
   for (const [e, name] of Object.entries(ICON_MAP)) (byIcon[name] ||= []).push(e);
+  const ser = 'font-family:var(--serif);font-weight:700;letter-spacing:-.02em';
+  const ill = [['m-morgen','Morgenmad','0 0 64 52'],['m-frokost','Frokost','0 0 64 52'],['m-aften','Aftensmad','0 0 64 52'],['m-snack','Snacks','0 0 64 52'],['m-dumbbell','Styrke','0 0 120 90'],['m-run','Kondi','0 0 120 90'],['m-yoga','Stræk','0 0 120 90']];
   $('#view').innerHTML = `
     <button class="btn full gray" onclick="backFromGuide()">← Tilbage</button>
+    <div class="gtitle">Logo</div>
+    <div class="card dg" style="display:flex;align-items:center;gap:18px">${logoSvg(84)}<div><div style="${ser};font-size:34px;line-height:1.1">Min uge.</div><div style="font-size:14px;color:var(--ink2);margin-top:4px">Fire kvarte i én cirkel – én for hvert af dagens mål.</div></div></div>
+    <div class="group dg" style="padding:12px 14px">${PIE_Q.map(([, l, c]) => `<div style="display:flex;align-items:center;gap:10px;min-height:32px;font-size:14px"><i style="width:16px;height:16px;border-radius:99px;background:var(--${c})"></i><b style="width:92px">${l}</b><span class="muted">var(--${c})</span></div>`).join('')}</div>
+
     <div class="gtitle">Principper</div>
-    <div class="card dg"><p>Rolig og nordisk: god luft, få farver og afrundede hjørner.</p><p>Ikoner i stedet for emojis og smileys. Ikonerne er enkle linjetegn i teal.</p><p>Dette design gælder for hele appen, og nye skærme følger det.</p></div>
+    <div class="card dg"><p>Varmt og roligt: en mørk, varm baggrund (eller varm creme i lyst tema), få farver, god luft og bløde hjørner.</p>
+      <p>Serif-overskrifter med punktum giver appen en personlig, redaktionel stemme: »Min uge.«, »Kost.«, »Træning.«.</p>
+      <p>Fyld = fremskridt. Cirklen på Home fyldes fra midten for hvert mål – helt fyldt betyder, at målet er nået. I Uge-visningen er hver dag et stykke af cirklen.</p>
+      <p>Ét råd ad gangen: »Et forslag til dig« bruger dagens tal og siger, hvad du kan gøre nu – med én handling.</p>
+      <p>Ikoner og enkle, flade illustrationer i kategorifarverne i stedet for emojis. Designet gælder hele appen, og nye skærme følger det.</p></div>
 
     <div class="gtitle">Farver</div>
     <div class="group dg"><div class="sw">${tok.map(([v,n]) => `<div><i style="background:var(${v})"></i>${n}<br>${v}</div>`).join('')}</div></div>
 
     <div class="gtitle">Typografi</div>
-    <div class="card dg"><p class="type-h">Overskrift</p><p class="type-b">Brødtekst og hjælpetekst til det daglige.</p></div>
+    <div class="card dg"><p style="${ser};font-size:40px;line-height:1.05;margin-bottom:6px">Min uge.</p><p style="${ser};font-size:28px;line-height:1.15">Dine måltider</p>
+      <p class="type-h">Ugepulsen</p><p class="type-b">Brødtekst og hjælpetekst til det daglige. Tal står i systemfonten med faste cifre.</p></div>
+
+    <div class="gtitle">Fremskridt</div>
+    <div class="card dg">${dayPie({ food:.8, move:.55, sleep:1, water:.35 })}<p class="type-b" style="text-align:center">Kost 80 % · Bevægelse 55 % · Søvn nået · Væske 35 %</p></div>
+
+    <div class="gtitle">Illustrationer</div>
+    <div class="group dg"><div class="ig">${ill.map(([id, l, vb]) => `<div><svg viewBox="${vb}" style="width:56px;height:46px" aria-hidden="true"><use href="#${id}"/></svg>${l}</div>`).join('')}</div></div>
 
     <div class="gtitle">Ikoner</div>
-    <div class="group dg"><div class="ig">${ids.map(id => `<div><svg class="ico"><use href="#${id}"/></svg>${id.slice(2)}</div>`).join('')}</div></div>
+    <div class="group dg"><div class="ig">${gl.map(id => `<div><svg class="ico" style="color:var(--tc)"><use href="#${id}"/></svg>${id}</div>`).join('')}${ids.map(id => `<div><svg class="ico"><use href="#${id}"/></svg>${id.slice(2)}</div>`).join('')}</div></div>
 
     <div class="gtitle">Komponenter</div>
-    <div class="card"><h2>Kort</h2><div style="font-size:14px">Hvid flade med tynd kant og afrundede hjørner.</div></div>
     <div class="group dg" style="padding:12px"><button class="btn full">Primær handling</button><button class="btn full gray" style="margin-top:8px">Sekundær handling</button></div>
+    <div class="card dg">${sgCard('Lidt grønt?', 'Et forslag bruger dagens tal: hvad du har spist, hvad du mangler, og hvad der passer til næste måltid.', [['Tilføj', '', 'plus'], ['Se madforslag', '']])}</div>
     <div class="group dg" style="padding:12px;display:flex;gap:12px;justify-content:center">${[1,2,3,4,5].map(n => `<svg class="ico" style="width:30px;height:30px;color:var(--teal)"><use href="#i-lvl${n}"/></svg>`).join('')}</div>
 
     <div class="gtitle">Emoji → ikon</div>
@@ -4443,10 +4868,11 @@ function renderSettings(){
     <div class="gtitle">Om dig</div>
     <div class="group"><div style="padding:10px 12px 0"><div class="wtog" style="margin-bottom:10px"><button class="${g.sex !== 'm' ? 'on' : ''}" onclick="setSex('f')">♀ Kvinde</button><button class="${g.sex === 'm' ? 'on' : ''}" onclick="setSex('m')">♂ Mand</button></div></div>
       ${g.sex !== 'm' ? srow('Følg menstruation', `<input type="checkbox" ${g.cycle !== false ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--teal)" onchange="setS('cycle',this.checked);render()">`, 'Cyklus, faser og smerter i appen') : ''}
+      ${srow('Navn', `<input type="text" autocomplete="given-name" maxlength="30" placeholder="Valgfrit" value="${esc(g.name || '')}" onchange="setS('name',this.value.trim().slice(0,30));render()" style="width:150px;text-align:right">`, 'Bruges i dine forslag')}
       ${srow('Højde', num('height', g.height || '', 'cm', false, 'render()'))}${srow('Alder', num('age', g.age || '', 'år', false, 'render()'))}
       <button class="srow" onclick="openWeight()"><span>Vægt</span><span class="sv"><b>${String(curWeight()).replace('.',',')}</b><em>kg ›</em></span></button>
       <div style="padding:12px 16px"><div style="font-size:15px;margin-bottom:8px">Kontordage</div><div class="days obdays" style="margin:0">${[1,2,3,4,5].map(wd => `<button class="${offDays().includes(wd) ? 'on' : ''}" aria-pressed="${offDays().includes(wd)}" onclick="toggleOffDay(${wd});render()">${SHORT[wd-1]}</button>`).join('')}</div></div></div>
-    <div class="gnote">Kontordage styrer madråd og forslag. Du kan stadig skifte en enkelt dag på I dag.</div>
+    <div class="gnote">Kontordage styrer madråd og forslag. Du kan stadig skifte en enkelt dag på Home.</div>
 
     <div class="gtitle">Vægtmål</div>
     <div class="group">
@@ -4666,7 +5092,18 @@ async function viewPhoto(id){ const p = (await pAll()).find(x => x.id === id); i
 let obStep = 0;
 const OB_STEPS = 4;
 function openOnboarding(){ obStep = 0; drawOb(); }
-function obPick(b, k, v){ state.settings[k] = v; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+function obPick(b, k, v){ state.settings[k] = v; b.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }
+/* Fokus i introduktionen. »Sundhed og overskud« er appens grundplan uden ekstra mål, så den udelukker de andre */
+const FOCUS = [
+  { k:'fat', l:'Vægttab', s:'Et underskud på 500 kcal og 10 min ekstra gang', i:'p-scale', c:'tc' },
+  { k:'muscle', l:'Øge muskelmasse', s:'+1 sæt i styrkepassene, +150 kcal og mere protein', i:'p-dumbbell', c:'sage' },
+  { k:'strength', l:'Blive stærkere', s:'+1 sæt i styrkepassene og 2 g protein pr. kg', i:'p-bolt', c:'tc' },
+  { k:'speed', l:'Løbe hurtigere', s:'+2 jog-intervaller i løbepasset', i:'p-move', c:'dblue' },
+  { k:'health', l:'Sundhed og overskud', s:'En rolig, balanceret uge med mad, bevægelse og søvn', i:'p-heart', c:'sand' },
+];
+function obFocus(k){ const s = state.settings;
+  if (k === 'health') s.goals = []; else { const on = !goalsOn(k); s.goals = (s.goals || []).filter(x => x !== k); if (on) s.goals.push(k); }
+  save(); document.querySelectorAll('.foopt').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === 'health' ? !(s.goals || []).length : goalsOn(b.dataset.k))); }
 function obGoal(b, k){ const s = state.settings, on = !goalsOn(k); s.goals = (s.goals || []).filter(x => x !== k); if (on) s.goals.push(k); b.classList.toggle('on', on); }
 function obSave(){ const g = state.settings, n = id => { const el = $('#' + id); return el ? parseFloat(String(el.value).replace(',', '.')) : NaN; };
   const h = n('obH'), a = n('obA'), w = n('obW'), st = n('obS');
@@ -4674,41 +5111,48 @@ function obSave(){ const g = state.settings, n = id => { const el = $('#' + id);
   if (a >= 12 && a <= 100) g.age = Math.round(a);
   if (w > 30 && w < 200 && !(state.weights.length && Math.abs(curWeight() - w) < 0.05)) { const t = iso(new Date()); state.weights = state.weights.filter(x => x.date !== t); state.weights.push({ date: t, kg: Math.round(w*10)/10 }); }
   if (st >= 1000 && st <= 50000) g.steps = Math.round(st);
+  const sl = n('obSl'); if (sl >= 5 && sl <= 11) g.sleepGoal = Math.round(sl * 2) / 2;
+  const nmEl = $('#obN'); if (nmEl) g.name = nmEl.value.trim().slice(0, 30);
   save(); }
 function obNext(){ obSave(); if (obStep < OB_STEPS - 1) { obStep++; drawOb(); } else { obDone(); openCheckin(); } }
 function obBack(){ obSave(); obStep = Math.max(0, obStep - 1); drawOb(); }
 function obDone(){ obSave(); state.onboarded = true; save(); closeSheet(); render(); toast('Alt er klar – god uge!'); if (HKN) setTimeout(() => hkSync(), 1200); }
 function obHealth(){ hkSync(true).then(() => { if (obStep === OB_STEPS - 1 && $('#overlay .ob')) drawOb(); }); }
 function drawOb(){
-  const g = state.settings, ic = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const g = state.settings, ic = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`, last = obStep === OB_STEPS - 1;
   let body;
-  if (obStep === 0) body = `<div class="art">${ic('sparkle')}</div><h3>Velkommen til Min uge</h3><p>Mad, træning og velvære samlet ét sted, så du kan følge din uge.</p>
+  if (obStep === 0) body = `<h3>Velkommen</h3><p>Mad, træning, søvn og velvære samlet ét sted, så du kan følge din uge.</p>
     <div class="oblist"><div>${ic('bowl')}<span>Log mad på få sekunder: søg, scan stregkoden eller tag et billede.</span></div>
       <div>${ic('dumbbell')}<span>Følg dagens træning med pausetimer og en opsummering bagefter.</span></div>
-      <div>${ic('trophy')}<span>Se ugen i tal, slå dine rekorder og saml mærker.</span></div>
+      <div>${ic('target')}<span>Se på Home, hvor tæt du er på dagens og ugens mål – cirklen fyldes, jo mere du når.</span></div>
       <div>${ic('plus')}<span>Tryk på <b>+</b> i bunden for hurtigt at logge mad, vand, dagsform eller vægt.</span></div></div>`;
-  else if (obStep === 1) body = `<div class="art">${ic('heart')}</div><h3>Lidt om dig</h3><p>Så kan appen beregne dine daglige mål for kalorier og protein.</p>
-    <div class="wtog">${[['f','♀ Kvinde'],['m','♂ Mand']].map(([v, l]) => `<button class="${(g.sex === 'm') === (v === 'm') ? 'on' : ''}" onclick="obPick(this,'sex','${v}')">${l}</button>`).join('')}</div>
+  else if (obStep === 1) { const none = !(g.goals || []).length;
+    body = `<h3>Hvad vil du fokusere på?</h3><p>Vi tilpasser din uge til dig.</p>
+    <div class="foopts" role="group" aria-label="Fokus">${FOCUS.map(x => { const on = x.k === 'health' ? none : goalsOn(x.k);
+      return `<button class="foopt" data-k="${x.k}" style="--c:var(--${x.c})" aria-pressed="${on}" onclick="obFocus('${x.k}')"><svg class="ico" aria-hidden="true"><use href="#${x.i}"/></svg><span><b>${x.l}</b><small>${x.s}</small></span><span class="rd" aria-hidden="true"></span></button>`; }).join('')}</div>
+    <div class="fohint">Vælg et eller flere. Du kan altid ændre det under Indstillinger.</div>`; }
+  else if (obStep === 2) body = `<h3>Lidt om dig</h3><p>Så kan appen beregne dine daglige mål for kalorier og protein.</p>
+    <label class="lbl obone">Hvad skal vi kalde dig? <span class="muted">(valgfrit)</span><input id="obN" class="field" type="text" autocomplete="given-name" maxlength="30" value="${esc(g.name || '')}" placeholder="Dit fornavn"></label>
+    <div class="wtog" role="group" aria-label="Køn">${[['f','♀ Kvinde'],['m','♂ Mand']].map(([v, l]) => `<button class="${(g.sex === 'm') === (v === 'm') ? 'on' : ''}" aria-pressed="${(g.sex === 'm') === (v === 'm')}" onclick="obPick(this,'sex','${v}')">${l}</button>`).join('')}</div>
     <div class="grid2"><label class="lbl">Højde (cm)<input id="obH" class="field" type="number" inputmode="numeric" value="${g.height || ''}" placeholder="fx 168"></label>
       <label class="lbl">Alder (år)<input id="obA" class="field" type="number" inputmode="numeric" value="${g.age || ''}" placeholder="fx 31"></label></div>
     <label class="lbl obone">Vægt (kg)<input id="obW" class="field" type="text" inputmode="decimal" value="${state.weights.length ? f1(curWeight()) : ''}" placeholder="fx 65,5"></label>`;
-  else if (obStep === 2) body = `<div class="art">${ic('medal')}</div><h3>Hvad vil du gerne?</h3><p>Vælg et eller flere mål. Du kan altid ændre dem i indstillingerne.</p>
-    <div class="oblist">${GOALS.map(x => `<button class="obgoal${goalsOn(x.k) ? ' on' : ''}" onclick="obGoal(this,'${x.k}')">${x.e}<span><b>${x.label}</b><small>${x.sub}</small></span>${ic('check')}</button>`).join('')}</div>
-    <label class="lbl obone">Skridt om dagen<input id="obS" class="field" type="number" inputmode="numeric" step="500" value="${g.steps || 8000}"></label>`;
-  else body = `<div class="art">${ic('sparkle')}</div><h3>Gør appen til din</h3><p>Et par hurtige valg. Du kan altid ændre dem i indstillingerne.</p>
+  else body = `<h3>Gør appen til din</h3><p>Et par hurtige valg. Du kan altid ændre dem i indstillingerne.</p>
     <div class="oblist obset">
       <div>${ic('watch')}<span><b>Apple Watch og Sundhed</b><small>${HKN ? 'Skridt, søvn og træning kommer automatisk ind' : 'Kan sættes op senere med en iPhone-genvej under Indstillinger'}</small></span>${HKN ? `<button class="btn small${state.hkSync ? ' gray' : ''}" onclick="obHealth()">${state.hkSync ? '✓ Forbundet' : 'Forbind'}</button>` : ''}</div>
       ${g.sex !== 'm' ? `<label>${ic('drop')}<span><b>Følg din cyklus</b><small>Træning, kalorier og dagsform tilpasses din cyklus</small></span><input type="checkbox" ${g.cycle !== false ? 'checked' : ''} onchange="state.settings.cycle=this.checked;save()"></label>` : ''}
     </div>
+    <div class="grid2"><label class="lbl">Søvnmål (timer)<input id="obSl" class="field" type="text" inputmode="decimal" value="${String(g.sleepGoal || 7.5).replace('.', ',')}"></label>
+      <label class="lbl">Skridt om dagen<input id="obS" class="field" type="number" inputmode="numeric" step="500" value="${g.steps || 8000}"></label></div>
     <div class="obsub">${ic('office')}Hvilke dage er du på kontoret?</div>
-    <div class="days obdays">${[1,2,3,4,5].map(wd => `<button class="${offDays().includes(wd) ? 'on' : ''}" aria-pressed="${offDays().includes(wd)}" onclick="toggleOffDay(${wd});drawOb()">${SHORT[wd-1]}</button>`).join('')}</div>
+    <div class="days obdays">${[1,2,3,4,5].map(wd => `<button class="${offDays().includes(wd) ? 'on' : ''}" aria-pressed="${offDays().includes(wd)}" onclick="obSave();toggleOffDay(${wd});drawOb()">${SHORT[wd-1]}</button>`).join('')}</div>
     <div class="muted obnote">Så passer mad og forslag til dagene ude og hjemme.</div>`;
-  $('#overlay').innerHTML = `<div class="backdrop"></div><div class="sheet"><div class="grab"></div>
-    <div class="shead"><span class="muted">${obStep + 1} af ${OB_STEPS}</span><button class="btn small gray" onclick="obDone()">Spring over</button></div>
+  $('#overlay').innerHTML = `<div class="backdrop"></div><div class="sheet fo" role="dialog" aria-modal="true" aria-label="Kom godt i gang, trin ${obStep + 1} af ${OB_STEPS}">
+    <div class="fotop"><b>Min uge.</b>${logoSvg(54)}</div>
     <div class="ob">${body}</div>
-    <button class="btn full" onclick="obNext()">${obStep === 0 ? 'Kom i gang' : obStep === OB_STEPS - 1 ? 'Tjek ind nu' : 'Næste'}</button>
-    ${obStep ? '<button class="btn full ghost" style="margin-top:8px" onclick="obBack()">Tilbage</button>' : ''}
-    <div class="obdots">${Array.from({ length: OB_STEPS }, (_, i) => `<i class="${i === obStep ? 'on' : ''}"></i>`).join('')}</div></div>`;
+    <div class="fofoot"><button class="btn full" onclick="obNext()">${obStep === 0 ? 'Kom i gang' : last ? 'Tjek ind nu' : 'Fortsæt'}${icoS('arrow-r')}</button>
+      <div class="fonav">${obStep ? '<button onclick="obBack()">Tilbage</button>' : '<span></span>'}<div class="obdots" aria-hidden="true">${Array.from({ length: OB_STEPS }, (_, i) => `<i class="${i === obStep ? 'on' : ''}"></i>`).join('')}</div><button onclick="obDone()">Spring over</button></div></div></div>`;
+  $('#overlay .sheet').scrollTop = 0;
 }
 // Emoji → Nordic icon. Unmapped emoji fall back to a dot.
 const ICON_MAP = {
