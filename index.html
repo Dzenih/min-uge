@@ -160,6 +160,7 @@
   .stepper { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0; }
   .stepper button { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); font-size: 22px; font-weight: 600; }
   .stepper input { width: 90px; text-align: center; font-size: 22px; font-weight: 700; border: none; border-bottom: 2px solid var(--line); padding: 4px; background: transparent; }
+  .stepper .fiq { min-width: 130px; min-height: 44px; display: grid; place-items: center; font-size: 20px; font-weight: 700; border-bottom: 2px solid var(--line); padding: 4px; }
   .parse { margin: -2px 0 10px; }
   .pl { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--soft); margin-bottom: 6px; font-size: 14px; }
   .pl .e { font-size: 22px; } .pl .t { flex: 1; } .pl .v { text-align: right; white-space: nowrap; color: var(--orange); font-weight: 600; }
@@ -912,6 +913,7 @@
   .trrec b { display:block; font-family:var(--serif); font-size:19px; font-weight:700; } .trrec small { display:block; font-size:14px; color:var(--ink2); }
   .trrec .k { font-size:17px; font-variant-numeric:tabular-nums; } .trrec .ch { color:var(--ink2); stroke-width:2; }
   .trrec .none { color:var(--muted); font-size:15px; padding:10px 0; }
+  .trxs { display:block; width:100%; text-align:left; font-size:13px; color:var(--muted); margin:6px 0 0; padding:6px 0; } .trxs b { color:var(--teal); font-weight:600; white-space:nowrap; }
   .trreg { display:flex; align-items:center; gap:10px; color:var(--teal); font-size:17px; font-weight:600; padding:0; margin:4px 0 14px; }
   .trreg .ico { font-size:24px; stroke-width:2; }
   .trex { margin:0 0 6px; scroll-margin-top:12px; }
@@ -2464,10 +2466,12 @@ function mealOf(f){ return MEALS.some(m => m[0] === f.meal) ? f.meal : mealAt(f.
 function mealName(id){ return (MEALS.find(m => m[0] === id) || MEALS[3])[1]; }
 function pickMeal(b, id){ addMealSlot = id; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   if (!searchQ.trim() && !picked && $('#adList')) drawList(); }
-function foodEntry(f){ return `
-        <div class="entry tap" role="button" tabindex="0" aria-label="${esc(f.name)}: flyt eller ret" onclick="openFoodItem('${f.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openFoodItem('${f.id}')}">
+// Mængden på en logget ret: gram, eller antal portioner (f.x), når retten ikke har gram
+function amtOf(f){ return f.g ? f.g + ' g' : f.x > 0 ? `${fmtX(f.x)} ${f.x <= 1 ? 'portion' : 'portioner'}` : ''; }
+function foodEntry(f){ const a = amtOf(f); return `
+        <div class="entry tap" role="button" tabindex="0" aria-label="${esc(f.name)}${a ? ', ' + a : ''}: ret mængde eller flyt" onclick="openFoodItem('${f.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openFoodItem('${f.id}')}">
           <div class="thumb">${f.photo ? `<img src="${f.photo}">` : esc(f.e || '🍽️')}</div>
-          <div class="t"><b>${esc(f.name)}</b><span class="muted">${esc(f.time)}${f.g ? ' · ' + f.g + ' g' : ''}</span></div>
+          <div class="t"><b>${esc(f.name)}</b><span class="muted">${esc(f.time)}${a ? ' · ' + a : ''}</span></div>
           <div class="k">${r0(f.kcal)} kcal<span>${r0(f.p)} g protein</span></div>
           <button class="star ${isFav(f.name)?'on':''}" onclick="event.stopPropagation();toggleFav('${f.id}')" aria-label="Favorit" aria-pressed="${isFav(f.name)}">★</button>
           <button class="del" onclick="event.stopPropagation();delFood('${f.id}')" aria-label="Slet">✕</button>
@@ -2538,7 +2542,7 @@ function renderFood(){
       ${yf ? `<button class="btn small gray" onclick="copyYesterday()">${icoS('sync')} ${viewK ? 'Kopiér dagen før' : 'Kopiér i går'} (${yf})</button>` : ''}
       ${d.food.length > 1 ? `<button class="btn small gray" onclick="saveMeal(day().food)">${icoS('save')} Gem dagen som måltid</button>` : ''}
     </div>` : ''}
-    ${d.food.length ? '<div class="muted" style="margin:0 0 16px;font-size:13px">Tryk på et måltid for at se det. Tryk på en ret for at flytte den, og ★ for at gemme den som favorit.</div>' : ''}
+    ${d.food.length ? '<div class="muted" style="margin:0 0 16px;font-size:13px">Tryk på et måltid for at se det. Tryk på en ret for at rette mængden eller flytte den, og ★ for at gemme den som favorit.</div>' : ''}
     ${k === todayK ? suggestFood(k) : ''}`;
 }
 function delFood(id){ const d = day(), i = d.food.findIndex(f => f.id === id); if (i < 0) return; const [f] = d.food.splice(i, 1); save(); render();
@@ -2561,20 +2565,57 @@ function kzAdd(i){ const f = kzQ[i]; if (!f) return; addMealSlot = mealNow(); ad
 const PG_C = { food:'tc', move:'sage', sleep:'sand', water:'dblue', dumbbell:'sage', yoga:'sage', scale:'tc', heart:'tc', bolt:'tc', leaf:'tc' };
 const icoS = (n, c) => /^p-/.test(n) ? `<svg class="ico pg" aria-hidden="true" style="color:var(--${c || PG_C[n.slice(2)] || 'tc'})"><use href="#${n}"/></svg>` : `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function mealGrid(cur, on){ return `<div class="mmove">${MEALS.map(([id, name, e]) => `<button class="${id === cur ? 'on' : ''}"${id === cur ? ' aria-current="true"' : ''} onclick="${on(id)}">${icoS(iconFor(e))}${name}${id === cur ? '<small>Her nu</small>' : ''}</button>`).join('')}</div>`; }
+/* Ret eller flyt en logget ret. Mængden rettes med det samme (Kost følger med bag arket), og Færdig giver Fortryd.
+   Der regnes ud fra rettens egne tal, så egne tal og makroer bevares. Uden gram tælles portioner i f.x. */
+let fiE = null;
+function fiPick(f){ const r = FOOD_DB.find(x => x[0] === f.name), db = r && r[4] > 0;
+  if (f.g > 0) { const g0 = db ? r[4] : f.g; return { unit: db ? r[5] : g0 + ' g', g0, base: scaleItem(f, g0 / f.g), x: f.g / g0 }; }
+  const n = f.x > 0 ? f.x : 1; return { unit:'1 portion', g0:0, base: scaleItem(f, 1 / n), x: n }; }
+function fiF(){ return fiE && (day(fiE.k).food || []).find(x => x.id === fiE.id); }
+function fiChanged(f, o){ return f.kcal !== o.kcal || f.g !== o.g || f.x !== o.x; }
 function openFoodItem(id){
   const f = day().food.find(x => x.id === id); if (!f) return;
-  const cur = mealOf(f), num = [`${fmt(f.kcal)} kcal`, `${r0(f.p || 0)} g protein`, f.c != null ? `${r0(f.c)} g kulhydrat` : '', f.fat != null ? `${r0(f.fat)} g fedt` : ''].filter(Boolean);
-  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" data-fi="${id}"><div class="grab"></div>
-    <div class="shead"><h3>Flyt eller ret</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+  if (!fiE || fiE.id !== id || !$('#overlay [data-fi]')) { fiE = Object.assign({ id, k: vIso(), orig: Object.assign(clean(f), { x: f.x }) }, fiPick(f)); fiE.x0 = fiE.x; }
+  const E = fiE, cur = mealOf(f);
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="fiDone()"></div><div class="sheet" data-fi="${id}"><div class="grab"></div>
+    <div class="shead"><h3>Ret eller flyt</h3><button class="btn small gray" id="fiDoneB" onclick="fiDone()">Luk</button></div>
     ${f.photo ? photoBox(f.photo, `dropFoodPhoto('${id}')`, 'Fjern billedet fra retten') : ''}
     <div class="entry" style="padding-top:0"><div class="thumb">${esc(f.e || '🍽️')}</div>
-      <div class="t"><b>${esc(f.name)}</b><span class="muted">${esc(f.time)}${f.g ? ' · ' + f.g + ' g' : ''}</span></div></div>
-    <div class="why">${num.map(x => `<span>${x}</span>`).join('')}</div>
+      <div class="t"><b>${esc(f.name)}</b><span class="muted">${esc(f.time)} · ${mealName(cur).toLowerCase()}</span></div></div>
+    <h4 class="sh">Hvor meget?</h4>
+    <div class="adpo" role="group" aria-label="Mængde">${portionOpts(E.unit, E.g0).map(o => `<button data-x="${o.x}" onclick="fiSetX(${o.x})"><b>${o.n}</b><span>${esc(o.u)}</span>${o.g ? `<small>${o.g} g</small>` : ''}</button>`).join('')}</div>
+    <div class="stepper"><button onclick="fiStep(-1)" aria-label="Mindre">−</button>${E.g0
+      ? `<input id="fiG" type="number" inputmode="numeric" aria-label="Gram" oninput="fiSetG(this.value)">`
+      : `<output id="fiQ" class="fiq" aria-live="polite"></output>`}<button onclick="fiStep(1)" aria-label="Mere">+</button></div>
+    ${E.g0 ? '<div class="muted" style="text-align:center;margin-top:-6px">gram</div>' : ''}
+    <div class="calc" id="fiCalc"></div>
     <h4 class="sh">Flyt til</h4>
     ${mealGrid(cur, m => `moveFood('${id}','${m}')`)}
-    <div class="sacts"><button class="btn gray" onclick="closeSheet();toggleFav('${id}');openFoodItem('${id}')">${icoS('star')}${isFav(f.name) ? 'Fjern favorit' : 'Gem som favorit'}</button>
-      <button class="btn gray" onclick="closeSheet();delFood('${id}')">Slet</button></div></div>`;
+    <div class="sacts"><button class="btn gray" onclick="toggleFav('${id}');openFoodItem('${id}')">${icoS('star')}${isFav(f.name) ? 'Fjern favorit' : 'Gem som favorit'}</button>
+      <button class="btn gray" onclick="fiE=null;closeSheet();delFood('${id}')">Slet</button></div></div>`;
+  fiUpd();
 }
+function fiSetX(x){ fiE.x = x; fiApply(); }
+function fiStep(d){ const E = fiE;
+  if (E.g0) { const st = E.g0 >= 100 ? 25 : 5, cur = r0(E.g0 * E.x); let g = (Math.round(cur / st) + d) * st; if (g <= 0) g = d < 0 ? Math.min(cur, st) : st; E.x = g / E.g0; }
+  else E.x = Math.min(20, Math.max(.5, Math.round(E.x * 2) / 2 + d / 2));
+  fiApply(); }
+function fiSetG(v){ fiE.x = Math.max(0, +v || 0) / fiE.g0; fiApply(true); }
+function fiApply(keepIn){ const E = fiE, f = fiF(); if (!f) return;
+  if (E.x > 0) { Object.assign(f, scaleItem(E.base, E.x)); if (!E.g0 && Math.abs(E.x - 1) > .001) f.x = E.x; else delete f.x; save(); render(); }
+  fiUpd(keepIn); }
+function fiUpd(keepIn){ const E = fiE, f = fiF(), sh = $('#overlay [data-fi]'); if (!f || !sh) return;
+  sh.querySelectorAll('.adpo button').forEach(b => { const on = Math.abs(+b.dataset.x - E.x) < .001; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const g = $('#fiG'), q = $('#fiQ'), o = E.orig, ch = fiChanged(f, o), b = $('#fiDoneB');
+  if (g && !keepIn) g.value = r0(E.g0 * E.x);
+  if (q) q.textContent = amtOf(f) || '1 portion';
+  $('#fiCalc').innerHTML = E.x > 0 ? `<b>${fmt(f.kcal)} kcal</b> · ${fmtP(f.p || 0)} g protein`
+    + (f.c != null && f.fat != null ? `<div class="muted" style="font-size:13px">${r0(f.c)} g kulhydrat · ${r0(f.fat)} g fedt${f.fib != null ? ` · ${r0(f.fib)} g fibre` : ''}</div>` : '')
+    + (ch ? `<div class="muted" style="font-size:13px">Før: ${amtOf(o) ? amtOf(o) + ' · ' : ''}${fmt(o.kcal)} kcal</div>` : '')
+    : '<span class="muted">Skriv, hvor mange gram du har spist</span>';
+  b.textContent = ch ? 'Færdig ✓' : 'Luk'; b.classList.toggle('gray', !ch); }
+function fiDone(){ const E = fiE, f = fiF(); fiE = null; closeSheet(); if (!E || !f || !fiChanged(f, E.orig)) return;
+  toast(`${f.name.length > 22 ? f.name.slice(0, 21) + '…' : f.name} rettet · ${amtOf(f) ? amtOf(f) + ' · ' : ''}${fmt(f.kcal)} kcal`, () => { Object.assign(f, E.orig); if (E.orig.x == null) delete f.x; save(); render(); }); }
 function moveFood(id, to){
   const f = day().food.find(x => x.id === id); closeSheet(); if (!f || mealOf(f) === to) return;
   const prev = f.meal; f.meal = to; save(); render();
@@ -2680,7 +2721,7 @@ function isFav(name){ return state.favs.some(f => f.name === name); }
 function toggleFav(id){ const f = day().food.find(x => x.id === id); if (!f) return;
   if (isFav(f.name)) { state.favs = state.favs.filter(x => x.name !== f.name); toast('Fjernet fra favoritter'); }
   else { state.favs.unshift(clean(f)); toast('⭐ Gemt som favorit'); }
-  save(); render(); if ($('#overlay .sheet')) drawSheet(true); }
+  save(); render(); if ($('#overlay [data-add]')) drawSheet(true); }
 function yesterdayFood(){ const y = vDate(); y.setDate(y.getDate()-1); return (state.days[iso(y)] || {}).food || []; }
 function addMany(items, label, keepMeal){
   const d = day(), now = new Date().toLocaleTimeString('da-DK', { hour:'2-digit', minute:'2-digit' }), inSheet = !!$('#overlay .sheet');
@@ -3141,12 +3182,12 @@ function trRecent(key, todayK){
   const rows = [];
   for (let i = 0; i < 14 && rows.length < 6; i++) { const k = iso(addDays(new Date(), -i)), dd = state.days[k]; if (!dd) continue; const w = curWeight(k);
     if (dd.done) { const sch = schForKey(k); rows.push({ k, ic: TR_ICO[sch.type] || 'walk', t: sch.title, min: durOf(k), on: `openSummary('${k}')` }); }
-    (dd.extra || []).forEach(x => { const a = ACT[x.t] || ACT.other; rows.push({ k, ic: { walk:'walk', run:'run', bike:'bike', row:'row', swim:'swim', dance:'dance', yoga:'yoga', str:'dumbbell' }[x.t] || 'flame', t: a.n, min: x.min, kc: burnOf(x, w), on: `setView('${k}')` }); }); }
-  const list = rows.slice(0, 3).map(r => `<button class="r" onclick="${r.on}" aria-label="${esc(r.t)}, ${relDay(r.k).toLowerCase()}, ${r.min} minutter">${icoS(r.ic)}<span><b>${esc(r.t)}</b><small>${cap(relDay(r.k))}${r.kc ? ` · ${r.kc} kcal` : ''}</small></span><span class="k">${r.min} min</span><svg class="ico ch" aria-hidden="true"><use href="#i-chev"/></svg></button>`).join('');
+    (dd.extra || []).forEach(x => { const a = ACT[x.t] || ACT.other; rows.push({ k, ic: { walk:'walk', run:'run', bike:'bike', row:'row', swim:'swim', dance:'dance', yoga:'yoga', str:'dumbbell' }[x.t] || 'flame', t: a.n, min: x.min, kc: burnOf(x, w), on: `openExtra('${k}','${x.id}')`, ax: ': ret' }); }); }
+  const list = rows.slice(0, 3).map(r => `<button class="r" onclick="${r.on}" aria-label="${esc(r.t)}, ${relDay(r.k).toLowerCase()}, ${r.min} minutter${r.ax || ''}">${icoS(r.ic)}<span><b>${esc(r.t)}</b><small>${cap(relDay(r.k))}${r.kc ? ` · ${r.kc} kcal` : ''}</small></span><span class="k">${r.min} min</span><svg class="ico ch" aria-hidden="true"><use href="#i-chev"/></svg></button>`).join('');
   const xs = extrasOf(key), tot = xs.reduce((a, x) => a + burnOf(x, curWeight(key)), 0), fut = key > todayK;
   return `<hr class="trsep"><h2 class="h2s">Seneste aktiviteter</h2>
     <div class="trrec">${list || '<div class="none">Ingen aktiviteter de sidste 14 dage endnu. Dit første pas dukker op her.</div>'}</div>
-    ${xs.length ? `<div class="muted" style="font-size:13px;margin:8px 0 0">Ekstra aktivitet ${key === todayK ? 'i dag' : 'denne dag'} ≈ ${tot} kcal · ca. halvdelen er lagt oveni dagens mål.</div>` : ''}
+    ${xs.length ? `<button class="trxs" onclick="openExtra('${key}')">Ekstra aktivitet ${key === todayK ? 'i dag' : 'denne dag'} ≈ ${tot} kcal · ca. halvdelen er lagt oveni dagens mål. <b>Se og ret ${xs.length > 1 ? `alle ${xs.length}` : 'den'} ›</b></button>` : ''}
     <button class="trreg" onclick="${fut ? 'openPlus()' : `openMoreTrain('${key}')`}" style="margin-top:12px">${icoS('plus')} ${fut ? 'Tilføj et ekstra pas' : 'Registrér en aktivitet'}</button>`; }
 function suggestTrain(key, sch, d){
   const h = new Date().getHours(), S = sleepOf(key), wl = lit(((state.days[key] || {}).water || 0) * .25);
@@ -3514,22 +3555,40 @@ function adjustFor(k){
   return { msg:`➕ Du har lavet ${names} på en hviledag – fint, men hold resten af dagen roligt og tag 10 min stræk i aften. Kroppen bygger op, når den hviler.` };
 }
 function scaleSegs(segs, f){ return segs.map(x => [x[0], Math.max(30, Math.round(x[1]*f/10)*10), x[2]]); }
-let exT = 'walk', exMin = 30, exI = 1, exKey = null;
-function openExtra(k){ exKey = k; drawExtra(); }
+/* Ekstra aktivitet: tilføj nye, og tryk på en, du har logget, for at rette type, minutter og intensitet (exEdit = id).
+   exBack: rettelsen er startet fra listen i arket, så Annullér/Gem fører tilbage dertil i stedet for at lukke. */
+let exT = 'walk', exMin = 30, exI = 1, exKey = null, exEdit = null, exBack = false, exStash = null;
+function openExtra(k, id){ exKey = k; exEdit = null; exBack = false; if (exStash) [exT, exMin, exI] = exStash; exStash = null; if (id) exOpen(id); else drawExtra(); }
+function exOpen(id){ const x = extrasOf(exKey).find(x => x.id === id); if (!x) return drawExtra();
+  if (!exEdit) { exStash = [exT, exMin, exI]; exBack = !!$('#overlay [data-ex]'); }
+  exEdit = id; exT = ACT[x.t] ? x.t : 'other'; exMin = x.min; exI = x.i; drawExtra(); const s = $('#overlay .sheet'); if (s) s.scrollTop = 0; }
+function exLeave(){ const back = exBack; exEdit = null; exBack = false; if (exStash) [exT, exMin, exI] = exStash; exStash = null; if (back) drawExtra(); else closeSheet(); }
+const intN = i => (INTENS.find(([, v]) => v === i) || INTENS[1])[0];
+function exRow(x, w){ const a = ACT[x.t] || ACT.other;
+  return `<div class="entry tap" role="button" tabindex="0" aria-label="${a.n}, ${x.min} minutter: ret" onclick="exOpen('${x.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();exOpen('${x.id}')}">
+    <div class="thumb">${a.e}</div><div class="t"><b>${a.n} · ${x.min} min</b><span class="muted">${x.time ? 'kl. ' + esc(x.time) + ' · ' : ''}${intN(x.i)} · ≈ ${burnOf(x, w)} kcal</span></div>
+    <button class="del" onclick="event.stopPropagation();delExtra('${x.id}')" aria-label="Slet ${a.n}">✕</button></div>`; }
 function drawExtra(){
-  const w = curWeight(exKey), b = burnOf({ t:exT, min:exMin, i:exI }, w), xs = extrasOf(exKey);
-  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div>
-    <div class="sheet"><div class="grab"></div>
-      <div class="shead"><h3>Ekstra aktivitet</h3><button class="btn small${xs.length ? '' : ' gray'}" onclick="closeSheet()">${xs.length ? 'Færdig ✓' : 'Luk'}</button></div>
-      <div class="muted" style="margin-bottom:10px">${DAYNAMES[wdOfKey(exKey)]} · fx en gåtur, cykeltur til byen eller et hold. Planen for resten af dagen tilpasser sig.</div>
-      ${xs.length ? `<div class="added">${xs.map(x => `<span class="chip">${(ACT[x.t]||ACT.other).e} ${x.min} min<button onclick="delExtra('${x.id}')" aria-label="Slet">✕</button></span>`).join('')}</div>` : ''}
-      <div class="actg">${Object.entries(ACT).map(([id,a]) => `<button class="${exT===id?'on':''}" onclick="exT='${id}';drawExtra()"><span>${a.e}</span>${a.n}</button>`).join('')}</div>
+  const w = curWeight(exKey), b = burnOf({ t:exT, min:exMin, i:exI }, w), xs = extrasOf(exKey), ed = exEdit && xs.find(x => x.id === exEdit);
+  if (exEdit && !ed) { exEdit = null; if (exStash) [exT, exMin, exI] = exStash; exStash = null; }
+  const was = ed ? burnOf(ed, w) : 0;
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="${ed ? 'exLeave()' : 'closeSheet()'}"></div>
+    <div class="sheet" data-ex="1"><div class="grab"></div>
+      <div class="shead"><h3>${ed ? 'Ret aktivitet' : 'Ekstra aktivitet'}</h3>${ed
+        ? `<button class="btn small gray" onclick="exLeave()">${exBack ? 'Tilbage' : 'Annullér'}</button>`
+        : `<button class="btn small${xs.length ? '' : ' gray'}" onclick="closeSheet()">${xs.length ? 'Færdig ✓' : 'Luk'}</button>`}</div>
+      <div class="muted" style="margin-bottom:10px">${DAYNAMES[wdOfKey(exKey)]} · ${ed ? `${ed.time ? 'logget kl. ' + esc(ed.time) : 'logget'}${ed.hk ? ' fra Apple Sundhed' : ''}. Ret type, minutter eller intensitet – planen tilpasser sig.` : 'fx en gåtur, cykeltur til byen eller et hold. Planen for resten af dagen tilpasser sig.'}</div>
+      ${!ed && xs.length ? `<h4 class="sh">Logget ${exKey === iso(new Date()) ? 'i dag' : 'denne dag'}</h4><div class="list exl">${xs.map(x => exRow(x, w)).join('')}</div>
+        <div class="muted" style="font-size:13px;margin:4px 0 0">Tryk på en aktivitet for at rette den.</div><h4 class="sh">Tilføj en ny</h4>` : ''}
+      <div class="actg">${Object.entries(ACT).map(([id,a]) => `<button class="${exT===id?'on':''}" aria-pressed="${exT===id}" onclick="exT='${id}';drawExtra()"><span>${a.e}</span>${a.n}</button>`).join('')}</div>
       <label>Minutter</label>
-      <div class="stepper"><button onclick="exMin=Math.max(5,exMin-5);drawExtra()">−</button><input type="number" inputmode="numeric" value="${exMin}" onchange="exMin=Math.max(1,+this.value||0);drawExtra()"><button onclick="exMin+=5;drawExtra()">+</button></div>
+      <div class="stepper"><button onclick="exMin=Math.max(5,exMin-5);drawExtra()" aria-label="5 minutter mindre">−</button><input type="number" inputmode="numeric" aria-label="Minutter" value="${exMin}" onchange="exMin=Math.max(1,+this.value||0);drawExtra()"><button onclick="exMin+=5;drawExtra()" aria-label="5 minutter mere">+</button></div>
       <div class="row" style="gap:6px;justify-content:center;margin:-4px 0 10px">${[15,30,45,60].map(m => `<button class="btn small ${exMin===m?'':'gray'}" onclick="exMin=${m};drawExtra()">${m}</button>`).join('')}</div>
-      <div class="wtog">${INTENS.map(([l,v]) => `<button class="${exI===v?'on':''}" onclick="exI=${v};drawExtra()">${l}</button>`).join('')}</div>
-      <div class="calc">≈ <b>${b} kcal</b> forbrændt · dagens mål stiger ca. ${Math.round(b/2/10)*10} kcal</div>
-      <button class="btn full" onclick="addExtra()">Tilføj ${ACT[exT].e} ${exMin} min</button>
+      <div class="wtog">${INTENS.map(([l,v]) => `<button class="${exI===v?'on':''}" aria-pressed="${exI===v}" onclick="exI=${v};drawExtra()">${l}</button>`).join('')}</div>
+      <div class="calc">≈ <b>${b} kcal</b> forbrændt · dagens mål stiger ca. ${Math.round(b/2/10)*10} kcal${ed && b !== was ? `<div class="muted" style="font-size:13px">Før: ${ed.min} min · ${intN(ed.i).toLowerCase()} · ${was} kcal</div>` : ''}</div>
+      ${ed ? `<button class="btn full" onclick="saveExtra()">${icoS('check')}Gem · ${ACT[exT].e} ${exMin} min</button>
+        <div class="sacts"><button class="btn gray" onclick="delExtra('${ed.id}')">Slet aktivitet</button></div>`
+        : `<button class="btn full" onclick="addExtra()">Tilføj ${ACT[exT].e} ${exMin} min</button>`}
     </div>`;
 }
 function addExtra(){
@@ -3537,8 +3596,12 @@ function addExtra(){
   d.extra.push({ id: Date.now().toString(36), t: exT, min: exMin, i: exI, time: new Date().toLocaleTimeString('da-DK', { hour:'2-digit', minute:'2-digit' }) });
   save(); vibrate(40); toast(`${ACT[exT].e} ${exMin} min tilføjet – planen er opdateret`); render(); drawExtra(); checkBadges();
 }
-function delExtra(id){ const d = day(exKey), i = (d.extra || []).findIndex(x => x.id === id); if (i < 0) return; const [x] = d.extra.splice(i, 1); save(); render(); drawExtra();
-  toast(`${(ACT[x.t]||ACT.other).n} slettet`, () => { d.extra.splice(i, 0, x); save(); render(); if ($('#overlay .sheet')) drawExtra(); }); }
+function saveExtra(){ const x = extrasOf(exKey).find(x => x.id === exEdit); if (!x) return exLeave();
+  const was = { t:x.t, min:x.min, i:x.i }, k = exKey; Object.assign(x, { t:exT, min:exMin, i:exI }); save(); vibrate(40); render(); exLeave(); checkBadges();
+  toast(`${ACT[x.t].e} ${ACT[x.t].n} · ${x.min} min gemt – planen er opdateret`, () => { Object.assign(x, was); save(); render(); if (exKey === k && !exEdit && $('#overlay [data-ex]')) drawExtra(); }); }
+function delExtra(id){ const d = day(exKey), k = exKey, i = (d.extra || []).findIndex(x => x.id === id); if (i < 0) return; const [x] = d.extra.splice(i, 1); save(); render();
+  if (exEdit === id) exLeave(); else drawExtra();
+  toast(`${(ACT[x.t]||ACT.other).n} slettet`, () => { d.extra.splice(i, 0, x); save(); render(); if (exKey === k && !exEdit && $('#overlay [data-ex]')) drawExtra(); }); }
 /* Ét + på Træning: log noget, du har lavet, eller læg et ekstra pas fra planen oveni */
 function openMoreTrain(k){
   const o = (e, t, s, f) => `<button class="opt" onclick="${f}"><span class="e">${e}</span><span class="t"><b>${t}</b><span>${s}</span></span><span class="plus">›</span></button>`;
@@ -5037,7 +5100,8 @@ const DG_LOG = [
   'Gæt mad fra billede virker nu på alle iPhones: Er Apple Intelligence ikke klar, gætter appen med Apples enklere billedgenkendelse og foreslår en almindelig portion, og usikre gæt er fravalgt, til du vælger dem. Indstillinger viser, om Apple Intelligence stadig hentes, og om der er for lidt ledig plads til den.',
   'Kost har en ny »Upload«-knap ved siden af »Foto«, så du kan vælge et billede, du allerede har taget, og lade appen gætte maden. Et billede kan fjernes igen med ✕ på billedet – både i tilføj-arket og under »Flyt eller ret« på en ret, du har logget – og »Fortryd« sætter det tilbage.',
   'Nemmere at tilføje mad: ét ark uden faner med søgefelt øverst, der også forstår hele måltider (»2 æg og 1 skive rugbrød«). Tryk + for at tilføje med det samme, eller på navnet for at vælge mængde med portionsknapper. »Spiser du tit« følger måltidet, søgningen sætter det bedste match først og finder »aeble« uden æ, ø og å, og Kost har »Hurtigt til …« med ét tryk og Fortryd.',
-  'Tilføj mad: »Fra din madplan« er fjernet fra arket. Når tastaturet er oppe, fylder arket hele skærmen over tastaturet, og når du skriver, lægger søgefeltet sig øverst med resultaterne lige under, så de ikke gemmer sig bag tastaturet.'
+  'Tilføj mad: »Fra din madplan« er fjernet fra arket. Når tastaturet er oppe, fylder arket hele skærmen over tastaturet, og når du skriver, lægger søgefeltet sig øverst med resultaterne lige under, så de ikke gemmer sig bag tastaturet.',
+  'Nemmere at rette: Tryk på en ret, du har spist, for at rette mængden i »Ret eller flyt« med de samme portionsknapper og gram-vælger som i tilføj-arket – kalorierne følger med med det samme, og »Færdig« giver Fortryd. Ekstra aktiviteter under Træning kan nu rettes (type, minutter og intensitet): tryk på dem under »Seneste aktiviteter« eller i listen i »Ekstra aktivitet«-arket.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
