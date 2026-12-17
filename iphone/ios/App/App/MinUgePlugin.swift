@@ -4,6 +4,8 @@ import HealthKit
 import ImageIO
 import Vision
 import FoundationModels
+import Speech
+import AVFoundation
 import Capacitor
 
 /// Capacitor only registers plugins from npm packages by itself, so the app's own plugin is registered here.
@@ -13,7 +15,8 @@ class MinUgeBridgeViewController: CAPBridgeViewController {
     }
 }
 
-/// Reads Apple Health (read-only) for index.html, keeps a file copy of the app's data and guesses food on photos with Apple Intelligence.
+/// Reads Apple Health (read-only) for index.html, keeps a file copy of the app's data, guesses food on photos with Apple Intelligence
+/// and turns what the user says into text for the add-food search field.
 /// JS: Capacitor.nativePromise('MinUge', method, options). Dates are local 'YYYY-MM-DD' keys, times are ms since 1970.
 @objc(MinUgePlugin)
 public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
@@ -33,7 +36,9 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "shareBackup", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "foodAiStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "guessFood", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "foodLabels", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "foodLabels", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "listen", returnType: CAPPluginReturnCallback),
+        CAPPluginMethod(name: "listenStop", returnType: CAPPluginReturnPromise)
     ]
 
     private let store = HKHealthStore()
@@ -520,6 +525,162 @@ public class MinUgePlugin: CAPPlugin, CAPBridgedPlugin {
                 call.reject(FoodGuesser.message(error), "AI", error)
             }
         }
+    }
+
+    // MARK: Speech
+
+    /// One listening session at a time. These are only touched on the main queue.
+    private var speechCall: CAPPluginCall?
+    private var speechTask: SFSpeechRecognitionTask?
+    private var speechRequest: SFSpeechAudioBufferRecognitionRequest?
+    private var speechAudio: AVAudioEngine?
+    private var speechText = ""
+    private var speechEarlier = ""
+
+    /// Turns what the user says into text for the add-food search field. JS: Capacitor.nativeCallback('MinUge', 'listen', {}, cb).
+    /// Sends {state: 'listening', onDevice} when the microphone is on, {text, final: false} while the user talks and ends with
+    /// {text, final: true} – after listenStop, when the recogniser decides the speech is over, or with text '' when nothing was heard.
+    /// Rejects with code DENIED (speech recognition not allowed), MIC (microphone not allowed) or UNAVAILABLE.
+    /// Recognition stays on the phone when iOS supports Danish on the device; otherwise Apple's servers do it, as with dictation.
+    @objc func listen(_ call: CAPPluginCall) {
+        call.keepAlive = true
+        SFSpeechRecognizer.requestAuthorization { status in
+            guard status == .authorized else {
+                self.speechFail(call, "Appen må ikke bruge talegenkendelse. Slå det til i Indstillinger → Min uge.", "DENIED")
+                return
+            }
+            self.micPermission { ok in
+                guard ok else {
+                    self.speechFail(call, "Appen må ikke bruge mikrofonen. Slå det til i Indstillinger → Min uge.", "MIC")
+                    return
+                }
+                DispatchQueue.main.async { self.speechStart(call) }
+            }
+        }
+    }
+
+    /// Stops listening. The text heard so far arrives as the final result of listen. 'cancel' throws it away instead.
+    @objc func listenStop(_ call: CAPPluginCall) {
+        let cancel = call.getBool("cancel") ?? false
+        DispatchQueue.main.async {
+            if let current = self.speechCall {
+                if cancel {
+                    self.speechDone(current, text: "")
+                } else {
+                    // Stop the microphone and let the recogniser finish the last words; finish anyway if it takes too long.
+                    self.speechStopAudio()
+                    self.speechRequest?.endAudio()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                        if self.speechCall === current { self.speechDone(current, text: self.speechText) }
+                    }
+                }
+            }
+            call.resolve()
+        }
+    }
+
+    private func micPermission(_ done: @escaping (Bool) -> Void) {
+        if #available(iOS 17.0, *) {
+            AVAudioApplication.requestRecordPermission(completionHandler: done)
+        } else {
+            AVAudioSession.sharedInstance().requestRecordPermission(done)
+        }
+    }
+
+    private func speechStart(_ call: CAPPluginCall) {
+        if let old = speechCall { speechDone(old, text: "") }
+        guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "da-DK")), recognizer.isAvailable else {
+            speechFail(call, "Talegenkendelsen er ikke klar lige nu – tjek nettet og prøv igen.", "UNAVAILABLE")
+            return
+        }
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.taskHint = .dictation
+        request.addsPunctuation = true
+        let onDevice = recognizer.supportsOnDeviceRecognition
+        if onDevice { request.requiresOnDeviceRecognition = true }
+
+        let audio = AVAudioEngine()
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.record, mode: .measurement, options: .duckOthers)
+            try session.setActive(true, options: .notifyOthersOnDeactivation)
+            let input = audio.inputNode
+            let format = input.outputFormat(forBus: 0)
+            guard format.sampleRate > 0, format.channelCount > 0 else { throw NSError(domain: "MinUge", code: 1) }
+            input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in request.append(buffer) }
+            audio.prepare()
+            try audio.start()
+        } catch {
+            audio.inputNode.removeTap(onBus: 0)
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            speechFail(call, "Mikrofonen kunne ikke startes – prøv igen.", "UNAVAILABLE", error)
+            return
+        }
+
+        speechCall = call
+        speechRequest = request
+        speechAudio = audio
+        speechText = ""
+        speechEarlier = ""
+        speechTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+            DispatchQueue.main.async {
+                guard let self = self, self.speechCall === call else { return }
+                if let result = result {
+                    // After a pause iOS may start a new transcription. Keep what was said before it, unless the new one still contains it.
+                    let text = result.bestTranscription.formattedString
+                    let bare = { (s: String) in s.lowercased().filter { $0.isLetter || $0.isNumber } }
+                    if !self.speechEarlier.isEmpty && bare(text).hasPrefix(bare(self.speechEarlier)) { self.speechEarlier = "" }
+                    self.speechText = [self.speechEarlier, text].filter { !$0.isEmpty }.joined(separator: " ")
+                    if result.speechRecognitionMetadata != nil && !result.isFinal { self.speechEarlier = self.speechText }
+                    if result.isFinal { self.speechDone(call, text: self.speechText); return }
+                    call.resolve(["text": self.speechText, "final": false])
+                }
+                guard let error = error else { return }
+                // 1110: nothing was said. 203, 216 and 301: the recogniser was stopped or cancelled.
+                let quiet = (error as NSError).domain == "kAFAssistantErrorDomain" && [203, 216, 301, 1110].contains((error as NSError).code)
+                if quiet || !self.speechText.isEmpty {
+                    self.speechDone(call, text: self.speechText)
+                } else {
+                    self.speechFail(call, "Talegenkendelsen virkede ikke – prøv igen.", "UNAVAILABLE", error)
+                }
+            }
+        }
+        call.resolve(["state": "listening", "onDevice": onDevice])
+    }
+
+    private func speechDone(_ call: CAPPluginCall, text: String) {
+        if speechCall === call { speechCleanup() }
+        call.keepAlive = false
+        call.resolve(["text": text, "final": true])
+        bridge?.releaseCall(call)
+    }
+
+    private func speechFail(_ call: CAPPluginCall, _ message: String, _ code: String, _ error: Error? = nil) {
+        DispatchQueue.main.async {
+            if self.speechCall === call { self.speechCleanup() }
+            call.keepAlive = false
+            call.reject(message, code, error)
+            self.bridge?.releaseCall(call)
+        }
+    }
+
+    private func speechStopAudio() {
+        guard let audio = speechAudio else { return }
+        audio.stop()
+        audio.inputNode.removeTap(onBus: 0)
+        speechAudio = nil
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    private func speechCleanup() {
+        speechCall = nil
+        speechStopAudio()
+        speechTask?.cancel()
+        speechTask = nil
+        speechRequest = nil
+        speechText = ""
+        speechEarlier = ""
     }
 }
 

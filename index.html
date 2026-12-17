@@ -815,7 +815,7 @@
   .kzmac .n i { width:12px; height:12px; border-radius:99px; background:var(--c); flex:none; }
   .kzmac .v { font-size:19px; margin:4px 0 8px; white-space:nowrap; font-variant-numeric:tabular-nums; } .kzmac .v b { font-weight:700; } .kzmac .v span { color:var(--ink2); }
   .kzmac .br { height:6px; }
-  .kztools { display:grid; grid-template-columns:repeat(5, 1fr); gap:2px; margin:10px -4px 18px; }
+  .kztools { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; margin:10px -4px 18px; }
   .kzph { position:relative; } .kzph .photo-prev { display:block; }
   .kzphx { position:absolute; top:4px; right:4px; width:44px; height:44px; border:6px solid transparent; background:var(--ink) padding-box; background-clip:padding-box; color:var(--bg); border-radius:50%; display:grid; place-items:center; font-size:15px; opacity:.85; }
   .kztools button { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0; border-radius:14px; font-size:12px; color:var(--ink2); min-height:62px; }
@@ -854,6 +854,16 @@
   .adsearch input::placeholder { color:var(--muted); opacity:1; }
   .adsearch input:focus-visible { outline:none; }
   .adx { width:44px; height:44px; flex:none; border-radius:99px; color:var(--muted); font-size:15px; display:grid; place-items:center; }
+  /* Tal til appen: mikrofonen i søgefeltet. Mens den lytter, er den fyldt og pulserer. Kanten er gennemsigtig, så hele 44 × 44 kan trykkes. */
+  .admic { position:relative; isolation:isolate; width:44px; height:44px; flex:none; padding:0; border-radius:99px; border:5px solid transparent; background-clip:padding-box; color:var(--teal); display:grid; place-items:center; transition:transform .12s; }
+  .admic .ico { font-size:21px; } .admic:active { transform:scale(.92); }
+  .admic.on { background-color:var(--teal); color:var(--on-teal); }
+  .admic.on::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:99px; background:var(--teal); animation:vcPulse 1.3s ease-out infinite; }
+  @keyframes vcPulse { from { transform:scale(1); opacity:.45; } to { transform:scale(1.7); opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .admic.on::before { animation:none; opacity:0; } }
+  .vchint { display:flex; gap:12px; align-items:flex-start; background:var(--soft); border-radius:14px; padding:12px 14px; margin:2px 0 14px; color:var(--ink2); font-size:14px; }
+  .vchint > .ico { font-size:22px; color:var(--teal); flex:none; margin-top:1px; } .vchint b { display:block; color:var(--ink); font-size:15px; margin-bottom:2px; }
+  .vchint small { display:block; color:var(--muted); font-size:12px; margin-top:6px; }
   .adacts { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:0 0 4px; }
   .adacts button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:48px; border-radius:14px; background:var(--soft); color:var(--ink); font-weight:600; font-size:14px; }
   .adacts button .ico { font-size:20px; }
@@ -989,6 +999,7 @@
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="9.8" r="1.6"/><path d="m4 17.5 5-4.8 3.5 3.2 2.5-2.3 5 4.3"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.8 5.2 13.6h6.1l-1 7.6 8.6-11h-6.2z" fill="currentColor" fill-opacity=".14"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.8" y="3" width="6.4" height="11.5" rx="3.2" fill="currentColor" fill-opacity=".14"/><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0M12 17.7V21M9 21h6"/></symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4.5 19.5l.9-4.2L15.6 5.1a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.7 18.6z" fill="currentColor" fill-opacity=".14"/><path d="M13.8 6.9l3.3 3.3"/></symbol>
     <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 6.5v11M7 6.5v11M9.5 6.5v11M14 6.5v11M16.5 6.5v11M20 6.5v11"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor" fill-opacity=".14"/></symbol>
@@ -1356,8 +1367,8 @@ const UNITS = [
   [/^(håndfuld|håndfulde|håndfuldt|hånd)$/, 'hand'],
   [/^(stk|styk|stykke|stykker|skive|skiver|portion|portioner|port|bæger|bægre|dåse|dåser|glas|kop|kopper|krus|flaske|flasker|skål|skåle|tallerken|tallerkner|scoop|barer|pose|poser|slice|kugle|kugler|bøtte|æske|filet|fileter|x)$/, 'n'],
 ];
-const NUMW = { en:1, et:1, 'én':1, 'ét':1, to:2, tre:3, fire:4, fem:5, seks:6, syv:7, otte:8, ni:9, ti:10, halv:.5, halvt:.5, halve:.5, par:2, nogle:3, '½':.5, '¼':.25, '¾':.75 };
-const STOP = /\b(jeg|spiste|fik|havde|drak|til|morgenmad|frokost|aftensmad|middag|snack|mellemmåltid|i|på|kantinen|kantine|en|et|og|lidt|med|af|samt|noget|nogle|ca|cirka|omkring|stor|store|lille|små|hjemmelavet|stegt|kogt|kogte|grov|grove|groft|fuld|fra|fyld)\b/g;
+const NUMW = { en:1, et:1, 'én':1, 'ét':1, to:2, tre:3, fire:4, fem:5, seks:6, syv:7, otte:8, ni:9, ti:10, halv:.5, halvt:.5, halve:.5, halvanden:1.5, par:2, nogle:3, '½':.5, '¼':.25, '¾':.75 };
+const STOP = /\b(jeg|spiste|fik|havde|drak|har|spist|drukket|spiser|drikker|nu|lige|bare|gerne|dag|idag|til|morgenmad|frokost|aftensmad|middag|snack|mellemmåltid|i|på|kantinen|kantine|en|et|og|lidt|med|af|samt|noget|nogle|ca|cirka|omkring|stor|store|lille|små|hjemmelavet|stegt|kogt|kogte|grov|grove|groft|fuld|fra|fyld)\b/g;
 
 let MATCHERS = [];
 function loadLearned(){ (state.learned || []).forEach(f => { if (!FOOD_DB.some(x => x[0] === f[0])) FOOD_DB.push(f); ALIAS[f[0]] = f[6]; if (f[7]) MACRO[f[0]] = f[7]; }); buildMatchers(); }
@@ -2534,7 +2545,7 @@ function renderFood(){
     ${t.miss ? `<div class="kztip">${icoS('warning')}<span>${t.miss} ting mangler tal for kulhydrat/fedt/fibre (fx egne tal).</span></div>` : ''}
     ${t.kcal > 300 && t.fat*9/kc > .4 ? `<div class="kztip">${icoS('bulb')}<span>Meget fedt i dag – vælg magert protein og mere grønt til næste måltid.</span></div>` : ''}
     <button class="btn full" onclick="openAdd()">${icoS('plus')} Tilføj mad</button>
-    <div class="kztools">${tool('search', 'Søg', "openAdd('search')", 'Søg efter mad')}${tool('barcode', 'Scan', 'openScan()', 'Scan stregkode')}${tool('camera', 'Foto', 'snap()', 'Tag billede af maden')}${tool('image', 'Upload', 'pickPhoto()', 'Upload et billede af maden')}${tool('pencil', 'Skriv', "openAdd('custom')", 'Skriv selv')}</div>
+    <div class="kztools">${tool('search', 'Søg', "openAdd('search')", 'Søg efter mad')}${vcOk() ? tool('mic', 'Tal', "openAdd('voice')", 'Sig, hvad du har spist') : ''}${tool('barcode', 'Scan', 'openScan()', 'Scan stregkode')}${tool('camera', 'Foto', 'snap()', 'Tag billede af maden')}${tool('image', 'Upload', 'pickPhoto()', 'Upload et billede af maden')}${tool('pencil', 'Skriv', "openAdd('custom')", 'Skriv selv')}</div>
     ${kzQuick(k)}
     <h2 class="h2s">Dine måltider</h2>
     <div class="kzmeals">${meals}</div>
@@ -2923,6 +2934,68 @@ function aiAdd(){
   aiRes = null; aiPhoto = null; items.forEach(addFood); closeSheet();
   toast(`🤖 ${items.length} ting · ${r0(items.reduce((a, f) => a + f.kcal, 0))} kcal tilføjet`);
 }
+/* Tal til appen: mikrofonen i søgefeltet lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider ("2 æg og en skive rugbrød").
+   Intet tilføjes af sig selv – du trykker selv Tilføj. iPhone-appen bruger Apples talegenkendelse (MinUge listen/listenStop), web-versionen browserens. */
+const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const vcOk = () => HKN || !!SRec;
+// vcOn: 0 = slukket, 1 = lytter, 2 = stopper og venter på de sidste ord. vcId gør svar fra en tidligere runde ugyldige.
+let vcOn = 0, vcId = 0, vcRec = null, vcT = 0, vcHeard = false, vcBase = '', vcDev = null;
+const VC_ERR = { 'not-allowed':'Browseren må ikke bruge mikrofonen. Giv lov i browserens indstillinger.', 'service-not-allowed':'Browseren må ikke bruge talegenkendelse her.',
+  'audio-capture':'Der blev ikke fundet nogen mikrofon.', 'network':'Talegenkendelsen kræver internet – prøv igen.', 'language-not-supported':'Browseren kan ikke forstå dansk tale.' };
+// Punktum fra talegenkendelsen bliver til komma, så "To æg. En kop kaffe." bliver til to ting, og "Banan." stadig finder Banan
+const vcClean = t => String(t || '').replace(/\s+/g, ' ').replace(/\s*[.!?]+(?=\s|$)/g, ',').replace(/[,\s]+$/, '').trim();
+function vcToggle(){ if (vcOn === 1) vcStop(); else if (!vcOn) vcStart(); }
+function vcStart(){
+  if (!vcOk() || vcOn) return;
+  const id = ++vcId, i = $('#adIn'); vcOn = 1; vcHeard = false; vcDev = null; vcBase = searchQ.trim().replace(/[,\s]+$/, '');
+  if (i) i.blur();
+  vcBtn(); drawList(); vcArm(id, 10000);
+  if (HKN) {
+    window.Capacitor.nativeCallback('MinUge', 'listen', {}, (d, err) => {
+      if (id !== vcId) return;
+      if (err) return vcEnd(id, err.message || 'Talegenkendelsen virkede ikke – prøv igen.');
+      if (d && d.state === 'listening') { vcDev = !!d.onDevice; vcArm(id, 8000); drawList(); return; }
+      if (d && d.text != null) vcGot(id, d.text, !!d.final);
+    });
+    return;
+  }
+  const r = new SRec(); let err = '', txt = '';
+  // Chrome på Android gentager teksten i continuous-tilstand, så dér lytter den til én sætning ad gangen
+  Object.assign(r, { lang:'da-DK', interimResults:true, continuous:!/Android/i.test(navigator.userAgent), maxAlternatives:1 });
+  r.onstart = () => { if (id === vcId) vcArm(id, 8000); };
+  r.onresult = e => { if (id !== vcId) return; txt = Array.from(e.results).map(x => x[0].transcript).join(' '); vcGot(id, txt, false); };
+  r.onerror = e => { if (id === vcId) err = VC_ERR[e.error] || (/no-speech|aborted/.test(e.error) ? '' : 'Talegenkendelsen virkede ikke – prøv igen.'); };
+  r.onend = () => { if (id === vcId) vcEnd(id, vcClean(txt) ? '' : err); };
+  vcRec = r;
+  try { r.start(); } catch (e) { vcEnd(id, 'Talegenkendelsen virkede ikke – prøv igen.'); }
+}
+// Stopper af sig selv, når du har været stille lidt (eller ikke har sagt noget)
+function vcArm(id, ms){ clearTimeout(vcT); vcT = setTimeout(() => { if (id === vcId && vcOn === 1) vcStop(); }, ms); }
+function vcGot(id, text, final){
+  if (id !== vcId || !vcOn) return;
+  const t = vcClean(text); if (t) vcHeard = true;
+  searchQ = vcBase && t ? vcBase + ', ' + t : vcBase || t;
+  const i = $('#adIn'); if (i) i.value = searchQ;
+  drawList();
+  if (final) vcEnd(id); else if (vcOn === 1) vcArm(id, 2500);
+}
+function vcStop(){ if (vcOn !== 1) return; const id = vcId; vcOn = 2; clearTimeout(vcT);
+  if (HKN) hkCall('listenStop', {}).catch(() => {}); else if (vcRec) try { vcRec.stop(); } catch (e) {}
+  vcBtn(); vcT = setTimeout(() => vcEnd(id), 3000); }
+function vcEnd(id, err){ if (id !== vcId || !vcOn) return;
+  vcOn = 0; vcId++; vcRec = null; clearTimeout(vcT); vcBtn(); drawList();
+  if (err) toast(err); else if (!vcHeard) toast('Jeg hørte ikke noget – prøv igen'); }
+// Lukker mikrofonen uden besked, fx når arket lukkes, du begynder at skrive, eller du tilføjer det, du har sagt
+function vcCancel(){ if (!vcOn) return; vcOn = 0; vcId++; clearTimeout(vcT);
+  if (HKN) hkCall('listenStop', { cancel:true }).catch(() => {}); else if (vcRec) try { vcRec.abort(); } catch (e) {}
+  vcRec = null; vcBtn(); }
+function vcBtn(){ const b = $('#adMic'); if (!b) return; b.classList.toggle('on', !!vcOn); b.setAttribute('aria-pressed', vcOn ? 'true' : 'false');
+  b.setAttribute('aria-label', vcOn ? 'Stop med at lytte' : 'Sig, hvad du har spist'); }
+function micHtml(){ return vcOk() ? `<button id="adMic" class="admic${vcOn ? ' on' : ''}" onmousedown="event.preventDefault()" onclick="vcToggle()" aria-pressed="${vcOn ? 'true' : 'false'}" aria-label="${vcOn ? 'Stop med at lytte' : 'Sig, hvad du har spist'}">${icoS('mic')}</button>` : ''; }
+function vcHint(){
+  const where = HKN ? (vcDev ? 'Talen bliver på din iPhone.' : vcDev === false ? 'Apples talegenkendelse gør talen til tekst.' : '') : 'Browserens talegenkendelse gør talen til tekst.';
+  return `<div class="vchint" role="status">${icoS('mic')}<div><b>${vcOn === 1 ? 'Jeg lytter …' : 'Et øjeblik …'}</b>Sig fx »2 æg og en skive rugbrød« eller »en kop kaffe med mælk«. Jeg stopper selv, når du holder en pause.${where ? `<small>${where}</small>` : ''}</div></div>`; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') vcCancel(); });
 
 /* Tilføj-ark */
 let addTab = 'main', searchQ = '', picked = null, pickX = 1, added = [], sheetPhoto = null, adItems = [], adParsed = [], adUnknown = [], adScroll = 0;
@@ -2930,9 +3003,9 @@ let addTab = 'main', searchQ = '', picked = null, pickX = 1, added = [], sheetPh
 const fold = s => String(s).toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/[éè]/g,'e').replace(/ü/g,'u').replace(/[ćč]/g,'c').replace(/š/g,'s').replace(/ž/g,'z').replace(/đ/g,'d');
 const fmtP = v => (v < 10 ? Math.round(v*10)/10 : Math.round(v)).toLocaleString('da-DK');
 /* Tilføj mad: ét ark uden faner. Søgefeltet øverst forstår også hele måltider, + tilføjer med det samme, og et tryk på navnet åbner mængden. */
-function openAdd(t, slot){ addMealSlot = slot || null; addTab = t === 'custom' ? 'custom' : 'main'; picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet();
-  if (t === 'search') adFocus(); }
-function closeSheet(){ stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
+function openAdd(t, slot){ vcCancel(); addMealSlot = slot || null; addTab = t === 'custom' ? 'custom' : 'main'; picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet();
+  if (t === 'search') adFocus(); else if (t === 'voice') vcStart(); }
+function closeSheet(){ vcCancel(); stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
 // Højst én tilpasning pr. billede: iOS sender mange resize/scroll-hændelser, mens tastaturet glider op, og hver ændring flyttede arket igen (flimmer).
 let fitRaf = 0;
 function fitSheet(){ cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitSheetNow); }
@@ -2969,8 +3042,9 @@ function syncBgLock(){
 }
 const bgObs = new MutationObserver(syncBgLock);
 bgObs.observe($('#overlay'), { childList:true }); bgObs.observe($('#drawer'), { childList:true });
-function cancelSheet(){ stopScan(); pendingPhoto = null; addMealSlot = null; $('#overlay').innerHTML = ''; }
+function cancelSheet(){ vcCancel(); stopScan(); pendingPhoto = null; addMealSlot = null; $('#overlay').innerHTML = ''; }
 function drawSheet(keepScroll){
+  if (vcOn && (picked || addTab !== 'main')) vcCancel();
   const oldSheet = $('#overlay .sheet'), top = keepScroll && oldSheet ? oldSheet.scrollTop : 0, main = addTab === 'main' && !picked;
   const body = picked ? pickBody() : main ? mainBody() : `<button class="btn small gray adback" onclick="addTab='main';drawSheet()">‹ Tilbage</button>${customBody()}`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="cancelSheet()"></div>
@@ -2993,11 +3067,11 @@ function addedHtml(){ if (!added.length) return '';
 function mainBody(){ const q = !!searchQ.trim();
   return `${sheetPhoto && aiPhoto && aiOn() ? `<div id="adAi">${aiBody()}</div>` : ''}
     <div class="adtop"><div class="adsearch">${icoS('search')}<input id="adIn" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-      placeholder="Søg, eller skriv fx 2 æg og rugbrød" aria-label="Søg efter mad, eller skriv hele måltidet" value="${esc(searchQ)}"
-      oninput="searchQ=this.value;drawList()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"><button id="adX" class="adx" onclick="adClear()" aria-label="Ryd søgning"${searchQ ? '' : ' hidden'}>✕</button></div></div>
+      placeholder="${vcOk() ? 'Skriv eller sig' : 'Søg, eller skriv'} fx 2 æg og rugbrød" aria-label="Søg efter mad, eller skriv hele måltidet" value="${esc(searchQ)}"
+      onfocus="vcCancel()" oninput="vcCancel();searchQ=this.value;drawList()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"><button id="adX" class="adx" onclick="adClear()" aria-label="Ryd søgning"${searchQ ? '' : ' hidden'}>✕</button>${micHtml()}</div></div>
     <div class="adacts"${q ? ' hidden' : ''}><button onclick="openScan()">${icoS('barcode')}Scan</button><button onclick="snap()">${icoS('camera')}Foto</button><button onclick="toFree()">${icoS('pencil')}Skriv selv</button></div>
     <div id="adList">${listInner()}</div>`; }
-function listInner(){ adItems = []; const q = searchQ.trim(); return q ? searchHtml(q) : homeHtml(); }
+function listInner(){ adItems = []; const q = searchQ.trim(); return q ? searchHtml(q) : (vcOn ? vcHint() : '') + homeHtml(); }
 function adSec(t, rows, id){ return rows.length ? `<h4 class="sh"${id ? ` id="${id}"` : ''}>${t}</h4><div class="adl">${rows.join('')}</div>` : ''; }
 function homeHtml(){
   const slot = addMealSlot || mealNow(), yf = yesterdayFood(), yl = viewK ? 'Kopiér dagen før' : 'Kopiér i går';
@@ -3106,7 +3180,7 @@ function adFav(){ const P = picked;
   save(); render(); const b = $('#adFavB'); if (b) b.innerHTML = favLbl(P.name); }
 function adAddParsed(){ const its = adParsed; if (!its.length) return; if (its.length > 1) addMany(its, `${its[0].e} ${its.length} ting`); else addFood(its[0]); }
 // Efter hver tilføjelse: tøm søgningen og opdatér kun listen, så tastaturet bliver oppe (+ tager ikke fokus fra feltet), og du kan skrive det næste
-function adAfterAdd(){ const was = !!searchQ.trim(); searchQ = '';
+function adAfterAdd(){ vcCancel(); const was = !!searchQ.trim(); searchQ = '';
   if (addTab === 'main' && !picked && $('#adList')) { adRefresh(); const s = $('#overlay .sheet'); if (was && s) s.scrollTop = 0; }
   else { picked = null; addTab = 'main'; drawSheet(); } }
 function adRefresh(){
@@ -5101,7 +5175,8 @@ const DG_LOG = [
   'Kost har en ny »Upload«-knap ved siden af »Foto«, så du kan vælge et billede, du allerede har taget, og lade appen gætte maden. Et billede kan fjernes igen med ✕ på billedet – både i tilføj-arket og under »Flyt eller ret« på en ret, du har logget – og »Fortryd« sætter det tilbage.',
   'Nemmere at tilføje mad: ét ark uden faner med søgefelt øverst, der også forstår hele måltider (»2 æg og 1 skive rugbrød«). Tryk + for at tilføje med det samme, eller på navnet for at vælge mængde med portionsknapper. »Spiser du tit« følger måltidet, søgningen sætter det bedste match først og finder »aeble« uden æ, ø og å, og Kost har »Hurtigt til …« med ét tryk og Fortryd.',
   'Tilføj mad: »Fra din madplan« er fjernet fra arket. Når tastaturet er oppe, fylder arket hele skærmen over tastaturet, og når du skriver, lægger søgefeltet sig øverst med resultaterne lige under, så de ikke gemmer sig bag tastaturet.',
-  'Nemmere at rette: Tryk på en ret, du har spist, for at rette mængden i »Ret eller flyt« med de samme portionsknapper og gram-vælger som i tilføj-arket – kalorierne følger med med det samme, og »Færdig« giver Fortryd. Ekstra aktiviteter under Træning kan nu rettes (type, minutter og intensitet): tryk på dem under »Seneste aktiviteter« eller i listen i »Ekstra aktivitet«-arket.'
+  'Nemmere at rette: Tryk på en ret, du har spist, for at rette mængden i »Ret eller flyt« med de samme portionsknapper og gram-vælger som i tilføj-arket – kalorierne følger med med det samme, og »Færdig« giver Fortryd. Ekstra aktiviteter under Træning kan nu rettes (type, minutter og intensitet): tryk på dem under »Seneste aktiviteter« eller i listen i »Ekstra aktivitet«-arket.',
+  'Sig det i stedet for at skrive: Mikrofonen i søgefeltet i »Tilføj mad« (og »Tal« på Kost) lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider (»2 æg og en skive rugbrød«). Den stopper selv, når du holder en pause, og intet tilføjes, før du selv trykker Tilføj. Mikrofonen er fyldt og pulserer, mens den lytter, og begynder du at skrive, slukker den.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
