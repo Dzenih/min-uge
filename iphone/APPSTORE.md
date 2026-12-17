@@ -52,6 +52,7 @@ Min uge samler din mad, din træning og din krop i én rolig ugeplan.
 MAD
 • Se dagens mål for kalorier og protein, og log det, du spiser, med få tryk.
 • Scan stregkoden på varen, eller søg i en stor dansk madliste.
+• Sig, hvad du har spist, fx "2 æg og en skive rugbrød", i stedet for at skrive det.
 • Tag et billede af maden og husk, hvad du spiste. Appen kan gætte maden fra billedet – direkte på telefonen, med Apple Intelligence, hvor den findes.
 
 TRÆNING
@@ -111,6 +112,7 @@ Intet bliver indsamlet, fordi det aldrig forlader telefonen eller kun sendes for
 
 - Sundheds- og fitnessdata (fra Sundhed) – bliver på telefonen.
 - Madbilleder – gemmes kun på telefonen. "Gæt mad fra billede" bruger Apple Intelligence eller Apples billedgenkendelse (Vision) på telefonen (Gemini findes kun i web-versionen).
+- Tal til appen – Apples talegenkendelse gør talen til tekst, på telefonen når den kan, ellers hos Apple som ved diktering. Lyden gemmes ikke, og udvikleren får hverken lyd eller tekst.
 - Stregkoder og søgeord til Open Food Facts – bruges kun til at slå varen op og er ikke knyttet til dig.
 - Backup-filer – brugeren gemmer dem selv, udvikleren får dem aldrig.
 
@@ -167,6 +169,8 @@ Min uge is a personal planner for meals, training, sleep and menstrual cycle. Al
 HealthKit: the app only READS from Health (activity and energy, activity rings, workouts with heart rate and effort, heart rate, sleep and overnight vitals, resting heart rate, HRV, VO2 max, walking heart rate, heart rate recovery, body mass and composition, daylight, mindful minutes, state of mind, symptoms and cycle tracking data) and never writes. The data is used to fill in the user's days, sleep page, training load, fitness and body composition cards, readiness score and cycle calendar, and never leaves the device. A test device without Health data will simply show empty values; everything else works without Health. Health data can be refreshed under Settings (gear icon) > "Hent fra Sundhed nu".
 
 Camera: used to scan barcodes (product lookup via the Open Food Facts API) and to take photos of meals, which are stored only on the device.
+
+Microphone and speech recognition: only used when the user taps the microphone in "Tilføj mad" (or "Tal" on the Kost tab) to say what they ate, for example "2 æg og en skive rugbrød". Apple's Speech framework (SFSpeechRecognizer, Danish, on-device when supported) turns the speech into text, which fills the food search field. Nothing is added until the user taps "Tilføj". No audio is stored or sent to the developer.
 
 Optional AI feature: "Gæt mad fra billede" uses Apple's Foundation Models framework (Apple Intelligence) on the device to suggest the foods in a meal photo. Nothing is sent to third parties. Where Apple Intelligence isn't available or ready, the app uses Apple's on-device Vision image classification (VNClassifyImageRequest) instead and suggests standard portions.
 

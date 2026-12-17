@@ -36,6 +36,10 @@
 	<string>Min uge læser aktivitet og træning, puls, søvn og nattens målinger, kondital, vægt og kropssammensætning, dagslys, mindfulness, sindstilstand, symptomer og cyklusdata fra Sundhed, så dine dage, din søvn, din dagsform og din cykluskalender udfyldes af sig selv. Sundhedsdata bliver på din telefon.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Min uge skriver ikke noget i Sundhed – appen læser kun dine data.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Mikrofonen bruges, når du vil sige, hvad du har spist, i stedet for at skrive det. Der bliver ikke gemt nogen lyd.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Talegenkendelse gør det, du siger, til tekst, så appen kan finde maden. Det sker på din iPhone, når den kan, ellers hos Apple.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Vælg billeder af din mad eller dine fremskridt.</string>
 	<key>UIApplicationSceneManifest</key>

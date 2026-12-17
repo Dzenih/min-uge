@@ -103,12 +103,22 @@ Apples større model på deres egne servere gætter som regel bedre, og billedet
 
 Gør trin 5 **kun** efter trin 4 – uden tilladelsen går appen ned, når den prøver at bruge Apples servere. Når det er slået til, gætter appen hos Apple og bruger telefonens egen model, hvis der ikke er net, eller dagens kvote er brugt. Læs også App-privatliv i [APPSTORE.md](APPSTORE.md) igen, før du sender versionen ind. Du kan teste via TestFlight.
 
+## Tal til appen
+
+Tryk på mikrofonen i søgefeltet under *Tilføj mad* (eller **Tal** på Kost), og sig, hvad du har spist, fx »2 æg og en skive rugbrød«. Det, du siger, lander i søgefeltet, som forstår hele måltider. Intet tilføjes, før du selv trykker **Tilføj**. Mikrofonen stopper selv, når du holder en pause, eller når du trykker på den igen.
+
+iPhone-appen bruger Apples talegenkendelse (*Speech*, `listen` og `listenStop` i `MinUgePlugin.swift`) på dansk. Første gang spørger iOS om lov til mikrofonen og talegenkendelsen. Talen bliver på telefonen, når din iPhone kan genkende dansk selv – ellers sendes lyden til Apple som ved diktering. Lyden gemmes ikke. Har du sagt nej, slår du det til igen under *Indstillinger → Min uge*.
+
+Web-versionen bruger browserens talegenkendelse (Chrome, Edge og Safari – ikke Firefox). Mikrofonen vises kun, hvor browseren kan.
+
+Simulatoren kan godt bruge Mac'ens mikrofon, men test helst på en rigtig iPhone.
+
 ## Hvad ligger hvor
 
 | Fil | Hvad |
 |---|---|
-| `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data, deler backupfiler og gætter mad fra billeder med Apple Intelligence eller Vision |
-| `ios/App/App/Info.plist` | Teksten, Sundhed viser, når den spørger om adgang, at appen ikke bruger særlig kryptering, og om Apple Private Cloud Compute er slået til (`MinUgeCloudAI`) |
+| `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data, deler backupfiler, gætter mad fra billeder med Apple Intelligence eller Vision og gør tale til tekst |
+| `ios/App/App/Info.plist` | Teksten, Sundhed, mikrofonen og talegenkendelsen viser, når de spørger om adgang, at appen ikke bruger særlig kryptering, og om Apple Private Cloud Compute er slået til (`MinUgeCloudAI`) |
 | `ios/App/App/App.entitlements` | Slår HealthKit til |
 | `capacitor.config.json` | App-navn og bundle id |
 | `../vendor/zxing.js` | Stregkodelæseren – ligger i appen, så intet hentes fra nettet |
