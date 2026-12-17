@@ -892,6 +892,31 @@
   .adpo button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:0; padding:8px 2px; min-height:68px; border-radius:14px; border:1px solid var(--line2); background:var(--card); color:var(--ink); }
   .adpo button b { font-size:18px; line-height:1.2; } .adpo button span { font-size:12px; line-height:1.2; color:var(--ink2); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .adpo button small { font-size:11px; color:var(--muted); }
   .adpo button.on { background:var(--teal); border-color:var(--teal); color:var(--on-teal); } .adpo button.on :is(span, small) { color:var(--on-teal); }
+  /* Gæt mad: ret mængden, fjern og tilføj */
+  .aig { background:var(--soft); border-radius:16px; padding:10px 6px 12px 12px; margin:0 0 14px; }
+  .aig > .muted { margin:2px 6px 4px 0; font-size:14px; line-height:1.45; }
+  .aii { padding:6px 0 10px; border-bottom:1px solid var(--line); }
+  .aih { display:flex; align-items:center; gap:10px; }
+  .aih .e { width:32px; flex:none; text-align:center; font-size:24px; line-height:1; }
+  .aih .t { flex:1; min-width:0; } .aih .t b { display:block; font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .aik { display:block; font-size:13px; color:var(--muted); margin-top:1px; }
+  .aix { width:44px; height:44px; flex:none; padding:0; border-radius:99px; color:var(--muted); font-size:15px; display:grid; place-items:center; }
+  .aiq { display:flex; align-items:center; gap:8px; padding-left:42px; margin-top:4px; }
+  .aist { width:44px; height:44px; flex:none; padding:0; border-radius:99px; border:1px solid var(--line2); background:var(--card); color:var(--ink); font-size:22px; font-weight:600; line-height:1; display:grid; place-items:center; }
+  .aist[disabled] { opacity:.4; }
+  .aiv { display:flex; align-items:center; gap:3px; height:44px; flex:none; padding:0 10px; border-radius:12px; border:1px solid var(--line2); background:var(--card); color:var(--muted); font-size:15px; }
+  .aiv:focus-within { border-color:var(--tc); box-shadow:0 0 0 1px var(--tc); }
+  .aiv input { width:48px; border:0; background:transparent; font:inherit; font-size:17px; font-weight:700; color:var(--ink); text-align:right; padding:0; outline:none; }
+  .aiu { flex:1; min-width:0; font-size:13px; color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .aiml { margin:10px 0 6px; font-size:13px; font-weight:600; color:var(--muted); }
+  .aimb { display:flex; flex-wrap:wrap; gap:8px; margin:0 6px 4px 0; }
+  .aim { display:inline-flex; align-items:center; gap:6px; max-width:100%; min-height:44px; padding:0 14px 0 10px; border-radius:99px; border:1px dashed var(--line2); background:var(--card); color:var(--ink); font-size:14px; font-weight:600; }
+  .aim .ico { flex:none; font-size:16px; color:var(--teal); } .aim .n { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .aig .adsearch { background:var(--card); margin:12px 6px 0 0; }
+  .aig .adsearch input { min-height:48px; padding:0; }
+  .aig .adl { margin:4px 6px 0 0; } .aig .adr .m:active { background:var(--card); } .aig .adhint { margin:10px 6px 0 2px; }
+  .aitot { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:12px 6px 0 0; font-size:14px; color:var(--ink2); } .aitot span b { color:var(--orange); }
+  .aig .btn.full { width:calc(100% - 6px); margin:10px 0 0; }
   /* Træning */
   .trh { margin:6px 0 14px; }
   .trh .l { font-size:16px; font-weight:600; color:var(--muted); }
@@ -2876,7 +2901,7 @@ function visFoods(labels){
 let aiPhoto = null, aiRes = null, aiBusy = false, aiErr = '';
 async function aiGuess(){
   if (!aiPhoto || !aiOn()) return;
-  aiBusy = true; aiErr = ''; aiRes = null; aiRedraw();
+  aiBusy = true; aiErr = ''; aiRes = null; aiQ = ''; aiRedraw();
   const ph = aiPhoto; let res = null, err = '';
   const prompt = 'Du er en dansk ernæringsekspert. Se på billedet af et måltid. Find hver madvare og drik, og vurdér mængden i gram ud fra tallerkenens, bestikkets og madens størrelse. '
     + 'Brug danske næringsværdier. Svar KUN med JSON: {"items":[{"name":"dansk navn","emoji":"🍳","g":120,"kcal":180,"p":12,"c":2,"fat":13,"fib":0}]} '
@@ -2913,25 +2938,93 @@ async function aiGuess(){
 function aiRedraw(){ if (!$('#overlay [data-add] .photo-prev') || picked || addTab !== 'main') return;
   const b = $('#adAi'); if (b && aiPhoto && aiOn()) b.innerHTML = aiBody(); else drawSheet(true); }
 const aiK = x => x.g / x.g0;
+/* Gættet kan rettes: hver ret har − og + i hele eller halve portioner og et gramfelt. ✕ flytter retten ned under »Måske også«
+   (tryk på den for at få den tilbage), og »Tilføj noget, der mangler« lægger mad ind i gættet uden at tilføje den til dagen endnu. */
+let aiQ = '', aiHitL = [];
 function aiBody(){
   if (aiBusy) return `<div class="muted" style="text-align:center;padding:24px 0">🤖 Kigger på billedet …${HKN ? `<br><small>${appleAi && appleAi.model === 'cloud' ? 'Hos Apple – billedet gemmes ikke' : 'På din iPhone – billedet bliver på telefonen'}</small>` : ''}</div>`;
   if (aiErr) return `<div class="muted" style="padding:10px 0;color:var(--warn)">⚠️ ${esc(aiErr)}</div><button class="btn full" onclick="aiGuess()">Prøv igen</button>`;
   if (!aiRes) return aiPhoto ? '<button class="btn full" style="margin:10px 0" onclick="aiGuess()">🤖 Gæt maden</button>' : '';
   if (!aiRes.length) return `<div class="muted" style="padding:10px 0">${aiVision() ? 'Jeg kunne ikke genkende maden.' : 'Jeg kunne ikke se noget mad.'} Søg efter maden herunder i stedet.</div>`;
-  const on = aiRes.filter(x => x.on), tk = on.reduce((a, x) => a + x.kcal*aiK(x), 0), tp = on.reduce((a, x) => a + x.p*aiK(x), 0);
-  return `<div class="muted" style="margin-bottom:8px">${aiVision() ? 'Mit gæt med en almindelig portion – ret mængden, vælg det til, der passer, og fjern resten.' : 'Mit gæt – ret mængden, eller fjern det, der ikke passer.'}</div>
-    ${aiRes.map((x, i) => `<div class="pl${x.on ? '' : ' unk'}" style="${x.on ? '' : 'opacity:.45'}"><span class="e">${esc(x.e)}</span>
-      <span class="t"><b>${esc(x.name)}</b><br><span class="stepper" style="margin:4px 0 0;display:inline-flex"><button onclick="aiStep(${i},-1)">−</button><input type="number" inputmode="numeric" value="${r0(x.g)}" style="width:64px" onchange="aiSet(${i},this.value)"><button onclick="aiStep(${i},1)">+</button></span> g</span>
-      <span class="v">${r0(x.kcal*aiK(x))} kcal<br><small>${(x.p*aiK(x)).toFixed(1).replace('.',',')} g prot.</small><br><button class="btn small ghost" onclick="aiRes[${i}].on=!aiRes[${i}].on;aiRedraw()">${x.on ? '✕' : '↺'}</button></span></div>`).join('')}
-    <div class="pl tot"><span class="t"><b>I alt</b></span><span class="v"><b>${r0(tk)} kcal</b><br><small>${tp.toFixed(1).replace('.',',')} g protein</small></span></div>
-    <button class="btn full" onclick="aiAdd()" ${on.length ? '' : 'disabled'}>Tilføj ${on.length > 1 ? on.length + ' ting' : ''}</button>`;
+  return `<div class="aig"><div class="muted">${aiVision() ? 'Mit gæt med en almindelig portion.' : 'Mit gæt.'} Ret mængden, fjern det, der ikke passer, og tilføj det, der mangler.</div>
+    <div id="aiItems">${aiItemsHtml()}</div>
+    <div class="adsearch aiadd">${icoS('search')}<input id="aiQ" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+      placeholder="Tilføj noget, der mangler" aria-label="Søg efter mad, der mangler i gættet" value="${esc(aiQ)}"
+      oninput="aiQ=this.value;aiHitsDraw()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"><button id="aiQx" class="adx" onmousedown="event.preventDefault()" onclick="aiQClear()" aria-label="Ryd"${aiQ ? '' : ' hidden'}>✕</button></div>
+    <div id="aiHits">${aiHitsHtml()}</div>
+    <div id="aiFoot">${aiFootHtml()}</div></div>`;
 }
-function aiStep(i, d){ const x = aiRes[i]; x.g = Math.max(0, x.g + d * (x.g0 >= 100 ? 25 : 10)); aiRedraw(); }
-function aiSet(i, v){ aiRes[i].g = Math.max(0, +v || 0); aiRedraw(); }
+// Trin og enhed: en burger går 1 stk. ad gangen, pommes frites ½ portion. Mad uden enhed går 10 eller 25 g ad gangen.
+function aiUnit(x){
+  const f = FOOD_DB.find(r => r[0] === x.name), U = f && f[4] > 0 ? unitOf(f[5]) : null;
+  if (!U || U.gram) return { step: x.g0 >= 100 ? 25 : 10, lab: () => '' };
+  const one = f[4] / U.n;
+  return { step: U.half || U.n % 1 ? one / 2 : one, lab: g => { if (!(g > 0)) return ''; const c = g / one, q = Math.max(.25, Math.round(c * 4) / 4);
+    return (Math.abs(c - q) < .02 ? '' : 'ca. ') + fmtX(q) + ' ' + unitName(U, q); } };
+}
+const aiSub = x => `${fmt(x.kcal*aiK(x))} kcal · ${fmtP(x.p*aiK(x))} g protein`;
+function aiItemsHtml(){
+  const L = aiRes.map((x, i) => [x, i]), off = L.filter(([x]) => !x.on);
+  return L.filter(([x]) => x.on).map(([x, i]) => { const u = aiUnit(x), n = esc(x.name);
+    return `<div class="aii" id="aii${i}"><div class="aih"><span class="e">${esc(x.e)}</span><span class="t"><b>${n}</b><span class="aik">${aiSub(x)}</span></span><button class="aix" onclick="aiTog(${i})" aria-label="Fjern ${n}">✕</button></div>
+      <div class="aiq"><button class="aist mn" onclick="aiStep(${i},-1)" aria-label="Mindre ${n}"${x.g <= u.step * 1.02 ? ' disabled' : ''}>−</button><label class="aiv"><input type="text" inputmode="numeric" value="${r0(x.g)}" aria-label="Gram ${n}"
+        oninput="aiSet(${i},this.value)" onchange="aiPatch(${i})" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">g</label><button class="aist" onclick="aiStep(${i},1)" aria-label="Mere ${n}">+</button><span class="aiu">${u.lab(x.g)}</span></div></div>`; }).join('')
+    + (off.length ? `<div class="aiml">Måske også</div><div class="aimb">${off.map(([x, i]) => `<button class="aim" onclick="aiTog(${i})" aria-label="Læg ${esc(x.name)} i gættet">${icoS('plus')}<span>${esc(x.e)}</span><span class="n">${esc(x.name)}</span></button>`).join('')}</div>` : '');
+}
+function aiFootHtml(){
+  const L = aiRes.filter(x => x.on && x.g > 0); if (!L.length) return '';
+  const k = L.reduce((a, x) => a + x.kcal*aiK(x), 0), p = L.reduce((a, x) => a + x.p*aiK(x), 0);
+  return `${L.length > 1 ? `<div class="aitot"><b>I alt</b><span><b>${fmt(k)} kcal</b> · ${fmtP(p)} g protein</span></div>` : ''}
+    <button class="btn full" onclick="aiAdd()">${icoS('plus')}Tilføj ${L.length > 1 ? L.length + ' ting' : esc(L[0].name.toLowerCase())} · ${fmt(k)} kcal</button>`;
+}
+// − og + hopper til næste hele trin (fx 1 → 2 stk.), også når modellen har gættet et skævt antal gram
+function aiStep(i, d){ const x = aiRes[i], s = aiUnit(x).step;
+  const g = d > 0 ? (Math.floor(x.g / s + .02) + 1) * s : (Math.ceil(x.g / s - .02) - 1) * s;
+  if (g > 0) { x.g = g; aiPatch(i); } }
+// Mens du skriver gram, opdateres kun tallene, så feltet beholder fokus
+function aiSet(i, v){ aiRes[i].g = Math.max(0, parseFloat(String(v).replace(',', '.')) || 0); aiPatch(i, true); }
+function aiPatch(i, keepIn){ const x = aiRes[i], el = $('#aii' + i); if (!x || !el) return aiListDraw();
+  const u = aiUnit(x), inp = $('input', el);
+  $('.aik', el).innerHTML = aiSub(x); $('.aiu', el).textContent = u.lab(x.g); $('.aist.mn', el).disabled = x.g <= u.step * 1.02;
+  if (!keepIn && inp) inp.value = r0(x.g);
+  aiFootDraw(); }
+function aiTog(i){ const x = aiRes[i]; if (!x) return; x.on = !x.on; if (x.on && !(x.g > 0)) x.g = x.g0; aiListDraw(); }
+function aiListDraw(){ const l = $('#aiItems'); if (!l) return aiRedraw(); l.innerHTML = aiItemsHtml(); aiFootDraw(); }
+function aiFootDraw(){ const f = $('#aiFoot'); if (f) f.innerHTML = aiFootHtml(); }
+// Søg i databasen og i det, du selv har spist før – det, du spiser tit, og din normale mængde kommer først
+function aiFind(q){
+  const fq = fold(q), words = fq.split(/\s+/).filter(Boolean), st = foodStats(), res = [], inDb = new Set(FOOD_DB.map(f => f[0]));
+  const bonus = n => Math.min(15, 3 * ((st.get(n) || {}).n || 0));
+  FOOD_DB.forEach(f => { const s = nameScore(fq, words, f[0], ALIAS[f[0]]), g = usualG(f[0], st) || f[4]; if (s && g > 0) res.push({ s: s + bonus(f[0]), x: dbItem(f, g) }); });
+  const own = new Map(); state.favs.forEach(f => own.set(f.name, f)); st.forEach((r, n) => { if (!own.has(n)) own.set(n, r.f); });
+  own.forEach((f, n) => { if (inDb.has(n) || !(f.g > 0)) return; const s = nameScore(fq, words, n); if (s) res.push({ s: s + 10 + bonus(n), x: clean(f) }); });
+  return res.sort((a, b) => b.s - a.s || a.x.name.length - b.x.name.length).slice(0, 5).map(r => r.x);
+}
+function aiHitsHtml(){ const q = aiQ.trim(); aiHitL = q ? aiFind(q) : []; if (!q) return '';
+  if (!aiHitL.length) return `<div class="muted adhint">Ingen madvarer hedder "${esc(q)}". Søg i feltet herunder for at slå det op online.</div>`;
+  return `<div class="adl">${aiHitL.map((x, i) => { const n = esc(x.name), u = aiUnit({ name: x.name, g0: x.g }).lab(x.g);
+    return `<div class="adr"><button class="m" onmousedown="event.preventDefault()" onclick="aiPush(${i})"><span class="e">${esc(x.e || '🍽️')}</span><span class="t"><b>${n}</b><span>${u ? esc(u) + ' · ' : ''}${fmtG(x.g)} · ${fmt(x.kcal)} kcal</span></span></button><button class="p" onmousedown="event.preventDefault()" onclick="aiPush(${i})" aria-label="Læg ${n} i gættet">${icoS('plus')}</button></div>`; }).join('')}</div>`; }
+function aiHitsDraw(){ const h = $('#aiHits'); if (!h) return; h.innerHTML = aiHitsHtml();
+  const x = $('#aiQx'); if (x) x.hidden = !aiQ;
+  // Med tastaturet oppe rykker feltet op øverst i arket, så der er plads til forslagene
+  const s = $('#overlay .sheet'), a = $('.aiadd');
+  if (aiQ.trim() && s && a && kbOpen()) s.scrollTop += a.getBoundingClientRect().top - s.getBoundingClientRect().top - 8; }
+function aiQClear(){ aiQ = ''; const i = $('#aiQ'); if (i) { i.value = ''; i.focus(); } aiHitsDraw(); }
+// Læg maden i gættet. Står den der allerede, bliver det én portion mere.
+function aiPush(i){ const h = aiHitL[i]; if (!h) return;
+  const j = aiRes.findIndex(x => x.name === h.name), a = $('.aiadd'), y0 = a ? a.getBoundingClientRect().top : 0, s = $('#overlay .sheet');
+  if (j < 0) aiRes.push({ name: h.name, e: h.e || '🍽️', g0: h.g, g: h.g, kcal: h.kcal || 0, p: h.p || 0, c: h.c || 0, fat: h.fat || 0, fib: h.fib || 0, on: true });
+  else if (aiRes[j].on) aiStep(j, 1);
+  else aiTog(j);
+  aiQ = ''; const q = $('#aiQ'); if (q) q.value = '';
+  aiHitsDraw(); aiListDraw();
+  // Feltet bliver stående samme sted på skærmen, så du kan skrive det næste med det samme
+  if (a && s && document.activeElement === q) s.scrollTop += a.getBoundingClientRect().top - y0;
+}
 function aiAdd(){
   const L = aiRes.filter(x => x.on && x.g > 0); if (!L.length) return;
   const items = L.map(x => { const k = aiK(x); return { name: x.name, e: x.e, g: Math.round(x.g), kcal: x.kcal*k, p: x.p*k, c: x.c*k, fat: x.fat*k, fib: x.fib*k }; });
-  aiRes = null; aiPhoto = null; items.forEach(addFood); closeSheet();
+  aiRes = null; aiPhoto = null; aiQ = ''; items.forEach(addFood); closeSheet();
   toast(`🤖 ${items.length} ting · ${r0(items.reduce((a, f) => a + f.kcal, 0))} kcal tilføjet`);
 }
 /* Tal til appen: mikrofonen i søgefeltet lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider ("2 æg og en skive rugbrød").
@@ -3096,13 +3189,9 @@ function searchHtml(q){
       ${n > 1 ? `<div class="pl tot"><span class="t"><b>I alt</b></span><span class="v"><b>${r0(kc)} kcal</b><br><small>${fmtP(p)} g protein</small></span></div>` : ''}
       <button class="btn full" onmousedown="event.preventDefault()" onclick="adAddParsed()">${icoS('plus')}Tilføj ${n > 1 ? n + ' ting' : esc(adParsed[0].name.toLowerCase())} · ${fmt(kc)} kcal</button></div>`;
   }
-  // Bedste match først: præcist navn, så navnet begynder med det, du skriver, så et ord i navnet … og det, du spiser tit, rykker op
+  // Bedste match først (nameScore) – og det, du spiser tit, rykker op
   const words = fq.split(/\s+/).filter(Boolean), parsed = new Set(pm.items.map(x => x.f));
-  const score = (name, alias) => { const n = fold(name), al = alias ? fold(alias).split('|').map(s => s.trim()).filter(Boolean) : [], nw = n.split(/[^a-z0-9]+/);
-    if (n === fq) return 100; if (n.startsWith(fq)) return 80; if (al.includes(fq)) return 70;
-    if (nw.some(w => w.startsWith(fq))) return 60; if (al.some(a => a.startsWith(fq))) return 50;
-    if (words.length > 1 && words.every(w => nw.some(x => x.startsWith(w)) || al.some(a => a.includes(w)))) return 45;
-    return n.includes(fq) ? 30 : al.some(a => a.includes(fq)) ? 20 : 0; };
+  const score = (name, alias) => nameScore(fq, words, name, alias);
   const bonus = name => Math.min(15, 3 * ((st.get(name) || {}).n || 0)), res = [], inDb = new Set(FOOD_DB.map(f => f[0]));
   FOOD_DB.forEach(f => { const s = Math.max(score(f[0], ALIAS[f[0]]), parsed.has(f) ? 40 : 0); if (s) res.push({ s: s + bonus(f[0]), n: f[0], x: { k:'db', f, g: usualG(f[0], st) || f[4] } }); });
   const own = new Map(); state.favs.forEach(f => own.set(f.name, f)); st.forEach((r, name) => { if (!own.has(name)) own.set(name, r.f); });
@@ -3113,6 +3202,12 @@ function searchHtml(q){
   else if (!showParse) h += `<div class="muted adhint">Ingen madvarer hedder "${esc(q)}". Slå det op online, eller skriv dine egne tal.</div>`;
   return h + `<div class="admore">${showParse ? '' : `<button onclick="adLookup()"${lookupBusy[q] ? ' disabled' : ''}>${icoS('search')}<span>${lookupBusy[q] ? 'Søger …' : `Slå "${esc(q)}" op online`}</span></button>`}<button onclick="toFree()">${icoS('pencil')}<span>Skriv egne tal</span></button></div>`;
 }
+// Hvor godt et navn passer til søgningen: præcist navn, så navnet begynder med det, du skriver, så et ord i navnet …
+function nameScore(fq, words, name, alias){ const n = fold(name), al = alias ? fold(alias).split('|').map(s => s.trim()).filter(Boolean) : [], nw = n.split(/[^a-z0-9]+/);
+  if (n === fq) return 100; if (n.startsWith(fq)) return 80; if (al.includes(fq)) return 70;
+  if (nw.some(w => w.startsWith(fq))) return 60; if (al.some(a => a.startsWith(fq))) return 50;
+  if (words.length > 1 && words.every(w => nw.some(x => x.startsWith(w)) || al.some(a => a.includes(w)))) return 45;
+  return n.includes(fq) ? 30 : al.some(a => a.includes(fq)) ? 20 : 0; }
 function adRow(x){ const i = adItems.push(x) - 1, [e, name, sub] = adInfo(x);
   return `<div class="adr"><button class="m" onclick="adPick(${i})"><span class="e">${esc(e || '🍽️')}</span><span class="t"><b>${esc(name)}</b><span>${sub}</span></span></button><button class="p" onmousedown="event.preventDefault()" onclick="adQuick(${i})" aria-label="Tilføj ${esc(name)}">${icoS('plus')}</button></div>`; }
 function adInfo(x){
@@ -3140,14 +3235,20 @@ const PL = { skive:'skiver', portion:'portioner', skål:'skåle', kop:'kopper', 
 const SG = Object.fromEntries(Object.entries(PL).map(([a, b]) => [b, a]));
 function fmtX(n){ const w = Math.floor(n + 1e-9), r = n - w, fr = [[.25,'¼'],[.5,'½'],[.75,'¾']].find(([v]) => Math.abs(r - v) < .01);
   return r < .01 ? String(w) : fr ? (w || '') + fr[1] : (Math.round(n*10)/10).toLocaleString('da-DK'); }
-function portionOpts(unit, g0){
+// Enheden fra databasen: "2 skiver" → n 2, ental skive, flertal skiver. half = kan deles i halve (portion, skål …)
+function unitOf(unit){
   const u = String(unit || '').split(/[–(]/)[0].trim(), m = u.match(/^(?:ca\.\s*)?(½|¼|¾|\d+(?:[.,]\d+)?)\s+(.+)$/);
   const n = m ? ({ '½':.5, '¼':.25, '¾':.75 })[m[1]] || +m[1].replace(',', '.') : 1, noun = m ? m[2].trim() : 'portion';
-  if (/^(g|ml)$/.test(noun)) return [.5, 1, 1.5, 2].map(x => ({ x, n: fmtX(n*x), u: noun }));
+  if (/^(g|ml)$/.test(noun)) return { n, noun, gram: true };
   const small = /^lille\s/.test(noun), base = noun.replace(/^lille\s+/, ''), sg = SG[base] || base, pl = PL[sg] || sg;
-  const half = /^(portion|skål|tallerken|lag|pose|pakke|bøf|filet|håndfuld|bæger|kop|glas|dåse|flaske|æske|agurk|rulle)$/.test(sg);
-  const cs = n % 1 ? [n, 2*n, 3*n, 4*n] : half && n === 1 ? [.5, 1, 1.5, 2] : n <= 2 ? [1, 2, 3, 4] : n === 3 ? [2, 3, 4, 6] : n === 4 ? [2, 4, 6, 8] : [Math.ceil(n/2), n, Math.round(n*1.5), 2*n];
-  return cs.map(c => ({ x: c / n, n: fmtX(c), u: c <= 1 ? (small ? 'lille ' : '') + sg : (small ? 'små ' : '') + pl, g: g0 ? r0(g0 * c / n) : 0 }));
+  return { n, noun, small, sg, pl, half: /^(portion|skål|tallerken|lag|pose|pakke|bøf|filet|håndfuld|bæger|kop|glas|dåse|flaske|æske|agurk|rulle)$/.test(sg) };
+}
+const unitName = (U, c) => c <= 1 ? (U.small ? 'lille ' : '') + U.sg : (U.small ? 'små ' : '') + U.pl;
+function portionOpts(unit, g0){
+  const U = unitOf(unit), n = U.n;
+  if (U.gram) return [.5, 1, 1.5, 2].map(x => ({ x, n: fmtX(n*x), u: U.noun }));
+  const cs = n % 1 ? [n, 2*n, 3*n, 4*n] : U.half && n === 1 ? [.5, 1, 1.5, 2] : n <= 2 ? [1, 2, 3, 4] : n === 3 ? [2, 3, 4, 6] : n === 4 ? [2, 4, 6, 8] : [Math.ceil(n/2), n, Math.round(n*1.5), 2*n];
+  return cs.map(c => ({ x: c / n, n: fmtX(c), u: unitName(U, c), g: g0 ? r0(g0 * c / n) : 0 }));
 }
 function pickBody(){
   const P = picked, single = P.meal == null && P.items.length === 1;
@@ -5176,7 +5277,8 @@ const DG_LOG = [
   'Nemmere at tilføje mad: ét ark uden faner med søgefelt øverst, der også forstår hele måltider (»2 æg og 1 skive rugbrød«). Tryk + for at tilføje med det samme, eller på navnet for at vælge mængde med portionsknapper. »Spiser du tit« følger måltidet, søgningen sætter det bedste match først og finder »aeble« uden æ, ø og å, og Kost har »Hurtigt til …« med ét tryk og Fortryd.',
   'Tilføj mad: »Fra din madplan« er fjernet fra arket. Når tastaturet er oppe, fylder arket hele skærmen over tastaturet, og når du skriver, lægger søgefeltet sig øverst med resultaterne lige under, så de ikke gemmer sig bag tastaturet.',
   'Nemmere at rette: Tryk på en ret, du har spist, for at rette mængden i »Ret eller flyt« med de samme portionsknapper og gram-vælger som i tilføj-arket – kalorierne følger med med det samme, og »Færdig« giver Fortryd. Ekstra aktiviteter under Træning kan nu rettes (type, minutter og intensitet): tryk på dem under »Seneste aktiviteter« eller i listen i »Ekstra aktivitet«-arket.',
-  'Sig det i stedet for at skrive: Mikrofonen i søgefeltet i »Tilføj mad« (og »Tal« på Kost) lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider (»2 æg og en skive rugbrød«). Den stopper selv, når du holder en pause, og intet tilføjes, før du selv trykker Tilføj. Mikrofonen er fyldt og pulserer, mens den lytter, og begynder du at skrive, slukker den.'
+  'Sig det i stedet for at skrive: Mikrofonen i søgefeltet i »Tilføj mad« (og »Tal« på Kost) lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider (»2 æg og en skive rugbrød«). Den stopper selv, når du holder en pause, og intet tilføjes, før du selv trykker Tilføj. Mikrofonen er fyldt og pulserer, mens den lytter, og begynder du at skrive, slukker den.',
+  'Gæt mad: gættet kan rettes. Hver ret har − og + i hele eller halve portioner (fx 1 → 2 stk.) og et felt til gram, ✕ flytter retten ned under »Måske også«, hvor et tryk lægger den tilbage, og »Tilføj noget, der mangler« søger og lægger maden ind i gættet. Knappen viser antal og kcal i alt.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
