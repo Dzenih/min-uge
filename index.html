@@ -881,6 +881,11 @@
   .adr .t span { display:block; font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:1px; }
   .adr .p { width:44px; height:44px; flex:none; padding:0; border-radius:99px; border:5px solid transparent; background:var(--teal); background-clip:padding-box; color:var(--on-teal); display:grid; place-items:center; transition:transform .12s; }
   .adr .p .ico { font-size:18px; } .adr .p:active { transform:scale(.9); }
+  /* Gemte måltider: »Ret« i overskriften skifter + ud med »Slet« på hver række */
+  .adsh { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:14px 0; } .adsh .sh { flex:1; margin:0; }
+  .adedit { min-width:44px; min-height:44px; margin:-14px -2px -14px 0; padding:0 2px; color:var(--teal); font-weight:600; font-size:14px; }
+  .adr .adel { min-width:44px; min-height:44px; flex:none; padding:0 6px; border-radius:12px; color:var(--red); font-weight:600; font-size:15px; }
+  .adr .adel:active { background:var(--soft); }
   .adparse { margin:2px 0 12px; } .adparse > .muted { margin:0 0 6px; } .adparse .btn { margin-top:4px; }
   .admore { display:flex; flex-wrap:wrap; gap:0 16px; margin:4px 0 8px; }
   .admore button { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 2px; color:var(--teal); font-weight:600; font-size:14px; }
@@ -2994,7 +2999,12 @@ function saveMeal(items){
   if ($('#overlay .sheet')) drawSheet(true); else render();
 }
 function addMeal(i){ const m = state.meals[i]; addMany(m.items, m.e + ' ' + m.name); }
-function delMeal(i){ if (!confirm('Slet måltidet "' + state.meals[i].name + '"?')) return; state.meals.splice(i, 1); save(); picked = null; drawSheet(); }
+// Slettes med det samme og kan fortrydes – ligesom mad og aktiviteter (en confirm()-boks er upålidelig i iPhone-appen)
+function delMeal(i){ const [m] = state.meals.splice(i, 1); if (!m) return; save(); if (!state.meals.length) adMealEd = false;
+  if ($('#overlay [data-add]')) { if (picked) { picked = null; drawSheet(); } else drawList(); }
+  toast(`${m.name} slettet`, () => { state.meals.splice(i, 0, m); save();
+    if (!$('#overlay [data-add]')) return; if (picked) { if (picked.meal != null && picked.meal >= i) { picked.meal++; drawSheet(); } } else drawList(); }); }
+function adMealEdit(){ adMealEd = !adMealEd; drawList(); }
 // Hvad du har spist de sidste 30 dage: antal gange i alt og pr. måltid, og den seneste udgave (din normale mængde)
 function foodStats(){
   const m = new Map(), today = iso(new Date());
@@ -3310,12 +3320,12 @@ function vcHint(){
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') vcCancel(); });
 
 /* Tilføj-ark */
-let addTab = 'main', searchQ = '', picked = null, pickX = 1, added = [], sheetPhoto = null, adItems = [], adParsed = [], adUnknown = [], adScroll = 0;
+let addTab = 'main', searchQ = '', picked = null, pickX = 1, added = [], sheetPhoto = null, adItems = [], adParsed = [], adUnknown = [], adScroll = 0, adMealEd = false;
 // Søgning uden dansk tastatur: "aeble" finder Æble, "cevapi" finder Ćevapi
 const fold = s => String(s).toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/[éè]/g,'e').replace(/ü/g,'u').replace(/[ćč]/g,'c').replace(/š/g,'s').replace(/ž/g,'z').replace(/đ/g,'d');
 const fmtP = v => (v < 10 ? Math.round(v*10)/10 : Math.round(v)).toLocaleString('da-DK');
 /* Tilføj mad: ét ark uden faner. Søgefeltet øverst forstår også hele måltider, + tilføjer med det samme, og et tryk på navnet åbner mængden. */
-function openAdd(t, slot){ vcCancel(); addMealSlot = slot || null; addTab = t === 'custom' ? 'custom' : 'main'; picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet();
+function openAdd(t, slot){ vcCancel(); addMealSlot = slot || null; addTab = t === 'custom' ? 'custom' : 'main'; picked = null; searchQ = ''; added = []; adMealEd = false; sheetPhoto = pendingPhoto; drawSheet();
   if (t === 'search') adFocus(); else if (t === 'voice') vcStart(); }
 function closeSheet(){ gpHalt(); vcCancel(); stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
 // Højst én tilpasning pr. billede: iOS sender mange resize/scroll-hændelser, mens tastaturet glider op, og hver ændring flyttede arket igen (flimmer).
@@ -3384,13 +3394,15 @@ function mainBody(){ const q = !!searchQ.trim();
     <div class="adacts"${q ? ' hidden' : ''}><button onclick="openScan()">${icoS('barcode')}Scan</button><button onclick="snap()">${icoS('camera')}Foto</button><button onclick="toFree()">${icoS('pencil')}Skriv selv</button></div>
     <div id="adList">${listInner()}</div>`; }
 function listInner(){ adItems = []; const q = searchQ.trim(); return q ? searchHtml(q) : (vcOn ? vcHint() : '') + homeHtml(); }
-function adSec(t, rows, id){ return rows.length ? `<h4 class="sh"${id ? ` id="${id}"` : ''}>${t}</h4><div class="adl">${rows.join('')}</div>` : ''; }
+function adSec(t, rows, id, act){ if (!rows.length) return ''; const h = `<h4 class="sh"${id ? ` id="${id}"` : ''}>${t}</h4>`;
+  return `${act ? `<div class="adsh">${h}${act}</div>` : h}<div class="adl">${rows.join('')}</div>`; }
 function homeHtml(){
   const slot = addMealSlot || mealNow(), yf = yesterdayFood(), yl = viewK ? 'Kopiér dagen før' : 'Kopiér i går';
   const yest = yf.length ? adSec(viewK ? 'Dagen før' : 'I går', [`<div class="adr"><button class="m" onclick="copyYesterday()"><span class="e">${icoS('sync')}</span><span class="t"><b>${yl}</b><span>${yf.length} ting · ${fmt(yf.reduce((a,f)=>a+f.kcal,0))} kcal</span></span></button><button class="p" onclick="copyYesterday()" aria-label="${yl}">${icoS('plus')}</button></div>`]) : '';
   const mine = adSec('Favoritter', state.favs.map(f => adRow({ k:'own', f })))
     + adSec(`Spiser du tit til ${mealName(slot).toLowerCase()}`, recentFoods(slot).map(f => adRow({ k:'own', f })))
-    + adSec('Gemte måltider', state.meals.map((m, i) => adRow({ k:'meal', i })));
+    + adSec('Gemte måltider', state.meals.map((m, i) => adRow({ k:'meal', i, ed: adMealEd })), '',
+      `<button class="adedit" onmousedown="event.preventDefault()" onclick="adMealEdit()" aria-pressed="${adMealEd}">${adMealEd ? 'Færdig' : 'Ret'}</button>`);
   const first = !day().food.length;
   return (first ? yest : '') + (mine || '<div class="muted adhint">Søg efter det, du har spist, eller scan stregkoden. Det, du spiser tit, kommer til at stå her, så du kan tilføje det med ét tryk.</div>')
     + (first ? '' : yest);
@@ -3428,7 +3440,9 @@ function nameScore(fq, words, name, alias){ const n = fold(name), al = alias ? f
   if (words.length > 1 && words.every(w => nw.some(x => x.startsWith(w)) || al.some(a => a.includes(w)))) return 45;
   return n.includes(fq) ? 30 : al.some(a => a.includes(fq)) ? 20 : 0; }
 function adRow(x){ const i = adItems.push(x) - 1, [e, name, sub] = adInfo(x);
-  return `<div class="adr"><button class="m" onclick="adPick(${i})"><span class="e">${esc(e || '🍽️')}</span><span class="t"><b>${esc(name)}</b><span>${sub}</span></span></button><button class="p" onmousedown="event.preventDefault()" onclick="adQuick(${i})" aria-label="Tilføj ${esc(name)}">${icoS('plus')}</button></div>`; }
+  return `<div class="adr"><button class="m" onclick="adPick(${i})"><span class="e">${esc(e || '🍽️')}</span><span class="t"><b>${esc(name)}</b><span>${sub}</span></span></button>${x.ed
+    ? `<button class="adel" onmousedown="event.preventDefault()" onclick="delMeal(${x.i})" aria-label="Slet ${esc(name)}">Slet</button>`
+    : `<button class="p" onmousedown="event.preventDefault()" onclick="adQuick(${i})" aria-label="Tilføj ${esc(name)}">${icoS('plus')}</button>`}</div>`; }
 function adInfo(x){
   if (x.k === 'meal') { const m = state.meals[x.i]; return [m.e, m.name, `${m.items.length} ting · ${fmt(m.items.reduce((a,f)=>a+f.kcal,0))} kcal`]; }
   if (x.k === 'own') { const f = x.f; return [f.e, f.name, `${f.g ? f.g + ' g · ' : ''}${fmt(f.kcal)} kcal · ${fmtP(f.p || 0)} g protein`]; }
@@ -6014,7 +6028,8 @@ const DG_LOG = [
   'Home: alle kort og linjer under Ugepulsen har nu samme afstand imellem sig – også Energibalance, der før sad klistret op ad kortet nedenunder, og »Et forslag til dig«.',
   'Træning har nu samme tandhjul til Indstillinger øverst til højre som Home og Fremgang i stedet for et skyder-ikon.',
   'Isbad kan krydses af i Dagens tjekliste med sit eget ikon (et kar med et iskrystal). Check-in tager isbad i dag eller i går med i »Derfor har du det …«, og Trivsel og Søvn viser dine egne mønstre: energi og humør på dage med isbad og dagen efter, og søvnen efter dage med isbad. Er du syg, foreslår appen at springe isbadet over.',
-  'Træn trin for trin: Programmer (fx 7-minutters træning, Morgenstræk, Skyggeboksning og Kontorpausen) og dagens styrkepas kan startes som et fuldskærmsforløb med stor stregtegning, nedtælling, lyd og store knapper (Forrige · Start/Pause · Spring over). Alle øvelser har nu en stregtegning – også i intervaltimeren. Under Træning finder du »Træn noget andet« og »Mål og udfordringer« (fx håndstand, split, spagat og 5 km), hvor hvert mål er delt op i trin. Mærker er nu i grupper med en side til hver gruppe og hemmelige mærker, der vises som ???. Under Indstillinger › Personlighed vælger du tonen: Standard, Professionel, Venlig, Morderisk eller Overkill.'
+  'Træn trin for trin: Programmer (fx 7-minutters træning, Morgenstræk, Skyggeboksning og Kontorpausen) og dagens styrkepas kan startes som et fuldskærmsforløb med stor stregtegning, nedtælling, lyd og store knapper (Forrige · Start/Pause · Spring over). Alle øvelser har nu en stregtegning – også i intervaltimeren. Under Træning finder du »Træn noget andet« og »Mål og udfordringer« (fx håndstand, split, spagat og 5 km), hvor hvert mål er delt op i trin. Mærker er nu i grupper med en side til hver gruppe og hemmelige mærker, der vises som ???. Under Indstillinger › Personlighed vælger du tonen: Standard, Professionel, Venlig, Morderisk eller Overkill.',
+  'Gemte måltider kan nu slettes direkte fra listen i Tilføj mad: »Ret« ved overskriften viser »Slet« på hvert måltid, og »Færdig« lukker igen. Et slettet måltid forsvinder med det samme og kan fortrydes i et par sekunder – også fra »Slet måltid«, når måltidet er åbnet. Før spurgte appen med en dialogboks, der ikke altid kom frem på iPhone.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
