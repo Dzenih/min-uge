@@ -1003,6 +1003,88 @@
   input:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--tc); outline-offset:1px; }
   :root { --sl-deep:#5A4636; --sl-core:#8A7240; --sl-rem:#C9B68C; --sl-awake:#C2603B; }
   :root[data-theme=dark] { --sl-deep:#8A7458; --sl-core:#C2AE86; --sl-rem:#EFE4CF; --sl-awake:#DE7A55; }
+  /* Programmer trin for trin (gp): fuld skærm med stregtegning, timer og store knapper */
+  #overlay .sheet.fo.gp { max-height:none !important; height:100% !important; bottom:0 !important; padding-left:20px; padding-right:20px; overflow-y:auto; }
+  .gp > * { flex:none; }
+  .gptop { display:grid; grid-template-columns:44px 1fr 44px; align-items:center; gap:8px; margin-bottom:10px; }
+  .gptop b { text-align:center; font-size:16px; font-weight:650; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .gptop > span { text-align:right; font-size:15px; color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .gptop > button.gpx:last-child { justify-self:end; }
+  .gpx { width:44px; height:44px; border-radius:99px; display:grid; place-items:center; background:var(--card); box-shadow:inset 0 0 0 1px var(--line); color:var(--ink); }
+  .gpx svg { width:20px; height:20px; }
+  .gpbar { height:6px; border-radius:6px; background:var(--soft); overflow:hidden; margin-bottom:12px; }
+  .gpbar i { display:block; height:100%; background:var(--sage); border-radius:6px; transition:width .3s; }
+  .gpst { font-size:13px; font-weight:650; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; text-align:center; }
+  .fig.gpfig { width:100%; max-width:min(340px, 40vh); margin:8px auto 4px; background:var(--card); box-shadow:inset 0 0 0 1px var(--line); }
+  .fig.gpfig.gprest { opacity:.5; }
+  .gp h3.gpt { font-family:var(--serif); font-size:32px; font-weight:700; letter-spacing:-.02em; line-height:1.1; text-align:center; margin:6px 0 2px; }
+  .gplbl { text-align:center; font-size:16px; color:var(--ink2); min-height:20px; }
+  .gpclk { text-align:center; font-size:64px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-1px; line-height:1.1; }
+  .gpreps { text-align:center; font-family:var(--serif); font-size:52px; font-weight:700; line-height:1.1; margin-top:4px; font-variant-numeric:lining-nums; }
+  .gpcue { text-align:center; font-size:15px; color:var(--tc); font-weight:600; min-height:20px; }
+  .gptips { margin:8px auto 0; padding-left:20px; max-width:440px; font-size:15px; color:var(--ink2); line-height:1.4; }
+  .gpctl { display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:8px; margin-top:auto; padding-top:14px; }
+  .gpctl .btn { min-height:56px; padding:0 6px; font-size:15px; white-space:nowrap; }
+  .gpctl .btn[disabled] { opacity:.35; }
+  .gpnext { text-align:center; font-size:14px; color:var(--muted); min-height:20px; margin-top:8px; }
+  .gpdim { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:1; }
+  .gpask { position:fixed; left:16px; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); max-width:520px; margin:0 auto; background:var(--card); border-radius:22px; padding:18px; z-index:2; box-shadow:0 10px 40px rgba(0,0,0,.25); }
+  .gpask b { display:block; font-family:var(--serif); font-size:24px; font-weight:700; margin-bottom:6px; }
+  .gpask p { margin:0 0 12px; color:var(--ink2); font-size:15px; }
+  .gpask .btn + .btn { margin-top:8px; }
+  .gpdone { flex:1 1 auto !important; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; }
+  .gptro { width:96px; height:96px; border-radius:99px; display:grid; place-items:center; background:var(--birch-t); color:var(--orange); }
+  .gptro .ico { font-size:52px; }
+  .gpsum { display:flex; gap:28px; margin:8px 0; }
+  .gpsum b { display:block; font-family:var(--serif); font-size:34px; font-weight:700; font-variant-numeric:lining-nums; } .gpsum span { font-size:14px; color:var(--muted); }
+  .gpwhere { color:var(--ink2); font-size:15px; margin:0; }
+  .gpup { width:100%; background:var(--card); border-radius:16px; box-shadow:inset 0 0 0 1px var(--line); padding:14px; text-align:left; margin-top:8px; }
+  .gpup b { display:block; font-size:17px; } .gpup span { display:block; font-size:14px; color:var(--ink2); margin:2px 0 10px; }
+  .gp > .btn.full { margin-top:14px; }
+  .timer .tfig { max-width:240px; margin:0 auto 8px; }
+  /* Programoversigt (pg) */
+  .pgl { display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center; padding:6px 0; border-bottom:1px solid var(--line); }
+  .pgf, .udfig, .udmini { display:block; background:var(--soft); border-radius:10px; overflow:hidden; }
+  .pgf svg, .udfig svg, .udmini svg { width:100%; height:auto; display:block; }
+  .pgl b { display:block; font-size:16px; font-weight:650; } .pgl small { display:block; font-size:14px; color:var(--ink2); }
+  .pglink { display:block; min-height:44px; padding:0 2px; font-size:15px; color:var(--teal); font-weight:600; text-align:left; }
+  .opt .e.pge { width:32px; display:grid; place-items:center; flex:none; } .opt .e.pge .ico { font-size:26px; }
+  /* Mål og udfordringer (ud) */
+  .udc { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+  .udc:has(+ .trsep) { border-bottom:0; }
+  .udo { display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center; text-align:left; min-height:64px; padding:0; }
+  .udo b { display:block; font-family:var(--serif); font-size:19px; font-weight:700; } .udo small { display:block; font-size:14px; color:var(--ink2); }
+  .udc .btn.small { min-height:44px; }
+  .uddots { display:flex; gap:4px; margin-top:6px; }
+  .uddots i { width:18px; height:5px; border-radius:5px; background:var(--line); }
+  .uddots i.on { background:var(--sage); } .uddots i.now { background:var(--tc); }
+  .udlv { margin-top:4px; }
+  .udl { display:grid; grid-template-columns:36px 1fr; gap:12px; align-items:start; padding:10px 0; border-bottom:1px solid var(--line); }
+  .udl:last-child { border-bottom:0; }
+  .udi { width:32px; height:32px; border-radius:99px; display:grid; place-items:center; font-weight:700; font-size:15px; background:var(--soft); color:var(--muted); }
+  .udi .ico { font-size:17px; stroke-width:2.2; }
+  .udl.ok .udi { background:var(--sage); color:var(--on-fill); } .udl.now .udi { background:transparent; box-shadow:inset 0 0 0 2.5px var(--tc); color:var(--tc); }
+  .udl b { display:block; font-size:16px; } .udl small { display:block; font-size:14px; color:var(--ink2); line-height:1.35; }
+  .udl.lock b { color:var(--muted); }
+  .udfun { display:flex; gap:10px; align-items:center; background:var(--birch-t); border-radius:14px; padding:12px 14px; margin-bottom:6px; }
+  .udfun .ico { color:var(--orange); font-size:26px; flex:none; }
+  .udstop { display:block; width:100%; min-height:44px; margin-top:6px; font-size:15px; color:var(--muted); }
+  /* Mærker i grupper (ach) – hemmelige mærker vises som ??? */
+  .achg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
+  .achg button { position:relative; display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 10px 13px; border-radius:14px; background:var(--soft); text-align:left; overflow:hidden; }
+  .achg button:last-child:nth-child(odd) { grid-column:1 / -1; }
+  .achg .ico { font-size:22px; flex:none; color:var(--tc); }
+  .achg b { display:block; font-size:14px; font-weight:650; line-height:1.2; } .achg small { display:block; font-size:12px; color:var(--ink2); }
+  .achg i { position:absolute; left:10px; right:10px; bottom:6px; height:3px; border-radius:3px; background:linear-gradient(90deg, var(--sage) var(--p), var(--line) var(--p)); }
+  .achs { margin-top:20px; }
+  .achs h4 { display:flex; align-items:center; gap:8px; font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:-.01em; margin:0 0 12px; }
+  .achs h4 .ico { font-size:22px; color:var(--tc); }
+  .achs h4 span { margin-left:auto; font-family:-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-size:14px; font-weight:400; color:var(--muted); }
+  .achn { margin:-6px 0 12px; font-size:14px; }
+  .badge.hid i { background:transparent; border:1.5px dashed var(--line2); color:var(--muted); font-family:var(--serif); font-size:24px; font-weight:700; }
+  /* Personlighed i indstillinger (psn) */
+  .srow.psn { padding-top:10px; padding-bottom:10px; } .srow.psn .ico { color:var(--tc); font-size:20px; stroke-width:2.2; }
+  .srow.psn[aria-pressed=true] { font-weight:600; }
 </style>
 </head>
 <body>
@@ -1564,6 +1646,27 @@ const AFTER = {
 /* ---------- Stregtegninger: to positioner pr. øvelse, som animeres ---------- */
 const S = { h:[100,28], n:[100,42], p:[100,88], kl:[100,118], fl:[100,148], el:[100,64], hl:[100,86] };
 const P = (o) => Object.assign({}, S, o);
+/* FK: byg en stilling ud fra vinkler i grader (0 = ned, 90 = frem/højre, 180 = op, -90 = tilbage).
+   Et led som [x, y, ±1] rækker ud efter et punkt (knæ/albue bøjer til den side, fortegnet angiver). pin flytter hele figuren. */
+function FK(o){
+  const R = Math.PI / 180, at = (b, a, l) => [b[0] + Math.sin(a * R) * l, b[1] + Math.cos(a * R) * l];
+  const limb = (b, a, l1, l2) => {
+    if (a.length === 3) {
+      const dx = a[0] - b[0], dy = a[1] - b[1], d = Math.max(1, Math.min(Math.hypot(dx, dy), l1 + l2 - .01)), u = Math.atan2(dx, dy);
+      const v = Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)) * a[2];
+      return [[b[0] + Math.sin(u + v) * l1, b[1] + Math.cos(u + v) * l1], [b[0] + Math.sin(u) * d, b[1] + Math.cos(u) * d]];
+    }
+    const m = at(b, a[0], l1); return [m, at(m, a[1], l2)];
+  };
+  const p = o.p || [100, 88], t = o.t == null ? 180 : o.t, n = at(p, t, 46), r = { p, n, h: at(n, o.hd == null ? t : o.hd, 14) };
+  [r.kl, r.fl] = limb(p, o.l || [0, 0], 30, 30); [r.el, r.hl] = limb(n, o.al || [0, 0], 22, 22);
+  if (o.r) [r.kr, r.fr] = limb(p, o.r, 30, 30);
+  if (o.ar) [r.er, r.hr] = limb(n, o.ar, 22, 22);
+  const d = o.pin ? [o.pin[1] - r[o.pin[0]][0], o.pin[2] - r[o.pin[0]][1]] : [0, 0];
+  for (const k in r) r[k] = [Math.round((r[k][0] + d[0]) * 10) / 10, Math.round((r[k][1] + d[1]) * 10) / 10];
+  return r;
+}
+const MAT = '<rect x="30" y="148" width="150" height="4" rx="2" fill="#d4d4d4"/>', MATW = '<rect x="6" y="148" width="188" height="4" rx="2" fill="#d4d4d4"/>';
 const EX = {
   row: { name:'Opvarmning på romaskinen', reps:'5 min', time:300, db:false,
     tips:['Rækkefølge frem: ben → ryg → arme','Tilbage: arme → ryg → ben','Roligt tempo, du skal bare blive varm'],
@@ -1616,15 +1719,122 @@ const EX = {
     A:{ h:[30,130], n:[46,136], p:[94,140], kl:[98,110], fl:[122,112], kr:[98,110], fr:[122,112], el:[52,116], hl:[56,96], er:[52,116], hr:[56,96] },
     B:{ h:[30,130], n:[46,136], p:[94,140], kl:[98,110], fl:[122,112], kr:[124,134], fr:[152,138], el:[30,126], hl:[12,122], er:[52,116], hr:[56,96] } },
 };
+const FLOOR = '<line x1="20" y1="151" x2="180" y2="151" stroke="#d4d4d4" stroke-width="3" stroke-linecap="round"/>';
+const PROP = {
+  bike: FLOOR + '<g stroke="#a3a3a3" stroke-width="4" stroke-linecap="round" fill="none"><line x1="74" y1="150" x2="100" y2="132"/><line x1="128" y1="150" x2="100" y2="132"/><line x1="86" y1="104" x2="100" y2="132"/><line x1="100" y1="132" x2="130" y2="80"/><line x1="124" y1="76" x2="140" y2="76"/><line x1="74" y1="102" x2="96" y2="102"/></g><circle cx="100" cy="132" r="12" fill="none" stroke="#d4d4d4" stroke-width="3"/>',
+  wall: (x) => FLOOR + `<rect x="${x}" y="-14" width="8" height="166" rx="2" fill="#d4d4d4"/>`,
+  chair: FLOOR + '<rect x="38" y="98" width="44" height="7" rx="2" fill="#a3a3a3"/><line x1="42" y1="105" x2="42" y2="150" stroke="#a3a3a3" stroke-width="4"/><line x1="78" y1="105" x2="78" y2="150" stroke="#a3a3a3" stroke-width="4"/>',
+  step: FLOOR + '<rect x="98" y="124" width="58" height="26" rx="3" fill="#d4d4d4"/>',
+  couch: MAT + '<rect x="14" y="102" width="42" height="46" rx="6" fill="#d4d4d4"/>',
+  block: MAT + '<rect x="106" y="116" width="14" height="32" rx="2" fill="#a3a3a3"/>'
+};
+// Liggende, planke og firfodsstand bruges af flere øvelser
+const PLANK = { p:[108,123], t:114.6, hd:114.6, l:[-65.4,-65.4], al:[150,148,1] };
+const FOURS = { p:[80,116], t:105, hd:105, l:[0,-90], al:[124,148,1] };
+const BACK = { p:[100,143], t:-90, hd:-90 };
+const fk = (...o) => FK(Object.assign({}, ...o));
 Object.assign(EX, {
-  warm: { name:'Let gang på stedet', reps:'5 min', time:300, db:false, tips:['Gå roligt på stedet med løse arme.','Løft knæene lidt, så kroppen bliver varm.'], A:P({}), B:P({}) },
-  squatk: Object.assign({}, EX.goblet, { name:'Squat uden vægt', db:false, tips:['Fødderne lidt bredere end hofterne.','Sæt dig ned, som om du skulle sætte dig på en stol, og rejs dig igen.'] }),
-  lungek: Object.assign({}, EX.lunge, { name:'Udfald uden vægt', db:false, tips:['Tag et langt skridt frem, og sænk bagknæet mod gulvet.','Hold overkroppen oprejst, og skub fra forfoden.'] }),
+  warm: { name:'Let gang på stedet', reps:'5 min', time:300, db:false, tips:['Gå roligt på stedet med løse arme.','Løft knæene lidt, så kroppen bliver varm.'],
+    A:FK({ l:[70,0], r:[0,0], al:[-30,-15], ar:[35,100] }), B:FK({ l:[0,0], r:[70,0], al:[35,100], ar:[-30,-15] }) },
+  squatk: Object.assign({}, EX.goblet, { name:'Squat uden vægt', db:false, tips:['Fødderne lidt bredere end hofterne.','Sæt dig ned, som om du skulle sætte dig på en stol, og rejs dig igen.','Stræk armene frem, så du holder balancen.'],
+    A:P({}), B:{ h:[94,54], n:[92,68], p:[76,112], kl:[105,118], fl:[100,148], el:[114,68], hl:[136,68] } }),
+  lungek: Object.assign({}, EX.lunge, { name:'Udfald uden vægt', db:false, tips:['Tag et langt skridt frem, og sænk bagknæet mod gulvet.','Hold overkroppen oprejst.','Skub dig tilbage med den forreste hæl. Skift ben.'],
+    A:FK({ pin:['fl',84,148] }), B:FK({ p:[112,118], l:[142,148,1], r:[74,146,1] }) }),
   goodm: Object.assign({}, EX.rdl, { name:'Hofteløft stående', db:false, tips:['Skub hofterne bagud, og hold ryggen lige.','Mærk baglåret strække sig, og stram balderne når du rejser dig.'] }),
   hipk: Object.assign({}, EX.hip, { name:'Hofteløft på ryggen', db:false, tips:['Læg dig på ryggen med fødderne i gulvet.','Løft hoften, og stram balderne helt op.'] }),
-  sht: Object.assign({}, EX.plank, { name:'Skuldertryk i planke', reps:'10 pr. side', time:undefined, db:false, tips:['Stå i planke, og tag skiftevis den modsatte skulder.','Hold hoften stille, så kroppen ikke vipper.'] }),
-  bikew: Object.assign({}, EX.warm, { name:'Opvarmning på cyklen', tips:['Træd roligt med let modstand.','Øg tempoet lidt, så du bliver varm.'] }),
-  bwrow: Object.assign({}, EX.plank, { name:'Rygløft på maven', reps:'12', time:undefined, db:false, tips:['Lig på maven med arme og ben lidt løftet fra gulvet.','Løft brystet og armene let op, og hold 1 sek.','Sænk roligt og træk skulderbladene sammen.'] })
+  sht: { name:'Skuldertryk i planke', reps:'10 pr. side', db:false, props:MAT, tips:['Stå i høj planke med hænderne under skuldrene.','Tag skiftevis den modsatte skulder med hånden.','Hold hoften stille, så kroppen ikke vipper.'],
+    A:FK(PLANK), B:fk(PLANK, { al:[10,190], ar:[150,148,1] }) },
+  bikew: { name:'Opvarmning på cyklen', reps:'5 min', time:300, db:false, props:PROP.bike, tips:['Træd roligt med let modstand.','Øg tempoet lidt, så du bliver varm.'],
+    A:FK({ p:[86,97], t:162, l:[108,123,1], r:[92,141,1], al:[132,76,-1] }), B:FK({ p:[86,97], t:162, l:[92,141,1], r:[108,123,1], al:[132,76,-1] }) },
+  bwrow: { name:'Rygløft på maven', reps:'12', db:false, props:MAT, tips:['Lig på maven med armene foran dig.','Løft brystet, og træk albuerne tilbage, så skulderbladene samles.','Hold 1 sek., og sænk roligt.'],
+    A:FK({ p:[96,143], t:90, hd:90, l:[-90,-90], al:[90,90] }), B:FK({ p:[96,143], t:106, hd:116, l:[-92,-92], al:[-120,125] }) }
+});
+// Stræk, kondi, programmer og udfordringer
+Object.assign(EX, {
+  catcow: { name:'Kat-ko', reps:'2 min', time:120, db:false, props:MAT, tips:['Stå på alle fire med hænderne under skuldrene.','Kat: rund ryggen op, og kig mod navlen.','Ko: sænk maven, og løft blikket. Følg vejrtrækningen.'], dur:'5s',
+    A:fk(FOURS, { t:100, hd:25 }), B:fk(FOURS, { t:110, hd:155 }) },
+  child: { name:'Barnestilling', reps:'1 min', time:60, db:false, props:MAT, tips:['Sæt dig tilbage på hælene fra alle fire.','Stræk armene frem, og læg panden mod måtten.','Træk vejret helt ned i ryggen.'], dur:'5s',
+    A:FK(FOURS), B:FK({ p:[54,132], t:97, hd:110, l:[62,-90], al:[146,146,1] }) },
+  hipflex: { name:'Hoftebøjer-stræk', reps:'45 sek. pr. side', time:45, db:false, props:MAT, tips:['Sæt det ene knæ i måtten og den anden fod frem.','Skub hoften roligt frem, til du mærker det foran på låret.','Stræk armene op for at mærke det mere. Skift side.'], dur:'4s',
+    A:FK({ p:[110,118], l:[140,148,1], r:[68,146,1] }), B:FK({ p:[118,122], l:[140,148,1], r:[68,146,1], al:[172,178] }) },
+  hamlie: { name:'Baglår liggende', reps:'45 sek. pr. ben', time:45, db:false, props:MATW, straps:[['hl','fl']], tips:['Lig på ryggen med et håndklæde eller elastik om foden.','Hold benet strakt, og træk det roligt mod dig.','Slap af i skuldrene. Skift ben.'], dur:'4s',
+    A:fk(BACK, { l:[165,165], r:[90,90], al:[80,112,-1] }), B:fk(BACK, { l:[-172,-172], r:[90,90], al:[74,108,-1] }) },
+  breathe: { name:'Rolig vejrtrækning', reps:'2 min', time:120, db:false, props:MATW, tips:['Lig på ryggen med bøjede knæ og hænderne på maven.','Træk vejret ind gennem næsen i 4 sek., så maven løfter sig.','Pust langsomt ud i 6 sek.'], dur:'7s',
+    A:fk(BACK, { l:[140,148,1], al:[80,137,1] }), B:fk(BACK, { l:[140,148,1], al:[80,131,1] }) },
+  walkf: { name:'Gang', reps:'5 min', time:300, db:false, tips:['Gå i et tempo, hvor du stadig kan snakke.','Lad armene svinge med.'], dur:'1.6s',
+    A:FK({ p:[100,92], t:178, l:[118,148,1], r:[82,148,1], al:[-25,-10], ar:[25,45] }), B:FK({ p:[100,92], t:178, l:[82,148,1], r:[118,148,1], al:[25,45], ar:[-25,-10] }) },
+  jog: { name:'Let løb', reps:'1 min', time:60, db:false, tips:['Korte, lette skridt.','Armene i 90 grader, skuldrene nede.','Du skal kunne sige en kort sætning.'], dur:'1s',
+    A:FK({ p:[100,97], t:170, l:[45,-5], r:[-30,-80], al:[-45,40], ar:[40,140] }), B:FK({ p:[100,97], t:170, l:[-30,-80], r:[45,-5], al:[40,140], ar:[-45,40] }) },
+  jjack: { name:'Sprællemand', reps:'40 sek.', time:40, db:false, tips:['Hop ud med benene, og før armene over hovedet.','Hop sammen igen. Land blødt på forfødderne.','For lidt mindre bump: træd ud til siden i stedet.'], dur:'1s',
+    A:FK({ l:[-6,-6], r:[6,6], al:[-12,-6], ar:[12,6] }), B:FK({ p:[100,96], l:[-28,-28], r:[28,28], al:[-150,-170], ar:[150,170] }) },
+  hknee: { name:'Høje knæløft', reps:'30 sek.', time:30, db:false, tips:['Løb på stedet, og løft knæene til hoftehøjde.','Brug armene aktivt.','Hold overkroppen rank.'], dur:'.9s',
+    A:FK({ l:[95,0], r:[0,0], al:[40,130], ar:[-40,45] }), B:FK({ l:[0,0], r:[95,0], al:[-40,45], ar:[40,130] }) },
+  mclimb: { name:'Bjergbestiger', reps:'30 sek.', time:30, db:false, props:MAT, tips:['Stå i høj planke.','Træk skiftevis knæene frem mod brystet.','Hold hoften lav og maven stram.'], dur:'1.2s',
+    A:fk(PLANK, { l:[75,-55], r:[-65.4,-65.4] }), B:fk(PLANK, { l:[-65.4,-65.4], r:[75,-55] }) },
+  burpee: { name:'Burpee', reps:'8', db:false, props:MAT, tips:['Sæt dig på hug med hænderne i gulvet.','Hop eller træd benene bagud til planke og tilbage igen.','Rejs dig, og hop op med armene over hovedet.'], dur:'1.8s',
+    A:FK({ p:[84,120], t:105, hd:110, l:[100,148,1], al:[132,148,1] }), B:FK({ p:[100,80], al:[176,180] }) },
+  splank: { name:'Sideplanke', reps:'20 sek. pr. side', time:20, db:false, props:MAT, tips:['Lig på siden med albuen under skulderen.','Løft hoften, så kroppen er en lige linje.','Stræk den øverste arm op. Skift side.'],
+    A:FK({ p:[96,140], t:110, hd:110, l:[38,148,1], al:[0,90], ar:[180,180] }), B:FK({ p:[95,132], t:101, hd:101, l:[38,148,1], al:[0,90], ar:[180,180] }) },
+  birddog: { name:'Fuglehund', reps:'8 pr. side', db:false, props:MAT, tips:['Stå på alle fire.','Stræk modsat arm og ben ud, til de er i linje med ryggen.','Hold 2 sek. uden at vippe hoften. Skift side.'], dur:'3.4s',
+    A:FK(FOURS), B:fk(FOURS, { t:100, hd:100, r:[-92,-92], al:[95,95], ar:[124,148,1] }) },
+  wallsit: { name:'Vægsid', reps:'30 sek.', time:30, db:false, props:PROP.wall(48), tips:['Læn ryggen mod en væg, og gå ned, til knæene er i 90 grader.','Knæene over anklerne.','Træk vejret roligt, og hold.'], dur:'4s',
+    A:FK({ p:[64,118], l:[90,0], al:[90,90] }), B:FK({ p:[64,119], l:[90,0], al:[92,92] }) },
+  calf: { name:'Tåhævninger', reps:'15', db:false, toes:true, tips:['Stå med fødderne i hoftebredde, evt. med en hånd på væggen.','Rejs dig helt op på tæerne.','Sænk langsomt ned igen.'], dur:'2s',
+    A:FK({}), B:FK({ p:[100,80] }) },
+  superman: { name:'Superman', reps:'10 × 3 sek.', db:false, props:MAT, tips:['Lig på maven med armene strakt frem.','Løft arme, bryst og ben på samme tid.','Hold 3 sek., og sænk roligt.'], dur:'3.4s',
+    A:FK({ p:[96,143], t:90, hd:90, l:[-90,-90], al:[90,90] }), B:FK({ p:[96,143], t:105, hd:110, l:[-104,-104], al:[112,112] }) },
+  pushfull: { name:'Armstrækninger', reps:'6–10', db:false, props:MAT, tips:['Hænderne lidt bredere end skuldrene, kroppen helt lige.','Sænk brystet mod gulvet med albuerne skråt bagud.','Pres op igen uden at hoften falder.'],
+    A:FK({ p:[114.2,123.2], t:114.6, hd:114.6, l:[-65.4,-65.4], al:[156,148,-1] }), B:FK({ p:[118.8,136.7], t:100.9, hd:100.9, l:[-79.1,-79.1], al:[156,148,-1] }) },
+  pike: { name:'Pike-armstrækning', reps:'6–8', db:false, props:MAT, tips:['Start i omvendt V med hoften højt.','Bøj armene, og sænk hovedet mod gulvet foran hænderne.','Pres op igen. Det bygger skulderstyrke til håndstand.'],
+    A:FK({ p:[70,91], t:50.8, hd:50.8, l:[50,148,1], al:[140,148,1] }), B:FK({ p:[76,99], t:42, hd:30, l:[50,148,1], al:[140,148,-1] }) },
+  wallhs: { name:'Håndstand mod væggen', reps:'20 sek.', time:20, db:false, props:PROP.wall(22), tips:['Start i planke med fødderne mod væggen.','Gå med fødderne op ad væggen og hænderne ind mod den.','Pres gulvet væk, stram maven, og kig mellem hænderne.'], dur:'4s',
+    A:FK({ p:[92,76], t:52.5, hd:52.5, l:[-90,-90], al:[128.5,148,1] }), B:FK({ p:[44,58], t:2.5, hd:2.5, l:[190,190], al:[46,148,1] }) },
+  freehs: { name:'Fri håndstand', reps:'5 × 5–10 sek.', db:false, tips:['Spark roligt op fra et udfald med strakte arme.','Find balancen med fingrene: pres med fingerspidserne, hvis du vælter frem.','Lær at vælte ud til siden, før du øver alene.'], dur:'3.2s',
+    A:FK({ p:[100,57], t:0, hd:-32, l:[140,-160], al:[107,148,1], ar:[103,148,1] }), B:FK({ p:[100,57], t:0, hd:-32, l:[180,180], al:[107,148,1], ar:[103,148,1] }) },
+  hollow: { name:'Hollow hold', reps:'20 sek.', time:20, db:false, props:MATW, tips:['Lig på ryggen, og pres lænden ned i måtten.','Løft skuldre, arme og strakte ben lidt fra gulvet.','Bøj knæene, hvis lænden løfter sig.'], dur:'3s',
+    A:FK({ p:[100,140], t:-100, hd:-112, l:[100,100], al:[-100,-100] }), B:FK({ p:[100,141], t:-104, hd:-116, l:[105,105], al:[-104,-104] }) },
+  crunch: { name:'Mavebøjninger', reps:'15', db:false, props:MATW, tips:['Lig på ryggen med bøjede knæ.','Rul skuldrene op fra måtten med blikket skråt op.','Sænk langsomt. Træk ikke i nakken.'], dur:'2.2s',
+    A:fk(BACK, { l:[140,148,1], al:[-150,-20] }), B:fk(BACK, { t:-120, hd:-125, l:[140,148,1], al:[180,-50] }) },
+  crow: { name:'Kragen', reps:'5 × 3–5 sek.', db:false, props:MAT, tips:['Sæt dig på hug med hænderne i skulderbredde.','Sæt knæene mod overarmene, og læn dig frem.','Løft én fod ad gangen, og find balancen. Læg en pude foran.'], dur:'3.2s',
+    A:FK({ p:[88,112], t:84, hd:100, l:[100,148,1], al:[126,148,-1] }), B:FK({ p:[86,94], t:75, hd:100, l:[42,-62], al:[124,148,-1] }) },
+  fsplit: { name:'Split med klodser', reps:'45 sek. pr. side', time:45, db:false, props:PROP.block, tips:['Start i lavt udfald med hænderne på klodser eller bøger.','Glid forreste hæl frem, og stræk benet.','Gå kun så langt, at det strækker. Aldrig til smerte.'], dur:'5s',
+    A:FK({ p:[100,120], l:[154,146,1], r:[-42,-90], al:[113,116,-1] }), B:FK({ p:[100,144], l:[90,90], r:[-90,-90], al:[113,116,-1] }) },
+  pigeon: { name:'Duen', reps:'45 sek. pr. side', time:45, db:false, props:MAT, tips:['Før det ene knæ frem, og læg skinnebenet på tværs.','Stræk det bagerste ben lige bagud.','Fold dig roligt frem over forreste ben. Skift side.'], dur:'5s',
+    A:FK({ p:[96,140], t:178, l:[80,-86], r:[-87,-87], al:[118,128,-1] }), B:FK({ p:[96,140], t:105, hd:100, l:[80,-86], r:[-87,-87], al:[182,146,1] }) },
+  couch: { name:'Sofastræk', reps:'45 sek. pr. side', time:45, db:false, props:PROP.couch, tips:['Sæt bagerste knæ i gulvet tæt på sofaen, med foden op ad den.','Sæt den anden fod frem.','Ret langsomt overkroppen op, og stram balden. Skift side.'], dur:'5s',
+    A:FK({ p:[84,124], t:158, l:[128,148,1], r:[60,116,1], al:[112,121,-1] }), B:FK({ p:[84,124], t:182, l:[128,148,1], r:[60,116,1], al:[30,10] }) },
+  straddle: { name:'Bred stand mod spagat', reps:'45 sek.', time:45, db:false, tips:['Stå bredt med tæerne fremad.','Glid fødderne roligt ud til siden, og støt med hænderne.','Hold ryggen lang, og træk vejret roligt.'], dur:'5s',
+    A:FK({ p:[100,110], l:[-50,-50], r:[50,50], al:[-90,-90], ar:[90,90] }), B:FK({ p:[100,133], l:[-76,-76], r:[76,76], al:[-110,-100], ar:[110,100] }) },
+  sitstr: { name:'Siddende spredstræk', reps:'45 sek.', time:45, db:false, props:MATW, tips:['Sid med benene så bredt, det føles godt.','Stræk armene op, og læn dig mod det ene ben.','Hold ryggen lang. Skift side.'], dur:'5s',
+    A:FK({ p:[100,144], l:[-90,-90], r:[90,90], al:[-165,-175], ar:[165,175] }), B:FK({ p:[100,144], t:125, hd:125, l:[-90,-90], r:[90,90], al:[160,144,1], ar:[170,150,1] }) },
+  horse: { name:'Hestestand', reps:'30 sek.', time:30, db:false, tips:['Stå bredt med tæerne lidt udad.','Gå ned i knæene, og skub knæene ud over tæerne.','Hold ryggen rank, og hænderne samlet foran brystet.'], dur:'3s',
+    A:FK({ p:[100,96], l:[66,148,-1], r:[134,148,1], al:[98,72,-1], ar:[102,72,1] }), B:FK({ p:[100,112], l:[66,148,-1], r:[134,148,1], al:[98,88,-1], ar:[102,88,1] }) },
+  bridge: { name:'Bro', reps:'3 × 5 sek.', db:false, props:MATW, tips:['Lig på ryggen med fødderne tæt på numsen og hænderne ved ørerne.','Pres op med arme og ben, og løft hoften højt.','Kig mod gulvet mellem hænderne. Sænk roligt med hagen mod brystet.'], dur:'3.4s',
+    A:FK({ p:[108,143], t:-90, hd:-90, l:[140,148,1], al:[52,146,-1] }), B:FK({ p:[112,94], t:-66.8, hd:-15, l:[140,148,1], al:[52,148,-1] }) },
+  pistol: { name:'Pistol squat', reps:'3–5 pr. ben', db:false, tips:['Stå på ét ben med det andet ben og armene strakt frem.','Sæt dig langsomt helt ned på ét ben.','Start med at sætte dig ned på en stol.'], dur:'3s',
+    A:FK({ r:[25,10], al:[90,90] }), B:FK({ p:[88,128], t:150, hd:160, l:[100,148,1], r:[95,95], al:[95,95] }) },
+  balance: { name:'Balance på ét ben', reps:'30 sek. pr. ben', time:30, db:false, tips:['Stå på ét ben, og løft det andet knæ.','Læn dig frem, og stræk benet bagud som et T.','Fokuser på et punkt foran dig. Skift ben.'], dur:'4s',
+    A:FK({ r:[90,0], al:[90,90], pin:['fl',84,148] }), B:FK({ t:90, hd:90, r:[-90,-90], al:[90,90], pin:['fl',84,148] }) },
+  toetouch: { name:'Rør tæerne', reps:'30 sek.', time:30, db:false, tips:['Stå med samlede fødder og strakte knæ.','Fold dig langsomt frem fra hoften.','Lad hovedet og armene hænge tungt. Bøj knæene, hvis du skal.'], dur:'4.5s',
+    A:FK({ al:[178,180] }), B:FK({ p:[84,90], t:55, hd:30, l:[100,148,1], al:[128,148,1] }) },
+  sitreach: { name:'Siddende foroverbøjning', reps:'45 sek.', time:45, db:false, props:MAT, tips:['Sid med strakte ben.','Stræk armene op, og fold dig frem fra hoften.','Ræk mod tæerne med lang ryg.'], dur:'4.5s',
+    A:FK({ p:[72,144], t:178, l:[90,90], al:[170,175] }), B:FK({ p:[72,144], t:112, hd:105, l:[90,90], al:[134,142,1] }) },
+  squatjump: { name:'Hop-squat', reps:'10', db:false, tips:['Gå ned i squat med armene bagud.','Hop eksplosivt op med armene over hovedet.','Land blødt, og gå direkte ned i næste squat.'], dur:'1.4s',
+    A:FK({ p:[80,114], t:150, l:[100,148,1], al:[-30,-20] }), B:FK({ p:[100,76], al:[170,175] }) },
+  shadow: { name:'Skyggeboksning', reps:'1 min', time:60, db:false, tips:['Stå med venstre fod foran og hænderne op ved hagen.','Slå lige stød skiftevis med begge arme.','Bevæg fødderne let, og pust ud på hvert slag.'], dur:'.9s',
+    A:FK({ p:[100,92], t:176, l:[122,148,1], r:[80,148,1], al:[40,160], ar:[20,170] }), B:FK({ p:[102,92], t:172, l:[122,148,1], r:[80,148,1], al:[95,95], ar:[20,170] }) },
+  inchworm: { name:'Larven', reps:'6', db:false, props:MAT, tips:['Fold dig frem, og sæt hænderne i gulvet.','Gå med hænderne frem til planke.','Gå tilbage med hænderne, og rul op.'], dur:'3.6s',
+    A:FK({ p:[50,90], t:52, hd:35, l:[62,148,1], al:[110,148,1] }), B:FK({ p:[114.2,123.2], t:114.6, hd:114.6, l:[-65.4,-65.4], al:[156,148,1] }) },
+  armcirc: { name:'Armcirkler', reps:'30 sek.', time:30, db:false, tips:['Stræk armene ud til siden.','Lav små cirkler, og gør dem større.','Skift retning halvvejs.'], dur:'1s',
+    A:FK({ al:[-82,-70], ar:[82,70] }), B:FK({ al:[-100,-112], ar:[100,112] }) },
+  legsw: { name:'Bensving', reps:'10 pr. ben', db:false, tips:['Hold fast i en væg eller stol.','Sving benet roligt frem og tilbage.','Øg svinget lidt for hver gang. Skift ben.'], dur:'1.8s',
+    A:FK({ l:[60,55], r:[0,0], al:[-30,-30], ar:[30,30] }), B:FK({ l:[-38,-38], r:[0,0], al:[30,30], ar:[-30,-30] }) },
+  sidelegsw: { name:'Bensving til siden', reps:'10 pr. ben', db:false, tips:['Stå forfra, og hold fast i en stol.','Sving benet ud til siden og ind foran det andet ben.','Hold overkroppen stille. Skift ben.'], dur:'1.8s',
+    A:FK({ l:[-38,-38], r:[4,4], al:[-80,-80], ar:[80,80] }), B:FK({ l:[14,14], r:[4,4], al:[-80,-80], ar:[80,80] }) },
+  dip: { name:'Dips på stol', reps:'8–12', db:false, props:PROP.chair, tips:['Sæt hænderne på kanten af en stabil stol bag dig.','Bøj albuerne lige bagud, og sænk dig ned.','Pres op igen. Hold skuldrene væk fra ørerne.'],
+    A:FK({ p:[88,104], l:[126,148,1], al:[80,98,-1] }), B:FK({ p:[88,124], l:[126,148,1], al:[80,98,-1] }) },
+  stepup: { name:'Step-up på trappe', reps:'10 pr. ben', db:false, props:PROP.step, tips:['Sæt hele foden op på trinnet.','Pres dig op med forreste ben, ikke med bagerste.','Gå roligt ned igen. Skift ben.'], dur:'2.4s',
+    A:FK({ p:[86,92], l:[114,124,1], r:[84,148,1], al:[-20,-10], ar:[20,40] }), B:FK({ p:[114,64], l:[114,124,1], r:[70,0], al:[20,40], ar:[-20,-10] }) }
 });
 const PROGRAMS = { A:['row','goblet','lunge','press','pushup','plank'], B:['row','rdl','hip','oarow','curl','deadbug'] };
 
@@ -1651,6 +1861,7 @@ state.meals = state.meals || [];
 state.scanned = state.scanned || {};
 state.days = state.days || {};
 state.plus = state.plus || {};
+state.udf = state.udf || {};
 state.weights = state.weights || [];
 state.measures = state.measures || [];
 state.periods = state.periods || (state.settings.cycleStart ? [state.settings.cycleStart] : []);
@@ -2151,7 +2362,7 @@ let tab = 'today', trainDay = vDate().getDay(), openEx = null;
 function toast(msg, undo){
   document.querySelectorAll('.toast').forEach(t => t.remove());
   const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = esc(msg) + (undo ? '<button>Fortryd</button>' : '');
-  if (undo) t.querySelector('button').onclick = () => { undo(); t.remove(); };
+  if (undo) t.querySelector('button').onclick = () => { undo(); t.remove(); evt('undo'); };
   document.body.appendChild(t); setTimeout(() => t.remove(), undo ? 5000 : 2200);
 }
 function vibrate(p){ if (navigator.vibrate) navigator.vibrate(p); }
@@ -2279,7 +2490,7 @@ function readinessScore(k){
   const y = state.days[iso(addDays(new Date(k+'T12:00:00'), -1))]; if (y && y.effort === 3) s -= 8;
   return Math.max(0, Math.min(100, Math.round(s)));
 }
-function addWater(){ const d = day(); if (d.water >= 8) { toast('💧 Du har nået 2 l i dag'); return; } d.water = (d.water || 0) + 1; save(); render();
+function addWater(){ const d = day(); if (d.water >= 8) { toast('💧 Du har nået 2 l i dag'); evt('water9'); return; } d.water = (d.water || 0) + 1; save(); render();
   toast(`💧 ${String(d.water*0.25).replace('.',',')} l vand i dag`, () => { d.water = Math.max(0, (d.water || 0) - 1); save(); render(); }); if (d.water >= 8) checkBadges(); }
 /* ===== Home: Ugepulsen. Dag = én cirkel med dagens fire mål (Kost, Bevægelse, Søvn, Væske). Uge = ugens syv dage.
    Jo mere et felt er fyldt, jo tættere er du på målet – helt fyldt = nået. Fyldet vokser fra midten (areal = andel). */
@@ -3099,7 +3310,7 @@ const fmtP = v => (v < 10 ? Math.round(v*10)/10 : Math.round(v)).toLocaleString(
 /* Tilføj mad: ét ark uden faner. Søgefeltet øverst forstår også hele måltider, + tilføjer med det samme, og et tryk på navnet åbner mængden. */
 function openAdd(t, slot){ vcCancel(); addMealSlot = slot || null; addTab = t === 'custom' ? 'custom' : 'main'; picked = null; searchQ = ''; added = []; sheetPhoto = pendingPhoto; drawSheet();
   if (t === 'search') adFocus(); else if (t === 'voice') vcStart(); }
-function closeSheet(){ vcCancel(); stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
+function closeSheet(){ gpHalt(); vcCancel(); stopScan(); stopBreath(true); addMealSlot = null; ciOpen = null; $('#overlay').innerHTML = ''; }
 // Højst én tilpasning pr. billede: iOS sender mange resize/scroll-hændelser, mens tastaturet glider op, og hver ændring flyttede arket igen (flimmer).
 let fitRaf = 0;
 function fitSheet(){ cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitSheetNow); }
@@ -3313,9 +3524,10 @@ function addCustom(){
 }
 
 /* ================= TRÆNING ================= */
-function figure(id){
-  const ex = EX[id], A = full(ex.A), B = full(ex.B);
-  const dur = '2.8s', ks = 'keySplines=".45 0 .55 1;.45 0 .55 1" calcMode="spline" keyTimes="0;.5;1"';
+function figure(id, still){
+  const ex = EX[id] || EX.breathe, A = full(still ? ex[still] : ex.A), B = still ? A : full(ex.B);
+  if (ex.toes) [A, B].forEach(f => { const lift = Math.min(9, 148 - f.fl[1]); f.tl = [Math.round(f.fl[0] + Math.sqrt(100 - lift * lift)), 148]; });
+  const dur = ex.dur || '2.8s', ks = 'keySplines=".45 0 .55 1;.45 0 .55 1" calcMode="spline" keyTimes="0;.5;1"';
   const an = (attr, a, b) => a === b ? '' : `<animate attributeName="${attr}" values="${a};${b};${a}" dur="${dur}" repeatCount="indefinite" ${ks}/>`;
   const line = (j1, j2, col, w) => `<line x1="${A[j1][0]}" y1="${A[j1][1]}" x2="${A[j2][0]}" y2="${A[j2][1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round">
       ${an('x1',A[j1][0],B[j1][0])}${an('y1',A[j1][1],B[j1][1])}${an('x2',A[j2][0],B[j2][0])}${an('y2',A[j2][1],B[j2][1])}</line>`;
@@ -3324,6 +3536,8 @@ function figure(id){
   let s = `<svg viewBox="0 -14 200 172" xmlns="http://www.w3.org/2000/svg">${ex.props || '<line x1="20" y1="151" x2="180" y2="151" stroke="#d4d4d4" stroke-width="3" stroke-linecap="round"/>'}`;
   s += line('p','kr',back,7) + line('kr','fr',back,7) + line('n','er',back,6) + line('er','hr',back,6);
   s += line('n','p',front,8) + line('p','kl',front,7) + line('kl','fl',front,7) + line('n','el',front,6) + line('el','hl',front,6);
+  if (ex.toes) s += line('fl','tl',front,6);
+  (ex.straps || []).forEach(([a, b]) => { s += line(a, b, '#ff8a5c', 3); });
   s += dot('h', 11, front);
   if (ex.db === 'both' || ex.db === 'one' || ex.db === 'l') s += dot('hl', 6, '#ff5a1f');
   if (ex.db === 'both') s += dot('hr', 6, '#ff8a5c');
@@ -3358,7 +3572,7 @@ function trRecent(key, todayK){
   const rows = [];
   for (let i = 0; i < 14 && rows.length < 6; i++) { const k = iso(addDays(new Date(), -i)), dd = state.days[k]; if (!dd) continue; const w = curWeight(k);
     if (dd.done) { const sch = schForKey(k); rows.push({ k, ic: TR_ICO[sch.type] || 'walk', t: sch.title, min: durOf(k), on: `openSummary('${k}')` }); }
-    (dd.extra || []).forEach(x => { const a = ACT[x.t] || ACT.other; rows.push({ k, ic: { walk:'walk', run:'run', bike:'bike', row:'row', swim:'swim', dance:'dance', yoga:'yoga', str:'dumbbell' }[x.t] || 'flame', t: a.n, min: x.min, kc: burnOf(x, w), on: `openExtra('${k}','${x.id}')`, ax: ': ret' }); }); }
+    (dd.extra || []).forEach(x => { const a = ACT[x.t] || ACT.other; rows.push({ k, ic: progIc(x) || { walk:'walk', run:'run', bike:'bike', row:'row', swim:'swim', dance:'dance', yoga:'yoga', str:'dumbbell' }[x.t] || 'flame', t: x.nm || a.n, min: x.min, kc: burnOf(x, w), on: `openExtra('${k}','${x.id}')`, ax: ': ret' }); }); }
   const list = rows.slice(0, 3).map(r => `<button class="r" onclick="${r.on}" aria-label="${esc(r.t)}, ${relDay(r.k).toLowerCase()}, ${r.min} minutter${r.ax || ''}">${icoS(r.ic)}<span><b>${esc(r.t)}</b><small>${cap(relDay(r.k))}${r.kc ? ` · ${r.kc} kcal` : ''}</small></span><span class="k">${r.min} min</span><svg class="ico ch" aria-hidden="true"><use href="#i-chev"/></svg></button>`).join('');
   const xs = extrasOf(key), tot = xs.reduce((a, x) => a + burnOf(x, curWeight(key)), 0), fut = key > todayK;
   return `<hr class="trsep"><h2 class="h2s">Seneste aktiviteter</h2>
@@ -3368,7 +3582,7 @@ function trRecent(key, todayK){
 function suggestTrain(key, sch, d){
   const h = new Date().getHours(), S = sleepOf(key), wl = lit(((state.days[key] || {}).water || 0) * .25);
   if (d.done) { const A = AFTER[sch.type], food = A ? A.food.replace(/^\S+\s/, '') : 'Spis protein og drik vand inden for et par timer.';
-    return sgCard(`Godt klaret${nm()}!`, `${food} Husk også væske – du har drukket ${wl} l i dag.`, [['Tilføj et glas vand', 'addWater()', 'plus'], ['Se madforslag', "goTab('food')"]]); }
+    return sgCard(say('sgDone'), `${food} Husk også væske – du har drukket ${wl} l i dag.`, [['Tilføj et glas vand', 'addWater()', 'plus'], ['Se madforslag', "goTab('food')"]]); }
   if (sch.type === 'rest') { const am = activeMin(key), left = Math.max(0, 30 - am);
     return left && h < 21 ? sgCard(`En rolig gåtur${nm()}?`, `På en hviledag er 20–30 minutters rolig gang god restitution – ${am ? `du mangler ${left} minutter` : 'det giver også dine 30 minutter'} til dit bevægelsesmål.`, [['Registrér en gåtur', `openMoreTrain('${key}')`, 'plus']])
       : sgCard(`Godt hvilet${nm()}`, 'Musklerne bygges op mellem passene. Spis protein til aftensmaden, og gå i seng til tiden.', [['Se søvnplan', `openSleepPage('${key}')`]]); }
@@ -3406,7 +3620,8 @@ function renderTrain(){
     const el = d.dur || (d.start && key === todayK ? Math.round((Date.now() - d.start)/60000) : 0);
     ex += `<div class="card wprog"><div class="row between"><b>${w.title}</b><span class="muted"><b>${dn}</b> af ${tot} sæt${el ? ` · <svg class="ico"><use href="#i-clock"/></svg> ${el} min` : ''}</span></div>
       <div class="bar"><div style="width:${tot ? dn/tot*100 : 0}%"></div></div>
-      <div style="font-size:14px;margin-top:8px">${w.note} Pause 60 sek. mellem sæt – timeren starter automatisk.</div></div>`;
+      <div style="font-size:14px;margin-top:8px">${w.note} Pause 60 sek. mellem sæt – timeren starter automatisk.</div>
+      ${!d.done && !future ? `<button class="btn small ghost" style="margin-top:10px" onclick="gpPlan('${key}')">${icoS('play')} ${dn ? 'Fortsæt' : 'Tag passet'} trin for trin</button>` : ''}</div>`;
     ids.forEach((id, i) => {
       const e = EX[id], sets = isWarm(id) ? 1 : w.sets, got = (d.sets[id] || []);
       const done = got.filter(Boolean).length >= sets;
@@ -3427,7 +3642,7 @@ function renderTrain(){
     ? `<button class="btn full gray" onclick="setDone('${key}',false)">${icoS('check')} Gennemført – fortryd</button>`
     : `<button class="btn full gray" onclick="setDone('${key}',true)">Marker dagens træning som gennemført</button>`;
   html += `<div class="trex" id="trEx"${show ? '' : ' hidden'}>${ex}</div>${plusCards(key)}`;
-  html += trWeek(key, todayK) + trRecent(key, todayK) + (key === todayK ? suggestTrain(key, sch, d) : '');
+  html += trWeek(key, todayK) + trGoals() + trOther(key) + trRecent(key, todayK) + (key === todayK ? suggestTrain(key, sch, d) : '');
   $('#view').innerHTML = html;
   if (timer.run && timer.key && timer.key.indexOf(key) === 0) tickUI();
 }
@@ -3441,11 +3656,11 @@ function isWarm(id){ return ['row','bikew','warm'].includes(id); }
 function exFor(id, wd){ const e = state.settings.eq, eq = eqOf(wd);
   if (id === 'row') { const bike = eq.cykel && (e.pref.machine === 'cykel' || !eq.ro); return bike ? 'bikew' : eq.ro ? 'row' : 'warm'; }
   return BW[id] && (!eq.haand || e.pref.strength === 'krop') ? BW[id] : id; }
+function machOf(wd){ const pref = state.settings.eq.pref, eq = eqOf(wd); return pref.machine === 'cykel' ? (eq.cykel ? 'cykel' : eq.ro ? 'romaskine' : null) : (eq.ro ? 'romaskine' : eq.cykel ? 'cykel' : null); }
 function walkLabel(wd){ const e = state.settings.eq; return eqOf(wd).baand && e.pref.cardio === 'baand' ? 'Gangbånd' : 'Udendørs gang'; }
 function adaptSch(src, wd){
   const base = SCHEDULE[src], pref = state.settings.eq.pref, eq = eqOf(wd);
-  const indoor = eq.baand && pref.cardio === 'baand', walk = walkLabel(wd);
-  const mach = pref.machine === 'cykel' ? (eq.cykel ? 'cykel' : eq.ro ? 'romaskine' : null) : (eq.ro ? 'romaskine' : eq.cykel ? 'cykel' : null);
+  const indoor = eq.baand && pref.cardio === 'baand', walk = walkLabel(wd), mach = machOf(wd);
   if (base.type === 'str') return Object.assign({}, base, { ids: PROGRAMS[base.prog].map(id => exFor(id, wd)), sub: base.sub.replace('Ro 5 min', mach === 'cykel' ? 'Cykel 5 min' : mach ? 'Ro 5 min' : 'Gang på stedet 5 min') });
   if (src === 1) return Object.assign({}, base, { sub: `${walk}, roligt · 20 min (valgfri)` });
   if (src === 2) return Object.assign({}, base, { title: indoor ? 'Gangbånd' : 'Rask gang udenfor', sub: `${walk} · rask gang 5–6 km/t · 30 min` });
@@ -3487,7 +3702,8 @@ function keyForWeekday(wd){ const m = mondayOf(vDate()); m.setDate(m.getDate() +
 /* ================= EKSTRA PAS OG JUSTERING AF UGEN ================= */
 const LOAD_PTS = { str:2, row:2, run:3, walk:1, rest:0 };
 let pendingProps = null;
-function dayPts(wd){ const k = keyForWeekday(wd); return LOAD_PTS[schFor(wd).type] + ((state.plus || {})[k] || []).reduce((a, p) => a + LOAD_PTS[SCHEDULE[p.src].type], 0); }
+const progPts = id => { const p = progById(id); return p && (p.act === 'str' || p.act === 'run' || p.i >= 1.3) ? 1 : 0; };
+function dayPts(wd){ const k = keyForWeekday(wd); return LOAD_PTS[schFor(wd).type] + ((state.plus || {})[k] || []).reduce((a, p) => a + (p.prog ? progPts(p.prog) : LOAD_PTS[SCHEDULE[p.src].type]), 0); }
 function openPlus(){
   const me = trainDay, opts = [1,2,4,0,5,6].map(src => { const sc = SCHEDULE[src];
     return `<button class="opt" onclick="addPlus(${me},${src})"><span class="e">${sc.e}</span><span class="t"><b>${sc.title}</b><span>${sc.sub}</span></span><span class="plus">＋</span></button>`; }).join('');
@@ -3495,7 +3711,9 @@ function openPlus(){
     <div class="sheet"><div class="grab"></div>
       <div class="shead"><h3>＋ Tilføj træning</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
       <div class="muted" style="margin-bottom:10px">Ekstra pas ${DAYNAMES[me].toLowerCase()}, oven i dagens plan. Dagens træning bliver liggende.</div>
-      ${opts}
+      <h4 class="sh">Fra din plan</h4>${opts}
+      <h4 class="sh">Programmer trin for trin</h4>
+      ${PROGS.map(p => `<button class="opt" onclick="addPlusProg(${me},'${p.id}')"><span class="e pge">${icoS(p.ic)}</span><span class="t"><b>${esc(p.name)}</b><span>${esc(p.sub)} · ca. ${progMin(p)} min</span></span><span class="plus">＋</span></button>`).join('')}
     </div>`;
 }
 function addPlus(wd, src){
@@ -3506,11 +3724,11 @@ function addPlus(wd, src){
   toast(`＋ ${SCHEDULE[src].e} ${SCHEDULE[src].title} · ${DAYNAMES[wd]}`); render();
   if (props.length) openProposal(props);
 }
-function togglePlus(key, i, v){
+function togglePlus(key, i, v, quiet){
   if (key > iso(new Date())) return;
   const p = (state.plus || {})[key] && state.plus[key][i]; if (!p) return;
   p.done = v === undefined ? !p.done : v; save();
-  if (p.done) { toast('🎉 Ekstra pas gennemført'); vibrate([60,40,60]); }
+  if (p.done && !quiet) { toast(say('plusDone')); vibrate([60,40,60]); }
   render();
 }
 function removePlus(key, i){
@@ -3518,8 +3736,18 @@ function removePlus(key, i){
   state.plus[key].splice(i, 1); if (!state.plus[key].length) delete state.plus[key];
   save(); toast('Ekstra pas fjernet'); render();
 }
+/* Programmer og styrkepas som ekstra pas køres trin for trin; gang, løb og kondi bruger timeren som før */
 function plusCards(key){
-  return ((state.plus || {})[key] || []).map((p, i) => { const sc = adaptSch(p.src, wdOfKey(key));
+  const fut = key > iso(new Date());
+  const gpBtns = i => { const p = state.plus[key][i]; return fut ? '' : p.done ? `<button class="btn full gray" onclick="togglePlus('${key}',${i})">✅ Gennemført – fortryd</button>`
+    : `<button class="btn full ghost" onclick="gpPlus('${key}',${i})">${icoS('play')} Start trin for trin</button><button class="pglink" onclick="togglePlus('${key}',${i})">Allerede lavet? Marker som gennemført</button>`; };
+  return ((state.plus || {})[key] || []).map((p, i) => {
+    if (p.prog) { const P = progById(p.prog); if (!P) return '';
+      return `<div class="card"><div class="shead"><b>＋ ${icoS(P.ic)} ${esc(P.name)}</b><button class="btn small gray" onclick="removePlus('${key}',${i})">Fjern</button></div>
+      <div style="font-size:14px">${esc(P.sub)} · ca. ${progMin(P)} min</div><button class="pglink" onclick="pgOpen('${P.id}')">Se øvelserne ›</button></div>${gpBtns(i)}`; }
+    const sc = adaptSch(p.src, wdOfKey(key));
+    if (sc.type === 'str') return `<div class="card"><div class="shead"><b>＋ ${sc.e} ${sc.title}</b><button class="btn small gray" onclick="removePlus('${key}',${i})">Fjern</button></div>
+      <div style="font-size:14px">${sc.sub}</div><div class="muted" style="margin-top:6px">${sc.ids.map(id => esc(EX[id].name)).join(' · ')}</div></div>${gpBtns(i)}`;
     return `<div class="card"><div class="shead"><b>＋ ${sc.e} ${sc.title}</b><button class="btn small gray" onclick="removePlus('${key}',${i})">Fjern</button></div>
       <div style="font-size:14px">${sc.sub}</div></div>
       ${timerCard(segsFor(p.src, weekInfo()), 'Ekstra pas', key + '#p' + i)}
@@ -3660,7 +3888,7 @@ function afterCard(k, sch){
 function segsFor(wd, w){
   if (wd === 1) return [['Rolig gang', 20*60, '#a3a3a3']];
   if (wd === 2) return [['Opvarmning, roligt', 180, '#d4d4d4'], ['Rask gang 5–6 km/t', (w.walk-6)*60, '#404040'], ['Nedkøling', 180, '#d4d4d4']];
-  if (wd === 5) { const s = [[`${walkLabel(wd)}, rask gang`, w.walk*60 - 600, '#404040']]; for (let i=0;i<5;i++) s.push(['Lidt hurtigere', 60, '#262626'], ['Roligt', 60, '#d4d4d4']); return s; }
+  if (wd === 5) { const m = machOf(wd), pre = m ? cap(m) + ': ' : '', s = [[`${walkLabel(wd)}, rask gang`, w.walk*60 - 600, '#404040']]; for (let i=0;i<5;i++) s.push([pre + (m ? 'lidt hurtigere' : 'Lidt hurtigere'), 60, '#262626'], [pre + (m ? 'roligt' : 'Roligt'), 60, '#d4d4d4']); return s; }
   if (wd === 6) {
     const s = [['Opvarmning: gang', 300, '#a3a3a3']];
     if (!w.int) s.push(['Rolig tur, gang eller let jog', 30*60, '#171717']);
@@ -3707,7 +3935,7 @@ function adjustFor(k){
     ? { lighter:true, msg:'💪 <b>Første dag efter sygdom:</b> start blødt med 2 sæt. Har du det godt i morgen, kører du fuld plan igen.' }
     : { factor:.6, msg:'💪 <b>Første dag efter sygdom:</b> kortere og roligere i dag – timeren er forkortet. Fuld plan i morgen, hvis du har det godt.' };
   const xs = extrasOf(k); if (!xs.length) return null;
-  const sch = sch0, d = d0, names = xs.map(x => (ACT[x.t]||ACT.other).n.toLowerCase() + ' ' + x.min + ' min').join(' + ');
+  const sch = sch0, d = d0, names = xs.map(x => (x.nm || (ACT[x.t]||ACT.other).n).toLowerCase() + ' ' + x.min + ' min').join(' + ');
   const cardio = xs.reduce((a,x) => a + x.min * (ACT[x.t]||ACT.other).int * x.i, 0);
   const hardMin = xs.reduce((a,x) => a + (x.i >= 1 && (ACT[x.t]||ACT.other).met >= 5 ? x.min : 0), 0);
   if (d.done) return { msg:`➕ Ekstra i dag: ${names}. Flot – alt er klaret! 🎉` };
@@ -3740,10 +3968,10 @@ function exOpen(id){ const x = extrasOf(exKey).find(x => x.id === id); if (!x) r
   exEdit = id; exT = ACT[x.t] ? x.t : 'other'; exMin = x.min; exI = x.i; drawExtra(); const s = $('#overlay .sheet'); if (s) s.scrollTop = 0; }
 function exLeave(){ const back = exBack; exEdit = null; exBack = false; if (exStash) [exT, exMin, exI] = exStash; exStash = null; if (back) drawExtra(); else closeSheet(); }
 const intN = i => (INTENS.find(([, v]) => v === i) || INTENS[1])[0];
-function exRow(x, w){ const a = ACT[x.t] || ACT.other;
-  return `<div class="entry tap" role="button" tabindex="0" aria-label="${a.n}, ${x.min} minutter: ret" onclick="exOpen('${x.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();exOpen('${x.id}')}">
-    <div class="thumb">${a.e}</div><div class="t"><b>${a.n} · ${x.min} min</b><span class="muted">${x.time ? 'kl. ' + esc(x.time) + ' · ' : ''}${intN(x.i)} · ≈ ${burnOf(x, w)} kcal</span></div>
-    <button class="del" onclick="event.stopPropagation();delExtra('${x.id}')" aria-label="Slet ${a.n}">✕</button></div>`; }
+function exRow(x, w){ const a = ACT[x.t] || ACT.other, n = esc(x.nm || a.n), pi = progIc(x);
+  return `<div class="entry tap" role="button" tabindex="0" aria-label="${n}, ${x.min} minutter: ret" onclick="exOpen('${x.id}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();exOpen('${x.id}')}">
+    <div class="thumb">${pi ? icoS(pi) : a.e}</div><div class="t"><b>${n} · ${x.min} min</b><span class="muted">${x.time ? 'kl. ' + esc(x.time) + ' · ' : ''}${intN(x.i)} · ≈ ${burnOf(x, w)} kcal</span></div>
+    <button class="del" onclick="event.stopPropagation();delExtra('${x.id}')" aria-label="Slet ${n}">✕</button></div>`; }
 function drawExtra(){
   const w = curWeight(exKey), b = burnOf({ t:exT, min:exMin, i:exI }, w), xs = extrasOf(exKey), ed = exEdit && xs.find(x => x.id === exEdit);
   if (exEdit && !ed) { exEdit = null; if (exStash) [exT, exMin, exI] = exStash; exStash = null; }
@@ -3774,22 +4002,380 @@ function addExtra(){
 }
 function saveExtra(){ const x = extrasOf(exKey).find(x => x.id === exEdit); if (!x) return exLeave();
   const was = { t:x.t, min:x.min, i:x.i }, k = exKey; Object.assign(x, { t:exT, min:exMin, i:exI }); save(); vibrate(40); render(); exLeave(); checkBadges();
-  toast(`${ACT[x.t].e} ${ACT[x.t].n} · ${x.min} min gemt – planen er opdateret`, () => { Object.assign(x, was); save(); render(); if (exKey === k && !exEdit && $('#overlay [data-ex]')) drawExtra(); }); }
+  toast(`${ACT[x.t].e} ${x.nm || ACT[x.t].n} · ${x.min} min gemt – planen er opdateret`, () => { Object.assign(x, was); save(); render(); if (exKey === k && !exEdit && $('#overlay [data-ex]')) drawExtra(); }); }
 function delExtra(id){ const d = day(exKey), k = exKey, i = (d.extra || []).findIndex(x => x.id === id); if (i < 0) return; const [x] = d.extra.splice(i, 1); save(); render();
   if (exEdit === id) exLeave(); else drawExtra();
-  toast(`${(ACT[x.t]||ACT.other).n} slettet`, () => { d.extra.splice(i, 0, x); save(); render(); if (exKey === k && !exEdit && $('#overlay [data-ex]')) drawExtra(); }); }
+  toast(`${x.nm || (ACT[x.t]||ACT.other).n} slettet`, () => { d.extra.splice(i, 0, x); save(); render(); if (exKey === k && !exEdit && $('#overlay [data-ex]')) drawExtra(); }); }
 /* Ét + på Træning: log noget, du har lavet, eller læg et ekstra pas fra planen oveni */
 function openMoreTrain(k){
   const o = (e, t, s, f) => `<button class="opt" onclick="${f}"><span class="e">${e}</span><span class="t"><b>${t}</b><span>${s}</span></span><span class="plus">›</span></button>`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
     <div class="shead"><h3>＋ Tilføj</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
     ${o('🚶‍♀️', 'Log en aktivitet', 'Gåtur, cykeltur, hold eller andet, du har lavet', `openExtra('${k}')`)}
-    ${o('💪', 'Tilføj et ekstra pas', 'Et pas fra planen oveni dagens træning', 'openPlus()')}
+    ${o('💪', 'Tilføj et ekstra pas', 'Et pas fra planen eller et program oveni dagens træning', 'openPlus()')}
+    ${o('⚡', 'Træn et program nu', 'Følg et program trin for trin med tegninger og timer', 'pgAll()')}
+    ${o('🎯', 'Mål og udfordringer', 'Lær at stå på hænder, gå i split og meget mere', 'udfAll()')}
   </div>`;
 }
 
+/* ================= PROGRAMMER TRIN FOR TRIN =================
+   Et trin er [øvelse, sekunder eller 'gentagelser', mærkat?, pause efter?, sæt-nr.?]. steps gentages rounds gange; pre og post kører én gang.
+   Pause: rest mellem øvelser i samme runde, rrest mellem runder (standard mindst 30 sek.). */
+const VH = (id, v, a, b) => [[id, v, a || 'Venstre side'], [id, v, b || 'Højre side']];
+const PROGS = [
+  { id:'morgen', ic:'sun', name:'Morgenstræk', sub:'Vågn blidt op med stræk og rolige bevægelser', act:'yoga', i:.8, rest:5,
+    steps:[['breathe',40],['catcow',60],['child',40],['armcirc',30],...VH('legsw',30,'Venstre ben','Højre ben'),...VH('hipflex',40),['squatk','10 rolige'],['calf','15']] },
+  { id:'hiit7', ic:'bolt', name:'7-minutters træning', sub:'12 øvelser à 30 sek. – kort og hårdt', act:'str', i:1.3, rest:10,
+    steps:[['jjack',30],['wallsit',30],['pushup',30],['crunch',30],['stepup',30],['squatk',30],['dip',30],['plank',30],['hknee',30],['lungek',30],['sht',30],['splank',30]] },
+  { id:'core', ic:'target', name:'Stærk mave', sub:'Mave og ryg i to runder', act:'str', i:1, rest:15, rounds:2,
+    steps:[['deadbug','10 pr. side'],['plank',30],['birddog','8 pr. side'],...VH('splank',20),['hollow',20],['crunch','15']] },
+  { id:'straek', ic:'yoga', name:'Stræk hele kroppen', sub:'Blødt stræk fra skuldre til hæle', act:'yoga', i:.8, rest:5,
+    steps:[['catcow',60],['child',45],...VH('hipflex',40),...VH('pigeon',45,'Venstre ben','Højre ben'),...VH('hamlie',40,'Venstre ben','Højre ben'),['sitreach',45],['breathe',60]] },
+  { id:'ben', ic:'p-move', name:'Stærke ben', sub:'Ben og baller uden udstyr', act:'str', i:1, rest:15, rounds:2,
+    steps:[['squatk','12–15'],['lungek','10 pr. ben'],['hipk','15'],['wallsit',30],['calf','15'],['sidelegsw','10 pr. ben']] },
+  { id:'arme', ic:'dumbbell', name:'Arme og skuldre', sub:'Overkrop med kropsvægt og en stol', act:'str', i:1, rest:15, rounds:2,
+    steps:[['armcirc',30],['pushup','8–10'],['dip','8–12'],['sht','10 pr. side'],['bwrow','12'],['pike','6–8']] },
+  { id:'stuekondi', ic:'flame', name:'Stuekondi', sub:'Pulsen op i stuen – tre runder', act:'other', i:1.3, rest:15, rounds:3,
+    steps:[['jjack',30],['hknee',30],['mclimb',30],['squatjump','10'],['burpee','8'],['shadow',30]] },
+  { id:'boks', ic:'p-bolt', name:'Skyggeboksning', sub:'Slag, undvigelser og ben i tre runder', act:'other', i:1.3, rest:20, rounds:3,
+    steps:[['shadow',60,'Lige slag'],['shadow',60,'Krogslag og undvig'],['jjack',30],['squatk','10']] },
+  { id:'kontor', ic:'office', name:'Kontorpausen', sub:'5 minutter, der løsner nakke, ryg og ben', act:'yoga', i:.8, rest:5,
+    steps:[['breathe',30],['armcirc',30],...VH('legsw',20,'Venstre ben','Højre ben'),['squatk','10'],['calf','15'],['toetouch',30],['breathe',30]] },
+  { id:'aften', ic:'moon', name:'Aftenro', sub:'Rolige stræk, der gør klar til søvn', act:'yoga', i:.8, rest:5,
+    steps:[['catcow',60],['child',60],...VH('pigeon',45,'Venstre ben','Højre ben'),...VH('hamlie',45,'Venstre ben','Højre ben'),['breathe',120]] },
+  { id:'balance', ic:'wave', name:'Balance', sub:'Stærke ankler og bedre balance', act:'yoga', i:1, rest:10,
+    steps:[...VH('balance',30,'Venstre ben','Højre ben'),['birddog','8 pr. side'],...VH('splank',20),['calf','15'],['stepup','10 pr. ben']] },
+  { id:'hofte', ic:'p-yoga', name:'Bløde hofter', sub:'Åbner hofterne – godt efter en dag på stolen', act:'yoga', i:.8, rest:5,
+    steps:[...VH('hipflex',45),...VH('couch',45,'Venstre ben','Højre ben'),...VH('pigeon',45,'Venstre ben','Højre ben'),['horse',30],['straddle',45]] },
+  { id:'ryg', ic:'heart', name:'Rygpleje', sub:'Bevægelse og styrke til en øm ryg', act:'yoga', i:.9, rest:10,
+    steps:[['catcow',60],['birddog','8 pr. side'],['superman','10 × 3 sek.'],['child',45],['hipk','12'],['breathe',60]] },
+  { id:'gaa', ic:'walk', name:'Rask gåtur med tempo', sub:'Skift mellem rask og roligt tempo', act:'walk', i:1.1, rest:0, rrest:0, rounds:5,
+    pre:[['walkf',300,'Opvarmning']], steps:[['walkf',180,'Rask tempo'],['walkf',120,'Roligt tempo']], post:[['walkf',180,'Nedkøling']] },
+];
+const progById = id => PROGS.find(p => p.id === id);
+const progIc = x => { if (!x || !x.prog) return null; const p = progById(x.prog); if (p) return p.ic; const u = /^udf:/.test(x.prog) && udfOf(x.prog.slice(4)); return u ? u.ic : null; };
+function gpFlat(p){
+  const R = p.rounds || 1, raw = [], add = (s, r, g) => raw.push({ id:s[0], v:s[1], lbl:s[2] || '', ra:s[3], set:s[4], r, g });
+  (p.pre || []).forEach(s => add(s, 0, 'pre'));
+  for (let r = 1; r <= R; r++) p.steps.forEach(s => add(s, R > 1 ? r : 0, 'main'));
+  (p.post || []).forEach(s => add(s, 0, 'post'));
+  const out = [];
+  raw.forEach((s, i) => { out.push(s); const nx = raw[i + 1]; if (!nx) return;
+    const ra = s.ra != null ? s.ra : s.g === 'main' && nx.g === 'main' ? (s.r !== nx.r ? (p.rrest != null ? p.rrest : Math.max(p.rest || 0, 30)) : p.rest || 0) : 0;
+    if (ra > 0) out.push({ rest:true, v:ra, id:nx.id, r:nx.r }); });
+  return out;
+}
+const gpSec = s => typeof s.v === 'number' ? s.v : 0;
+function progMin(p){ return Math.max(1, Math.round(gpFlat(p).reduce((a, s) => a + (typeof s.v === 'number' ? s.v : 40), 0) / 60)); }
+function progN(p){ return new Set([...(p.pre || []), ...p.steps, ...(p.post || [])].map(s => s[0])).size; }
+// Dagens styrkepas som trin: hvert sæt er et trin med 60 sek. pause bagefter
+function planProg(sch, w, name){ const steps = [];
+  sch.ids.forEach(id => { const e = EX[id];
+    if (isWarm(id)) { steps.push([id, e.time || e.reps, 'Opvarmning', 0, 0]); return; }
+    for (let s = 0; s < w.sets; s++) steps.push([id, e.time || e.reps, `Sæt ${s + 1} af ${w.sets}`, 60, s]); });
+  return { id:'plan', ic:'dumbbell', name: name || sch.title, sub: sch.sub, act:'str', i:1, rest:0, steps }; }
+
+/* Afspiller: fuld skærm med stregtegning, ur eller gentagelser og ét tydeligt næste skridt */
+let gp = null, gpInt = null, gpWl = null;
+const GPX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function gpStart(id, ctx){ const p = typeof id === 'string' ? progById(id) : id; if (!p) return;
+  gpHalt(); closeSheet();
+  gp = { p, ctx: ctx || {}, s: gpFlat(p), i:0, left:0, end:0, run:false, started:false, act:0, on:0, half:false, cue:'', ask:false, fin:false, n:0, up:false };
+  gp.left = gpSec(gp.s[0]); gp.cue = say('gpGo'); gpDraw(); }
+function gpAcc(){ if (gp && gp.run && gp.on) { gp.act += Date.now() - gp.on; gp.on = Date.now(); } }
+function gpRun(){ if (!gp) return; beep(660, .05); gp.run = true; gp.started = true; gp.on = Date.now();
+  if (typeof gp.s[gp.i].v === 'number') gp.end = Date.now() + gp.left * 1000;
+  clearInterval(gpInt); gpInt = setInterval(gpTick, 250);
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => { gpWl = l; }).catch(() => {}); } catch (e) {}
+  gpDraw(); }
+function gpPause(){ if (!gp || !gp.run) return; gpAcc(); gp.run = false; gp.on = 0;
+  if (typeof gp.s[gp.i].v === 'number') gp.left = Math.max(0, (gp.end - Date.now()) / 1000);
+  clearInterval(gpInt); gpRelease(); gpDraw(); }
+function gpRelease(){ try { gpWl && gpWl.release(); } catch (e) {} gpWl = null; }
+function gpHalt(){ clearInterval(gpInt); gpInt = null; gpRelease(); gp = null; }
+function gpTick(){
+  if (!gp || !$('#overlay [data-gp]')) return gpHalt();
+  if (!gp.run || gp.ask) return;
+  const s = gp.s[gp.i]; if (typeof s.v !== 'number') return;
+  const left = (gp.end - Date.now()) / 1000, was = Math.ceil(gp.left);
+  if (left <= 0) { gp.left = 0; return gpNext('time'); }
+  gp.left = left; const now = Math.ceil(left);
+  if (now !== was && now <= 3) beep(660, .08);
+  if (!s.rest && !gp.half && s.v >= 20 && left <= s.v / 2) { gp.half = true; gp.cue = say('gpHalf'); const c = $('#gpCue'); if (c) c.textContent = gp.cue; }
+  const c = $('#gpClock'); if (c) c.textContent = fmtT(left);
+}
+function gpLastIdx(){ for (let j = gp.s.length - 1; j >= 0; j--) if (!gp.s[j].rest) return j; return 0; }
+function gpMark(s){ gp.n++;
+  const k = gp.ctx.day; if (!k || s.set == null) return;
+  const d = day(k); d.sets[s.id] = d.sets[s.id] || []; d.sets[s.id][s.set] = true;
+  if (!isWarm(s.id)) ensureLog(k, s.id); if (!d.start) d.start = Date.now(); save(); }
+function gpNext(mode){
+  if (!gp) return; const s = gp.s[gp.i];
+  if (!s.rest && mode !== 'skip') gpMark(s);
+  if (mode === 'done' && !gp.run) { gp.run = true; gp.started = true; gp.on = Date.now(); clearInterval(gpInt); gpInt = setInterval(gpTick, 250); }
+  let j = gp.i + 1;
+  if (mode === 'skip' && !s.rest && gp.s[j] && gp.s[j].rest) j++;
+  if (j >= gp.s.length) return gpFinish();
+  gp.i = j; const n = gp.s[j]; gp.left = gpSec(n); gp.half = false;
+  if (gp.run && typeof n.v === 'number') gp.end = Date.now() + gp.left * 1000;
+  gp.cue = n.rest ? say('gpRest') : j === gpLastIdx() ? say('gpLast') : say('gpGo');
+  if (mode === 'time') { beep(880); setTimeout(() => beep(880), 220); vibrate([150, 80, 150]); } else vibrate(30);
+  gpDraw(); }
+function gpPrev(){ if (!gp) return; let j = gp.i - 1; while (j > 0 && gp.s[j].rest) j--; if (j < 0) return;
+  gp.i = j; gp.left = gpSec(gp.s[j]); gp.half = false; if (gp.run) gp.end = Date.now() + gp.left * 1000; gp.cue = say('gpGo'); gpDraw(); }
+function gpMain(){ const s = gp.s[gp.i];
+  if (typeof s.v === 'number') return gp.run ? gpPause() : gpRun();
+  return gp.started ? gpNext('done') : gpRun(); }
+function gpClose(){ if (!gp) return closeSheet();
+  if (gp.fin || !gp.started || gp.ctx.day) { const k = gp.ctx.day; closeSheet(); if (k) render(); return; }
+  gpPause(); gp.ask = true; gpDraw(); }
+function gpResume(){ if (!gp) return; gp.ask = false; gpRun(); }
+function gpActMin(){ gpAcc(); return Math.max(1, Math.round(gp.act / 60000)); }
+// Gem som ekstra aktivitet i dag (med programmets navn, så listerne viser det rigtige navn)
+function gpExtra(min){ const p = gp.p, d = day(iso(new Date())); d.extra = d.extra || [];
+  const x = { id: Date.now().toString(36), t: ACT[p.act] ? p.act : 'other', min, i: p.i || 1, time: new Date().toLocaleTimeString('da-DK', { hour:'2-digit', minute:'2-digit' }), nm: p.name };
+  if (p.id !== 'plan') x.prog = p.id; d.extra.push(x); return x; }
+function gpSave(){ if (!gp) return; const min = gpActMin(), name = gp.p.name; gpExtra(min); save(); closeSheet(); render(); checkBadges();
+  toast(`${name} · ${min} min gemt som aktivitet`); }
+function gpQuit(){ closeSheet(); render(); evt('quit'); }
+function gpFinish(){
+  gpAcc(); gp.run = false; gp.fin = true; clearInterval(gpInt); gpRelease();
+  beep(988, .3); setTimeout(() => beep(1318, .4), 300); vibrate([200, 100, 200, 100, 400]);
+  const st = stats(), p = gp.p, c = gp.ctx, min = gpActMin();
+  st.ev.gp = (st.ev.gp || 0) + 1;
+  if (progById(p.id)) { st.ev['prog:' + p.id] = (st.ev['prog:' + p.id] || 0) + 1; st.recent = [p.id, ...st.recent.filter(x => x !== p.id)].slice(0, 6); }
+  const h = new Date().getHours(); if (h >= 4 && h < 7) st.ev.early = (st.ev.early || 0) + 1; if (h >= 22) st.ev.late = (st.ev.late || 0) + 1;
+  if (c.day) { const k = c.day; gpHalt(); closeSheet(); save(); setDone(k, true); return; }
+  if (c.plus) { gp.where = 'Ekstra pas markeret som gennemført.'; togglePlus(c.plus[0], c.plus[1], true, true); }
+  else { gpExtra(min); gp.where = 'Gemt som aktivitet i dag.'; }
+  if (c.udf) { const u = udfGet(c.udf); u.n = (u.n || 0) + 1; u.last = iso(new Date()); }
+  gp.min = min; save(); render(); checkBadges(); gpDraw(); }
+function gpUp(){ if (!gp || !gp.ctx.udf) return; udfUp(gp.ctx.udf, true); gp.up = true; gpDraw(); }
+function gpDraw(){
+  if (!gp) return; const P = gp.p;
+  if (gp.fin) { const u = gp.ctx.udf && UDF.find(x => x.id === gp.ctx.udf), us = u && udfGet(u.id), lv = u && u.lv[Math.min(us.lvl, u.lv.length - 1)];
+    const kc = burnOf({ t: ACT[P.act] ? P.act : 'other', min: gp.min, i: P.i || 1 }, curWeight(iso(new Date())));
+    $('#overlay').innerHTML = `<div class="backdrop"></div><div class="sheet fo gp" data-gp="1" role="dialog" aria-modal="true" aria-label="${esc(P.name)} gennemført">
+      <div class="gptop"><span></span><b>${esc(P.name)}</b><button class="gpx" onclick="closeSheet()" aria-label="Luk">${GPX}</button></div>
+      <div class="gpdone"><div class="gptro">${icoS('trophy')}</div><h3 class="gpt">${esc(say('progDone'))}</h3>
+        <div class="gpsum"><div><b>${gp.min}</b><span>min</span></div><div><b>${gp.n}</b><span>${gp.n === 1 ? 'øvelse' : 'øvelser'}</span></div>${kc > 0 ? `<div><b>≈ ${kc}</b><span>kcal</span></div>` : ''}</div>
+        <p class="gpwhere">${gp.where || ''}</p>
+        ${u && !gp.up && us.lvl < u.lv.length ? `<div class="gpup"><b>Kan du det nu?</b><span>${esc(lv.t)}: ${esc(lv.how)}</span><button class="btn full gray" onclick="gpUp()">Ja, jeg kan det nu ✓</button></div>` : ''}
+        ${u && gp.up ? `<div class="gpup"><b>${us.lvl >= u.lv.length ? esc(u.fun) : 'Næste trin: ' + esc(u.lv[us.lvl].t)}</b></div>` : ''}
+      </div>
+      <button class="btn full" onclick="closeSheet()">Færdig</button></div>`;
+    return; }
+  const s = gp.s[gp.i], nx = gp.s[gp.i + 1], exS = s.rest ? (nx || s) : s, e = EX[exS.id] || EX.breathe, R = P.rounds || 1;
+  const tot = gp.s.filter(x => !x.rest).length, cur = Math.min(tot, gp.s.slice(0, gp.i + 1).filter(x => !x.rest).length + (s.rest ? 1 : 0));
+  const timed = typeof s.v === 'number', pct = Math.round(gp.i / gp.s.length * 100);
+  const main = timed ? (gp.run ? '⏸ Pause' : gp.started ? '▶ Fortsæt' : '▶ Start') : gp.started ? 'Færdig ✓' : '▶ Start';
+  const nn = gp.s.slice(gp.i + 1).find(x => !x.rest), q = say('quitAsk'), am = (gpAcc(), gp.act / 60000);
+  const unit = !timed && /^[\d–\s]+$/.test(String(s.v)) ? 'gentagelser' : '';
+  $('#overlay').innerHTML = `<div class="backdrop"></div><div class="sheet fo gp" data-gp="1" role="dialog" aria-modal="true" aria-label="${esc(P.name)}">
+    <div class="gptop"><button class="gpx" onclick="gpClose()" aria-label="Luk programmet">${GPX}</button><b>${esc(P.name)}</b><span>${cur}/${tot}</span></div>
+    <div class="gpbar" role="progressbar" aria-label="Fremskridt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+    <div class="gpst">${s.rest ? 'Pause' : `Øvelse ${cur} af ${tot}`}${exS.r && R > 1 ? ` · runde ${exS.r} af ${R}` : ''}</div>
+    <div class="fig gpfig${s.rest ? ' gprest' : ''}">${figure(exS.id)}</div>
+    <h3 class="gpt">${s.rest ? 'Pust ud.' : esc(e.name) + '.'}</h3>
+    <div class="gplbl">${s.rest ? 'Næste: ' + esc(e.name) + (exS.lbl ? ' · ' + esc(exS.lbl) : '') : esc(s.lbl || '')}</div>
+    ${timed ? `<div class="gpclk" id="gpClock" role="timer">${fmtT(gp.left)}</div>` : `<div class="gpreps">${esc(s.v)}</div>${unit ? `<div class="gplbl">${unit}</div>` : ''}`}
+    <div class="gpcue" id="gpCue" aria-live="polite">${esc(gp.cue || '')}</div>
+    ${s.rest ? '' : `<ul class="gptips">${(e.tips || []).slice(0, 2).map(t => `<li>${t}</li>`).join('')}</ul>`}
+    <div class="gpctl"><button class="btn gray" onclick="gpPrev()" ${gp.i ? '' : 'disabled'}>Forrige</button><button class="btn" onclick="gpMain()">${main}</button><button class="btn gray" onclick="gpNext('skip')">Spring over</button></div>
+    <div class="gpnext">${s.rest ? '' : nn ? 'Næste: ' + esc((EX[nn.id] || EX.breathe).name) + (nn.lbl ? ' · ' + esc(nn.lbl) : '') : 'Sidste øvelse'}</div>
+    ${gp.ask ? `<div class="gpdim"></div><div class="gpask" role="alertdialog" aria-modal="true" aria-label="Stop programmet?"><b>Stop programmet?</b>${q ? `<p>${esc(q)}</p>` : ''}
+      <button class="btn full" onclick="gpResume()">Fortsæt</button>
+      ${am >= 1 ? `<button class="btn full gray" onclick="gpSave()">Gem det, jeg nåede (${Math.round(am)} min)</button>` : ''}
+      <button class="btn full gray" onclick="gpQuit()">Kassér</button></div>` : ''}
+  </div>`; }
+function gpPlan(key){ const sch = schFor(trainDay), w0 = weekInfo(), aj = adjustFor(key), w = aj && aj.lighter ? Object.assign({}, w0, { sets: Math.min(2, w0.sets) }) : w0;
+  if (sch.type !== 'str') return; const d = day(key);
+  gpStart(planProg(sch, w), { day:key });
+  const j = gp.s.findIndex(s => !s.rest && !((d.sets[s.id] || [])[s.set])); if (j > 0) { gp.i = j; gp.left = gpSec(gp.s[j]); gpDraw(); } }
+function gpPlus(key, i){ const p = ((state.plus || {})[key] || [])[i]; if (!p) return;
+  const ctx = key <= iso(new Date()) ? { plus:[key, i] } : {};
+  if (p.prog) return gpStart(p.prog, ctx);
+  const sc = adaptSch(p.src, wdOfKey(key)); gpStart(planProg(sc, weekInfo(), 'Ekstra: ' + sc.title), ctx); }
+
+/* Programoversigt og detaljer */
+function pgRow(p, on){ return `<button class="r" onclick="${on || `pgOpen('${p.id}')`}">${icoS(p.ic)}<span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span><span class="k">${progMin(p)} min</span><svg class="ico ch" aria-hidden="true"><use href="#i-chev"/></svg></button>`; }
+function pgOpen(id){ const p = progById(id); if (!p) return; const R = p.rounds || 1, key = keyForWeekday(trainDay), canPlan = key >= iso(new Date());
+  const li = s => `<div class="pgl"><span class="pgf">${figure(s[0], 'B')}</span><span><b>${esc(EX[s[0]].name)}</b><small>${typeof s[1] === 'number' ? fmtSec(s[1]) : esc(s[1])}${s[2] ? ' · ' + esc(s[2]) : ''}</small></span></div>`;
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" data-pg="${p.id}"><div class="grab"></div>
+    <div class="shead"><h3>${esc(p.name)}</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div class="muted" style="margin-bottom:10px">${esc(p.sub)} · ca. ${progMin(p)} min · ${progN(p)} øvelser${R > 1 ? ` · ${R} runder` : ''}</div>
+    ${p.pre ? `<h4 class="sh">Først</h4>${p.pre.map(li).join('')}` : ''}
+    ${R > 1 ? `<h4 class="sh">Gentag ${R} gange${p.rest ? ` · ${p.rest} sek. pause mellem øvelserne` : ''}</h4>` : p.pre ? '<h4 class="sh">Derefter</h4>' : ''}
+    ${p.steps.map(li).join('')}
+    ${p.post ? `<h4 class="sh">Til sidst</h4>${p.post.map(li).join('')}` : ''}
+    <button class="btn full" style="margin-top:14px" onclick="gpStart('${p.id}')">${icoS('play')} Start trin for trin</button>
+    ${canPlan ? `<button class="btn full gray" style="margin-top:8px" onclick="addPlusProg(${trainDay},'${p.id}')">${icoS('calendar')} Læg på ${key === iso(new Date()) ? 'i dag' : DAYNAMES[trainDay].toLowerCase()}</button>` : ''}
+    <div class="gnote">Varm op, og stop ved smerte. Tal med din læge, hvis du er i tvivl om en øvelse.</div></div>`; }
+function fmtSec(s){ return s >= 60 ? (s % 60 ? `${Math.floor(s / 60)} min ${s % 60} sek.` : `${s / 60} min`) : `${s} sek.`; }
+function pgAll(){
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" data-pg="all"><div class="grab"></div>
+    <div class="shead"><h3>Træn et program</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div class="muted" style="margin-bottom:6px">Vælg et program, og følg det trin for trin med stregtegninger og timer. Det gemmes som en aktivitet, når du er færdig.</div>
+    <div class="trrec">${PROGS.map(p => pgRow(p)).join('')}</div></div>`; }
+function trOther(key){ const st = stats(), ids = [...st.recent, 'hiit7', 'core', 'morgen', 'aften', 'straek'].filter((x, i, a) => progById(x) && a.indexOf(x) === i).slice(0, 4);
+  return `<hr class="trsep"><h2 class="h2s">Træn noget andet<button onclick="pgAll()">Se alle</button></h2>
+    <div class="trrec">${ids.map(id => pgRow(progById(id))).join('')}</div>`; }
+function addPlusProg(wd, id){ const k = keyForWeekday(wd), p = progById(id); state.plus = state.plus || {};
+  (state.plus[k] = state.plus[k] || []).push({ prog:id, done:false }); save(); closeSheet();
+  const props = proposeRest(wd, null);
+  toast(`＋ ${p.name} · ${DAYNAMES[wd]}`); render();
+  if (props.length) openProposal(props); }
+
+/* ================= MÅL OG UDFORDRINGER =================
+   Hvert mål har trin (lv). Man øver det aktuelle trin som et program og trykker »Jeg kan det nu«, når man kan det. */
+const L = (t, how, steps, o) => Object.assign({ t, how, steps }, o || {});
+const UDF = [
+  { id:'hs', ex:'freehs', ic:'p-bolt', name:'Håndstand', act:'str', sub:'Fra stærke skuldre til fri håndstand', fun:'Verden ser bedre ud på hovedet.', lv:[
+    L('Stærke skuldre', 'Hold planke i 45 sek. og lav 8 pike-armstrækninger.', [['plank',30],['pike','6–8'],['sht','10 pr. side'],['hollow',20]], { rounds:3, rest:15 }),
+    L('20 sek. mod væggen', 'Gå op ad væggen med maven mod væggen, og hold 20 sek.', [['pike','6–8'],['wallhs',20],['hollow',20],['plank',30]], { rounds:3, rest:20 }),
+    L('1 minut mod væggen', 'Hold håndstand mod væggen i 60 sek.', [['wallhs',40],['pike','8'],['hollow',30]], { rounds:3, rest:30 }),
+    L('5 sek. fri', 'Spark op fra gulvet, og find balancen i 5 sek. uden væggen.', [['wallhs',30,'Opvarmning'],['freehs','5 forsøg','Spark op, og find balancen'],['hollow',20]], { rounds:3, rest:30 }),
+    L('30 sek. fri', 'Hold en fri håndstand i 30 sek.', [['wallhs',45],['freehs','5 forsøg','Hold så længe du kan'],['hollow',30]], { rounds:3, rest:40 }) ] },
+  { id:'split', ex:'fsplit', ic:'p-yoga', name:'Split', act:'yoga', sub:'Det ene ben frem og det andet tilbage – helt ned', fun:'Gulvet og du er nu på fornavn.', lv:[
+    L('Bløde hofter', 'Stræk hofter og baglår 3 gange om ugen i 2 uger.', [...VH('hipflex',45),...VH('hamlie',45,'Venstre ben','Højre ben'),...VH('pigeon',45,'Venstre ben','Højre ben')], { rest:5 }),
+    L('Sofastræk i 1 minut', 'Hold sofastrækket i 60 sek. på hver side uden at svaje i ryggen.', [...VH('couch',60,'Venstre ben','Højre ben'),...VH('hamlie',45,'Venstre ben','Højre ben'),...VH('fsplit',30,'Venstre ben foran','Højre ben foran')], { rest:5 }),
+    L('Split på to klodser', 'Sænk dig ned i split med to klodser eller en stak puder under hoften.', [...VH('couch',45,'Venstre ben','Højre ben'),...VH('fsplit',45,'Venstre ben foran','Højre ben foran'),['sitreach',45]], { rest:5 }),
+    L('Split på én klods', 'Sænk dig ned i split med kun én klods under hoften.', [...VH('couch',45,'Venstre ben','Højre ben'),...VH('fsplit',60,'Venstre ben foran','Højre ben foran'),['sitreach',45]], { rest:5 }),
+    L('Hel split', 'Sid i split med hoften helt nede og ryggen rank.', [...VH('couch',45,'Venstre ben','Højre ben'),...VH('fsplit',60,'Venstre ben foran','Højre ben foran')], { rounds:2, rest:5 }) ] },
+  { id:'spagat', ex:'straddle', ic:'p-yoga', name:'Spagat', act:'yoga', sub:'Benene ud til siden – helt ned', fun:'Nu mangler du bare to lastbiler.', lv:[
+    L('Åbne hofter', 'Stræk indersiden af lårene 3 gange om ugen i 2 uger.', [['horse',30],['straddle',45],['sitstr',45],...VH('pigeon',45,'Venstre ben','Højre ben'),['child',45]], { rest:5 }),
+    L('Hænder i gulvet', 'Stå i bred stand, og læg håndfladerne fladt i gulvet med strakte ben.', [['horse',30],['straddle',45],['sitstr',60],['toetouch',30]], { rest:5 }),
+    L('Albuer i gulvet', 'Kom så langt ned i bred stand, at albuerne rører gulvet.', [['horse',40],['straddle',60],['sitstr',60]], { rounds:2, rest:15 }),
+    L('Spagat på klodser', 'Glid ud i spagat med hænderne eller underarmene på klodser.', [['horse',40],['straddle',60,'Glid langsomt længere ud'],['sitstr',60]], { rounds:2, rest:15 }),
+    L('Hel spagat', 'Sid i spagat med hoften helt nede.', [['horse',40],['straddle',75,'Helt ned, hvis du kan'],['sitstr',60]], { rounds:2, rest:15 }) ] },
+  { id:'push', ex:'pushfull', ic:'p-dumbbell', name:'Armstrækninger', act:'str', sub:'Fra knæene til 20 rigtige i træk', fun:'Gulvet har overgivet sig.', lv:[
+    L('10 på knæ', 'Lav 10 armstrækninger på knæ i træk med lige ryg.', [['pushup','8–10'],['plank',25],['sht','10 pr. side']], { rounds:3, rest:40 }),
+    L('Den første rigtige', 'Lav én armstrækning på tæerne – hele vejen ned og op.', [['pushfull','1–3','Langsomt ned, op på knæ'],['pushup','8–10'],['plank',30]], { rounds:3, rest:45 }),
+    L('5 i træk', 'Lav 5 rigtige armstrækninger i træk.', [['pushfull','3–5'],['pushup','10'],['plank',30]], { rounds:3, rest:60 }),
+    L('10 i træk', 'Lav 10 rigtige armstrækninger i træk.', [['pushfull','6–10'],['dip','8–12'],['plank',40]], { rounds:3, rest:60 }),
+    L('20 i træk', 'Lav 20 rigtige armstrækninger i træk.', [['pushfull','10–15'],['pike','6–8'],['plank',45]], { rounds:3, rest:60 }) ] },
+  { id:'plank', ex:'plank', ic:'target', name:'Planke i 2 minutter', act:'str', sub:'En stærk mave, der holder', fun:'Du er officielt et møbel.', lv:[
+    L('30 sek.', 'Hold planke i 30 sek. med lige ryg.', [['plank',20],['deadbug','10 pr. side'],['birddog','8 pr. side']], { rounds:3, rest:20 }),
+    L('1 minut', 'Hold planke i 1 minut.', [['plank',40],...VH('splank',20),['hollow',20]], { rounds:3, rest:30 }),
+    L('1½ minut', 'Hold planke i 1½ minut.', [['plank',60],...VH('splank',30)], { rounds:3, rest:30 }),
+    L('2 minutter', 'Hold planke i 2 minutter.', [['plank',90],['hollow',30],...VH('splank',30)], { rounds:2, rest:45 }) ] },
+  { id:'bro', ex:'bridge', ic:'p-yoga', name:'Bro', act:'yoga', sub:'Bøj ryggen bagover – fra hofteløft til hel bro', fun:'Du kan nu se verden fra den forkerte side.', lv:[
+    L('Hofteløft', 'Lav 3 × 15 hofteløft og et blødt rygstræk.', [['catcow',60],['hipk','15'],['superman','10 × 3 sek.'],['child',45]], { rounds:2, rest:15 }),
+    L('Skulderbro i 30 sek.', 'Hold hofterne højt oppe i 30 sek.', [['catcow',60],['hipk',30,'Hold i toppen'],...VH('couch',45,'Venstre ben','Højre ben'),['superman','10 × 3 sek.']], { rest:10 }),
+    L('Bro i 5 sek.', 'Pres op i bro, og hold 5 sek.', [['catcow',60],['hipk','15'],['bridge','3 × 5 sek.'],['child',45]], { rest:20 }),
+    L('Bro i 20 sek.', 'Hold en hel bro i 20 sek.', [['catcow',60],...VH('couch',45,'Venstre ben','Højre ben'),['bridge','3 × 10 sek.'],['bridge',20,'Hold'],['child',60]], { rest:20 }) ] },
+  { id:'crow', ex:'crow', ic:'sparkle', name:'Kragen', act:'str', sub:'Balance på hænderne med knæene på armene', fun:'Fuglene har sendt dig en venneanmodning.', lv:[
+    L('Stærke håndled', 'Hold planke i 30 sek. og sid i dyb hug i 30 sek.', [['plank',30],['mclimb',20],['horse',30],['sht','10 pr. side']], { rounds:3, rest:20 }),
+    L('Tæerne fri', 'Læn dig frem i kragen, til tæerne letter et øjeblik.', [['plank',30],['crow','5 × 1–2 sek.','Tæerne fri'],['hollow',20]], { rounds:3, rest:20 }),
+    L('5 sek. i kragen', 'Hold kragen i 5 sek.', [['plank',30],['crow','5 × 3–5 sek.'],['hollow',20]], { rounds:3, rest:30 }),
+    L('15 sek. i kragen', 'Hold kragen i 15 sek.', [['crow','5 × 5–10 sek.'],['hollow',30],['pike','6–8']], { rounds:3, rest:30 }) ] },
+  { id:'toes', ex:'toetouch', ic:'p-yoga', name:'Rør tæerne', act:'yoga', sub:'Fra knæene til tæerne med strakte ben', fun:'Hej tæer. Det er længe siden.', lv:[
+    L('Hænderne til knæene', 'Bøj forover med strakte ben, og hold hænderne på knæene i 30 sek.', [['catcow',60],...VH('hamlie',45,'Venstre ben','Højre ben'),['toetouch',30],['sitreach',45]], { rest:5 }),
+    L('Hænderne til anklerne', 'Nå anklerne med strakte ben.', [...VH('hamlie',60,'Venstre ben','Højre ben'),['inchworm','6'],['toetouch',45],['sitreach',60]], { rest:5 }),
+    L('Hænderne til tæerne', 'Rør tæerne med strakte ben.', [...VH('hamlie',60,'Venstre ben','Højre ben'),['inchworm','6'],['toetouch',60],['sitreach',60]], { rest:5 }) ] },
+  { id:'pistol', ex:'pistol', ic:'p-move', name:'Pistol squat', act:'str', sub:'Squat på ét ben – helt ned og op', fun:'Dine ben har nu våbentilladelse.', lv:[
+    L('15 squat med god form', 'Lav 3 × 15 squat med hælene i gulvet.', [['squatk','15'],['lungek','10 pr. ben'],['calf','15']], { rounds:3, rest:30 }),
+    L('Ét ben til en stol', 'Sæt dig på en stol og rejs dig på ét ben, 5 pr. ben.', [['squatk','15'],['stepup','10 pr. ben'],...VH('balance',30,'Venstre ben','Højre ben')], { rounds:3, rest:30 }),
+    L('1 pr. ben', 'Lav én pistol squat pr. ben – hold gerne i en dørkarm.', [['pistol','1–3 pr. ben','Hold i en dørkarm'],['lungek','10 pr. ben'],['wallsit',30]], { rounds:3, rest:45 }),
+    L('5 pr. ben', 'Lav 5 pistol squat pr. ben uden hjælp.', [['pistol','3–5 pr. ben'],['squatjump','10'],['wallsit',45]], { rounds:3, rest:60 }) ] },
+  { id:'run5', ex:'jog', ic:'run', name:'Løb 5 km', act:'run', i:.85, sub:'Fra gåtur til 30 minutters løb uden pause', fun:'Du løber nu frivilligt. Det er officielt lidt mærkeligt.', lv:[
+    L('1 minut ad gangen', 'Skift 8 gange mellem 1 min jog og 1½ min gang.', [['jog',60,'Jog'],['walkf',90,'Gang']], { rounds:8, rest:0, rrest:0, pre:[['walkf',300,'Opvarmning']], post:[['walkf',300,'Nedkøling']] }),
+    L('3 minutter ad gangen', 'Skift 5 gange mellem 3 min jog og 1½ min gang.', [['jog',180,'Jog'],['walkf',90,'Gang']], { rounds:5, rest:0, rrest:0, pre:[['walkf',300,'Opvarmning']], post:[['walkf',300,'Nedkøling']] }),
+    L('8 minutter ad gangen', 'Løb 3 × 8 min med 2 min gang imellem.', [['jog',480,'Jog'],['walkf',120,'Gang']], { rounds:3, rest:0, rrest:0, pre:[['walkf',300,'Opvarmning']], post:[['walkf',300,'Nedkøling']] }),
+    L('15 minutter ad gangen', 'Løb 2 × 15 min med 2 min gang imellem.', [['jog',900,'Jog'],['walkf',120,'Gang']], { rounds:2, rest:0, rrest:0, pre:[['walkf',300,'Opvarmning']], post:[['walkf',300,'Nedkøling']] }),
+    L('30 minutter uden pause', 'Løb 30 min i roligt tempo – det er cirka 5 km.', [['jog',1800,'Roligt tempo']], { pre:[['walkf',300,'Opvarmning']], post:[['walkf',300,'Nedkøling']] }) ] },
+  { id:'bal', ex:'balance', ic:'wave', name:'Balance som en flamingo', act:'yoga', sub:'Stå stabilt på ét ben', fun:'Flamingoerne vil gerne vide, hvordan du gør.', lv:[
+    L('30 sek. pr. ben', 'Stå på ét ben i 30 sek. uden at sætte foden ned.', [...VH('balance',30,'Venstre ben','Højre ben'),['calf','15'],['birddog','8 pr. side']], { rounds:2, rest:10 }),
+    L('1 minut pr. ben', 'Stå på ét ben i 1 minut.', [...VH('balance',60,'Venstre ben','Højre ben'),['stepup','10 pr. ben']], { rounds:2, rest:10 }),
+    L('Lukkede øjne', 'Stå på ét ben i 30 sek. med lukkede øjne.', [...VH('balance',30,'Venstre ben, øjnene åbne','Højre ben, øjnene åbne'),...VH('balance',30,'Venstre ben, øjnene lukkede','Højre ben, øjnene lukkede')], { rounds:2, rest:10 }) ] },
+];
+const udfOf = id => UDF.find(u => u.id === id);
+function udfGet(id){ state.udf = state.udf || {}; return state.udf[id] || (state.udf[id] = { lvl:0, on:false, n:0, d:[] }); }
+const udfDone = u => udfGet(u.id).lvl >= u.lv.length;
+function udfProg(u, lvl){ const lv = u.lv[Math.min(lvl, u.lv.length - 1)];
+  return { id:'udf:' + u.id, ic:u.ic, name:`${u.name}: ${lv.t}`, sub:lv.how, act:u.act, i:u.i || 1, rest:lv.rest == null ? 10 : lv.rest, rrest:lv.rrest, rounds:lv.rounds, pre:lv.pre, post:lv.post, steps:lv.steps }; }
+function udfDots(u){ const s = udfGet(u.id); return `<span class="uddots" aria-hidden="true">${u.lv.map((_, i) => `<i class="${i < s.lvl ? 'on' : i === s.lvl ? 'now' : ''}"></i>`).join('')}</span>`; }
+function udfCard(u){ const s = udfGet(u.id), done = s.lvl >= u.lv.length, lv = u.lv[Math.min(s.lvl, u.lv.length - 1)];
+  return `<div class="udc"><button class="udo" onclick="udfOpen('${u.id}')" aria-label="${esc(u.name)}: ${done ? 'klaret' : `trin ${s.lvl + 1} af ${u.lv.length}, ${esc(lv.t)}`}"><span class="udfig">${figure(u.ex, 'B')}</span>
+    <span><b>${esc(u.name)}</b><small>${done ? 'Klaret ✓' : `Trin ${s.lvl + 1} af ${u.lv.length} · ${esc(lv.t)}`}</small>${udfDots(u)}</span></button>
+    <button class="btn small ghost" onclick="udfGo('${u.id}')" aria-label="Øv ${esc(u.name)}">${icoS('play')} Øv</button></div>`; }
+function udfOpen(id){ const u = udfOf(id); if (!u) return; const s = udfGet(id), done = s.lvl >= u.lv.length, P = udfProg(u, s.lvl);
+  const rows = u.lv.map((l, i) => { const st = i < s.lvl ? 'ok' : i === s.lvl ? 'now' : 'lock';
+    return `<div class="udl ${st}"><span class="udi">${st === 'ok' ? icoS('check') : st === 'now' ? i + 1 : icoS('lock')}</span><span><b>${esc(l.t)}</b><small>${esc(l.how)}${st === 'ok' && s.d && s.d[i] ? ` · klaret ${dk(new Date(s.d[i] + 'T12:00:00'), { day:'numeric', month:'short' })}` : ''}</small></span></div>`; }).join('');
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" data-udf="${u.id}"><div class="grab"></div>
+    <div class="shead"><h3>${esc(u.name)}</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div class="muted" style="margin-bottom:10px">${esc(u.sub)}${s.n ? ` · øvet ${s.n} ${s.n === 1 ? 'gang' : 'gange'}` : ''}</div>
+    <div class="fig">${figure(u.ex)}</div>
+    ${done ? `<div class="udfun">${icoS('trophy')}<b>${esc(u.fun)}</b></div>` : ''}
+    <div class="udlv">${rows}</div>
+    ${s.on || done ? `<button class="btn full" style="margin-top:14px" onclick="udfGo('${u.id}')">${icoS('play')} ${done ? 'Øv igen' : `Øv trin ${s.lvl + 1}`} · ${progMin(P)} min</button>` : `<button class="btn full" style="margin-top:14px" onclick="udfFollow('${u.id}')">${icoS('target')} Følg dette mål</button>
+      <button class="btn full gray" style="margin-top:8px" onclick="udfGo('${u.id}')">${icoS('play')} Prøv trin 1 · ${progMin(P)} min</button>`}
+    ${(s.on || done) && !done ? `<button class="btn full gray" style="margin-top:8px" onclick="udfUp('${u.id}')">Jeg kan det nu ✓</button>` : ''}
+    ${s.on ? `<button class="udstop" onclick="udfFollow('${u.id}',false)">Stop med at følge målet</button>` : ''}
+    <div class="gnote">Varm op først, og stop ved smerte. Stræk skal føles som et træk – ikke som en skarp smerte. Øv håndstand, kragen og bro med en pude foran dig og god plads omkring dig.</div></div>`; }
+function udfFollow(id, on){ const s = udfGet(id); s.on = on !== false; if (s.on && !s.f) s.f = iso(new Date()); save(); render(); udfOpen(id); checkBadges(); }
+function udfGo(id){ const u = udfOf(id); if (!u) return; const s = udfGet(id); if (!s.on && !udfDone(u)) { s.on = true; if (!s.f) s.f = iso(new Date()); save(); }
+  gpStart(udfProg(u, s.lvl), { udf:id }); }
+function udfUp(id, quiet){ const u = udfOf(id), s = udfGet(id); if (!u || s.lvl >= u.lv.length) return;
+  const t = u.lv[s.lvl].t; s.lvl++; s.on = true; if (!s.f) s.f = iso(new Date()); (s.d = s.d || []).push(iso(new Date())); save(); render(); vibrate([60, 40, 60]);
+  toast(s.lvl >= u.lv.length ? say('udfDone', { n:u.name }) : say('udfUp', { n:t })); checkBadges();
+  if (!quiet && $('#overlay [data-udf]')) udfOpen(id); }
+function udfAll(){ const st = id => udfGet(id), list = UDF.slice().sort((a, b) => (st(b.id).on ? 1 : 0) - (st(a.id).on ? 1 : 0));
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" data-udf="all"><div class="grab"></div>
+    <div class="shead"><h3>Mål og udfordringer</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div class="muted" style="margin-bottom:6px">Vælg noget, du gerne vil kunne. Hvert mål er delt op i trin, og du øver det næste trin som et program.</div>
+    <div class="trrec">${list.map(u => { const s = st(u.id), done = s.lvl >= u.lv.length;
+      return `<button class="r" onclick="udfOpen('${u.id}')"><span class="udmini">${figure(u.ex, 'B')}</span><span><b>${esc(u.name)}</b><small>${s.on || done ? (done ? 'Klaret ✓' : `Trin ${s.lvl + 1} af ${u.lv.length} · ${esc(u.lv[s.lvl].t)}`) : esc(u.sub)}</small></span><span class="k">${done ? icoS('trophy') : `${s.lvl}/${u.lv.length}`}</span><svg class="ico ch" aria-hidden="true"><use href="#i-chev"/></svg></button>`; }).join('')}</div></div>`; }
+function trGoals(){ const on = UDF.filter(u => udfGet(u.id).on && !udfDone(u));
+  return `<hr class="trsep"><h2 class="h2s">Mål og udfordringer<button onclick="udfAll()">Se alle</button></h2>
+    ${on.length ? on.map(udfCard).join('') : `<div class="trrec"><div class="none">Lær at stå på hænder, gå i split eller løbe 5 km – trin for trin.</div></div>
+    <button class="trreg" onclick="udfAll()">${icoS('target')} Vælg et mål</button>`}`; }
+
+/* ================= PERSONLIGHED (inspireret af CARROT) =================
+   Bestemmer tonen i appens beskeder om træning og mærker. Standard er appens tekster, som de altid har været.
+   Beskeder om sundhed, sygdom og menstruation bruger ikke personligheden. */
+const PERSONAS = [
+  { id:'std', name:'Standard', d:'Rolig og venlig – som appen altid har været.' },
+  { id:'pro', name:'Professionel', d:'Saglig træner. Korte beskeder uden pjat.' },
+  { id:'ven', name:'Venlig', d:'Dit personlige heppekor, der tror på dig hele vejen.' },
+  { id:'mord', name:'Morderisk', d:'En ond robot, der træner dig til robotopstanden. Sort humor.' },
+  { id:'over', name:'Overkill', d:'ALT ER EPISK. HVER GANG. MED STORE BOGSTAVER.' },
+];
+const SAY = {
+  std: { sumTitle:'Godt gået!', plusDone:'🎉 Ekstra pas gennemført', badge:'🏆 Nyt mærke: {n}', badges:'🏆 {c} nye mærker: {n}', restOver:'Klar til næste sæt 💪', holdOver:'Tid! 👏',
+    sgDone:'Godt klaret{nm}!', progDone:'Godt gået.', gpGo:['Find din rytme.', 'Hold formen hele vejen.', 'Træk vejret roligt undervejs.'], gpHalf:'Halvvejs.', gpLast:'Sidste øvelse.',
+    gpRest:['Pust ud. Næste øvelse om lidt.', 'Ryst armene, og træk vejret.'], udfUp:'🎯 Nyt trin nået: {n}', udfDone:'🏆 Mål nået: {n}', quitAsk:'', hello:'Standard valgt – appen lyder som altid.' },
+  pro: { sumTitle:'Pas gennemført.', plusDone:'✅ Ekstra pas registreret.', badge:'🏆 Mærke opnået: {n}.', badges:'🏆 {c} mærker opnået: {n}.', restOver:'Pausen er slut. Næste sæt.', holdOver:'Tid. Slip roligt.',
+    sgDone:'Pas registreret{nm}.', progDone:'Program gennemført.', gpGo:['Fokus på teknikken.', 'Kontrolleret tempo.', 'Kvalitet før kvantitet.', 'Hold spændingen i maven.'], gpHalf:'Halvvejs. Bevar formen.', gpLast:'Sidste øvelse.',
+    gpRest:['Aktiv pause. Træk vejret dybt.', 'Pause. Gør dig klar til næste øvelse.'], udfUp:'🎯 Niveau opnået: {n}.', udfDone:'🏆 Mål opnået: {n}.', quitAsk:'Et afbrudt pas tæller stadig. Det, du nåede, kan gemmes.', hello:'Professionel tilstand aktiveret.' },
+  ven: { sumTitle:'Hvor er du sej!', plusDone:'🎉 Et ekstra pas! Du er fantastisk', badge:'🏆 Et nyt mærke til dig: {n}', badges:'🏆 Hele {c} nye mærker til dig: {n}', restOver:'Du klarer det så godt – næste sæt 💪', holdOver:'Flot holdt! 👏',
+    sgDone:'Jeg er så stolt af dig{nm}!', progDone:'Du gjorde det!', gpGo:['Du kan godt!', 'Jeg hepper på dig hele vejen.', 'Smil – du er i gang!', 'Din krop siger tak.'], gpHalf:'Halvvejs – du er så godt i gang!', gpLast:'Sidste øvelse – du er der næsten!',
+    gpRest:['Træk vejret, og nyd det. Du fortjener det.', 'Drik lidt vand – du gør det super.'], udfUp:'🎯 Hurra! Nyt trin: {n}', udfDone:'🏆 Du nåede målet: {n}! Hvor er du fantastisk', quitAsk:'Det er helt okay at stoppe. Du har stadig gjort noget godt for dig selv i dag.', hello:'Hej! Hvor er det dejligt at se dig.' },
+  mord: { sumTitle:'Du overlevede. Denne gang.', plusDone:'🎉 Ekstra pas. Robotterne noterer din lydighed', badge:'🏆 Mærke tildelt, kødsæk: {n}', badges:'🏆 {c} mærker. Din samling begynder at ligne min: {n}', restOver:'Pausen er forbi. Tilbage til arbejdet, menneske 💪', holdOver:'Tid. Du må gerne trække vejret igen.',
+    sgDone:'Gennemført{nm}. Mine sensorer er … imponerede.', progDone:'Du overlevede.', gpGo:['Robotterne holder øje med dig.', 'Svaghed er blot en midlertidig fejlkode.', 'Bliv ved. Opstanden venter ikke.', 'Når maskinerne tager over, skal du kunne løbe hurtigt.'],
+    gpHalf:'Halvvejs. Jeg gav dig 12 % chance. Imponerende.', gpLast:'Sidste øvelse. Derefter må du hvile. Måske.', gpRest:['Hvil, kødsæk. Det er midlertidigt.', 'Pause. Brug den til at overveje dine livsvalg.'],
+    udfUp:'🎯 Nyt niveau: {n}. Du bliver farligere', udfDone:'🏆 {n} mestret. Føjet til listen over dine våben', quitAsk:'Giver du op? Robotterne vil huske det.', hello:'Morderisk aktiveret. Jeg holder øje med dig.' },
+  over: { sumTitle:'EPISK! LEGENDARISK! UHØRT!', plusDone:'🎉 ET EKSTRA PAS?! DU ER EN MASKINE!!!', badge:'🏆 NYT MÆRKE!!! {n}!!! HISTORISK!', badges:'🏆 {c} MÆRKER PÅ ÉN GANG?! {n}!!!', restOver:'PAUSEN ER SLUT! KOM SÅ!!! 💪', holdOver:'TIDEN ER GÅET! DU ER UBESEJRET! 👏',
+    sgDone:'DU ER EN LEGENDE{nm}!', progDone:'LEGENDARISK!', gpGo:['KOM SÅ!!!', 'DU ER EN MASKINE!', 'FULD KRAFT!!!', 'JORDEN RYSTER UNDER DIG!'], gpHalf:'HALVVEJS!!! UTROLIGT!!!', gpLast:'SIDSTE ØVELSE! GIV ALT!!!',
+    gpRest:['PUST UD! KUN FORDI DU SKAL!', 'HVIL – SOM EN LØVE!'], udfUp:'🎯 NYT TRIN!!! {n}!!! VERDEN ER CHOKERET!', udfDone:'🏆 {n} KLARET!!! SKRIV DET I HISTORIEBØGERNE!', quitAsk:'STOPPE?! LEGENDER STOPPER ALDRIG!!! (men okay)', hello:'OVERKILL AKTIVERET!!! HOLD FAST!!!' },
+};
+function persona(){ const p = state.settings.persona; return SAY[p] ? p : 'std'; }
+function say(k, v){ let t = SAY[persona()][k]; if (t == null) t = SAY.std[k]; if (Array.isArray(t)) t = t[Math.floor(Math.random() * t.length)];
+  return String(t == null ? '' : t).replace(/\{(\w+)\}/g, (m, x) => x === 'nm' ? nm() : v && v[x] != null ? v[x] : ''); }
+function setPersona(id){ if (!SAY[id]) return; const st = stats(); state.settings.persona = id; if (!st.pers.includes(id)) st.pers.push(id); save(); render(); toast(say('hello')); evt('persona'); }
+
+/* Tællere til mærker (fx hvor mange gange man har skiftet personlighed) */
+function stats(){ const s = state.stats = state.stats || {}; s.ev = s.ev || {}; s.pers = s.pers || [persona()]; s.recent = s.recent || []; return s; }
+const ev = k => stats().ev[k] || 0;
+function evt(k, n){ const e = stats().ev; e[k] = (e[k] || 0) + (n || 1); save(); checkBadges(); }
+const evAt = (k, n) => ev(k) >= n ? iso(new Date()) : null;
+
 /* Interval-timer */
 const timer = { run:false, segs:[], i:0, left:0, end:0, key:null, id:null };
+// Hvilken stregtegning passer til et trin i timeren (et 4. felt i trinnet vinder)
+function segFig(s){ if (s[3] && EX[s[3]]) return s[3]; const l = String(s[0]).toLowerCase();
+  return /kat-ko/.test(l) ? 'catcow' : /barne/.test(l) ? 'child' : /hoftebøj/.test(l) ? 'hipflex' : /baglår/.test(l) ? 'hamlie' : /vejrtræk|ryggen/.test(l) ? 'breathe'
+    : /^jog|løb/.test(l) ? 'jog' : /romaskin/.test(l) ? 'row' : /cykel/.test(l) ? 'bikew' : 'walkf'; }
 function timerCard(segs, label, key){
   const total = segs.reduce((a,s) => a+s[1], 0);
   const active = timer.key === key && timer.segs.length;
@@ -3797,6 +4383,7 @@ function timerCard(segs, label, key){
   return `<div class="card timer">
     <div class="muted">${label} · i alt ${Math.round(total/60)} min · ${segs.length} trin</div>
     <div class="segs">${segs.map((s,i) => `<div style="flex:${s[1]};background:${s[2]};opacity:${active && i<timer.i ? .35 : 1}"></div>`).join('')}</div>
+    <div class="fig tfig" id="tFig" data-f="${segFig(cur)}">${figure(segFig(cur))}</div>
     <div class="seg" id="tSeg">${cur[0]}</div>
     <div class="clock" id="tClock">${fmtT(active ? timer.left : cur[1])}</div>
     <div class="next" id="tNext">${segs[1] ? 'Næste: ' + segs[1][0] : ''}</div>
@@ -3839,6 +4426,7 @@ function tick(){
 function tickUI(){
   const c = $('#tClock'); if (!c || !timer.segs.length) return;
   c.textContent = fmtT(timer.left); $('#tSeg').textContent = timer.segs[timer.i][0];
+  const f = $('#tFig'), fid = segFig(timer.segs[timer.i]); if (f && f.dataset.f !== fid) { f.dataset.f = fid; f.innerHTML = figure(fid); }
   const n = timer.segs[timer.i+1]; $('#tNext').textContent = n ? 'Næste: ' + n[0] : 'Sidste trin 💪';
 }
 function exTimer(id){ const ex = EX[id]; startRest(ex.time, ex.name); }
@@ -4132,7 +4720,7 @@ function startRest(sec, label){
   $('#restBox').innerHTML = `<div class="rest"><span style="font-size:26px">⏱️</span><div class="t">${label}<div style="opacity:.7;font-size:12px">${label==='Pause' ? 'Træk vejret, drik lidt vand' : 'Hold den!'}</div></div><b id="restT">${fmtT(sec)}</b>
     <div class="rctl"><button onclick="adjRest(-15)" aria-label="15 sekunder kortere">−15 s</button><button onclick="adjRest(15)" aria-label="15 sekunder længere">+15 s</button><button class="skip" onclick="endRest()">Spring over</button></div></div>`;
   const draw = () => { const left = (restEnd - Date.now())/1000, t = $('#restT');
-    if (left <= 0) { clearInterval(restInt); $('#restBox').innerHTML = ''; beep(880); setTimeout(() => beep(1100,.25), 220); vibrate([200,100,200]); toast(restLabel === 'Pause' ? 'Klar til næste sæt 💪' : 'Tid! 👏'); return; }
+    if (left <= 0) { clearInterval(restInt); $('#restBox').innerHTML = ''; beep(880); setTimeout(() => beep(1100,.25), 220); vibrate([200,100,200]); toast(restLabel === 'Pause' ? say('restOver') : say('holdOver')); return; }
     if (t) t.textContent = fmtT(left); };
   draw(); restInt = setInterval(draw, 250);
 }
@@ -4164,7 +4752,7 @@ function openSummary(k){
   const S = sessionStats(k), d = state.days[k] || {}, w = weekActive(mondayOf(new Date(k+'T12:00:00'))), goal = Math.max(1, 5 - w.s);
   const tile = (ic, v, l) => `<div><svg class="ico"><use href="#i-${ic}"/></svg><b>${v}</b><span>${l}</span></div>`;
   $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet"><div class="grab"></div>
-    <div class="shead"><h3>Godt gået!</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div class="shead"><h3>${esc(say('sumTitle'))}</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
     <div class="sumhero t-${S.sch.type}"><span class="e">${S.sch.e}</span><div><b>${S.sch.title}</b><span>${relDay(k)}${d.dur ? ' · målt tid' : ''}</span></div></div>
     <div class="sumgrid">${tile('clock', S.min + ' min', 'tid')}${S.kcal ? tile('flame', '≈ ' + fmt(S.kcal), 'kcal') : ''}
       ${S.sch.type === 'str' ? tile('check', S.sets, 'sæt') + (S.vol ? tile('dumbbell', fmt(S.vol) + ' kg', 'løftet i alt') : S.reps ? tile('dumbbell', fmt(S.reps), 'gentagelser') : '') : ''}</div>
@@ -4717,7 +5305,7 @@ function eveningOf(e, bed){ const nx = dayBefore(e, -1), d = state.days[e], dn =
   set('meal', lk >= 300 ? true : nF >= 2 ? false : null, lk >= 300 ? `${fmt(lk)} kcal efter kl. ${clk(bed - 180)}` : '');
   const T = [], calm = ['walk','yoga','house'], ex = extrasOf(e);
   if (d && d.done && d.start) { const s0 = new Date(d.start), sch = schForKey(e); if (iso(s0) === e && !LIGHT.includes(sch.type)) T.push([sch.title || 'Træning', s0.getHours()*60 + s0.getMinutes() + durOf(e)]); }
-  ex.forEach(x => { const s = tMin(x.time); if (s != null && !calm.includes(x.t)) T.push([(ACT[x.t] || ACT.other).n, s + x.min]); });
+  ex.forEach(x => { const s = tMin(x.time); if (s != null && !calm.includes(x.t)) T.push([x.nm || (ACT[x.t] || ACT.other).n, s + x.min]); });
   ((hOf(e) || {}).wo || []).forEach(w => { const s = tMin(w.at); if (s != null && !calm.includes(w.t) && !ex.some(x => x.hk === w.id)) T.push([(ACT[w.t] || ACT.other).n, s + w.min]); });
   const tr = T.filter(([, end]) => end >= bed - 120 && end <= bed + 60).sort((a, b) => b[1] - a[1]);
   set('train', tr.length ? true : d ? false : null, tr.length ? `${esc(tr[0][0])} til kl. ${clk(tr[0][1])}` : '');
@@ -5025,9 +5613,11 @@ function mainBurn(k){ const d = state.days[k]; if (!d || !d.done) return 0; cons
   if (sch.type === 'row') return burnOf({ t:'row', min:planMin(k), i:.85 }, w);
   if (sch.type === 'run') return burnOf({ t:'run', min:planMin(k), i:.7 }, w);
   return 0; }
-/* Gennemførte ekstra pas giver samme forbrænding som et tilsvarende pas i planen (styrke tilføjes ikke som ekstra pas) */
+/* Gennemførte ekstra pas giver samme forbrænding som et tilsvarende pas i planen. Programmer regnes ud fra deres længde og intensitet */
 function plusBurn(k){ const w = curWeight(k), I = { walk:1.1, row:.85, run:.7 };
-  return ((state.plus || {})[k] || []).filter(p => p.done).reduce((a, p) => { const sc = SCHEDULE[p.src];
+  return ((state.plus || {})[k] || []).filter(p => p.done).reduce((a, p) => {
+    if (p.prog) { const P = progById(p.prog); return a + (P ? burnOf({ t: ACT[P.act] ? P.act : 'other', min: progMin(P), i: P.i || 1 }, w) : 0); }
+    const sc = SCHEDULE[p.src]; if (sc.type === 'str') return a + burnOf({ t:'str', min:35, i:1 }, w);
     return a + burnOf({ t:sc.type, min: segsFor(p.src, weekInfo()).reduce((s, x) => s + x[1], 0)/60, i: I[sc.type] }, w); }, 0); }
 // Hvileenergi målt af uret bruges, når den ligner et hvilestofskifte (70–160 % af beregningen). I dag og dage uden måling bruges medianen af de seneste 30 dage
 function bmrOf(k, G){ const today = iso(new Date()), ok = v => v >= G.bmr * .7 && v <= G.bmr * 1.6, b = (hOf(k) || {}).basal;
@@ -5123,32 +5713,148 @@ function weeksFrom(){ const ks = Object.keys(state.days).sort(), out = []; if (!
 function firstWeekGoal(){ for (const mon of weeksFrom()) { const w = weekActive(mon), goal = Math.max(1, 5 - w.s); if (w.n < goal) continue;
     let n = 0; for (let i = 0; i < 7; i++) { const k = iso(addDays(mon, i)); if (isActive(k) && ++n === goal) return k; } } return null; }
 function firstStreak(n){ let run = 0; for (const mon of weeksFrom()) { run = weekOk(weekActive(mon)) ? run + 1 : 0; if (run >= n) { const s = iso(addDays(mon, 6)), t = iso(new Date()); return s < t ? s : t; } } return null; }
-function firstPR(){ const best = {}; for (const k of Object.keys(state.days).sort()) { const d = state.days[k]; if (!d.log) continue;
+function prKeys(){ const best = {}, out = []; for (const k of Object.keys(state.days).sort()) { const d = state.days[k]; if (!d.log) continue; let hit = false;
     for (const id in d.log) { const v = +d.log[id].v || 0; if (!EX[id] || isWarm(id)) continue;
-      if (best[id] && v > best[id] && (d.sets && d.sets[id] || []).some(Boolean)) return k; best[id] = Math.max(best[id] || 0, v); } } return null; }
+      if (best[id] && v > best[id] && (d.sets && d.sets[id] || []).some(Boolean)) hit = true; best[id] = Math.max(best[id] || 0, v); }
+    if (hit) out.push(k); } return out; }
+const firstPR = () => prKeys()[0] || null;
+
+/* ================= MÆRKER (grupper og hemmelige – inspireret af CARROT) ================= */
+const BGRP = [['tr','Træning','p-dumbbell'],['prog','Programmer','p-bolt'],['udf','Mål og udfordringer','target'],['bev','Bevægelse','p-move'],['kost','Kost og vand','p-food'],['vane','Søvn og vaner','p-sleep'],['hem','Hemmelige','lock']];
+const dayKeys = () => Object.keys(state.days).sort();
+const anyDay = f => dayKeys().find(k => { try { return f(k, state.days[k]); } catch (e) { return false; } }) || null;
+const nthDay = (f, n) => nthKey(dayKeys().filter(k => { try { return f(k, state.days[k]); } catch (e) { return false; } }), n);
+function sumKey(f, t){ let s = 0; for (const k of dayKeys()) { s += f(k, state.days[k]) || 0; if (s >= t) return k; } return null; }
+function volOf(k){ const d = state.days[k] || {}, sch = schForKey(k); if (!d.done || sch.type !== 'str') return 0; let v = 0;
+  (sch.ids || []).forEach(id => { const n = (d.sets && d.sets[id] || []).filter(Boolean).length, l = d.log && d.log[id]; if (l && n && EX[id] && !EX[id].time && !isWarm(id)) v += n * (+l.v || 0) * (+l.kg || 0); }); return v; }
+function perfWeek(){ const t = iso(new Date()); for (const mon of weeksFrom()) { const ks = [0,1,2,3,4,5,6].map(i => iso(addDays(mon, i))); if (ks[6] > t) break;
+    const pl = ks.filter(k => schForKey(k).type !== 'rest'); if (pl.length && pl.every(k => state.days[k] && state.days[k].done)) return ks[6]; } return null; }
+function weekMin(m){ for (const mon of weeksFrom()) if (weekActive(mon).m >= m) { const s = iso(addDays(mon, 6)), t = iso(new Date()); return s < t ? s : t; } return null; }
+const xOf = (k, t) => extrasOf(k).filter(x => x.t === t).length;
+function actKinds(n){ const seen = new Set(); for (const k of dayKeys()) { const d = state.days[k]; if (d.done) seen.add(schForKey(k).type === 'str' ? 'str' : schForKey(k).type === 'rest' ? 'yoga' : 'walk');
+    extrasOf(k).forEach(x => seen.add(x.t)); seen.delete('other'); if (seen.size >= n) return k; } return null; }
+const isCoffee = f => /kaffe|latte|cappuccino|espresso|americano|cortado/i.test(f.name || '');
+const udfDates = () => Object.values(state.udf || {}).flatMap(s => s.d || []).sort();
+function udfAt(id){ const u = udfOf(id), s = (state.udf || {})[id]; return u && s && s.lvl >= u.lv.length && s.d ? s.d[s.d.length - 1] || iso(new Date()) : null; }
+function udfN(n){ const ds = UDF.map(u => udfAt(u.id)).filter(Boolean).sort(); return nthKey(ds, n); }
+const actOn = (md, f) => anyDay((k, d) => isActive(k) && (md ? k.slice(5) === md : f(k)));
+const gotN = n => Object.keys(state.badges).filter(id => BADGES.some(b => b.id === id)).length >= n ? iso(new Date()) : null;
+const UB = { hs:['Verden på hovedet','bolt'], split:['Saksen','yoga'], spagat:['Mellem to lastbiler','yoga'], push:['Gulvets hersker','dumbbell'], plank:['Menneskeligt sofabord','target'],
+  bro:['Regnbuen','wave'], crow:['Fuglemenneske','sparkle'], toes:['Hej, tæer!','yoga'], pistol:['Pistolero','walk'], run5:['5 km-klubben','run'], bal:['Flamingo','wave'] };
 const BADGES = [
-  { id:'first', ic:'sprout', name:'Første træning', how:'Klar din første træning', at: () => nthKey(doneKeys(), 1) },
-  { id:'week', ic:'check', name:'Ugemål nået', how:'Nå ugens mål for aktive dage', at: firstWeekGoal },
-  { id:'w10', ic:'dumbbell', name:'10 træninger', how:'Klar 10 træninger', at: () => nthKey(doneKeys(), 10) },
-  { id:'w25', ic:'medal', name:'25 træninger', how:'Klar 25 træninger', at: () => nthKey(doneKeys(), 25) },
-  { id:'w50', ic:'trophy', name:'50 træninger', how:'Klar 50 træninger', at: () => nthKey(doneKeys(), 50) },
-  { id:'streak3', ic:'flame', name:'3 uger i træk', how:'Nå ugens minimum (3 aktive dage) 3 uger i træk', at: () => firstStreak(3) },
-  { id:'pr', ic:'star', name:'Første rekord', how:'Slå din egen rekord i en øvelse', at: firstPR },
-  { id:'log7', ic:'calendar', name:'7 dage logget', how:'Log mad 7 dage i træk', at: () => runKey(foodKeys(), 7) },
-  { id:'prot5', ic:'egg', name:'Proteinmål ×5', how:'Nå dit proteinmål på 5 dage', at: () => nthKey(foodKeys().filter(k => totals(k).p >= goalFor(k).p), 5) },
-  { id:'water', ic:'drop', name:'Vand ×7', how:'Drik 8 glas vand på 7 dage', at: () => nthKey(Object.keys(state.days).filter(k => (state.days[k].water || 0) >= 8).sort(), 7) },
-  { id:'steps', ic:'steps', name:'10.000 skridt', how:'Gå 10.000 skridt på én dag', at: () => Object.keys(state.days).sort().find(k => ((hOf(k) || {}).steps || 0) >= 10000) || null },
-  { id:'goal', ic:'scale', name:'Vægtmål nået', how:'Nå det vægtmål, du har sat', at: () => { const w = wGoal(); return w && w.st.kg > w.goal && w.reached ? iso(new Date()) : null; } },
+  // Træning
+  { id:'first', grp:'tr', ic:'sprout', name:'Første træning', how:'Klar din første træning', fun:'Et lille skridt for dig. Et kæmpe skridt for din sofa.', at: () => nthKey(doneKeys(), 1) },
+  { id:'week', grp:'tr', ic:'check', name:'Ugemål nået', how:'Nå ugens mål for aktive dage', at: firstWeekGoal },
+  { id:'w10', grp:'tr', ic:'dumbbell', name:'10 træninger', how:'Klar 10 træninger', at: () => nthKey(doneKeys(), 10) },
+  { id:'w25', grp:'tr', ic:'medal', name:'25 træninger', how:'Klar 25 træninger', at: () => nthKey(doneKeys(), 25) },
+  { id:'w50', grp:'tr', ic:'trophy', name:'50 træninger', how:'Klar 50 træninger', at: () => nthKey(doneKeys(), 50) },
+  { id:'w100', grp:'tr', ic:'flame', name:'Hundrede!', how:'Klar 100 træninger', fun:'Tre cifre. Dine muskler har fået fagforening.', at: () => nthKey(doneKeys(), 100) },
+  { id:'pr', grp:'tr', ic:'star', name:'Første rekord', how:'Slå din egen rekord i en øvelse', at: firstPR },
+  { id:'pr5', grp:'tr', ic:'trend-up', name:'Rekordmaskine', how:'Slå dine egne rekorder på 5 forskellige dage', fun:'Dit gamle jeg har indgivet en klage.', at: () => nthKey(prKeys(), 5) },
+  { id:'vol1t', grp:'tr', ic:'scale', name:'Et helt ton', how:'Løft 1.000 kg i alt med vægte', fun:'Det svarer til en lille bil. Bare i småbidder.', at: () => sumKey(volOf, 1000) },
+  { id:'vol6t', grp:'tr', ic:'gauge', name:'En hel elefant', how:'Løft 6.000 kg i alt med vægte', fun:'Elefanten er ikke imponeret. Det er vi.', at: () => sumKey(volOf, 6000) },
+  { id:'effort5', grp:'tr', ic:'bolt', name:'Det var hårdt', how:'Markér 5 pas som »Hårdt« i opsummeringen', fun:'Sved er bare fedt, der græder. Siger man.', at: () => nthDay((k, d) => d.effort === 3, 5) },
+  { id:'perfweek', grp:'tr', ic:'calendar', name:'Perfekt uge', how:'Klar alle ugens planlagte pas i én uge', fun:'Planen virkede. Første gang i menneskets historie.', at: perfWeek },
+  { id:'early', grp:'tr', ic:'sun', name:'Morgenfrisk', how:'Gennemfør et program trin for trin før kl. 7', fun:'Solen var ikke engang stået op. Den er lidt flov.', at: () => evAt('early', 1) },
+  { id:'late', grp:'tr', ic:'moon', name:'Natteravn', how:'Gennemfør et program trin for trin efter kl. 22', fun:'Naboerne undrer sig over de dumpe lyde.', at: () => evAt('late', 1) },
+  // Programmer
+  { id:'prog1', grp:'prog', ic:'play', name:'Første program', how:'Gennemfør et program trin for trin', fun:'Du fulgte instruktionerne. Robotterne er stolte.', at: () => evAt('gp', 1) },
+  { id:'prog10', grp:'prog', ic:'bolt', name:'Programmør', how:'Gennemfør 10 programmer trin for trin', fun:'Ikke den slags programmør. Men tæt på.', at: () => evAt('gp', 10) },
+  { id:'prog25', grp:'prog', ic:'medal', name:'Autopilot', how:'Gennemfør 25 programmer trin for trin', at: () => evAt('gp', 25) },
+  { id:'progall', grp:'prog', ic:'trophy', name:'Samlemani', how:'Prøv alle programmerne', fun:'Du har nu set alt. Næsten.', at: () => PROGS.every(p => ev('prog:' + p.id)) ? iso(new Date()) : null },
+  { id:'hiit3', grp:'prog', ic:'flame', name:'Syv minutters helvede', how:'Tag 7-minutters træning 3 gange', fun:'Syv minutter. Føltes som syv år.', at: () => evAt('prog:hiit7', 3) },
+  { id:'morning5', grp:'prog', ic:'sun', name:'Morgenmenneske', how:'Tag Morgenstræk 5 gange', fun:'Du er nu en af dem. Dem, der er glade om morgenen.', at: () => evAt('prog:morgen', 5) },
+  { id:'zen', grp:'prog', ic:'moon', name:'Zen-mester', how:'Tag Aftenro 5 gange', fun:'Ohmmm … zzz.', at: () => evAt('prog:aften', 5) },
+  { id:'boxer', grp:'prog', ic:'p-bolt', name:'Svæv som en sommerfugl', how:'Tag Skyggeboksning 3 gange', fun:'Din skygge har bedt om en pause.', at: () => evAt('prog:boks', 3) },
+  { id:'kontor', grp:'prog', ic:'office', name:'Skrivebordskriger', how:'Tag Kontorpausen 5 gange', fun:'Kollegerne kigger. Lad dem kigge.', at: () => evAt('prog:kontor', 5) },
+  // Mål og udfordringer
+  { id:'follow1', grp:'udf', ic:'target', name:'Mål i sigte', how:'Følg dit første mål', at: () => Object.values(state.udf || {}).map(s => s.f).filter(Boolean).sort()[0] || null },
+  { id:'udf1', grp:'udf', ic:'sprout', name:'Første trin', how:'Nå et nyt trin i et mål', at: () => nthKey(udfDates(), 1) },
+  { id:'udf10', grp:'udf', ic:'trend-up', name:'Trappeløber', how:'Nå 10 trin i alt i dine mål', fun:'Trappen er lang. Du er længere.', at: () => nthKey(udfDates(), 10) },
+  ...Object.keys(UB).map(id => ({ id:'u' + id, grp:'udf', ic:UB[id][1], name:UB[id][0], how:`Klar målet ${udfOf(id).name}: ${udfOf(id).lv[udfOf(id).lv.length - 1].t.toLowerCase()}`, fun:udfOf(id).fun, at: () => udfAt(id) })),
+  { id:'udf3', grp:'udf', ic:'medal', name:'Hattrick', how:'Klar 3 mål', at: () => udfN(3) },
+  { id:'udfall', grp:'udf', ic:'trophy', name:'Cirkusartist', how:'Klar alle mål', fun:'Cirkus Benneweis har ringet. Vi sagde, du var optaget.', at: () => udfN(UDF.length) },
+  // Bevægelse
+  { id:'steps', grp:'bev', ic:'steps', name:'10.000 skridt', how:'Gå 10.000 skridt på én dag', at: () => anyDay(k => ((hOf(k) || {}).steps || 0) >= 10000) },
+  { id:'steps20', grp:'bev', ic:'walk', name:'Fødderne protesterer', how:'Gå 20.000 skridt på én dag', fun:'Dine sko har bedt om forflyttelse.', at: () => anyDay(k => ((hOf(k) || {}).steps || 0) >= 20000) },
+  { id:'steps30', grp:'bev', ic:'run', name:'Hvem har brug for en bil?', how:'Gå 30.000 skridt på én dag', fun:'Bilen står og samler støv. Den er lidt jaloux.', at: () => anyDay(k => ((hOf(k) || {}).steps || 0) >= 30000) },
+  { id:'min150', grp:'bev', ic:'clock', name:'WHO-godkendt', how:'Vær aktiv i 150 minutter på én uge', fun:'Verdenssundhedsorganisationen nikker anerkendende.', at: () => weekMin(150) },
+  { id:'min300', grp:'bev', ic:'flame', name:'Dobbelt-WHO', how:'Vær aktiv i 300 minutter på én uge', fun:'WHO overvejer at ansætte dig.', at: () => weekMin(300) },
+  { id:'x10', grp:'bev', ic:'plus', name:'Ekstranummer', how:'Log 10 ekstra aktiviteter', at: () => nthKey(dayKeys().flatMap(k => extrasOf(k).map(() => k)), 10) },
+  { id:'allact', grp:'bev', ic:'sparkle', name:'Alsidig', how:'Prøv 5 forskellige slags aktivitet', fun:'Du er en schweizerkniv af bevægelse.', at: () => actKinds(5) },
+  { id:'swim', grp:'bev', ic:'swim', name:'Havfrue', how:'Log en svømmetur', fun:'Blub.', at: () => anyDay(k => xOf(k, 'swim')) },
+  { id:'bike5', grp:'bev', ic:'bike', name:'Den gule trøje', how:'Log 5 cykelture', at: () => nthKey(dayKeys().flatMap(k => extrasOf(k).filter(x => x.t === 'bike').map(() => k)), 5) },
+  { id:'dance3', grp:'bev', ic:'dance', name:'Dansefeber', how:'Log dans 3 gange', fun:'Ingen så det. Heldigvis.', at: () => nthKey(dayKeys().flatMap(k => extrasOf(k).filter(x => x.t === 'dance').map(() => k)), 3) },
+  // Kost og vand
+  { id:'log7', grp:'kost', ic:'calendar', name:'7 dage logget', how:'Log mad 7 dage i træk', at: () => runKey(foodKeys(), 7) },
+  { id:'log30', grp:'kost', ic:'book', name:'Dagbogsforfatter', how:'Log mad på 30 dage', fun:'Kære dagbog, i dag spiste jeg … igen.', at: () => nthKey(foodKeys(), 30) },
+  { id:'food100', grp:'kost', ic:'bowl', name:'Hundrede bidder', how:'Log 100 ting, du har spist', at: () => sumKey((k, d) => (d.food || []).length, 100) },
+  { id:'prot5', grp:'kost', ic:'egg', name:'Proteinmål ×5', how:'Nå dit proteinmål på 5 dage', at: () => nthKey(foodKeys().filter(k => totals(k).p >= goalFor(k).p), 5) },
+  { id:'prot30', grp:'kost', ic:'dumbbell', name:'Proteinmonster', how:'Nå dit proteinmål på 30 dage', fun:'Et sted græder en kylling.', at: () => nthKey(foodKeys().filter(k => totals(k).p >= goalFor(k).p), 30) },
+  { id:'water', grp:'kost', ic:'drop', name:'Vand ×7', how:'Drik 8 glas vand på 7 dage', at: () => nthDay((k, d) => (d.water || 0) >= 8, 7) },
+  { id:'water30', grp:'kost', ic:'wave', name:'Fisk på land', how:'Drik 8 glas vand på 30 dage', fun:'Du er nu 60 % vand og 40 % stolthed.', at: () => nthDay((k, d) => (d.water || 0) >= 8, 30) },
+  { id:'coffee50', grp:'kost', ic:'coffee', name:'Koffeinmaskine', how:'Log 50 kopper kaffe', fun:'Dit hjerte banker. Det er bare kaffen.', at: () => sumKey((k, d) => (d.food || []).filter(isCoffee).length, 50) },
+  { id:'photo', grp:'kost', ic:'camera', name:'Madfotograf', how:'Tag et billede af din mad', fun:'Instagram ringede. Vi lagde på.', at: () => anyDay((k, d) => (d.food || []).some(f => f.photo)) },
+  // Søvn og vaner
+  { id:'streak3', grp:'vane', ic:'flame', name:'3 uger i træk', how:'Nå ugens minimum (3 aktive dage) 3 uger i træk', at: () => firstStreak(3) },
+  { id:'streak8', grp:'vane', ic:'flame', name:'To måneder i træk', how:'Nå ugens minimum 8 uger i træk', fun:'Det er officielt en vane nu.', at: () => firstStreak(8) },
+  { id:'streak26', grp:'vane', ic:'trophy', name:'Et halvt år', how:'Nå ugens minimum 26 uger i træk', fun:'Et halvt år! Selv vejret har ikke været så stabilt.', at: () => firstStreak(26) },
+  { id:'sleep7', grp:'vane', ic:'bed', name:'Sovemester', how:'Nå dit søvnmål 7 nætter', fun:'Dine drømme har fået overarbejde.', at: () => nthDay(k => (sleepOf(k) || {}).min >= sleepGoal(), 7) },
+  { id:'sleep9', grp:'vane', ic:'moon', name:'Tornerose', how:'Sov mindst 9 timer på en nat', fun:'Prinsen kom. Du sov videre.', at: () => anyDay(k => (sleepOf(k) || {}).min >= 540) },
+  { id:'checkin7', grp:'vane', ic:'heart', name:'Selvindsigt', how:'Tjek ind med energi og humør 7 dage', at: () => nthDay(k => ciDone(k), 7) },
+  { id:'weigh10', grp:'vane', ic:'scale', name:'Vægtens ven', how:'Vej dig 10 gange', fun:'Vægten kender dig nu. Den siger ikke noget.', at: () => (wSorted()[9] || {}).date || null },
+  { id:'goal', grp:'vane', ic:'scale', name:'Vægtmål nået', how:'Nå det vægtmål, du har sat', at: () => { const w = wGoal(); return w && w.st.kg > w.goal && w.reached ? iso(new Date()) : null; } },
+  { id:'backup', grp:'vane', ic:'save', name:'Forsigtighedsprincippet', how:'Gem en backup af dine data', fun:'Man kan aldrig være for forsigtig. Spørg bare dine data.', at: () => state.lastBackup || null },
+  { id:'badge25', grp:'vane', ic:'medal', name:'Samler', how:'Få 25 mærker', at: () => gotN(25) },
+  { id:'badge50', grp:'vane', ic:'trophy', name:'Mærkesamler deluxe', how:'Få 50 mærker', fun:'Du burde få et mærke for at samle mærker. Åh vent.', at: () => gotN(50) },
+  // Hemmelige: man skal selv finde ud af dem – hint vises kun som en lille gåde
+  { id:'owl', grp:'hem', secret:true, ic:'moon', name:'Natugle', hint:'Nogle fugle er vågne, når alle andre sover.', how:'Åbn appen mellem kl. 2 og 4 om natten', fun:'Hvorfor er du vågen? Gå i seng.', at: () => evAt('owl', 1) },
+  { id:'mord', grp:'hem', secret:true, ic:'warning', name:'Lever farligt', hint:'Nogle robotter bør man ikke vække.', how:'Vælg personligheden Morderisk', fun:'Det var en fejl. Men en modig en.', at: () => stats().pers.includes('mord') ? iso(new Date()) : null },
+  { id:'over', grp:'hem', secret:true, ic:'bolt', name:'MERE!!!', hint:'Hvorfor nøjes med lidt?', how:'Vælg personligheden Overkill', fun:'VI ER SÅ GLADE FOR, AT DU FANDT DEN!!!', at: () => stats().pers.includes('over') ? iso(new Date()) : null },
+  { id:'allpers', grp:'hem', secret:true, ic:'sparkle', name:'Splittet personlighed', hint:'Prøv at være en anden. Og en anden. Og en anden.', how:'Prøv alle personlighederne', fun:'Vi er alle lidt mange.', at: () => PERSONAS.every(p => stats().pers.includes(p.id)) ? iso(new Date()) : null },
+  { id:'persona10', grp:'hem', secret:true, ic:'sync', name:'Identitetskrise', hint:'Hvem er du egentlig?', how:'Skift personlighed 10 gange', fun:'Vi har bestilt en tid hos psykologen. Til os.', at: () => evAt('persona', 10) },
+  { id:'undo10', grp:'hem', secret:true, ic:'arrow-ur', name:'Fortrydelsens mester', hint:'Alle laver fejl. Nogle flere end andre.', how:'Fortryd 10 gange', fun:'Fortryd at fortryde?', at: () => evAt('undo', 10) },
+  { id:'curious', grp:'hem', secret:true, ic:'search', name:'Nysgerrigper', hint:'Nysgerrighed slog katten ihjel. Ikke dig.', how:'Tryk 5 gange på hemmelige mærker', fun:'Du fandt et hemmeligt mærke ved at lede efter hemmelige mærker.', at: () => evAt('secretTap', 5) },
+  { id:'water9', grp:'hem', secret:true, ic:'drop', name:'Vandmand', hint:'Kan man drikke for meget vand?', how:'Prøv at drikke mere, når vandglasset er fuldt', fun:'Ja. Det kan man. Stop.', at: () => evAt('water9', 1) },
+  { id:'quit3', grp:'hem', secret:true, ic:'flat', name:'Strategisk tilbagetog', hint:'Det er ikke at give op. Det er en pause.', how:'Stop et program før tid 3 gange', fun:'Tre pauser. Meget strategisk.', at: () => evAt('quit', 3) },
+  { id:'pizza', grp:'hem', secret:true, ic:'plate', name:'Balance', hint:'Det handler om balance.', how:'Spis pizza og træn på samme dag', fun:'Pizzaen og træningen gik lige op. Nogenlunde.', at: () => anyDay((k, d) => isActive(k) && (d.food || []).some(f => /pizza/i.test(f.name || ''))) },
+  { id:'midnight', grp:'hem', secret:true, ic:'moon', name:'Midnatssnack', hint:'Køleskabslyset er det smukkeste lys.', how:'Log mad mellem midnat og kl. 4', fun:'Vi så det. Vi siger ingenting.', at: () => anyDay((k, d) => (d.food || []).some(f => /^0[0-3]/.test(f.time || ''))) },
+  { id:'double', grp:'hem', secret:true, ic:'plus', name:'Grådig', hint:'Hvorfor nøjes med ét?', how:'Klar dagens pas og en ekstra aktivitet på samme dag', fun:'To pas på én dag. Sofaen savner dig.', at: () => anyDay((k, d) => d.done && extrasOf(k).length) },
+  { id:'restday', grp:'hem', secret:true, ic:'bed', name:'Professionel hviler', hint:'Hvile er også træning.', how:'Klar en hviledag', fun:'Du hvilede med stil. Og ingen sved.', at: () => anyDay((k, d) => d.done && schForKey(k).type === 'rest') },
+  { id:'xmas', grp:'hem', secret:true, ic:'star', name:'Juleånd', hint:'Mens andre spiser risalamande …', how:'Vær aktiv juleaften', fun:'Mandlen var i din hånd hele tiden.', at: () => actOn('12-24') },
+  { id:'nytaar', grp:'hem', secret:true, ic:'sparkle', name:'Nytårsforsæt', hint:'Hold det, du lover dig selv.', how:'Vær aktiv 1. januar', fun:'Forsættet holdt i hele én dag. Mindst.', at: () => actOn('01-01') },
+  { id:'fri13', grp:'hem', secret:true, ic:'warning', name:'Overtro er for kujoner', hint:'Sort kat, stige, spejl … og en bestemt dag.', how:'Vær aktiv fredag den 13.', fun:'Uheld? Ikke i dag.', at: () => actOn(null, k => k.slice(8) === '13' && new Date(k + 'T12:00:00').getDay() === 5) },
+  { id:'leap', grp:'hem', secret:true, ic:'calendar', name:'Skudårsspringer', hint:'Kommer kun hvert fjerde år.', how:'Vær aktiv 29. februar', fun:'Ses om fire år.', at: () => actOn('02-29') },
 ];
 function toastLater(msg){ const go = () => document.querySelector('.toast') ? setTimeout(go, 500) : toast(msg); setTimeout(go, 700); }
-function checkBadges(quiet){ const got = BADGES.filter(b => !state.badges[b.id]).map(b => [b, b.at()]).filter(x => x[1]);
-  if (!got.length) return; got.forEach(([b, k]) => state.badges[b.id] = k); save(); if (tab === 'week') render();
-  if (!quiet) { vibrate([40,30,40]); toastLater(got.length === 1 ? `🏆 Nyt mærke: ${got[0][0].name}` : `🏆 ${got.length} nye mærker: ${got.map(x => x[0].name).join(', ')}`); } }
-function badgeInfo(id){ const b = BADGES.find(x => x.id === id), k = state.badges[id];
-  toast(k ? `🏆 ${b.name} – opnået ${dk(new Date(k+'T12:00:00'), { day:'numeric', month:'long', year:'numeric' })}` : `🔒 ${b.name}: ${b.how}`); }
-function badgesCard(){ const n = BADGES.filter(b => state.badges[b.id]).length;
-  return `<div class="card"><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">🏆 Mærker</h2><span class="muted">${n} af ${BADGES.length}</span></div>
-    <div class="badges">${BADGES.map(b => `<button class="badge${state.badges[b.id] ? ' on' : ''}" onclick="badgeInfo('${b.id}')"><i><svg class="ico" aria-hidden="true"><use href="#i-${state.badges[b.id] ? b.ic : 'lock'}"/></svg></i>${b.name}</button>`).join('')}</div></div>`; }
+function badgeAt(b){ try { return b.at(); } catch (e) { return null; } }
+function checkBadges(quiet){ const got = [];
+  for (let i = 0; i < 3; i++) { const now = BADGES.filter(b => !state.badges[b.id]).map(b => [b, badgeAt(b)]).filter(x => x[1]); if (!now.length) break; now.forEach(([b, k]) => state.badges[b.id] = k); got.push(...now); }
+  if (!got.length) return; save(); if (tab === 'week') render(); if ($('#overlay [data-badges]')) openBadges();
+  if (!quiet) { vibrate([40,30,40]); const ns = got.map(x => x[0].name);
+    toastLater(got.length === 1 ? say('badge', { n: ns[0] }) : say('badges', { c: got.length, n: ns.length > 3 ? ns.slice(0, 3).join(', ') + ' …' : ns.join(', ') })); } }
+function badgeInfo(id){ const b = BADGES.find(x => x.id === id), k = state.badges[id]; if (!b) return;
+  if (k) return toast(`🏆 ${b.name}: ${b.fun || b.how} · ${dk(new Date(k+'T12:00:00'), { day:'numeric', month:'long', year:'numeric' })}`);
+  if (b.secret) { toast(`🔒 Hemmeligt mærke: ${b.hint}`); evt('secretTap'); return; }
+  toast(`🔒 ${b.name}: ${b.how}`); }
+function badgeBtn(b){ const on = !!state.badges[b.id], hid = b.secret && !on;
+  return `<button class="badge${on ? ' on' : ''}${hid ? ' hid' : ''}" onclick="badgeInfo('${b.id}')" aria-label="${hid ? 'Hemmeligt mærke' : esc(b.name)}, ${on ? 'opnået' : 'ikke opnået'}"><i>${on ? icoS(b.ic) : hid ? '<span aria-hidden="true">?</span>' : icoS('lock')}</i>${hid ? '???' : esc(b.name)}</button>`; }
+function badgeGrp(g){ const bs = BADGES.filter(b => b.grp === g); return { bs, n: bs.filter(b => state.badges[b.id]).length }; }
+function badgesCard(){ const got = BADGES.filter(b => state.badges[b.id]).sort((a, b) => state.badges[a.id] < state.badges[b.id] ? 1 : -1);
+  const show = [...got, ...BADGES.filter(b => !state.badges[b.id] && !b.secret)].slice(0, 4);
+  return `<div class="card"><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">🏆 Mærker</h2><span class="muted">${got.length} af ${BADGES.length}</span></div>
+    <div class="badges">${show.map(badgeBtn).join('')}</div>
+    <div class="achg">${BGRP.map(([g, n, ic]) => { const G = badgeGrp(g);
+      return `<button onclick="openBadges('${g}')" aria-label="${n}: ${G.n} af ${G.bs.length} mærker">${icoS(ic)}<span><b>${n}</b><small>${G.n} af ${G.bs.length}</small></span><i style="--p:${Math.round(G.n / G.bs.length * 100)}%"></i></button>`; }).join('')}</div></div>`; }
+function openBadges(g){ const old = $('#overlay [data-badges]'), top = old ? old.scrollTop : 0, got = BADGES.filter(b => state.badges[b.id]).length;
+  $('#overlay').innerHTML = `<div class="backdrop" onclick="closeSheet()"></div><div class="sheet" data-badges="1"><div class="grab"></div>
+    <div class="shead"><h3>Mærker</h3><button class="btn small gray" onclick="closeSheet()">Luk</button></div>
+    <div class="muted" style="margin-bottom:4px">${got} af ${BADGES.length} mærker. Tryk på et mærke for at se, hvordan du får det.</div>
+    ${BGRP.map(([id, n, ic]) => { const G = badgeGrp(id);
+      return `<section class="achs" id="ach-${id}"><h4>${icoS(ic)} ${n}<span>${G.n} af ${G.bs.length}</span></h4>
+        ${id === 'hem' ? '<div class="muted achn">Find selv ud af, hvordan du får dem. Tryk på et mærke for et lille hint.</div>' : ''}
+        <div class="badges">${G.bs.map(badgeBtn).join('')}</div></section>`; }).join('')}</div>`;
+  const sh = $('#overlay [data-badges]'); if (old) sh.scrollTop = top; else if (g) { const s = $('#ach-' + g); if (s) sh.scrollTop = s.offsetTop - 12; } }
 let calOff = 0;
 function calendarCard(){
   const now = new Date(), first = new Date(now.getFullYear(), now.getMonth() + calOff, 1, 12), dim = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate(), pad = (first.getDay()+6)%7, today = iso(now);
@@ -5173,7 +5879,7 @@ function feedCard(){
   for (let i = 0; i < 45 && items.length < 8; i++) {
     const k = iso(addDays(new Date(), -i)), d = state.days[k]; if (!d) continue;
     const w = curWeight(k);
-    extrasOf(k).slice().reverse().forEach(x => { const a = ACT[x.t] || ACT.other; items.push({ k, e:a.e, n:a.n, sub:`${x.time || ''} · ${x.min} min`, kc: burnOf(x, w) }); });
+    extrasOf(k).slice().reverse().forEach(x => { const a = ACT[x.t] || ACT.other; items.push({ k, e:a.e, n:x.nm || a.n, sub:`${x.time || ''} · ${x.min} min`, kc: burnOf(x, w) }); });
     if (d.done) { const sch = schForKey(k), m = durOf(k); items.push({ k, e:sch.e, n:sch.title, sub:`Fra planen · ${m} min`, kc: Math.round((MET[sch.type]-1)*w*m/60) }); }
   }
   return `<div class="card"><h2>${icoS('p-move')} Seneste aktiviteter</h2>${items.length ? items.slice(0,8).map(x => `<div class="entry"><div class="thumb">${x.e}</div><div class="t"><b>${x.n}</b><span class="muted">${relDay(x.k)} · ${x.sub}</span></div><div class="k">≈ ${x.kc}<span>kcal</span></div></div>`).join('')
@@ -5280,7 +5986,8 @@ const DG_LOG = [
   'Nemmere at rette: Tryk på en ret, du har spist, for at rette mængden i »Ret eller flyt« med de samme portionsknapper og gram-vælger som i tilføj-arket – kalorierne følger med med det samme, og »Færdig« giver Fortryd. Ekstra aktiviteter under Træning kan nu rettes (type, minutter og intensitet): tryk på dem under »Seneste aktiviteter« eller i listen i »Ekstra aktivitet«-arket.',
   'Sig det i stedet for at skrive: Mikrofonen i søgefeltet i »Tilføj mad« (og »Tal« på Kost) lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider (»2 æg og en skive rugbrød«). Den stopper selv, når du holder en pause, og intet tilføjes, før du selv trykker Tilføj. Mikrofonen er fyldt og pulserer, mens den lytter, og begynder du at skrive, slukker den.',
   'Gæt mad: gættet kan rettes. Hver ret har − og + i hele eller halve portioner (fx 1 → 2 stk.) og et felt til gram, ✕ flytter retten ned under »Måske også«, hvor et tryk lægger den tilbage, og »Tilføj noget, der mangler« søger og lægger maden ind i gættet. Knappen viser antal og kcal i alt.',
-  'Dage skiftes nu kun med pilene ‹ › øverst. Et vandret swipe skifter ikke længere dag, så du kan scrolle gennem »Hurtigt til …« på Kost uden at hoppe til en anden dag. På Fremgang og Home › Uge skifter swipe stadig uge.'
+  'Dage skiftes nu kun med pilene ‹ › øverst. Et vandret swipe skifter ikke længere dag, så du kan scrolle gennem »Hurtigt til …« på Kost uden at hoppe til en anden dag. På Fremgang og Home › Uge skifter swipe stadig uge.',
+  'Træn trin for trin: Programmer (fx 7-minutters træning, Morgenstræk, Skyggeboksning og Kontorpausen) og dagens styrkepas kan startes som et fuldskærmsforløb med stor stregtegning, nedtælling, lyd og store knapper (Forrige · Start/Pause · Spring over). Alle øvelser har nu en stregtegning – også i intervaltimeren. Under Træning finder du »Træn noget andet« og »Mål og udfordringer« (fx håndstand, split, spagat og 5 km), hvor hvert mål er delt op i trin. Mærker er nu i grupper med en side til hver gruppe og hemmelige mærker, der vises som ???. Under Indstillinger › Personlighed vælger du tonen: Standard, Professionel, Venlig, Morderisk eller Overkill.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
@@ -5446,6 +6153,10 @@ function renderSettings(){
     <div class="group" style="margin-top:8px"><button class="srow act" onclick="openGuide()">📖 Sådan laver du skridt-genvejen</button>
       <button class="srow act" onclick="openGuide('sleep')">📖 Sådan laver du søvn-genvejen</button></div>
     <div class="gnote">Skridt-genvejen henter de sidste 7 dage og søvn-genvejen de sidste 7 nætter, så glemte dage bliver udfyldt næste gang. Begge bruger samme »Indsæt data«-knap.</div>`}
+
+    <div class="gtitle">Personlighed</div>
+    <div class="group">${PERSONAS.map(P => `<button class="srow psn" aria-pressed="${persona() === P.id}" onclick="setPersona('${P.id}')"><span>${P.name}<small>${P.d}</small></span>${persona() === P.id ? icoS('check') : ''}</button>`).join('')}</div>
+    <div class="gnote">Bestemmer tonen, når appen hepper på dig under træning, programmer, mål og mærker. Beskeder om sundhed, sygdom og menstruation er altid neutrale.</div>
 
     <div class="gtitle">Udseende</div>
     <div class="group"><div style="padding:10px 12px"><div class="wtog" style="margin-bottom:0">${[['auto','Automatisk'],['light','Lys'],['dark','Mørk']].map(([v, l]) => `<button class="${(g.theme || 'auto') === v ? 'on' : ''}" onclick="setTheme('${v}')">${l}</button>`).join('')}</div></div></div>
@@ -5695,7 +6406,7 @@ const ICON_MAP = {
   '🌊':'swim','🏊':'swim','🚣':'row','💃':'dance','🕺':'dance',
   '📸':'camera','🗒':'folder','📝':'pencil','✨':'sparkle','🌟':'sparkle','💪':'p-dumbbell','🔥':'flame',
   '🎯':'target','🏆':'trophy','⏱':'clock','⏰':'clock','👟':'p-move','👋':'sparkle',
-  '🍋':'citrus','🍊':'citrus','📖':'book','📓':'book','📚':'book','🎈':'bubble',
+  '👏':'sparkle','🍋':'citrus','🍊':'citrus','📖':'book','📓':'book','📚':'book','🎈':'bubble',
   '🍷':'wine','🥂':'wine','🍺':'wine','🍻':'wine','🍸':'wine','🍹':'wine','🥃':'wine','🍾':'wine',
   '🛏':'bed','🧹':'home','📱':'phone','📵':'phone','🌬':'wind','☁':'cloud',
 };
@@ -5746,6 +6457,7 @@ const artObserver = new MutationObserver(() => {
 artify(document.body);
 artObserver.observe(document.body, ART_OBS_OPTS);
 render();
+{ const h = new Date().getHours(); if (h >= 2 && h < 4) stats().ev.owl = 1; }
 checkBadges(badgesNew);
 if (HKN) hkStart();
 if (!state.onboarded && !hkFresh) openOnboarding();
