@@ -2232,7 +2232,7 @@ function weekNav(){
     <div class="c"><span>${rel}${esc(lbl)}</span>${viewK ? '<button onclick="setView(null)">Til i dag</button>' : ''}</div>
     <button onclick="shiftView(7)" aria-label="Ugen efter" ${iso(mon) >= iso(addDays(mondayOf(new Date()), 7)) ? 'disabled' : ''}>${icoS('chev')}</button></div>`;
 }
-/* Dagsskifter øverst på Kost, Træning og Søvn: ‹ I dag · 15. december › (swipe vandret = dag frem/tilbage) */
+/* Dagsskifter øverst på Kost, Træning og Søvn: ‹ I dag · 15. december › (kun pilene skifter dag) */
 function dayNav(){
   const k = vIso(), todayK = iso(new Date()), d = vDate(), diff = Math.round((new Date(k+'T12:00:00') - new Date(todayK+'T12:00:00')) / 864e5);
   const rel = diff === 0 ? 'I dag' : diff === -1 ? 'I går' : diff === 1 ? 'I morgen' : cap(dk(d, { weekday:'long' }));
@@ -2242,16 +2242,17 @@ function dayNav(){
     <button onclick="shiftView(1)" aria-label="Dagen efter" ${k >= max ? 'disabled' : ''}>${icoS('chev')}</button></div>`;
 }
 function shiftView(n){ const base = vDate(); base.setDate(base.getDate() + n); const k = iso(base); if (k > iso(addDays(mondayOf(new Date()), 13))) return; setView(k); }
-/* Vandret swipe: dag frem/tilbage – på Fremgang og Home › Uge skifter den uge (venstre = frem, højre = tilbage) */
+/* Vandret swipe skifter kun uge på Fremgang og Home › Uge (venstre = frem, højre = tilbage).
+   Dage skiftes kun med pilene, så vandret scroll (fx »Hurtigt til …« på Kost) ikke skifter dag ved et uheld. */
 let swipeX = null, swipeY = null;
 document.addEventListener('touchstart', e => {
-  const t = e.touches[0];
-  swipeX = !e.target.closest('input,textarea,select,#overlay') ? t.clientX : null; swipeY = t.clientY;
+  const t = e.touches[0], wk = tab === 'week' || (tab === 'today' && homeSeg === 'uge');
+  swipeX = wk && !e.target.closest('input,textarea,select,#overlay') ? t.clientX : null; swipeY = t.clientY;
 }, { passive:true });
 document.addEventListener('touchend', e => {
   if (swipeX == null) return;
   const t = e.changedTouches[0], dx = t.clientX - swipeX, dy = t.clientY - swipeY; swipeX = null;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { const n = tab === 'week' || (tab === 'today' && homeSeg === 'uge') ? 7 : 1; shiftView(dx < 0 ? n : -n); }
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) shiftView(dx < 0 ? 7 : -7);
 }, { passive:true });
 document.addEventListener('touchcancel', () => { swipeX = null; }, { passive:true });
 
@@ -5282,6 +5283,7 @@ const DG_LOG = [
   'Nemmere at rette: Tryk på en ret, du har spist, for at rette mængden i »Ret eller flyt« med de samme portionsknapper og gram-vælger som i tilføj-arket – kalorierne følger med med det samme, og »Færdig« giver Fortryd. Ekstra aktiviteter under Træning kan nu rettes (type, minutter og intensitet): tryk på dem under »Seneste aktiviteter« eller i listen i »Ekstra aktivitet«-arket.',
   'Sig det i stedet for at skrive: Mikrofonen i søgefeltet i »Tilføj mad« (og »Tal« på Kost) lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider (»2 æg og en skive rugbrød«). Den stopper selv, når du holder en pause, og intet tilføjes, før du selv trykker Tilføj. Mikrofonen er fyldt og pulserer, mens den lytter, og begynder du at skrive, slukker den.',
   'Gæt mad: gættet kan rettes. Hver ret har − og + i hele eller halve portioner (fx 1 → 2 stk.) og et felt til gram, ✕ flytter retten ned under »Måske også«, hvor et tryk lægger den tilbage, og »Tilføj noget, der mangler« søger og lægger maden ind i gættet. Knappen viser antal og kcal i alt.',
+  'Dage skiftes nu kun med pilene ‹ › øverst. Et vandret swipe skifter ikke længere dag, så du kan scrolle gennem »Hurtigt til …« på Kost uden at hoppe til en anden dag. På Fremgang og Home › Uge skifter swipe stadig uge.',
   'Home: alle kort og linjer under Ugepulsen har nu samme afstand imellem sig – også Energibalance, der før sad klistret op ad kortet nedenunder, og »Et forslag til dig«.'
 ];
 const DG_RULES = [
