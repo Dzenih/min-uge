@@ -797,6 +797,9 @@
   .sga { display:flex; flex-wrap:wrap; gap:0 22px; }
   .sga button { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--teal); font-weight:650; font-size:17px; padding:0; }
   .sga .ico { font-size:18px; stroke-width:2; }
+  /* Home: samme afstand mellem alle kort og linjer under Ugepulsen, uanset hvilke der vises */
+  .hmlist { display:flex; flex-direction:column; gap:12px; }
+  .hmlist > * { margin:0; }
   /* Kost */
   .kzlbl { font-size:16px; font-weight:600; color:var(--muted); margin:8px 0 0; }
   .kzbig { display:flex; align-items:baseline; gap:8px; margin:0; }
@@ -2432,7 +2435,7 @@ function renderToday(){
     past: [extra, train, ci, sleep, after, cyc, checks],
     future: [work, train, cyc],
   }[P];
-  $('#view').innerHTML = `${pulse}${order.join('')}${backupNag()}`;
+  $('#view').innerHTML = `${pulse}<div class="hmlist">${order.join('')}${backupNag()}</div>`;
 }
 function toggleCheck(id){ const d = day(); d.checks[id] = !d.checks[id]; save(); render(); }
 /* Dagens tjekliste: du vælger selv punkterne – almindelige kosttilskud, gode vaner eller dine egne. Flueben gemmes pr. dag under punktets id */
@@ -5280,7 +5283,8 @@ const DG_LOG = [
   'Nemmere at rette: Tryk på en ret, du har spist, for at rette mængden i »Ret eller flyt« med de samme portionsknapper og gram-vælger som i tilføj-arket – kalorierne følger med med det samme, og »Færdig« giver Fortryd. Ekstra aktiviteter under Træning kan nu rettes (type, minutter og intensitet): tryk på dem under »Seneste aktiviteter« eller i listen i »Ekstra aktivitet«-arket.',
   'Sig det i stedet for at skrive: Mikrofonen i søgefeltet i »Tilføj mad« (og »Tal« på Kost) lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider (»2 æg og en skive rugbrød«). Den stopper selv, når du holder en pause, og intet tilføjes, før du selv trykker Tilføj. Mikrofonen er fyldt og pulserer, mens den lytter, og begynder du at skrive, slukker den.',
   'Gæt mad: gættet kan rettes. Hver ret har − og + i hele eller halve portioner (fx 1 → 2 stk.) og et felt til gram, ✕ flytter retten ned under »Måske også«, hvor et tryk lægger den tilbage, og »Tilføj noget, der mangler« søger og lægger maden ind i gættet. Knappen viser antal og kcal i alt.',
-  'Dage skiftes nu kun med pilene ‹ › øverst. Et vandret swipe skifter ikke længere dag, så du kan scrolle gennem »Hurtigt til …« på Kost uden at hoppe til en anden dag. På Fremgang og Home › Uge skifter swipe stadig uge.'
+  'Dage skiftes nu kun med pilene ‹ › øverst. Et vandret swipe skifter ikke længere dag, så du kan scrolle gennem »Hurtigt til …« på Kost uden at hoppe til en anden dag. På Fremgang og Home › Uge skifter swipe stadig uge.',
+  'Home: alle kort og linjer under Ugepulsen har nu samme afstand imellem sig – også Energibalance, der før sad klistret op ad kortet nedenunder, og »Et forslag til dig«.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
