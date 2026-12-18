@@ -1377,6 +1377,76 @@ FOOD_DB.push(
   ['Kolbøller','🍩',380,5,60,'1 stk.'],['Vaniljepudding','🍮',120,3,150,'1 portion'],
 );
 
+// Populære retter fra hele verden. Tal pr. 100 g af den færdige ret, uden ris eller brød ved siden af, medmindre det står i navnet.
+FOOD_DB.push(
+  // Amerikansk og canadisk
+  ['Philly cheesesteak','🥪',230,13,300,'1 stk.'],['Club sandwich','🥪',230,13,250,'1 stk.'],['Grilled cheese sandwich','🥪',330,13,130,'1 stk.'],
+  ['Reuben sandwich','🥪',220,13,250,'1 stk.'],['Meatloaf / farsbrød','🥩',200,15,150,'1 portion'],['Clam chowder (muslingesuppe)','🍲',90,4,350,'1 skål'],
+  ['Cobb salad','🥗',150,11,350,'1 portion'],['Sloppy joe','🍔',200,11,220,'1 stk.'],['Fried chicken','🍗',260,20,200,'2 stk.'],
+  ['BBQ brisket','🥩',250,27,150,'1 portion'],['Hash browns / rösti','🥔',230,2.5,100,'2 stk.'],['Fajitas','🌯',160,10,300,'2 stk.'],
+  ['Poutine','🍟',220,6,400,'1 portion'],['Lobster roll','🥪',230,12,200,'1 stk.'],['Burrito bowl','🥗',140,8,450,'1 skål'],
+  ['Eggs Benedict','🍳',230,11,250,'1 portion'],['French toast / arme riddere','🍞',230,8,150,'2 skiver'],['Açaí bowl','🥣',110,2,350,'1 skål'],
+  ['Avocado toast','🥑',220,6,150,'1 stk.'],
+  // Mexicansk og latinamerikansk
+  ['Tamales','🌽',190,7,200,'2 stk.'],['Empanadas','🥟',290,9,150,'2 stk.'],['Arepa','🫓',220,7,150,'1 stk.'],
+  ['Feijoada (brasiliansk bønnegryde)','🍲',140,10,350,'1 portion'],['Pão de queijo (brasiliansk ostebrød)','🍞',330,6,60,'3 stk.'],['Churros','🍩',400,5,80,'4 stk.'],
+  ['Lomo saltado','🥩',150,10,400,'1 portion'],
+  // Italiensk
+  ['Spaghetti bolognese','🍝',140,7,400,'1 portion'],['Penne arrabbiata','🍝',150,5,350,'1 portion'],['Fettuccine alfredo','🍝',220,7,350,'1 portion'],
+  ['Calzone','🍕',250,11,300,'1 stk.'],['Focaccia','🍞',270,7,80,'1 stykke'],['Arancini','🍙',230,6,150,'2 stk.'],
+  ['Minestrone','🍲',45,2,350,'1 skål'],['Parmigiana (aubergine i ovn)','🍆',140,6,300,'1 portion'],['Panna cotta','🍮',230,3,120,'1 stk.'],
+  ['Cannoli','🥐',360,7,80,'1 stk.'],
+  // Fransk og belgisk
+  ['Croque monsieur','🥪',260,15,180,'1 stk.'],['Boeuf bourguignon','🍲',130,13,350,'1 portion'],['Coq au vin','🍗',140,14,350,'1 portion'],
+  ['Fransk løgsuppe','🍲',75,3.5,350,'1 skål'],['Bouillabaisse / fiskesuppe','🐟',80,9,400,'1 skål'],['Moules frites','🦐',150,9,450,'1 portion'],
+  ['Salade niçoise','🥗',110,8,350,'1 portion'],['Crème brûlée','🍮',300,4,120,'1 stk.'],['Macarons','🍪',400,7,30,'2 stk.'],
+  ['Éclair','🥐',260,6,80,'1 stk.'],
+  // Spansk og portugisisk
+  ['Tortilla española (spansk omelet)','🍳',150,6,150,'1 stykke'],['Patatas bravas','🥔',160,2,200,'1 portion'],['Gambas al ajillo (hvidløgsrejer)','🦐',180,18,150,'1 portion'],
+  ['Kroketter / croquetas','🥔',230,7,100,'4 stk.'],['Chorizo','🥩',455,24,30,'6 skiver'],['Pastel de nata','🥧',300,5,60,'1 stk.'],
+  // Græsk, tyrkisk, mellemøstlig og nordafrikansk
+  ['Græsk salat','🥗',110,4,250,'1 portion'],['Spanakopita','🥬',260,8,150,'1 stykke'],['Lahmacun (tyrkisk pizza)','🫓',230,11,170,'1 stk.'],
+  ['Pide','🫓',250,11,250,'1 stk.'],['Köfte / kofta','🧆',230,17,160,'4 stk.'],['Fattoush','🥗',95,2,200,'1 portion'],
+  ['Kibbeh','🧆',250,12,120,'3 stk.'],['Halloumi','🧀',320,22,60,'2 skiver'],['Tagine (marokkansk gryde)','🍲',110,9,400,'1 portion'],
+  ['Harira (marokkansk suppe)','🍲',60,3.5,350,'1 skål'],
+  // Østeuropæisk, tysk og svensk
+  ['Pierogi','🥟',200,6,180,'6 stk.'],['Borsjtj (rødbedesuppe)','🍲',50,2,350,'1 skål'],['Boeuf stroganoff','🍲',150,12,350,'1 portion'],
+  ['Pelmeni','🥟',250,11,200,'1 portion'],['Käsespätzle','🧀',230,9,300,'1 portion'],['Brezel / soft pretzel','🥨',270,8,100,'1 stk.'],
+  ['Svenske kødboller','🧆',230,13,150,'8 stk.'],
+  // Britisk og australsk
+  ['Full English breakfast','🍳',180,9,450,'1 tallerken'],['Shepherd’s pie','🥧',120,7,350,'1 portion'],['Baked beans','🫘',80,4.8,200,'½ dåse'],
+  ['Scones','🥐',360,7,70,'1 stk.'],['Meat pie / kødtærte','🥧',250,9,200,'1 stk.'],['Pavlova','🍰',280,3,100,'1 stykke'],
+  ['Bangers and mash','🌭',160,7,400,'1 portion'],
+  // Indisk
+  ['Butter chicken','🍛',150,12,350,'1 portion'],['Korma','🍛',160,11,350,'1 portion'],['Vindaloo','🍛',140,12,350,'1 portion'],
+  ['Tandoori kylling','🍗',150,24,200,'1 portion'],['Palak paneer','🥬',140,7,300,'1 portion'],['Chana masala','🫘',130,6,300,'1 portion'],
+  ['Dal (linsegryde)','🍲',110,6,300,'1 portion'],['Aloo gobi','🥔',90,2.5,250,'1 portion'],['Pakora / bhaji','🧆',270,7,100,'4 stk.'],
+  ['Dosa','🫓',170,4,200,'1 stk.'],['Chapati / roti','🫓',280,9,40,'1 stk.'],['Paneer','🧀',320,20,80,'1 portion'],
+  ['Raita','🥒',60,3,75,'3 spsk.'],['Mango lassi','🥤',90,3,250,'1 glas'],['Gulab jamun','🍩',320,5,60,'2 stk.'],
+  // Kinesisk
+  ['Kung pao kylling','🍗',150,13,350,'1 portion'],['Sursød kylling / svinekød','🍗',190,9,350,'1 portion'],['Pekingand','🍗',245,17,200,'1 portion'],
+  ['Chow mein','🍜',150,7,350,'1 portion'],['Stegte ris (fried rice)','🍚',165,5,300,'1 portion'],['Mapo tofu','🍲',110,7,300,'1 portion'],
+  ['Bao','🥟',240,8,120,'2 stk.'],['Wonton suppe','🍲',60,4,400,'1 skål'],
+  // Japansk
+  ['Katsu curry','🍛',170,8,450,'1 portion'],['Tempura','🦐',220,9,150,'1 portion'],['Udon (nudelsuppe)','🍜',90,4,500,'1 skål'],
+  ['Yakitori','🍢',180,20,160,'4 stk.'],['Onigiri','🍙',170,4,110,'1 stk.'],['Okonomiyaki','🥞',170,7,250,'1 stk.'],
+  ['Donburi (katsudon / oyakodon)','🍚',160,8,450,'1 skål'],['Sashimi','🍣',140,21,90,'6 stk.'],['Mochi','🍬',240,3,45,'1 stk.'],
+  ['Takoyaki','🍢',180,6,150,'6 stk.'],
+  // Thai, vietnamesisk, indonesisk, malaysisk og filippinsk
+  ['Rød karry med kylling','🍛',130,10,350,'1 portion'],['Massaman karry','🍛',150,9,350,'1 portion'],['Tom yum','🍲',40,4,400,'1 skål'],
+  ['Tom kha gai','🍲',90,5,400,'1 skål'],['Pad kra pao (thai basilikumkylling)','🍗',150,14,250,'1 portion'],['Larb','🥗',120,15,200,'1 portion'],
+  ['Som tam (papayasalat)','🥗',50,1.5,200,'1 portion'],['Satay med peanutsauce','🍢',220,20,160,'4 stk.'],['Mango sticky rice','🥭',200,3,200,'1 portion'],
+  ['Banh mi','🥖',230,10,250,'1 stk.'],['Bun cha','🍜',150,9,400,'1 portion'],['Summer rolls (friske forårsruller)','🥗',120,5,150,'2 stk.'],
+  ['Rendang','🥩',190,18,200,'1 portion'],['Mie goreng','🍜',170,5,350,'1 portion'],['Laksa','🍜',90,4,500,'1 skål'],
+  ['Gado-gado','🥗',130,6,300,'1 portion'],['Chicken adobo','🍗',180,18,250,'1 portion'],
+  // Afrikansk og caribisk
+  ['Jollof ris','🍚',150,3.5,300,'1 portion'],['Bobotie','🍲',180,11,300,'1 portion'],['Doro wat (etiopisk kyllingegryde)','🍲',120,11,350,'1 portion'],
+  ['Injera','🫓',160,5,120,'1 stk.'],['Koshari','🍚',150,5,400,'1 portion'],['Ful medames','🫘',110,6,250,'1 portion'],
+  ['Peri-peri kylling','🍗',170,23,250,'1 portion'],['Jerk chicken','🍗',180,22,250,'1 portion'],
+  // Drikke
+  ['Bubble tea','🍵',70,0.5,500,'1 bæger'],['Matcha latte','🍵',55,2.7,300,'1 kop'],
+);
+
 // Ord, appen genkender. Ord på 4+ bogstaver matcher også bøjninger (kartof → kartofler).
 const ALIAS = {
   'Rugbrød':'rugbrød|rugbrod|brød','Franskbrød / bolle':'franskbrød|hvidt brød|hvedebrød|bolle|boller|hvedebolle','Havregryn':'havregryn|gryn|oats',
@@ -1385,8 +1455,8 @@ const ALIAS = {
   'Laks':'laks|lakse|røget laks','Torsk':'torsk|fisk|hvid fisk|sej','Tun i vand':'tun|tunfisk|tun i vand',
   'Hakket oksekød 8–12%':'hakket|hakket kød|hakket oksekød|oksekød|kødfars|fars','Svinemørbrad':'mørbrad|svinemørbrad|svinekød|kotelet|nakkekotelet',
   'Kyllingepålæg':'kyllingepålæg|kalkunpålæg','Ost 30+':'ost|osten|skiveost|cheddar|gouda','Hytteost':'hytteost|cottage',
-  'Kartofler, kogte':'kartof|kogte kartofler|nye kartofler','Fuldkornsris, kogt':'fuldkornsris|brune ris|brun ris','Pasta, kogt':'pasta|spaghetti|penne|makaroni|fusilli|tagliatelle',
-  'Bulgur, kogt':'bulgur','Linser, kogte':'linse|linser|dal','Kikærter':'kikært','Broccoli':'broccoli|brocoli|broccolien','Gulerod':'gulerod|gulerød',
+  'Kartofler, kogte':'kartof|kogte kartofler|nye kartofler','Fuldkornsris, kogt':'fuldkornsris|brune ris|brun ris','Pasta, kogt':'pasta|spaghetti|penne|makaroni|macaroni|fusilli|tagliatelle',
+  'Bulgur, kogt':'bulgur','Linser, kogte':'linse|linser','Kikærter':'kikært','Broccoli':'broccoli|brocoli|broccolien','Gulerod':'gulerod|gulerød',
   'Salat, agurk, tomat':'salat|grøn salat|blandet salat','Avocado':'avocado|avokado','Æble':'æble','Banan':'banan','Bær':'bær|blåbær|hindbær|brombær|frosne bær',
   'Kiwi':'kiwi','Appelsin':'appelsin|clementin|mandarin','Mandler':'mandel|mandler','Paranød':'paranød','Chiafrø':'chia',
   'Græskarkerner':'græskarkerne|kerner|solsikkekerne','Peanutbutter':'peanutbutter|peanut butter|jordnøddesmør','Olivenolie':'olie|olivenolie|rapsolie',
@@ -1398,16 +1468,16 @@ const ALIAS = {
   'Cappuccino':'cappuccino|flat white','Te':'te|the|grøn te','Kakao':'kakao|kakaomælk|cocio','Juice':'juice|most|appelsinjuice|æblejuice','Smoothie':'smoothie',
   'Vand':'vand|danskvand|postevand','Cola zero / light':'cola zero|pepsi max|coke zero|light|zero','Energidrik':'energidrik|red bull|monster',
   'Hvidvin / rosé':'hvidvin|rosé|rose|bobler|champagne|cava|prosecco','Cider':'cider',
-  'Havregrød':'grød|havregrød|overnight oats','Müsli / granola':'müsli|musli|mysli|granola','Cornflakes':'cornflakes|cheerios|morgenmadsprodukt','Risengrød':'risengrød',
+  'Havregrød':'grød|havregrød','Müsli / granola':'müsli|musli|mysli|granola','Cornflakes':'cornflakes|cheerios|morgenmadsprodukt','Risengrød':'risengrød',
   'Grovbolle':'grovbolle|grov bolle|fuldkornsbolle|rundstykke','Knækbrød':'knækbrød|riskiks|wasa','Pitabrød':'pita|pitabrød','Tortilla / wrap':'tortilla|wrap',
   'Toastbrød':'toast|toastbrød','Croissant':'croissant','Wienerbrød':'wienerbrød|tebirkes|spandauer|kringle|wienerbasse','Kage':'kage|lagkage|brownie|muffin|kagestykke|cheesecake',
   'Småkage':'småkage|cookie|kiks','Is':'is|isen|isvaffel|softice|ispind','Slik':'slik|vingummi|lakrids|bolsjer|matador mix','Popcorn':'popcorn','Mælkechokolade':'mælkechokolade|marabou|chokoladebar',
   'Leverpostej':'leverpostej|postej','Rullepølse':'rullepølse','Skinke / hamburgerryg':'skinke|hamburgerryg|pålæg','Spegepølse / salami':'spegepølse|salami|pepperoni',
   'Makrel i tomat':'makrel','Smøreost':'smøreost|flødeost|philadelphia','Feta':'feta','Mozzarella':'mozzarella','Parmesan':'parmesan',
-  'Creme fraiche 18%':'creme fraiche|cremefraiche|crème fraiche|cremefraiche','Kyllingelår':'kyllingelår|kyllingeoverlår','Kalkun':'kalkun',
+  'Creme fraiche 18%':'creme fraiche|cremefraiche|crème fraiche|cremefraiche','Kyllingelår':'kyllingelår|kyllingeoverlår|grillkylling|rotisserie kylling|rotisseriekylling|rotisserie','Kalkun':'kalkun',
   'Oksebøf':'bøf|oksebøf|steak|entrecote|culotte','Flæskesteg':'flæskesteg|svinesteg|steg','Frikadeller':'frikadelle|kødbolle',
-  'Medisterpølse':'medister','Pølse':'pølse|hotdog|grillpølse','Kyllingepølse':'kyllingepølse|kyllinge pølse|kyllingpølse','Kalkunpølse':'kalkunpølse|kalkun pølse','Bacon':'bacon','Rejer':'reje','Sild':'sild','Rødspætte':'rødspætte',
-  'Paneret fisk':'paneret fisk|fiskefilet|fish and chips','Fiskefrikadeller':'fiskefrikadelle','Tofu':'tofu','Nuggets':'nuggets',
+  'Medisterpølse':'medister','Pølse':'pølse|grillpølse','Kyllingepølse':'kyllingepølse|kyllinge pølse|kyllingpølse','Kalkunpølse':'kalkunpølse|kalkun pølse','Bacon':'bacon','Rejer':'reje','Sild':'sild','Rødspætte':'rødspætte',
+  'Paneret fisk':'paneret fisk|fiskefilet','Fiskefrikadeller':'fiskefrikadelle','Tofu':'tofu','Nuggets':'nuggets',
   'Hvide ris, kogt':'ris|risen|hvide ris|jasminris|basmati','Quinoa, kogt':'quinoa','Nudler, kogte':'nudle|nudler','Couscous, kogt':'couscous',
   'Søde kartofler':'søde kartof|sød kartof|sweet potato','Pommes frites':'pommes|fritter|frites','Kartoffelmos':'kartoffelmos|mos','Kartoffelsalat':'kartoffelsalat',
   'Bønner (kidney / sorte)':'bønner|kidneybønner|sorte bønner|bønne','Grønne bønner':'grønne bønner|haricots','Ærter':'ærter|ærte','Majs':'majs',
@@ -1417,7 +1487,7 @@ const ALIAS = {
   'Nødder, blandede':'nødder|valnød|cashew|hasselnød|nøddemix|studenterhavre',
   'Lasagne':'lasagne','Kødsauce':'kødsauce|kødsovs|bolognese','Chili con carne':'chili|chili con carne','Pastasalat':'pastasalat','Kyllingesalat':'kyllingesalat',
   'Caesarsalat':'caesar|cæsar|caesarsalat','Sushi':'sushi','Wok med kød/kylling':'wok|stirfry|stir fry','Suppe':'suppe|bouillon',
-  'Kebab / shawarma':'kebab|shawarma|gyros','Durum':'durum|dürüm','Sandwich':'sandwich|panini','Smørrebrød':'smørrebrød|håndmad','Burrito':'burrito',
+  'Kebab / shawarma':'kebab|shawarma|gyros|döner|doner|souvlaki','Durum':'durum|dürüm','Sandwich':'sandwich|panini','Smørrebrød':'smørrebrød|håndmad','Burrito':'burrito',
   'Tacos':'taco','Omelet':'omelet|æggekage','Røræg':'røræg','Pandekager':'pandekage|pancake','Boller i karry':'boller i karry|karry',
   'Gryderet':'gryderet|stuvning','Poke bowl':'bowl|poke','Varm ret (kantine)':'kantine|varm ret|varm mad|dagens ret',
   'Mayonnaise':'mayo|mayonnaise','Remoulade':'remoulade','Ketchup':'ketchup','Pesto':'pesto','Dressing':'dressing','Brun sovs':'sovs|sauce|brun sovs',
@@ -1430,11 +1500,11 @@ Object.assign(ALIAS, {
   'Crêpes':'crêpes|crepes|crêpe|crepe','Wienerschnitzel':'wienerschnitzel|schnitzel','Gullasch':'gullasch|gulasch|gullash',
   'Stegt flæsk':'stegt flæsk|flæsk','Kålrulle':'kålrulle|kåldolme','Tzatziki':'tzatziki|tzatsiki|tsatsiki','Frikassé':'frikassé|frikasse',
   'Kylling i karry':'kylling i karry|kyllingekarry|karrykylling','Chili sin carne':'chili sin carne|chili uden kød',
-  'Pasta carbonara':'pasta carbonara|carbonara','Kartoffelgratin':'kartoffelgratin|gratin','Brunede kartofler':'brunede kartofler|brune kartofler',
+  'Pasta carbonara':'pasta carbonara|spaghetti carbonara|carbonara','Kartoffelgratin':'kartoffelgratin|gratin','Brunede kartofler':'brunede kartofler|brune kartofler',
   'Bagt kartoffel':'bagt kartof|bagt kartoffel',
   'Pad thai':'pad thai|padthai','Pho (vietnamesisk nudelsuppe)':'pho|phở','Nasi goreng':'nasi goreng|nasi','Forårsruller':'forårsrulle|forårsruller|spring roll|spring rolls',
-  'Dumplings / gyoza':'dumpling|dumplings|gyoza','Miso suppe':'miso|miso suppe','Bibimbap':'bibimbap','Teriyakikylling':'teriyaki|teriyakikylling',
-  'Chicken wings':'chicken wings|kyllingevinger|wings','Grøn karry med kylling':'grøn karry|grøn curry|grøn thai karry','Tikka masala':'tikka masala|tikka',
+  'Dumplings / gyoza':'dumpling|dumplings|gyoza|dim sum|dimsum|wonton|wontons|har gow|siu mai|shumai|siumai','Miso suppe':'miso|miso suppe','Bibimbap':'bibimbap','Teriyakikylling':'teriyaki|teriyakikylling',
+  'Chicken wings':'chicken wings|kyllingevinger|wings','Grøn karry med kylling':'grøn karry|grøn curry|grøn thai karry|green curry','Tikka masala':'tikka masala|tikka',
   'Biryani':'biryani|briyani','Naan':'naan|naanbrød','Samosa':'samosa|samosaer','Shakshuka':'shakshuka','Kimchi':'kimchi',
   'Paella':'paella','Ceviche':'ceviche','Gazpacho':'gazpacho','Ratatouille':'ratatouille','Bruschetta':'bruschetta','Gnocchi':'gnocchi',
   'Ravioli':'ravioli','Spaghetti aglio e olio':'aglio e olio|spaghetti aglio','Mac and cheese':'mac and cheese|mac n cheese|makaroni og ost',
@@ -1472,11 +1542,87 @@ Object.assign(ALIAS, {
   'Majschips':'majschips|majs chips|corn chips','Tyggegummi':'tyggegummi|tygge gummi|tuggummi|gum','Kolbøller':'kolbøller|kolbøl|kolbolle',
   'Vaniljepudding':'vaniljepudding|vanilje pudding|pudding|budding',
 });
+// Aliaser til retter fra hele verden. "X kylling", "X salat" og "X suppe" står med, så kylling, salat og suppe ikke tælles en gang til.
+Object.assign(ALIAS, {
+  'Philly cheesesteak':'philly|philly cheesesteak|philly cheese steak|cheesesteak|cheese steak|cheesestake|cheese stake|philly cheesestake|philly steak',
+  'Club sandwich':'club sandwich|clubsandwich|klubsandwich','Grilled cheese sandwich':'grilled cheese|grilledcheese|ostetoast|ostesandwich',
+  'Reuben sandwich':'reuben|ruben sandwich|rubensandwich','Meatloaf / farsbrød':'meatloaf|meat loaf|farsbrød|farsbrod|kødbrød',
+  'Clam chowder (muslingesuppe)':'chowder|clam chowder|clamchowder|muslingesuppe','Cobb salad':'cobb|cobb salat|cobb salad',
+  'Sloppy joe':'sloppy','Fried chicken':'fried chicken|friteret kylling|friturestegt kylling|southern fried|kfc|crispy chicken|sprød kylling|chicken tenders|tenders|chicken strips|kyllingestrips',
+  'BBQ brisket':'brisket|bbq brisket|oksebryst','Hash browns / rösti':'hash brown|hashbrown|rösti|rosti|røsti|latke|kartoffelpuffer|kartoffelrösti|kartoffelrøsti|kartoffelpandekage',
+  'Fajitas':'fajita','Poutine':'poutine','Lobster roll':'lobster roll|lobsterroll|hummerrulle|hummer roll|hummersandwich',
+  'Burrito bowl':'burrito bowl|burritobowl|burrito skål|burritoskål','Eggs Benedict':'benedict|eggs benedict|egg benedict|æg benedict|eggs royale|eggs florentine',
+  'French toast / arme riddere':'french toast|frenchtoast|arme riddere|armeriddere|fattige riddere|pain perdu',
+  'Açaí bowl':'açaí bowl|acai bowl|açai bowl|acaí bowl|acai|açaí|açai|acaí|smoothie bowl|smoothiebowl|smoothie-bowl',
+  'Avocado toast':'avocado toast|avocadotoast|avotoast|avo toast|avocadomad|avocado mad|avocadobrød|avocado på toast|avocado på brød',
+  'Tamales':'tamal','Empanadas':'empanada','Arepa':'arepa','Feijoada (brasiliansk bønnegryde)':'feijoada|feijoda|brasiliansk bønnegryde',
+  'Pão de queijo (brasiliansk ostebrød)':'pão de que|pao de que|brasiliansk ostebrød|brasilianske ostebrød','Churros':'churro','Lomo saltado':'lomo saltado|lomo',
+  'Spaghetti bolognese':'spaghetti bolo|spagetti bolo|spag bol|pasta bolo','Penne arrabbiata':'arrabbiata|arrabiata|arabiata|arrabbiatta|penne arrab|penne arab|pasta arrab|pasta arab',
+  'Fettuccine alfredo':'alfredo|fettuccine alfredo|fettucine alfredo|fettuccini alfredo|fettucini alfredo|pasta alfredo',
+  'Calzone':'calzone','Focaccia':'focaccia|foccacia|focacia|fokaccia','Arancini':'arancin','Minestrone':'minestrone|minestrone suppe',
+  'Parmigiana (aubergine i ovn)':'parmigiana|melanzane|aubergine parmigiana|eggplant parmesan|auberginegratin|aubergine gratin|aubergine i ovn',
+  'Panna cotta':'panna cotta|pannacotta|panacotta|pana cotta','Cannoli':'cannoli|canoli|cannolo',
+  'Croque monsieur':'croque|parisertoast','Boeuf bourguignon':'bourguignon|bourgignon|boeuf bourg|bœuf bourg|beef bourg|burgundergryde|burgunder gryde',
+  'Coq au vin':'coq au vin|coq-au-vin|kylling i rødvin|kylling i vin','Fransk løgsuppe':'løgsuppe|fransk løgsuppe|onion soup|french onion',
+  'Bouillabaisse / fiskesuppe':'bouillabai|bouilabai|fiskesuppe','Moules frites':'moules|moules frites|moules-frites',
+  'Salade niçoise':'niçoise|nicoise|salade niçoise|salade nicoise|niçoise salat|nicoise salat',
+  'Crème brûlée':'creme brul|crème brul|creme brû|crème brû|brûlée|brulee','Macarons':'macaron','Éclair':'eclair|éclair|ekler',
+  'Tortilla española (spansk omelet)':'tortilla española|tortilla espanola|spansk tortilla|spansk omelet|tortilla de patatas|kartoffelomelet',
+  'Patatas bravas':'patatas brava|papas brava|bravas','Gambas al ajillo (hvidløgsrejer)':'gambas|hvidløgsrejer|hvidløgs rejer|rejer i hvidløg',
+  'Kroketter / croquetas':'kroket|croqueta|croquette|kartoffelkroket','Chorizo':'chorizo|chorizo pølse','Pastel de nata':'pastel de nata|pasteis de nata|pastéis de nata',
+  'Græsk salat':'græsk salat|græske salat|graesk salat|horiatiki|greek salad|græsk landsalat',
+  'Spanakopita':'spanakopit|spinattærte|græsk spinattærte','Lahmacun (tyrkisk pizza)':'lahmacun|lahmajun|lahmajoun|tyrkisk pizza',
+  'Pide':'pide|tyrkisk pide','Köfte / kofta':'köfte|kofte|kofta|köfta|kafta|kufte','Fattoush':'fattoush|fatoush|fattush|fattoush salat|fatoush salat',
+  'Kibbeh':'kibbe|kubba|kubbe','Halloumi':'halloum|haloum|hallum|grillost','Tagine (marokkansk gryde)':'tagin|tajin|marokkansk gryde',
+  'Harira (marokkansk suppe)':'harira|harira suppe|marokkansk suppe',
+  'Pierogi':'pierog|pirog|perog','Borsjtj (rødbedesuppe)':'borsj|borsch|borstj|borsht|rødbedesuppe|rødbede suppe',
+  'Boeuf stroganoff':'strogano|bøf strogano|boeuf strogano|beef strogano','Pelmeni':'pelmen|russiske dumpling',
+  'Käsespätzle':'käsespätzle|kasespatzle|käsespätzli|spätzle|spatzle|spätzli|ostespätzle','Brezel / soft pretzel':'brezel|brezn|bretzel|soft pretzel|blød pretzel|laugenbrezel|pretzel',
+  'Svenske kødboller':'svenske kødbolle|svenske frikadelle|köttbull|kottbull|ikea kødbolle|ikea boller|ikeaboller',
+  'Full English breakfast':'full english|english breakfast|engelsk morgenmad|full breakfast|fry up|fry-up',
+  'Shepherd’s pie':'shepherd|shepard|cottage pie|hyrdetærte','Baked beans':'baked beans|bagte bønner|bønner i tomat|heinz bønner',
+  'Scones':'scone','Meat pie / kødtærte':'meat pie|meatpie|kødtærte|kødpie|steak pie|pork pie','Pavlova':'pavlova|marengskage',
+  'Bangers and mash':'bangers|bangers and mash|bangers & mash|sausage and mash',
+  'Butter chicken':'butter chicken|butterchicken|murgh makhani|smørkylling|butter kylling','Korma':'korma|kylling korma|chicken korma|korma kylling',
+  'Vindaloo':'vindaloo|vindalo|vindaloo kylling|chicken vindaloo','Tandoori kylling':'tandoori|tandoori kylling|tandoori chicken',
+  'Palak paneer':'palak|palak paneer|saag|saag paneer|spinat paneer','Chana masala':'chana|channa|chickpea curry|kikærtekarry|kikærte karry|kikærtecurry',
+  'Dal (linsegryde)':'dal|dhal|daal|dal tadka|dal makhani|linsedal|linse dal|linsegryde|linsekarry|linse karry','Aloo gobi':'aloo gobi|alu gobi|aloo gobhi',
+  'Pakora / bhaji':'pakora|pakoda|bhaji|bhajji|onion bhaji|løgbhaji','Dosa':'dosa|masala dosa','Chapati / roti':'chapat|chappat|roti',
+  'Paneer':'paneer|panir','Raita':'raita|raitha|agurkeraita','Mango lassi':'mango lassi|mangolassi|lassi','Gulab jamun':'gulab jamun|gulabjamun|gulab',
+  'Kung pao kylling':'kung pao|kungpao|kung po|gong bao|kung pao kylling|kung pao chicken','Sursød kylling / svinekød':'sursød|sur sød|sur-sød|sweet and sour|sweet & sour|sweet sour|sursød kylling|sursød svin',
+  'Pekingand':'pekingand|peking and|peking duck|pekinesisk and|crispy duck|sprød and','Chow mein':'chow mein|chowmein|chow mein nudler|lo mein',
+  'Stegte ris (fried rice)':'stegte ris|stegt ris|fried rice|egg fried rice|kinesiske stegte ris','Mapo tofu':'mapo|mabo tofu',
+  'Bao':'bao|baos|bao bun|baobun|gua bao','Wonton suppe':'wonton suppe|wontonsuppe|wonton soup|wan tan suppe|wantan suppe',
+  'Katsu curry':'katsu|katsu curry|katsu karry|katsukarry|katsucurry|japansk karry|japansk curry|tonkatsu|chicken katsu|kylling katsu',
+  'Tempura':'tempura|rejetempura|tempura rejer','Udon (nudelsuppe)':'udon|udon nudler|udon suppe','Yakitori':'yakitori',
+  'Onigiri':'onigiri|japansk risbolle|rice ball','Okonomiyaki':'okonomi|japansk pandekage',
+  'Donburi (katsudon / oyakodon)':'donburi|katsudon|oyakodon|gyudon|kaisendon|unadon','Sashimi':'sashimi|laks sashimi|laksesashimi|tun sashimi|tunsashimi',
+  'Mochi':'mochi|mochi is|mochi-is|daifuku','Takoyaki':'takoyak|blæksprutteboller',
+  'Rød karry med kylling':'rød karry|rød curry|red curry|rød thai karry|rødkarry|panang|phanaeng|panaeng',
+  'Massaman karry':'massaman|massamam|matsaman|mussaman|massaman karry|massaman curry',
+  'Tom yum':'tom yum|tom yam|tomyum|tom yum suppe|tom yam suppe','Tom kha gai':'tom kha|tomkha|tom ka gai|tom kha suppe',
+  'Pad kra pao (thai basilikumkylling)':'pad kra pao|pad krapow|pad kaprao|pad ka prao|pad krapao|kra pao|krapow|kaprao|krapao|basilikumkylling|thai basilikumkylling|pad kra pao kylling|pad krapow kylling',
+  'Larb':'larb|laab|laap','Som tam (papayasalat)':'som tam|somtam|papayasalat|papaya salat',
+  'Satay med peanutsauce':'satay|saté|satay spyd|satayspyd|kyllingesatay|kylling satay|satay kylling','Mango sticky rice':'mango sticky rice|sticky rice|mangosticky',
+  'Banh mi':'banh mi|bánh mì|banhmi|banh-mi|vietnamesisk sandwich','Bun cha':'bun cha|bún chả|buncha|bun bo|bun thit',
+  'Summer rolls (friske forårsruller)':'summer roll|sommerrulle|rispapirrulle|rispapirsrulle|frisk forårsrulle|friske forårsrulle|goi cuon|rice paper roll',
+  'Rendang':'rendang|beef rendang','Mie goreng':'mie goreng|mi goreng|mee goreng|miegoreng','Laksa':'laksa|laksa suppe|curry laksa',
+  'Gado-gado':'gado','Chicken adobo':'adobo|chicken adobo|kylling adobo|adobo kylling|adobokylling',
+  'Jollof ris':'jollof|jolof|jollof ris|jollof rice','Bobotie':'boboti','Doro wat (etiopisk kyllingegryde)':'doro wat|doro wot|doro wet|etiopisk kylling',
+  'Injera':'injera|injerra|enjera','Koshari':'koshari|kushari|koshary|kosheri','Ful medames':'ful medames|foul medames|ful mudammas|fuul',
+  'Peri-peri kylling':'peri peri|peri-peri|piri piri|piri-piri|periperi|piripiri|nando|peri peri kylling|peri-peri kylling|piri piri kylling|piri-piri kylling',
+  'Jerk chicken':'jerk chicken|jerk kylling|jerkkylling|jamaicansk kylling',
+  'Bubble tea':'bubble tea|bubbletea|bubble te|boba|boba te|boba tea','Matcha latte':'matcha|matcha latte|matchalatte|matcha te|iced matcha|is matcha',
+});
 // Vægt pr. stk. når du skriver antal (fx "10 mandler", "3 kartofler")
 const PIECE = { 'Æg':60,'Mandler':1.2,'Paranød':5,'Nødder, blandede':1.5,'Kartofler, kogte':75,'Avocado':150,'Vindruer':5,'Jordbær':15,'Dadler':10,
   'Sushi':31,'Frikadeller':50,'Fiskefrikadeller':50,'Tacos':90,'Pandekager':40,'Kyllingepålæg':10,'Skinke / hamburgerryg':10,'Bacon':10,
   'Spegepølse / salami':5,'Mørk chokolade':10,'Nuggets':20,'Mango':300,'Peberfrugt':200,'Løg':100,'Agurk':400,'Rejer':8,'Ost 30+':20,
   'Æbleskiver':25,'Tarteletter med fyld':20,'Pebernødder':4,'Falafel':20,'Crêpes':60,'Forårsruller':50,'Dumplings / gyoza':20,'Chicken wings':30,'Bruschetta':50,'Enchiladas':150,'Ćevapi':40,'Pljeskavica':150,'Ražnjići':100,'Burek med kød':150,'Sirnica':150,'Zeljanica':150,'Krompiruša':150,'Sarma':75,'Japrak':30,'Dolma':125,'Somun':90,'Tufahija':200,'Hurmašice':80,'Baklava':60,'Korean fried chicken':40,'Mandu (koreanske dumplings)':30,'Actimel':100,'Yakult':65,'Snickers':50,'Twix':50,'Kitkat':41,'Müslibar':30,'Rugkiks':10,'Saltstænger':6,'Tyggegummi':2,'Kolbøller':60 };
+Object.assign(PIECE, { 'Fried chicken':100,'Hash browns / rösti':50,'Fajitas':150,'Tamales':100,'Empanadas':75,'Pão de queijo (brasiliansk ostebrød)':20,'Churros':20,
+  'Arancini':75,'Macarons':15,'Kroketter / croquetas':25,'Chorizo':5,'Köfte / kofta':40,'Kibbeh':40,'Halloumi':30,'Pierogi':30,'Pelmeni':12,'Svenske kødboller':18,
+  'Pakora / bhaji':25,'Gulab jamun':30,'Bao':60,'Yakitori':40,'Sashimi':15,'Takoyaki':25,'Satay med peanutsauce':40,'Summer rolls (friske forårsruller)':75,
+  'French toast / arme riddere':75 });
 const UNITS = [
   [/^(g|gr|gram)$/, 1], [/^(kg|kilo)$/, 1000], [/^ml$/, 1], [/^cl$/, 10], [/^dl$/, 100], [/^(l|liter)$/, 1000],
   [/^(spsk|spiseske|spiseskefuld|ss)$/, 15], [/^(tsk|teske|ts)$/, 5],
@@ -1617,6 +1763,29 @@ Object.assign(MACRO, {"Pad thai":[22,6,1.5],"Pho (vietnamesisk nudelsuppe)":[7,1
 Object.assign(MACRO, {"Ćevapi":[1,20,0],"Pljeskavica":[2,20,0],"Ražnjići":[1,9,0],"Burek med kød":[28,16,2],"Sirnica":[28,12,1.5],"Zeljanica":[28,10,2],"Krompiruša":[32,8,2],"Sarma":[14,8,2],"Japrak":[14,6,2],"Dolma":[10,6,2],"Bosanski lonac":[8,4,2],"Bosnisk pasulj":[16,3,5],"Begova čorba":[5,3,0.5],"Đuveč":[8,5,2],"Kačamak":[22,6,1.5],"Kajmak":[1,33,0],"Ajvar":[9,6,2],"Somun":[50,1.5,2.5],"Tufahija":[22,8,2],"Hurmašice":[65,10,1],"Baklava":[50,22,2]});
 Object.assign(MACRO, {"Instant ramen / ramyeon":[64,16,2.5],"Ramen (japansk nudelsuppe)":[12,4.5,0.6],"Bulgogi (marineret oksekød)":[7,8.5,0.5],"Korean fried chicken":[18,15.5,0.5],"Tteokbokki (stærke riskager)":[36,1.5,1],"Japchae (stegte glasnudler)":[20.5,4,1],"Kimbap (koreanske risruller)":[28,3.5,1.2],"Kimchi fried rice":[21,5,1],"Kimchi jjigae (kimchisuppe)":[3,4.5,1],"Sundubu jjigae (tofusuppe)":[2.5,4.5,0.5],"Doenjang jjigae (sojabønnesuppe)":[4,2,1],"Budae jjigae (army stew)":[8.5,6,1],"Samgyeopsal (grillet flæsk)":[0,29.5,0],"Galbi (grillede short ribs)":[7,20,0.3],"Mandu (koreanske dumplings)":[24,8.5,2],"Pajeon (koreansk pandekage)":[23,8,1.5],"Dakgalbi (stærk kyllingeret)":[9.5,6.5,1],"Jjajangmyeon (nudler i bønnesauce)":[20,3.5,1.5],"Korean corn dog":[30,12.5,1.5],"Hotteok (sød pandekage)":[47,9,1.5],"Gochujang (chilipasta)":[45,2,2.5]});
 Object.assign(MACRO, {"Actimel":[11,1.5,0],"Yakult":[11,0,0],"Snickers":[60,25,2],"Twix":[63,24,2],"Kitkat":[60,27,1.5],"Pringles":[52,33,3],"Cracker":[70,12,3],"Rugkiks":[65,3,9],"Müslibar":[55,15,5],"Jordnødder":[16,50,8],"Saltstænger":[75,5,3],"Tortillachips":[60,24,5],"Majschips":[58,26,5],"Tyggegummi":[75,0,0],"Kolbøller":[50,17,1.5],"Vaniljepudding":[20,3,0]});
+Object.assign(MACRO, {"Philly cheesesteak":[20,11,1],"Club sandwich":[20,11,1.5],"Grilled cheese sandwich":[30,18,1.5],"Reuben sandwich":[16,12,2],"Meatloaf / farsbrød":[8,12,0.5],
+  "Clam chowder (muslingesuppe)":[9,4.5,0.5],"Cobb salad":[3,10.5,1.5],"Sloppy joe":[20,8,1.5],"Fried chicken":[10,16,0.5],"BBQ brisket":[2,15,0],"Hash browns / rösti":[28,12,2.5],
+  "Fajitas":[16,6,1.5],"Poutine":[24,11,2],"Lobster roll":[20,11,1],"Burrito bowl":[17,4.5,3],"Eggs Benedict":[13,15,0.5],"French toast / arme riddere":[28,9,1.2],
+  "Açaí bowl":[18,3,3],"Avocado toast":[20,12,5],"Tamales":[22,8,2.5],"Empanadas":[28,16,1.5],"Arepa":[28,8,2.5],"Feijoada (brasiliansk bønnegryde)":[9,7,4],
+  "Pão de queijo (brasiliansk ostebrød)":[38,17,0.3],"Churros":[45,22,1.5],"Lomo saltado":[12,7,1.5],"Spaghetti bolognese":[18,4.5,1.5],"Penne arrabbiata":[26,3,2],
+  "Fettuccine alfredo":[24,11,1],"Calzone":[29,10,1.5],"Focaccia":[38,10,2],"Arancini":[28,10,1],"Minestrone":[6.5,1.2,1.5],"Parmigiana (aubergine i ovn)":[8,9.5,2.5],
+  "Panna cotta":[20,15,0],"Cannoli":[40,19,1],"Croque monsieur":[20,13,1],"Boeuf bourguignon":[4,6.5,0.8],"Coq au vin":[3,7.5,0.5],"Fransk løgsuppe":[8,3.2,0.8],
+  "Bouillabaisse / fiskesuppe":[3,3.5,0.5],"Moules frites":[12,7,1.2],"Salade niçoise":[5,6.5,1.5],"Crème brûlée":[22,22,0],"Macarons":[55,17,2],"Éclair":[25,15,0.5],
+  "Tortilla española (spansk omelet)":[13,8,1.2],"Patatas bravas":[19,8.5,2],"Gambas al ajillo (hvidløgsrejer)":[1,11.5,0.2],"Kroketter / croquetas":[22,12.5,1],
+  "Chorizo":[2,38,0],"Pastel de nata":[33,16,0.5],"Græsk salat":[4,9,1.3],"Spanakopita":[22,15.5,2],"Lahmacun (tyrkisk pizza)":[30,7,2],"Pide":[30,9.5,1.5],
+  "Köfte / kofta":[4,16,0.5],"Fattoush":[9,5.5,2],"Kibbeh":[20,13.5,2.5],"Halloumi":[2,25,0],"Tagine (marokkansk gryde)":[8,4.5,2],"Harira (marokkansk suppe)":[8,1.5,2],
+  "Pierogi":[30,6,1.5],"Borsjtj (rødbedesuppe)":[6,2,1.5],"Boeuf stroganoff":[4,9.5,0.5],"Pelmeni":[28,10,1.5],"Käsespätzle":[24,11,1],"Brezel / soft pretzel":[55,2,2],
+  "Svenske kødboller":[8,16,0.5],"Full English breakfast":[11,11,2],"Shepherd’s pie":[11,5,1.5],"Baked beans":[13,0.4,4],"Scones":[50,14,2],"Meat pie / kødtærte":[22,14,1.5],
+  "Pavlova":[40,12,0.5],"Bangers and mash":[13,9,1.5],"Butter chicken":[5,9,1],"Korma":[6,10.5,1],"Vindaloo":[5,8,1.5],"Tandoori kylling":[3,5,0.5],"Palak paneer":[5,10.5,2],
+  "Chana masala":[13,5,5],"Dal (linsegryde)":[14,3,4],"Aloo gobi":[10,4.5,2.5],"Pakora / bhaji":[25,16,4],"Dosa":[26,5.5,2],"Chapati / roti":[45,6,5],"Paneer":[3.5,25,0],
+  "Raita":[5,3,0.4],"Mango lassi":[15,2,0.5],"Gulab jamun":[50,11,0.5],"Kung pao kylling":[8,7.5,1.5],"Sursød kylling / svinekød":[20,8,1],"Pekingand":[10,15,0.5],
+  "Chow mein":[17,6,1.5],"Stegte ris (fried rice)":[24,5.5,1],"Mapo tofu":[4,7.5,0.8],"Bao":[33,8,1.5],"Wonton suppe":[7,1.5,0.4],"Katsu curry":[22,5.5,1.2],
+  "Tempura":[18,12.5,1],"Udon (nudelsuppe)":[15,1.2,0.8],"Yakitori":[6,8,0],"Onigiri":[36,1,0.5],"Okonomiyaki":[17,8,1.5],"Donburi (katsudon / oyakodon)":[23,4,0.6],
+  "Sashimi":[0,6,0],"Mochi":[52,2.5,0.6],"Takoyaki":[20,8.5,1],"Rød karry med kylling":[5,8,1.5],"Massaman karry":[9,9,1.5],"Tom yum":[3,1.3,0.5],"Tom kha gai":[3,6.5,0.5],
+  "Pad kra pao (thai basilikumkylling)":[5,8,0.8],"Larb":[4,5,1],"Som tam (papayasalat)":[9,0.8,2],"Satay med peanutsauce":[6,13,1],"Mango sticky rice":[33,6,1.5],
+  "Banh mi":[28,8,1.5],"Bun cha":[18,4.5,1],"Summer rolls (friske forårsruller)":[20,2,1.2],"Rendang":[4,11.5,1],"Mie goreng":[24,6,1.5],"Laksa":[8,4.5,0.8],
+  "Gado-gado":[9,8,2.5],"Chicken adobo":[3,10.5,0.2],"Jollof ris":[25,4,1.2],"Bobotie":[9,11,1],"Doro wat (etiopisk kyllingegryde)":[4,6.5,1.2],"Injera":[31,1,3],
+  "Koshari":[24,3.5,3],"Ful medames":[11,3.5,5],"Peri-peri kylling":[1.5,8,0.2],"Jerk chicken":[3,9,0.3],"Bubble tea":[15,1,0.2],"Matcha latte":[6.5,2,0.2]});
 // Ugeskema: index 0 = søndag
 const SCHEDULE = {
   1:{ type:'walk', e:'🚶‍♀️', title:'Let gang', sub:'Gangbånd, roligt · 20 min (valgfri)', segs:[['Rolig gang', 20*60, '#a3a3a3']] },
@@ -3114,7 +3283,7 @@ const VIS_FOOD = {};
 [['R', 'pizza=Pizza|hamburger=Burger|sandwich=Sandwich|burrito=Burrito|taco=Tacos|sushi=Sushi|salad=Salat, agurk, tomat|caprese=Caprese (mozzarella og tomat)|soup=Suppe|curry=Kylling i karry|stir_fry=Wok med kød/kylling|paella=Paella|ramen=Ramen (japansk nudelsuppe)|risotto=Risotto|biryani=Biryani|kebab=Kebab / shawarma|shawarma=Kebab / shawarma|souvlaki=Kebab / shawarma|hotdog=Hotdog|quesadilla=Quesadilla|nachos=Nachos|omelet=Omelet|casserole=Gryderet|bruschetta=Bruschetta|tabbouleh=Tabbouleh|pancake=Pandekager|waffle=Vaffel|crepe=Crêpes|pie=Tærte'],
  ['I', 'egg=Æg|cheese=Ost 30+|butter=Smør|bacon=Bacon|ham=Skinke / hamburgerryg|pepperoni=Spegepølse / salami|salami=Spegepølse / salami|salmon=Laks|tuna=Tun i vand|mackerel=Makrel i tomat|lettuce=Salat, agurk, tomat|arugula=Salat, agurk, tomat|tomato=Tomat|cucumber=Agurk|bell_pepper=Peberfrugt|pepper_veggie=Peberfrugt|spinach=Spinat|onion=Løg|mushroom=Champignon|zucchini=Squash|avocado=Avocado|bean=Bønner (kidney / sorte)|asparagus=Grøntsager, blandede|eggplant=Grøntsager, blandede|broccoli=Broccoli|carrot=Gulerod|cauliflower=Blomkål|corn=Majs|green_beans=Grønne bønner|pea=Ærter|potato=Kartofler, kogte|rice=Hvide ris, kogt|honey=Honning'],
  ['O', 'bread=Rugbrød|cake=Kage|pastry=Wienerbrød|wine=Rødvin|beef=Oksebøf|poultry=Kyllingebryst, stegt|berry=Bær|nut=Nødder, blandede'],
- ['', 'fried_egg=Æg|scrambled_eggs=Røræg|steak=Oksebøf|spareribs=Spareribs|meatball=Frikadeller|sausage=Pølse|fried_chicken=Chicken wings|grilled_chicken=Kyllingebryst, stegt|teriyaki=Teriyakikylling|dumpling=Dumplings / gyoza|gyoza=Dumplings / gyoza|wonton=Dumplings / gyoza|pierogi=Dumplings / gyoza|springroll=Forårsruller|samosa=Samosa|falafel=Falafel|fries=Pommes frites|quinoa=Quinoa, kogt|pasta=Pasta, kogt|spaghetti=Pasta, kogt|oatmeal=Havregrød|cereal=Müsli / granola|naan=Naan|pita=Pitabrød|tortilla=Tortilla / wrap|bagel=Bagel|croissant=Croissant|white_bread=Franskbrød / bolle|matzo=Knækbrød|hummus=Hummus|guacamole=Guacamole|edamame=Edamame|yogurt=Græsk yoghurt 2%|apple=Æble|banana=Banan|strawberry=Jordbær|blueberry=Bær|raspberry=Bær|blackberry=Bær|cranberry=Bær|cherry=Bær|grape=Vindruer|kiwi=Kiwi|oranges=Appelsin|mandarine=Appelsin|grapefruit=Appelsin|mango=Mango|melon=Melon|cantaloupe=Melon|honeydew=Melon|watermelon=Melon|pear=Pære|almond=Mandler|cashew=Nødder, blandede|pistachio=Nødder, blandede|pecan=Nødder, blandede|macadamia=Nødder, blandede|peanut=Jordnødder|popcorn=Popcorn|donut=Donut|muffin=Kage|cupcake=Kage|cheesecake=Kage|birthday_cake=Kage|wedding_cake=Kage|fruitcake=Kage|brownie=Kage|tiramisu=Tiramisu|baklava=Baklava|cookie=Småkage|biscuit=Småkage|biscotti=Småkage|gingerbread=Småkage|ice_cream=Is|frozen_dessert=Is|popsicle=Is|pudding=Vaniljepudding|flan=Vaniljepudding|candy=Slik|candy_other=Slik|lollipop=Slik|taffy=Slik|marshmallow=Slik|chocolate=Mælkechokolade|chewing_gum=Tyggegummi|beer=Øl|red_wine=Rødvin|white_wine=Hvidvin / rosé|sparkling_wine=Hvidvin / rosé|coffee=Kaffe, sort|tea_drink=Te|juice=Juice|smoothie=Smoothie|milkshake=Smoothie|soda=Sodavand']
+ ['', 'fried_egg=Æg|scrambled_eggs=Røræg|steak=Oksebøf|spareribs=Spareribs|meatball=Frikadeller|sausage=Pølse|fried_chicken=Fried chicken|grilled_chicken=Kyllingebryst, stegt|teriyaki=Teriyakikylling|dumpling=Dumplings / gyoza|gyoza=Dumplings / gyoza|wonton=Dumplings / gyoza|pierogi=Pierogi|springroll=Forårsruller|samosa=Samosa|falafel=Falafel|fries=Pommes frites|quinoa=Quinoa, kogt|pasta=Pasta, kogt|spaghetti=Pasta, kogt|oatmeal=Havregrød|cereal=Müsli / granola|naan=Naan|pita=Pitabrød|tortilla=Tortilla / wrap|bagel=Bagel|croissant=Croissant|white_bread=Franskbrød / bolle|matzo=Knækbrød|hummus=Hummus|guacamole=Guacamole|edamame=Edamame|yogurt=Græsk yoghurt 2%|apple=Æble|banana=Banan|strawberry=Jordbær|blueberry=Bær|raspberry=Bær|blackberry=Bær|cranberry=Bær|cherry=Bær|grape=Vindruer|kiwi=Kiwi|oranges=Appelsin|mandarine=Appelsin|grapefruit=Appelsin|mango=Mango|melon=Melon|cantaloupe=Melon|honeydew=Melon|watermelon=Melon|pear=Pære|almond=Mandler|cashew=Nødder, blandede|pistachio=Nødder, blandede|pecan=Nødder, blandede|macadamia=Nødder, blandede|peanut=Jordnødder|popcorn=Popcorn|donut=Donut|muffin=Kage|cupcake=Kage|cheesecake=Kage|birthday_cake=Kage|wedding_cake=Kage|fruitcake=Kage|brownie=Kage|tiramisu=Tiramisu|baklava=Baklava|cookie=Småkage|biscuit=Småkage|biscotti=Småkage|gingerbread=Småkage|ice_cream=Is|frozen_dessert=Is|popsicle=Is|pudding=Vaniljepudding|flan=Vaniljepudding|candy=Slik|candy_other=Slik|lollipop=Slik|taffy=Slik|marshmallow=Slik|chocolate=Mælkechokolade|chewing_gum=Tyggegummi|beer=Øl|red_wine=Rødvin|white_wine=Hvidvin / rosé|sparkling_wine=Hvidvin / rosé|coffee=Kaffe, sort|tea_drink=Te|juice=Juice|smoothie=Smoothie|milkshake=Smoothie|soda=Sodavand']
 ].forEach(([t, s]) => s.split('|').forEach(p => { const [k, n] = p.split('='); VIS_FOOD[k] = [n, t]; }));
 // Højst 6 forslag med en almindelig portion. Usikre gæt er fravalgt, men kan vælges med ↺.
 function visFoods(labels){
@@ -5321,7 +5490,7 @@ const SL_GEN = {
 const CAF_RE = /kaffe|espresso|latte|cappuccino|americano|cortado|macchiato|flat ?white|(^|[^a-zæøå])(is)?te($|[^a-zæøå])|chai|matcha|cola|pepsi|energidrik|red ?bull|monster|☕|🍵|🫖/i,
   CAF_NO = /kakao|kamille|pebermynte|rooibos|urte|koffeinfri|decaf|kaffefløde|kaffebrød/i,
   ALC_RE = /(^|[^a-zæøå])(vin|øl|cider|drinks?|cocktails?|gin|whiske?y|vodka|rom|snaps|champagne|cava|prosecco|aperol|spritz|mojito|likør|alkohol|pilsner)($|[^a-zæøå])|rødvin|hvidvin|rosévin|fadøl|🍷|🥂|🍺|🍻|🍸|🍹|🥃|🍾/i,
-  ALC_NO = /alkoholfri|0[,.]0|uden alkohol|eddike|vinaigrette|protein|smoothie|yoghurt|juice|kakao/i;
+  ALC_NO = /alkoholfri|0[,.]0|uden alkohol|eddike|vinaigrette|protein|smoothie|yoghurt|juice|kakao|coq au vin/i;
 const isCaf = f => CAF_RE.test(`${f.name || ''} ${f.e || ''}`) && !CAF_NO.test(f.name || '');
 const isAlc = f => ALC_RE.test(`${f.name || ''} ${f.e || ''}`) && !ALC_NO.test(f.name || '');
 // Sengetid i minutter fra aftenens midnat (23:00 = 1380, 00:30 = 1470)
@@ -5771,7 +5940,7 @@ function weekMin(m){ for (const mon of weeksFrom()) if (weekActive(mon).m >= m) 
 const xOf = (k, t) => extrasOf(k).filter(x => x.t === t).length;
 function actKinds(n){ const seen = new Set(); for (const k of dayKeys()) { const d = state.days[k]; if (d.done) seen.add(schForKey(k).type === 'str' ? 'str' : schForKey(k).type === 'rest' ? 'yoga' : 'walk');
     extrasOf(k).forEach(x => seen.add(x.t)); seen.delete('other'); if (seen.size >= n) return k; } return null; }
-const isCoffee = f => /kaffe|latte|cappuccino|espresso|americano|cortado/i.test(f.name || '');
+const isCoffee = f => /kaffe|latte|cappuccino|espresso|americano|cortado/i.test(f.name || '') && !/matcha/i.test(f.name || '');
 const udfDates = () => Object.values(state.udf || {}).flatMap(s => s.d || []).sort();
 function udfAt(id){ const u = udfOf(id), s = (state.udf || {})[id]; return u && s && s.lvl >= u.lv.length && s.d ? s.d[s.d.length - 1] || iso(new Date()) : null; }
 function udfN(n){ const ds = UDF.map(u => udfAt(u.id)).filter(Boolean).sort(); return nthKey(ds, n); }
