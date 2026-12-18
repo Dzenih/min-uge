@@ -2172,9 +2172,9 @@ function header(){
   const titles = { today:'Min uge.', food:'Kost.', train:'Træning.', week:'Fremgang.', guide:'Designguide.', sleep:'Søvn.' };
   const overlay = settingsOpen || tab === 'guide' || tab === 'sleep';
   const pageX = !settingsOpen && (tab === 'guide' || tab === 'sleep'), find = !settingsOpen && tab === 'food', g = $('#gear');
-  g.setAttribute('aria-label', pageX ? 'Luk' : find ? 'Søg efter mad' : tab === 'train' && !settingsOpen ? 'Tilpas træning og indstillinger' : 'Indstillinger');
+  g.setAttribute('aria-label', pageX ? 'Luk' : find ? 'Søg efter mad' : 'Indstillinger');
   g.innerHTML = pageX ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
-    : find || (tab === 'train' && !settingsOpen) ? `<svg class="ico" style="stroke-width:1.9" aria-hidden="true"><use href="#i-${find ? 'search' : 'sliders'}"/></svg>` : GEAR_SVG;
+    : find ? '<svg class="ico" style="stroke-width:1.9" aria-hidden="true"><use href="#i-search"/></svg>' : GEAR_SVG;
   g.onclick = find ? () => openAdd('search') : toggleSettings;
   $('#hdrTitle').textContent = titles[tab];
   $('#hdrSub').innerHTML = tab === 'sleep' && !settingsOpen ? sleepHdr() : overlay ? '<span>Gemmes automatisk på telefonen</span>' : '';
@@ -5284,7 +5284,8 @@ const DG_LOG = [
   'Sig det i stedet for at skrive: Mikrofonen i søgefeltet i »Tilføj mad« (og »Tal« på Kost) lytter, og det, du siger, lander i søgefeltet, som forstår hele måltider (»2 æg og en skive rugbrød«). Den stopper selv, når du holder en pause, og intet tilføjes, før du selv trykker Tilføj. Mikrofonen er fyldt og pulserer, mens den lytter, og begynder du at skrive, slukker den.',
   'Gæt mad: gættet kan rettes. Hver ret har − og + i hele eller halve portioner (fx 1 → 2 stk.) og et felt til gram, ✕ flytter retten ned under »Måske også«, hvor et tryk lægger den tilbage, og »Tilføj noget, der mangler« søger og lægger maden ind i gættet. Knappen viser antal og kcal i alt.',
   'Dage skiftes nu kun med pilene ‹ › øverst. Et vandret swipe skifter ikke længere dag, så du kan scrolle gennem »Hurtigt til …« på Kost uden at hoppe til en anden dag. På Fremgang og Home › Uge skifter swipe stadig uge.',
-  'Home: alle kort og linjer under Ugepulsen har nu samme afstand imellem sig – også Energibalance, der før sad klistret op ad kortet nedenunder, og »Et forslag til dig«.'
+  'Home: alle kort og linjer under Ugepulsen har nu samme afstand imellem sig – også Energibalance, der før sad klistret op ad kortet nedenunder, og »Et forslag til dig«.',
+  'Træning har nu samme tandhjul til Indstillinger øverst til højre som Home og Fremgang i stedet for et skyder-ikon.'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
