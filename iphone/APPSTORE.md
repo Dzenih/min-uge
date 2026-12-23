@@ -138,6 +138,8 @@ Apple beregner selv aldersgrænsen ud fra svarene.
 
 **Eksport/kryptering:** Allerede klaret – `ITSAppUsesNonExemptEncryption = false` står i `Info.plist`, så Apple spørger ikke.
 
+**Privatlivsmanifest:** Allerede klaret – `ios/App/App/PrivacyInfo.xcprivacy` siger, at appen ikke sporer eller indsamler noget, og forklarer, at den læser ledig plads for at vise den under *Gæt mad fra billede* (grund `85F4.1`). Uden filen afviser App Store Connect uploadet (ITMS-91053).
+
 ## 8. Upload fra Xcode
 
 ```sh

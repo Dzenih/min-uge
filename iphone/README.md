@@ -120,6 +120,7 @@ Simulatoren kan godt bruge Mac'ens mikrofon, men test helst på en rigtig iPhone
 | `ios/App/App/MinUgePlugin.swift` | Læser fra Sundhed, gemmer en kopi af dine data, deler backupfiler, gætter mad fra billeder med Apple Intelligence eller Vision og gør tale til tekst |
 | `ios/App/App/Info.plist` | Teksten, Sundhed, mikrofonen og talegenkendelsen viser, når de spørger om adgang, at appen ikke bruger særlig kryptering, og om Apple Private Cloud Compute er slået til (`MinUgeCloudAI`) |
 | `ios/App/App/App.entitlements` | Slår HealthKit til |
+| `ios/App/App/PrivacyInfo.xcprivacy` | Apples privatlivsmanifest: ingen sporing, intet indsamlet, og hvorfor appen læser ledig plads. Bruger `MinUgePlugin.swift` en ny af Apples [»required reason«-API'er](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) (fx `UserDefaults` eller filernes datoer), skal den skrives ind her |
 | `capacitor.config.json` | App-navn og bundle id |
 | `../vendor/zxing.js` | Stregkodelæseren – ligger i appen, så intet hentes fra nettet |
 | `../privacy.html` | Privatlivspolitikken, som App Store linker til |
