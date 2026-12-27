@@ -773,6 +773,8 @@
   .hmst .x { font-size:13px; color:var(--muted); }
   .hmadd { position:absolute; right:0; top:4px; width:44px; height:44px; display:grid; place-items:center; }
   .hmadd span { width:32px; height:32px; border-radius:99px; background:var(--dblue-t); color:var(--ink); display:grid; place-items:center; font-size:22px; line-height:1; font-weight:400; }
+  .hmrem { top:auto; bottom:4px; }
+  .hmrem span { background:transparent; border:1.5px solid var(--dblue-t); }
   .hmdays { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin:6px 0 4px; }
   .hmdays button { display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 0; border-radius:12px; font-size:12px; color:var(--muted); min-height:52px; }
   .hmdays button b { font-size:14px; color:var(--ink); font-variant-numeric:tabular-nums; font-weight:650; }
@@ -2668,8 +2670,12 @@ function readinessScore(k){
   const y = state.days[iso(addDays(new Date(k+'T12:00:00'), -1))]; if (y && y.effort === 3) s -= 8;
   return Math.max(0, Math.min(100, Math.round(s)));
 }
-function addWater(){ const d = day(); if (d.water >= 8) { toast('💧 Du har nået 2 l i dag'); evt('water9'); return; } d.water = (d.water || 0) + 1; save(); render();
-  toast(`💧 ${String(d.water*0.25).replace('.',',')} l vand i dag`, () => { d.water = Math.max(0, (d.water || 0) - 1); save(); render(); }); if (d.water >= 8) checkBadges(); }
+function addWater(k = vIso()){ const d = day(k), when = k === iso(new Date()) ? 'i dag' : relDay(k) === 'I går' ? 'i går' : relDay(k);
+  if (d.water >= 8) { toast(`💧 Du har nået 2 l ${when}`); evt('water9'); return; } d.water = (d.water || 0) + 1; save(); render();
+  toast(`💧 ${String(d.water*0.25).replace('.',',')} l vand ${when}`, () => { d.water = Math.max(0, (d.water || 0) - 1); save(); render(); }); if (d.water >= 8) checkBadges(); }
+function removeWater(k = vIso()){ const d = day(k), when = k === iso(new Date()) ? 'i dag' : relDay(k) === 'I går' ? 'i går' : relDay(k);
+  if (!d.water) return; d.water--; save(); render();
+  toast(`💧 Et glas fjernet – ${String(d.water*0.25).replace('.',',')} l vand ${when}`, () => { d.water = (d.water || 0) + 1; save(); render(); }); }
 /* ===== Home: Ugepulsen. Dag = én cirkel med dagens fire mål (Kost, Bevægelse, Søvn, Væske). Uge = ugens syv dage.
    Jo mere et felt er fyldt, jo tættere er du på målet – helt fyldt = nået. Fyldet vokser fra midten (areal = andel). */
 let homeSeg = 'dag';
@@ -2721,7 +2727,7 @@ function homeDay(k, todayK){
     stTile('p-food', 'tc', 'Kost', fmt(P.t.kcal), `af ${fmt(G.kcal)} kcal`, `goTab('food')`, `Kost: ${fmt(P.t.kcal)} af ${fmt(G.kcal)} kcal – åbn Kost`, over ? `<span class="x" style="color:var(--red)">${fmt(P.t.kcal - G.kcal)} kcal over</span>` : ''),
     stTile('p-move', 'sage', 'Bevægelse', `${P.am} min`, 'af 30 min', `goTab('train')`, `Bevægelse: ${P.am} af 30 minutter – åbn Træning`, P.steps ? `<span class="x">${fmt(P.steps)} skridt</span>` : ''),
     stTile('p-sleep', 'sand', 'Søvn', sl, `mål: ${sgl}`, `openSleepPage('${k}')`, `Søvn: ${P.S ? hm(P.S.min) : 'ikke registreret'}, mål ${sgl} – åbn Søvn`),
-    `<div class="hmst"><span class="l"><svg class="ico" aria-hidden="true" style="color:var(--dblue)"><use href="#p-water"/></svg>Væske</span><b>${lit(P.w * .25)} L</b><small>af 2 L</small>${fut ? '' : `<button class="hmadd" onclick="${k === todayK ? 'addWater()' : `setView(null);addWater()`}" aria-label="Tilføj et glas vand (0,25 l)${k === todayK ? '' : ' i dag'}"><span aria-hidden="true">+</span></button>`}</div>`];
+    `<div class="hmst"><span class="l"><svg class="ico" aria-hidden="true" style="color:var(--dblue)"><use href="#p-water"/></svg>Væske</span><b>${lit(P.w * .25)} L</b><small>af 2 L</small>${fut ? '' : `<button class="hmadd" onclick="addWater('${k}')" aria-label="Tilføj et glas vand (0,25 l)${k === todayK ? '' : ` – ${esc(relDay(k))}`}"><span aria-hidden="true">+</span></button>${P.w ? `<button class="hmadd hmrem" onclick="removeWater('${k}')" aria-label="Fjern et glas vand (0,25 l)${k === todayK ? '' : ` – ${esc(relDay(k))}`}"><span aria-hidden="true">−</span></button>` : ''}`}</div>`];
   return `${dayPie(P)}<div class="hmstats">${tiles.join('')}</div>`; }
 function homeWeek(k, todayK){
   const mon = mondayOf(vDate()), W = weekPie(mon, todayK), ks = [...Array(7)].map((_, i) => iso(addDays(mon, i))), past = ks.filter(x => x <= todayK);
@@ -6198,7 +6204,8 @@ const DG_LOG = [
   'Træning har nu samme tandhjul til Indstillinger øverst til højre som Home og Fremgang i stedet for et skyder-ikon.',
   'Isbad kan krydses af i Dagens tjekliste med sit eget ikon (et kar med et iskrystal). Check-in tager isbad i dag eller i går med i »Derfor har du det …«, og Trivsel og Søvn viser dine egne mønstre: energi og humør på dage med isbad og dagen efter, og søvnen efter dage med isbad. Er du syg, foreslår appen at springe isbadet over.',
   'Træn trin for trin: Programmer (fx 7-minutters træning, Morgenstræk, Skyggeboksning og Kontorpausen) og dagens styrkepas kan startes som et fuldskærmsforløb med stor stregtegning, nedtælling, lyd og store knapper (Forrige · Start/Pause · Spring over). Alle øvelser har nu en stregtegning – også i intervaltimeren. Under Træning finder du »Træn noget andet« og »Mål og udfordringer« (fx håndstand, split, spagat og 5 km), hvor hvert mål er delt op i trin. Mærker er nu i grupper med en side til hver gruppe og hemmelige mærker, der vises som ???. Under Indstillinger › Personlighed vælger du tonen: Standard, Professionel, Venlig, Morderisk eller Overkill.',
-  'Gemte måltider kan nu slettes direkte fra listen i Tilføj mad: »Ret« ved overskriften viser »Slet« på hvert måltid, og »Færdig« lukker igen. Et slettet måltid forsvinder med det samme og kan fortrydes i et par sekunder – også fra »Slet måltid«, når måltidet er åbnet. Før spurgte appen med en dialogboks, der ikke altid kom frem på iPhone.'
+  'Gemte måltider kan nu slettes direkte fra listen i Tilføj mad: »Ret« ved overskriften viser »Slet« på hvert måltid, og »Færdig« lukker igen. Et slettet måltid forsvinder med det samme og kan fortrydes i et par sekunder – også fra »Slet måltid«, når måltidet er åbnet. Før spurgte appen med en dialogboks, der ikke altid kom frem på iPhone.',
+  'Home › Dag: + ved Væske tilføjer nu et glas vand til den dag, du kigger på – også tidligere dage – i stedet for at hoppe tilbage til i dag. En − under + fjerner et glas igen, hvis du kom til at trykke forkert (vises kun, når der er vand at fjerne).'
 ];
 const DG_RULES = [
   'Ikoner kommer fra sprite-biblioteket: linjeikoner <use href="#i-navn"/>, fyldte glyffer #p-navn og illustrationer #m-navn. Ingen emojis i ny UI.',
